@@ -1,4 +1,4 @@
-import { Database, RotateCcw, Upload } from 'lucide-react';
+import { Database, RotateCcw, ShieldCheck, Upload } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { assembleDiagram, computePhaseDiagram } from './calphad/solver';
 import { systemFromDataset } from './calphad/dataset';
@@ -15,6 +15,8 @@ import {
   PhaseDiagramCanvasHandle,
 } from './components/PhaseDiagramCanvas';
 import { TdbImportModal } from './components/TdbImportModal';
+import { ValidationFiles } from './components/ValidationPanel';
+import { LoadedValidationFile, loadValidationFile } from './calphad/validation';
 
 const DEFAULT_LAYERS: LayerVisibility = {
   liquidus: true,
@@ -63,6 +65,11 @@ export default function App() {
   const datasetInputRef = useRef<HTMLInputElement | null>(null);
   const [datasetError, setDatasetError] = useState<string | null>(null);
 
+  // Validation files (reports from tools/check_dataset.py, model cards): paired with a dataset by the TDB hash
+  const validationInputRef = useRef<HTMLInputElement | null>(null);
+  const [validationFiles, setValidationFiles] = useState<ValidationFiles>({ reports: [], cards: [] });
+  const [validationErrors, setValidationErrors] = useState<string[]>([]);
+
   const handleSelectSystem = useCallback(
     (nextId: string) => {
       const nextSys = systems.find((s) => s.id === nextId) ?? systems[0];
@@ -105,6 +112,39 @@ export default function App() {
     },
     [handleImportSystem],
   );
+
+  const handleValidationFiles = useCallback(async (list: FileList | null) => {
+    if (!list || list.length === 0) return;
+    const errors: string[] = [];
+    const loaded: LoadedValidationFile[] = [];
+    for (const file of Array.from(list)) {
+      try {
+        loaded.push(loadValidationFile(await file.text()));
+      } catch (err) {
+        errors.push(`${file.name}: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+    setValidationErrors(errors);
+    if (loaded.length === 0) return;
+    setValidationFiles((prev) => {
+      // a file loaded again replaces its predecessor (same TDB and reference set / same TDB)
+      let { reports, cards } = prev;
+      for (const f of loaded) {
+        if (f.kind === 'report') {
+          reports = [
+            ...reports.filter(
+              (r) =>
+                !(r.tdb.sha256 === f.report.tdb.sha256 && r.reference_set.csv_sha256 === f.report.reference_set.csv_sha256),
+            ),
+            f.report,
+          ];
+        } else {
+          cards = [...cards.filter((c) => c.tdb.sha256 !== f.card.tdb.sha256), f.card];
+        }
+      }
+      return { reports, cards };
+    });
+  }, []);
 
   const handleRestoreDefaults = useCallback(() => {
     setSystems(CALPHAD_SYSTEMS);
@@ -248,6 +288,29 @@ export default function App() {
             }}
           />
 
+          {/* reference report and model card written by tools/check_dataset.py and by hand */}
+          <button
+            type="button"
+            onClick={() => validationInputRef.current?.click()}
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-700/80 bg-[#0E1522]/94 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-500/70 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+            title="Load reference reports (tools/check_dataset.py --report) and model cards; they are paired with a dataset by the TDB hash"
+          >
+            <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
+            <span>Load validation</span>
+          </button>
+          <input
+            ref={validationInputRef}
+            type="file"
+            accept=".json,application/json"
+            multiple
+            className="hidden"
+            data-testid="validation-input"
+            onChange={(e) => {
+              void handleValidationFiles(e.target.files);
+              e.target.value = '';
+            }}
+          />
+
           {hasReplacedDefaults && (
             <button
               type="button"
@@ -265,6 +328,14 @@ export default function App() {
           <p className="text-[11px] text-rose-300 max-w-xl" role="alert">
             Dataset not loaded: {datasetError}
           </p>
+        )}
+
+        {validationErrors.length > 0 && (
+          <ul className="text-[11px] text-rose-300 max-w-xl list-disc pl-4" role="alert">
+            {validationErrors.map((e) => (
+              <li key={e}>Validation file not loaded: {e}</li>
+            ))}
+          </ul>
         )}
 
         {activeSystem.computed ? (
@@ -337,6 +408,7 @@ export default function App() {
         onClearPin={handleClearPin}
         collapsed={dockCollapsed}
         onToggleCollapsed={() => setDockCollapsed((v) => !v)}
+        validationFiles={validationFiles}
       />
 
       {/* Custom .TDB File Upload & Ternary Element Selector Modal */}

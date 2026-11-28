@@ -9,11 +9,13 @@ import {
   Pin,
   PinOff,
   RotateCcw,
+  ShieldCheck,
   SlidersHorizontal,
   Upload,
 } from 'lucide-react';
 import { useState } from 'react';
 import { formatSystemAsTdb } from '../calphad/systems';
+import { ValidationFiles, ValidationPanel } from './ValidationPanel';
 import {
   CameraPresetId,
   ComputedPhaseDiagram,
@@ -21,7 +23,7 @@ import {
   ThermodynamicProbeResult,
 } from '../calphad/types';
 
-type DockTab = 'slice' | 'camera' | 'calphad' | 'tdb';
+type DockTab = 'slice' | 'camera' | 'calphad' | 'tdb' | 'validation';
 
 interface ControlDockProps {
   diagram: ComputedPhaseDiagram;
@@ -44,6 +46,7 @@ interface ControlDockProps {
   onClearPin: () => void;
   collapsed: boolean;
   onToggleCollapsed: () => void;
+  validationFiles: ValidationFiles;
 }
 
 export function ControlDock({
@@ -67,6 +70,7 @@ export function ControlDock({
   onClearPin,
   collapsed,
   onToggleCollapsed,
+  validationFiles,
 }: ControlDockProps) {
   const [activeTab, setActiveTab] = useState<DockTab>('slice');
   const [copiedTdb, setCopiedTdb] = useState(false);
@@ -255,6 +259,28 @@ export function ControlDock({
               >
                 <Database className="w-3.5 h-3.5" />
                 <span>TDB Data</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('validation')}
+                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  activeTab === 'validation'
+                    ? 'bg-slate-800 text-slate-50'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+                data-testid="validation-tab"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Validation</span>
+                {computed &&
+                  validationFiles.reports.some((r) => r.tdb.sha256 === computed.tdbSha256) && (
+                    <span className="font-mono text-[10px] text-slate-400">
+                      {validationFiles.reports
+                        .filter((r) => r.tdb.sha256 === computed.tdbSha256)
+                        .map((r) => `${r.summary.hard?.pass ?? 0}/${r.summary.hard?.total ?? 0}`)
+                        .join(' ')}
+                    </span>
+                  )}
               </button>
             </div>
 
@@ -505,6 +531,15 @@ export function ControlDock({
                 )}
               </div>
             </div>
+          )}
+
+          {/* TAB 5: VALIDATION (reference report and model card paired by the TDB hash) */}
+          {activeTab === 'validation' && (
+            <ValidationPanel
+              tdbSha256={computed?.tdbSha256 ?? null}
+              tdbFile={computed?.tdbFile ?? null}
+              files={validationFiles}
+            />
           )}
 
           {/* TAB 4: CALPHAD .TDB PARAMETER SOURCE */}

@@ -108,6 +108,13 @@ The explorer is browser-only; pycalphad runs offline. Validation results therefo
 
 Validate any report or card: `python demo/calphad-3d-explorer/tools/validation_schema.py FILE.json` (exit 1 on problems; `check_dataset.py --report` validates before it writes).
 
+**In the explorer** (*Load validation* next to *Load dataset*; the *Validation* tab of the dock): reports and cards (several files at once, JSON) are validated with the same rules as `validation_schema.py` and paired with the active dataset by the TDB SHA-256. The tab shows
+- the model card, if one matches: title, status, draft or approved, the range where the description is only qualitative, and the limitations;
+- per matching report: counts per class (e.g. `hard 3/8 pass (5 fail)`, `soft 2/6 pass (4 fail)`), and an expandable per-row table (state, reference, model, signed difference, tolerance, evidence, in-sample flag, source; the note and detail are in the tooltip). There is no single colour per model;
+- files loaded for other TDB files are listed as not matching; the active system being a toy or imported TDB (no hash) gets an explanation instead of a panel; an invalid file is rejected with the first problems named. Loading a file again replaces the earlier one for the same TDB and reference set.
+
+Check the TypeScript validators against files written by Python (and that corrupted copies are rejected): `npx tsx tools/check_validation_files.mts report.json card.json` (from `demo/calphad-3d-explorer`).
+
 What is shipped: reports and model cards only. Reference CSVs (published measurements with their sources) and third-party TDB files are not part of this repository; the user loads their own copy of the TDB and the hash check confirms its identity.
 
 ## Status of the connection to the real pipeline
@@ -115,5 +122,5 @@ What is shipped: reports and model cards only. Reference CSVs (published measure
 - Step 1, pycalphad export (`tools/export_ternary.py`): done.
 - Step 2, loading datasets in the explorer: done.
 - Step 3, checks: done for the pipeline (A) and for sourced reference points (B2, direct evaluation).
-- Validation layer: schemas and checker output done (report, model card, validator); explorer panel, 3D markers and demo packages follow.
+- Validation layer: schemas and checker output done (report, model card, validator); explorer panel (Load validation, Validation tab) done; 3D markers / range shading and the demo packages follow.
 - Later: link datasets to the project database (dataset hash, TDB hash), and decide which files are shown for the hand-in.
