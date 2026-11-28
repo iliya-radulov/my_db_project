@@ -310,3 +310,13 @@ export function countsLine(cls: string, c: ClassCounts): string {
   ].filter(Boolean);
   return `${cls} ${c.pass}/${c.total} pass${extra.length ? ` (${extra.join(', ')})` : ''}`;
 }
+
+/** Which parts of the validation layer are drawn in the 3D scene (all off by default). */
+export interface ValidationView {
+  /** Reference points: shape = kind of quantity, colour = state. */
+  markers: boolean;
+  /** Arrow from the reference value to the model value (solubility edges, melting and upper-stability temperatures). */
+  gaps: boolean;
+  /** Translucent slab where the model card says the description is only qualitative. */
+  range: boolean;
+}

@@ -5,6 +5,7 @@ import {
   ReportRow,
   STATE_LABEL,
   ValidationReport,
+  ValidationView,
   classOrder,
   countsLine,
   formatRowValue,
@@ -20,6 +21,8 @@ interface ValidationPanelProps {
   tdbSha256: string | null;
   tdbFile: string | null;
   files: ValidationFiles;
+  view: ValidationView;
+  onViewChange: (v: ValidationView) => void;
 }
 
 const STATE_STYLE: Record<ReportRow['state'], string> = {
@@ -166,12 +169,15 @@ function ReportBlock({ report }: { report: ValidationReport }) {
   );
 }
 
-export function ValidationPanel({ tdbSha256, tdbFile, files }: ValidationPanelProps) {
+export function ValidationPanel({ tdbSha256, tdbFile, files, view, onViewChange }: ValidationPanelProps) {
   const matchReports = tdbSha256 ? files.reports.filter((r) => r.tdb.sha256 === tdbSha256) : [];
   const matchCards = tdbSha256 ? files.cards.filter((c) => c.tdb.sha256 === tdbSha256) : [];
   const otherReports = files.reports.filter((r) => !matchReports.includes(r));
   const otherCards = files.cards.filter((c) => !matchCards.includes(c));
   const nothingLoaded = files.reports.length + files.cards.length === 0;
+  const hasRange = matchCards.some(
+    (c) => c.validity.qualitative_max_K !== null || c.validity.qualitative_min_K !== null,
+  );
 
   return (
     <div className="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1" data-testid="validation-panel">
@@ -195,6 +201,33 @@ export function ValidationPanel({ tdbSha256, tdbFile, files }: ValidationPanelPr
           <span className="font-mono">{tdbSha256.slice(0, 12)}…</span>): the TDB hash differs, so they describe another
           file or another version of it.
         </p>
+      )}
+      {matchReports.length + matchCards.length > 0 && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-300" data-testid="validation-view">
+          <span className="text-slate-500">In 3D:</span>
+          {(
+            [
+              ['markers', 'Check markers', matchReports.length > 0, 'Reference points of the report: sphere = phase set, diamond = solubility edge, cube = temperature; colour = state (green pass, red fail, grey not evaluable). Hover for details.'],
+              ['gaps', 'Gap arrows', matchReports.length > 0, 'Arrow from the reference value to what the model gives (solubility edges, melting and upper-stability temperatures); only where the gap is visible.'],
+              ['range', 'Qualitative range', hasRange, 'Translucent slab where the model card says the description is only qualitative.'],
+            ] as const
+          ).map(([key, label, enabled, title]) => (
+            <label
+              key={key}
+              title={title}
+              className={`inline-flex items-center gap-1.5 ${enabled ? 'cursor-pointer' : 'opacity-40'}`}
+            >
+              <input
+                type="checkbox"
+                checked={view[key] && enabled}
+                disabled={!enabled}
+                onChange={(e) => onViewChange({ ...view, [key]: e.target.checked })}
+                data-testid={`view-${key}`}
+              />
+              <span>{label}</span>
+            </label>
+          ))}
+        </div>
       )}
       {matchCards.map((c) => (
         <CardBlock key={c.tdb.sha256 + c.title} card={c} />

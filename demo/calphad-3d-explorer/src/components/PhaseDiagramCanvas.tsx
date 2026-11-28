@@ -30,6 +30,8 @@ import {
   buildProbeAssembly,
 } from '../scene/buildPhaseSurfaces';
 import { StageAssembly, buildTernaryStage } from '../scene/buildStage';
+import { ValidationAssembly, buildValidationLayer } from '../scene/buildValidationLayer';
+import { ModelCard, ReportRow, STATE_LABEL, ValidationReport, ValidationView, formatRowValue } from '../calphad/validation';
 
 export interface PhaseDiagramCanvasHandle {
   setCameraPreset: (preset: CameraPresetId) => void;
@@ -45,6 +47,9 @@ interface PhaseDiagramCanvasProps {
   layers: LayerVisibility;
   autoRotate: boolean;
   onProbeChange: (probe: ThermodynamicProbeResult | null, pinned: boolean) => void;
+  /** Reports and model card paired with this dataset (by the TDB hash), or null. */
+  validation?: { reports: ValidationReport[]; card: ModelCard | null } | null;
+  validationView?: ValidationView;
 }
 
 // Pre-allocated module-scope scratch objects (zero GC in render/raycast loops)
@@ -91,6 +96,8 @@ export const PhaseDiagramCanvas = forwardRef<
     layers,
     autoRotate,
     onProbeChange,
+    validation = null,
+    validationView = { markers: false, gaps: false, range: false },
   },
   ref,
 ) {
@@ -105,7 +112,10 @@ export const PhaseDiagramCanvas = forwardRef<
   const layersRef = useRef(layers);
   const autoRotateRef = useRef(autoRotate);
   const onProbeRef = useRef(onProbeChange);
+  const validationViewRef = useRef(validationView);
+  const [validationHover, setValidationHover] = useState<{ row: ReportRow; x: number; y: number } | null>(null);
 
+  validationViewRef.current = validationView;
   diagramRef.current = diagram;
   deltaRef.current = deltaInteractionJ;
   sliceTempRef.current = sliceTempK;
@@ -123,6 +133,7 @@ export const PhaseDiagramCanvas = forwardRef<
     isSoftwareGl: boolean;
     stage: StageAssembly | null;
     surfaces: PhaseSurfacesAssembly | null;
+    validation: ValidationAssembly | null;
     probe: ProbeAssembly;
     requestRender: () => void;
     triggerCameraPreset: (preset: CameraPresetId) => void;
@@ -543,10 +554,50 @@ export const PhaseDiagramCanvas = forwardRef<
       }
     };
 
+    // hover over validation markers / gap arrows (default layer; separate from the surface probe)
+    const markerRaycaster = new THREE.Raycaster();
+    const hoverValidation = (clientX: number, clientY: number): boolean => {
+      const eng = engineRef.current;
+      const val = eng?.validation;
+      if (!val) return false;
+      const targets = val.pickTargets.filter((obj) => {
+        let cur: THREE.Object3D | null = obj;
+        while (cur) {
+          if (!cur.visible) return false;
+          cur = cur.parent;
+        }
+        return true;
+      });
+      if (targets.length === 0) return false;
+      const rect = renderer.domElement.getBoundingClientRect();
+      _mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      _mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      markerRaycaster.setFromCamera(_mouse, camera);
+      const hits = markerRaycaster.intersectObjects(targets, false);
+      if (hits.length === 0) return false;
+      const row = hits[0].object.userData.validationRow as ReportRow | undefined;
+      if (!row) return false;
+      setValidationHover({ row, x: clientX - rect.left, y: clientY - rect.top });
+      return true;
+    };
+
     const onPointerMove = (e: PointerEvent) => {
       const eng = engineRef.current;
-      if (!eng || eng.pinned) return;
+      if (!eng) return;
       if (e.buttons !== 0) return; // Don't raycast while orbiting
+      if (eng.validation && (validationViewRef.current.markers || validationViewRef.current.gaps)) {
+        if (hoverValidation(e.clientX, e.clientY)) {
+          renderer.domElement.style.cursor = 'pointer';
+          if (probe.group.visible && !eng.pinned) {
+            probe.setVisible(false);
+            onProbeRef.current(null, false);
+            requestRender();
+          }
+          return;
+        }
+        setValidationHover((h) => (h ? null : h));
+      }
+      if (eng.pinned) return;
 
       const now = performance.now();
       if (now - lastRaycastMs < 42) return;
@@ -585,6 +636,7 @@ export const PhaseDiagramCanvas = forwardRef<
 
     const onPointerLeave = () => {
       const eng = engineRef.current;
+      setValidationHover(null);
       if (!eng || eng.pinned) return;
       if (probe.group.visible) {
         probe.setVisible(false);
@@ -617,6 +669,7 @@ export const PhaseDiagramCanvas = forwardRef<
       isSoftwareGl,
       stage: null,
       surfaces: null,
+      validation: null,
       probe,
       requestRender,
       triggerCameraPreset,
@@ -647,6 +700,10 @@ export const PhaseDiagramCanvas = forwardRef<
       if (engineRef.current?.surfaces) {
         scene.remove(engineRef.current.surfaces.root);
         engineRef.current.surfaces.dispose();
+      }
+      if (engineRef.current?.validation) {
+        scene.remove(engineRef.current.validation.root);
+        engineRef.current.validation.dispose();
       }
       probe.dispose();
       envTarget.dispose();
@@ -719,6 +776,37 @@ export const PhaseDiagramCanvas = forwardRef<
     eng.requestRender();
   }, [diagram]);
 
+  // 2b. Validation layer: rebuilt when the dataset or the paired files change; shown by the toggles
+  useEffect(() => {
+    const eng = engineRef.current;
+    if (!eng) return;
+    if (eng.validation) {
+      eng.scene.remove(eng.validation.root);
+      eng.validation.dispose();
+      eng.validation = null;
+    }
+    setValidationHover(null);
+    if (validation && (validation.reports.length > 0 || validation.card)) {
+      const next = buildValidationLayer(diagram.system, validation.reports, validation.card);
+      next.markersGroup.visible = validationViewRef.current.markers;
+      next.gapsGroup.visible = validationViewRef.current.gaps;
+      next.rangeGroup.visible = validationViewRef.current.range;
+      eng.scene.add(next.root);
+      eng.validation = next;
+    }
+    eng.requestRender();
+  }, [diagram.system, validation]);
+
+  useEffect(() => {
+    const eng = engineRef.current;
+    if (!eng?.validation) return;
+    eng.validation.markersGroup.visible = validationView.markers;
+    eng.validation.gapsGroup.visible = validationView.gaps;
+    eng.validation.rangeGroup.visible = validationView.range;
+    if (!validationView.markers && !validationView.gaps) setValidationHover(null);
+    eng.requestRender();
+  }, [validationView]);
+
   // 3. Update isothermal slice texture + glide target height when sliceTempK changes
   useEffect(() => {
     const eng = engineRef.current;
@@ -746,6 +834,30 @@ export const PhaseDiagramCanvas = forwardRef<
     <div className="relative w-full h-full">
       {/* Dedicated empty container for Three.js WebGL canvas */}
       <div ref={mountRef} className="w-full h-full" />
+
+      {validationHover && (
+        <div
+          className="pointer-events-none absolute z-20 max-w-xs rounded border border-slate-700 bg-[#0B1018]/95 px-2.5 py-1.5 text-[11px] text-slate-200"
+          style={{ left: Math.min(validationHover.x + 14, 9999), top: validationHover.y + 14 }}
+          data-testid="validation-tooltip"
+        >
+          <div className="font-mono text-slate-100">{validationHover.row.id}</div>
+          <div className="text-slate-400">
+            {validationHover.row.class} · {validationHover.row.quantity.replace(/_/g, ' ')} ·{' '}
+            {STATE_LABEL[validationHover.row.state]}
+          </div>
+          <div className="font-mono">
+            reference {formatRowValue(validationHover.row, validationHover.row.reference)} · model{' '}
+            {formatRowValue(validationHover.row, validationHover.row.model)}
+            {typeof validationHover.row.difference === 'number'
+              ? ` (${validationHover.row.difference > 0 ? '+' : ''}${validationHover.row.difference})`
+              : ''}
+          </div>
+          <div className="text-slate-400">
+            {validationHover.row.evidence.replace('_', ' ')} · in sample: {validationHover.row.in_sample}
+          </div>
+        </div>
+      )}
 
       {contextLost && (
         <div className="absolute inset-0 flex items-center justify-center bg-[#0B1018] text-slate-200 z-30">

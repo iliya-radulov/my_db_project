@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { formatSystemAsTdb } from '../calphad/systems';
+import { ValidationView } from '../calphad/validation';
 import { ValidationFiles, ValidationPanel } from './ValidationPanel';
 import {
   CameraPresetId,
@@ -47,6 +48,8 @@ interface ControlDockProps {
   collapsed: boolean;
   onToggleCollapsed: () => void;
   validationFiles: ValidationFiles;
+  validationView: ValidationView;
+  onValidationViewChange: (v: ValidationView) => void;
 }
 
 export function ControlDock({
@@ -71,6 +74,8 @@ export function ControlDock({
   collapsed,
   onToggleCollapsed,
   validationFiles,
+  validationView,
+  onValidationViewChange,
 }: ControlDockProps) {
   const [activeTab, setActiveTab] = useState<DockTab>('slice');
   const [copiedTdb, setCopiedTdb] = useState(false);
@@ -539,6 +544,8 @@ export function ControlDock({
               tdbSha256={computed?.tdbSha256 ?? null}
               tdbFile={computed?.tdbFile ?? null}
               files={validationFiles}
+              view={validationView}
+              onViewChange={onValidationViewChange}
             />
           )}
 
