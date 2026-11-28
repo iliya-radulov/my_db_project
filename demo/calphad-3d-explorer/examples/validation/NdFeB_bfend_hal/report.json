@@ -1,0 +1,550 @@
+{
+ "schema": "calphad-reference-report/1",
+ "created_utc": "2026-11-28T22:42:39Z",
+ "checker": {
+  "name": "check_dataset.py",
+  "version": "2",
+  "script_sha256": "1a7e959526fa662ceb79db789d6b8030ffb9d09c71645b410592ceed124a6e19",
+  "pycalphad": "0.11.2",
+  "numpy": "2.5.5",
+  "python": "3.13.18"
+ },
+ "tdb": {
+  "file": "1eadd649-bfend_hal.tdb",
+  "sha256": "b94f679e1d59f5ae5bbec934a53e2c79ecf2f340b445426f80b4640ff05b0019"
+ },
+ "reference_set": {
+  "csv_file": "NdFeB_refs_bfend_hal.csv",
+  "csv_sha256": "7977b3758c2e5f213ec66258c816e73e77b1115452a76875a6c2d81fd11a27fe"
+ },
+ "dataset": null,
+ "elements": [
+  "FE",
+  "ND",
+  "B"
+ ],
+ "settings": {
+  "min_fraction_phases_at_T": 0.01,
+  "single_phase_fraction": 0.999,
+  "present_fraction": 0.001,
+  "composition_step": 0.002,
+  "upper_stability_scan_K": [
+   800.0,
+   1800.0,
+   10.0,
+   1.0
+  ]
+ },
+ "summary": {
+  "hard": {
+   "total": 3,
+   "pass": 3,
+   "fail": 0,
+   "not_evaluable": 0,
+   "error": 0
+  },
+  "soft": {
+   "total": 11,
+   "pass": 11,
+   "fail": 0,
+   "not_evaluable": 0,
+   "error": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "PHI_stoich_1073",
+   "class": "hard",
+   "quantity": "phases_at_T",
+   "composition": "ND:2/17;FE:14/17;B:1/17",
+   "T_K": "1073",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "FE14ND2B",
+   "tolerance": null,
+   "evidence": "inferred",
+   "in_sample": "unknown",
+   "ref_id": "Matsuura1985;Fu2016",
+   "source": "Matsuura1985 p.L635 (Nd2Fe14B); Fu2016 Tables 2-3 Figs 5 9 (compound stable at 873 and 1073 K)",
+   "note": "no alloy made at exactly 2:14:1",
+   "model": "FE14ND2B",
+   "minor_phases": [
+    "BCC_A2",
+    "FE4NDB4"
+   ],
+   "fractions": {
+    "FE4NDB4": 0.0001,
+    "BCC_A2": 0.0005,
+    "FE14ND2B": 0.9994
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.823529,
+     "ND": 0.117647,
+     "B": 0.058824
+    },
+    "model_composition": null,
+    "T_K": 1073.0
+   }
+  },
+  {
+   "id": "PHI_plus_FE_1073",
+   "class": "hard",
+   "quantity": "phases_at_T",
+   "composition": "FE:0.90;ND:1/15;B:1/30",
+   "T_K": "1073",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "BCC_A2+FE14ND2B",
+   "tolerance": null,
+   "evidence": "inferred",
+   "in_sample": "no",
+   "ref_id": "Fu2016;Matsuura1985",
+   "source": "Fu2016 Table 3 #14 and #6 (neighbouring three-phase fields); Matsuura1985",
+   "note": "on the Fe-phi tie line B/Nd = 1/2; two-phase expectation inferred from the two triangles",
+   "model": "BCC_A2+FE14ND2B",
+   "minor_phases": [
+    "FE4NDB4"
+   ],
+   "fractions": {
+    "FE4NDB4": 0.0006,
+    "BCC_A2": 0.437,
+    "FE14ND2B": 0.5624
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.9,
+     "ND": 0.066667,
+     "B": 0.033333
+    },
+    "model_composition": null,
+    "T_K": 1073.0
+   }
+  },
+  {
+   "id": "LOW_T_873",
+   "class": "hard",
+   "quantity": "phases_at_T",
+   "composition": "FE:0.70;ND:0.25;B:0.05",
+   "T_K": "873",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "DHCP+FE14ND2B",
+   "tolerance": null,
+   "evidence": "inferred",
+   "in_sample": "no",
+   "ref_id": "Fu2016;Matsuura1985;Chen2019",
+   "source": "Fu2016 Table 2 #2 and #7 (neighbouring three-phase fields); eutectics Matsuura1985 TableI / Chen2019 Table 3",
+   "note": "on the phi-Nd tie line; Nd-rich phase solid below ~938-958 K",
+   "model": "DHCP+FE14ND2B",
+   "minor_phases": [
+    "FE4NDB4"
+   ],
+   "fractions": {
+    "FE4NDB4": 0.0,
+    "FE14ND2B": 0.85,
+    "DHCP": 0.1499
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.7,
+     "ND": 0.25,
+     "B": 0.05
+    },
+    "model_composition": null,
+    "T_K": 873.0
+   }
+  },
+  {
+   "id": "PHI_upper_provisional",
+   "class": "soft",
+   "quantity": "t_upper_stability_K",
+   "composition": "ND:2/17;FE:14/17;B:1/17",
+   "T_K": null,
+   "phase": "FE14ND2B",
+   "vary": null,
+   "side": null,
+   "reference": "1453",
+   "tolerance": "20",
+   "evidence": "measured",
+   "in_sample": "unknown",
+   "ref_id": "Schneider1986;Matsuura1985",
+   "source": "centre PROVISIONAL: Schneider1986 1453 K (quoted by Chen2019 p.13); Matsuura1985 TableI (1428) K estimated; Knoch1994 1403 K (via Chen2019 Table 3)",
+   "note": "highest T of phi; the experimental values spread 1403-1453 K; whether the assessments were fitted to Schneider's value is not stated in the parts read; primary pages still to read",
+   "model": 1454.0,
+   "detail": "above: FCC_A1 0.32 + LIQUID 0.68",
+   "failed_points": 1,
+   "rejected_points": 0,
+   "difference": 1.0,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.823529,
+     "ND": 0.117647,
+     "B": 0.058824
+    },
+    "model_composition": null,
+    "T_K": null,
+    "T_reference_K": 1453.0,
+    "T_model_K": 1454.0
+   }
+  },
+  {
+   "id": "ETA_model_formula_1073",
+   "class": "soft",
+   "quantity": "phases_at_T",
+   "composition": "FE:0.4391;ND:0.1218;B:0.4391",
+   "T_K": "1073",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "FE4NDB4",
+   "tolerance": null,
+   "evidence": "model_formula",
+   "in_sample": "yes",
+   "ref_id": "Chen2019;Fu2016",
+   "source": "model line-compound composition Nd1.11Fe4B4 (Chen2019 p.4); Fu2016 EDS Nd/(Nd+Fe) 0.225 +- 0.019 (B not measured)",
+   "note": "circular for the TDBs; formula not experimentally fixed",
+   "model": "FE4NDB4",
+   "minor_phases": [],
+   "fractions": {
+    "FE4NDB4": 1.0
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.4391,
+     "ND": 0.1218,
+     "B": 0.4391
+    },
+    "model_composition": null,
+    "T_K": 1073.0
+   }
+  },
+  {
+   "id": "FU_T3_14_1073",
+   "class": "soft",
+   "quantity": "phases_at_T",
+   "composition": "FE:90;ND:7.5;B:2.5",
+   "T_K": "1073",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "BCC_A2+FE14ND2B+FE17ND2",
+   "tolerance": null,
+   "evidence": "measured",
+   "in_sample": "no",
+   "ref_id": "Fu2016",
+   "source": "Fu2016 Table 3 #14 Nd7.5Fe90B2.5 (XRD; Fig 6)",
+   "note": "nominal composition",
+   "model": "BCC_A2+FE14ND2B+FE17ND2",
+   "minor_phases": [],
+   "fractions": {
+    "FE14ND2B": 0.4251,
+    "BCC_A2": 0.3425,
+    "FE17ND2": 0.2324
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.9,
+     "ND": 0.075,
+     "B": 0.025
+    },
+    "model_composition": null,
+    "T_K": 1073.0
+   }
+  },
+  {
+   "id": "FU_T3_6_1073",
+   "class": "soft",
+   "quantity": "phases_at_T",
+   "composition": "FE:90;ND:5;B:5",
+   "T_K": "1073",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "BCC_A2+FE14ND2B+FE4NDB4",
+   "tolerance": null,
+   "evidence": "measured",
+   "in_sample": "no",
+   "ref_id": "Fu2016",
+   "source": "Fu2016 Table 3 #6 Nd5Fe90B5",
+   "note": "nominal composition",
+   "model": "BCC_A2+FE14ND2B+FE4NDB4",
+   "minor_phases": [],
+   "fractions": {
+    "FE4NDB4": 0.0668,
+    "BCC_A2": 0.582,
+    "FE14ND2B": 0.3511
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.9,
+     "ND": 0.05,
+     "B": 0.05
+    },
+    "model_composition": null,
+    "T_K": 1073.0
+   }
+  },
+  {
+   "id": "FU_T3_7_1073",
+   "class": "soft",
+   "quantity": "phases_at_T",
+   "composition": "FE:80;ND:5;B:15",
+   "T_K": "1073",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "BCC_A2+FE14ND2B+FE4NDB4",
+   "tolerance": null,
+   "evidence": "measured",
+   "in_sample": "no",
+   "ref_id": "Fu2016",
+   "source": "Fu2016 Table 3 #7 Nd5Fe80B15",
+   "note": "nominal composition",
+   "model": "BCC_A2+FE14ND2B+FE4NDB4",
+   "minor_phases": [],
+   "fractions": {
+    "FE4NDB4": 0.3312,
+    "BCC_A2": 0.5913,
+    "FE14ND2B": 0.0775
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.8,
+     "ND": 0.05,
+     "B": 0.15
+    },
+    "model_composition": null,
+    "T_K": 1073.0
+   }
+  },
+  {
+   "id": "FU_T3_2_1073",
+   "class": "soft",
+   "quantity": "phases_at_T",
+   "composition": "FE:72.5;ND:25;B:2.5",
+   "T_K": "1073",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "FE14ND2B+FE17ND2+LIQUID",
+   "tolerance": null,
+   "evidence": "measured",
+   "in_sample": "no",
+   "ref_id": "Fu2016",
+   "source": "Fu2016 Table 3 #2 Nd25Fe72.5B2.5 (Fig 7)",
+   "note": "Fu alpha-Nd = quenched liquid -> LIQUID",
+   "model": "FE14ND2B+FE17ND2+LIQUID",
+   "minor_phases": [],
+   "fractions": {
+    "FE14ND2B": 0.4039,
+    "FE17ND2": 0.3483,
+    "LIQUID": 0.2478
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.725,
+     "ND": 0.25,
+     "B": 0.025
+    },
+    "model_composition": null,
+    "T_K": 1073.0
+   }
+  },
+  {
+   "id": "FU_T3_9_1073",
+   "class": "soft",
+   "quantity": "phases_at_T",
+   "composition": "FE:75;ND:15;B:10",
+   "T_K": "1073",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "FE14ND2B+FE4NDB4+LIQUID",
+   "tolerance": null,
+   "evidence": "measured",
+   "in_sample": "no",
+   "ref_id": "Fu2016",
+   "source": "Fu2016 Table 3 #9 Nd15Fe75B10",
+   "note": "Fu alpha-Nd = quenched liquid -> LIQUID",
+   "model": "FE14ND2B+FE4NDB4+LIQUID",
+   "minor_phases": [],
+   "fractions": {
+    "FE4NDB4": 0.1143,
+    "FE14ND2B": 0.8272,
+    "LIQUID": 0.0585
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.75,
+     "ND": 0.15,
+     "B": 0.1
+    },
+    "model_composition": null,
+    "T_K": 1073.0
+   }
+  },
+  {
+   "id": "FU_T3_11_1073",
+   "class": "soft",
+   "quantity": "phases_at_T",
+   "composition": "FE:60;ND:25;B:15",
+   "T_K": "1073",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "FE14ND2B+FE4NDB4+LIQUID",
+   "tolerance": null,
+   "evidence": "measured",
+   "in_sample": "no",
+   "ref_id": "Fu2016",
+   "source": "Fu2016 Table 3 #11 Nd25Fe60B15 (Fig 8)",
+   "note": "Fu alpha-Nd = quenched liquid -> LIQUID",
+   "model": "FE14ND2B+FE4NDB4+LIQUID",
+   "minor_phases": [],
+   "fractions": {
+    "FE4NDB4": 0.2645,
+    "FE14ND2B": 0.4945,
+    "LIQUID": 0.241
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.6,
+     "ND": 0.25,
+     "B": 0.15
+    },
+    "model_composition": null,
+    "T_K": 1073.0
+   }
+  },
+  {
+   "id": "FU_T2_3_873",
+   "class": "soft",
+   "quantity": "phases_at_T",
+   "composition": "FE:90;ND:7.5;B:2.5",
+   "T_K": "873",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "BCC_A2+FE14ND2B+FE17ND2",
+   "tolerance": null,
+   "evidence": "measured",
+   "in_sample": "no",
+   "ref_id": "Fu2016",
+   "source": "Fu2016 Table 2 #3 Nd7.5Fe90B2.5",
+   "note": "nominal composition",
+   "model": "BCC_A2+FE14ND2B+FE17ND2",
+   "minor_phases": [],
+   "fractions": {
+    "FE14ND2B": 0.4252,
+    "BCC_A2": 0.3388,
+    "FE17ND2": 0.2361
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.9,
+     "ND": 0.075,
+     "B": 0.025
+    },
+    "model_composition": null,
+    "T_K": 873.0
+   }
+  },
+  {
+   "id": "FU_T2_2_873",
+   "class": "soft",
+   "quantity": "phases_at_T",
+   "composition": "FE:72.5;ND:25;B:2.5",
+   "T_K": "873",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "DHCP+FE14ND2B+FE17ND5",
+   "tolerance": null,
+   "evidence": "measured",
+   "in_sample": "no",
+   "ref_id": "Fu2016",
+   "source": "Fu2016 Table 2 #2 Nd25Fe72.5B2.5",
+   "note": "Nd5Fe17 stable at 873 K (Fu)",
+   "model": "DHCP+FE14ND2B+FE17ND5",
+   "minor_phases": [],
+   "fractions": {
+    "FE14ND2B": 0.4252,
+    "FE17ND5": 0.4851,
+    "DHCP": 0.0897
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.725,
+     "ND": 0.25,
+     "B": 0.025
+    },
+    "model_composition": null,
+    "T_K": 873.0
+   }
+  },
+  {
+   "id": "FU_T2_7_873",
+   "class": "soft",
+   "quantity": "phases_at_T",
+   "composition": "FE:60;ND:25;B:15",
+   "T_K": "873",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "DHCP+FE14ND2B+FE4NDB4",
+   "tolerance": null,
+   "evidence": "measured",
+   "in_sample": "no",
+   "ref_id": "Fu2016",
+   "source": "Fu2016 Table 2 #7 Nd25Fe60B15",
+   "note": "nominal composition",
+   "model": "DHCP+FE14ND2B+FE4NDB4",
+   "minor_phases": [],
+   "fractions": {
+    "FE4NDB4": 0.2628,
+    "FE14ND2B": 0.5885,
+    "DHCP": 0.1487
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.6,
+     "ND": 0.25,
+     "B": 0.15
+    },
+    "model_composition": null,
+    "T_K": 873.0
+   }
+  }
+ ]
+}
