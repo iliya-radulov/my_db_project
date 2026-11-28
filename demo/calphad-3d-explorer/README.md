@@ -90,9 +90,30 @@ Two kinds of check, reported separately:
 
 Paper-build La–Fe–Si (grid 30, 800–2600 K, 10 K): **A passes** — hash yes, corners 3/3, edge liquidus 87/87, solidus 86/87, primary phase 86/87 (the two differences are within one or two grid steps: two solids appearing within one 10 K step at Fe–Si x(Si) = 0.30, and a rejected neighbour point at La-rich Fe–La). 160 of 89 776 points did not converge, 17 were rejected as not the minimum. B: Fe 1811 / La 1194 / Si 1688 K against SGTE 1811 / 1193 / 1687 K. Sourced La–Fe–Si reference points (Niitsu 2012, Feng 2023) are kept outside the repository (filled CSVs stay private); the template contains format examples only.
 
+## Validation layer: reference report and model card
+
+The explorer is browser-only; pycalphad runs offline. Validation results therefore travel as files that the explorer pairs with a loaded dataset by comparing `tdb.sha256` (report, card) with `system.source.tdb_sha256` (dataset). A hash mismatch means "not this model": no panel is shown.
+
+**Reference report** (`calphad-reference-report/1`, written by `check_dataset.py --refs … --report report.json`):
+
+- `schema`, `created_utc`, `checker` (name, version, script SHA-256, pycalphad/numpy/python versions), `tdb` (file, SHA-256), `reference_set` (CSV name, SHA-256), `dataset` (file, SHA-256, when a dataset was given), `elements`, `settings` (thresholds), `summary`, `rows`.
+- Per row: `id`, `class` (hard / soft / …), `quantity` (one of five: `t_liquidus_K`, `t_solidus_K`, `phases_at_T`, `solubility_limit`, `t_upper_stability_K`), `state`, `reference`, `model`, `difference`, `tolerance`, `evidence`, `in_sample`, `ref_id`, `source`, `note`, `detail`, and `position` for display.
+- `state`: **pass** / **fail** (the quantity was determined and compared with the tolerance, or with the exact phase set), **not_evaluable** (the model gave no value: phase absent or never single phase in the scan, outside the temperature range, point not converged), **error** (the row could not be processed). `summary` counts the states per class; the explorer is meant to show counts (hard pass/total, soft pass/total) and an expandable per-row list, not one colour per model.
+- `evidence`: `measured`, `inferred` (from neighbouring measurements), `assessment_target` (a value the assessment was fitted to), `model_formula` (the model's own formula), or `unknown`. `in_sample`: `yes` / `no` / `unknown` (was the TDB fitted to this datum). Together they show where a pass is structural (line compounds, fitted targets) rather than a test.
+- `position`: `composition` (mole fractions of all three elements) and `T_K` for `phases_at_T` and `solubility_limit` (here also `model_composition`, the edge the model gives); `T_reference_K` and `T_model_K` at `composition` for the three temperature quantities. Everything the explorer shows comes from the report.
+
+**Reference CSV**: see `tools/reference_points_TEMPLATE.csv` (columns `id, quantity, composition, T_K, value, tolerance, phase, vary, side, class, evidence, in_sample, ref_id, source, note`; `evidence`, `in_sample` and `ref_id` are optional, ids must be unique). Filled CSVs stay private.
+
+**Model card** (`calphad-model-card/1`, written by hand, `tools/model_card_TEMPLATE.json`): the judgements the checker cannot make: `title`, `system`, `tdb` (file, SHA-256, source note), `reference_sets` (SHA-256 of the CSVs behind the report), `validity` (`qualitative_min_K`, `qualitative_max_K`, note: where the description is only qualitative), `status` (`reference`, `exploratory`, `not_recommended`), `limitations` (list), `approval` (`by`, `date`; both null while the card is a draft).
+
+Validate any report or card: `python demo/calphad-3d-explorer/tools/validation_schema.py FILE.json` (exit 1 on problems; `check_dataset.py --report` validates before it writes).
+
+What is shipped: reports and model cards only. Reference CSVs (published measurements with their sources) and third-party TDB files are not part of this repository; the user loads their own copy of the TDB and the hash check confirms its identity.
+
 ## Status of the connection to the real pipeline
 
 - Step 1, pycalphad export (`tools/export_ternary.py`): done.
 - Step 2, loading datasets in the explorer: done.
 - Step 3, checks: done for the pipeline (A) and for sourced reference points (B2, direct evaluation).
+- Validation layer: schemas and checker output done (report, model card, validator); explorer panel, 3D markers and demo packages follow.
 - Later: link datasets to the project database (dataset hash, TDB hash), and decide which files are shown for the hand-in.

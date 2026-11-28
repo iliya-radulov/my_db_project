@@ -1,0 +1,11 @@
+{
+  "schema": "calphad-model-card/1",
+  "title": "<short name of the description, e.g. La-Fe-Si paper build>",
+  "system": {"elements": ["A", "B", "C"], "label": "A-B-C"},
+  "tdb": {"file": "<file name as the user knows it>", "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "source_note": "<origin / citation of the TDB>"},
+  "reference_sets": [{"csv_sha256": "0000000000000000000000000000000000000000000000000000000000000000", "description": "<which reference rows the report was made from>"}],
+  "validity": {"qualitative_min_K": null, "qualitative_max_K": null, "note": "<where the description may be used, and how>"},
+  "status": "exploratory",
+  "limitations": ["<one limitation per line, with numbers and a pointer to the source document>"],
+  "approval": {"by": null, "date": null}
+}
