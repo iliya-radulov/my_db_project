@@ -28,7 +28,10 @@ B. Does the model agree with reference data?  (comparison, reported, no pass/fai
                                      element, the others fixed (e.g. TAU1, x(LA) = 1/14, Si-poor
                                      edge); reports the model edge and the signed difference;
          t_upper_stability_K         highest temperature at which a phase is present.
-       Each row carries its own tolerance, source and an optional class (hard / soft).
+       Each row carries its own tolerance, source, an optional class (hard / soft) and, optionally,
+       evidence (measured / inferred / assessment_target / model_formula), in_sample (yes / no: was the
+       TDB fitted to this datum) and ref_id. With --report the B2 result is written as a
+       calphad-reference-report/1 (see validation_schema.py), the file the explorer loads.
        B2 can be run without a dataset (--elements instead of --dataset), e.g. for TDBs that
        have no dataset yet.
 
@@ -47,14 +50,18 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import platform
 import sys
 import warnings
+from datetime import datetime, timezone
+from importlib import metadata
 from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import validation_schema as vs  # noqa: E402
 from export_ternary import (LIQ_FULL, LIQ_NONE, crossing_down, crossing_up,  # noqa: E402
                             non_minimal_points, sha256_file)
 
@@ -68,6 +75,7 @@ FINE_STEP = 1.0
 EDGE_EPS = 1e-4
 
 # B2 reference points (defaults; written into the report)
+CHECKER_VERSION = "2"  # 2: calphad-reference-report/1
 MIN_FRACTION = 0.01      # phases_at_T: phases below this fraction are listed, not counted
 SINGLE_PHASE = 0.999     # solubility_limit: fraction counted as single phase
 PRESENT = 0.001          # t_upper_stability_K: fraction counted as present
@@ -414,36 +422,96 @@ def read_reference_rows(path: Path) -> list[dict]:
         c["vary"] = c.get("vary", "").upper()
         c["side"] = c.get("side", "").lower()
         c["class"] = c.get("class", "").lower() or "unclassified"
+        c["evidence"] = vs.parse_choice(c.get("evidence", ""), vs.EVIDENCE, "evidence", c.get("id", str(k)))
+        c["in_sample"] = vs.parse_choice(c.get("in_sample", ""), vs.IN_SAMPLE, "in_sample", c.get("id", str(k)))
+        c["ref_id"] = c.get("ref_id", "")
         c["_index"] = k
         clean.append(c)
+    ids = [c["id"] for c in clean]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup:
+        raise ValueError(f"duplicate reference-point ids: {', '.join(dup)}")
     return clean
 
 
-def compare(r: dict, e: dict) -> dict:
-    """Adds reference, difference and within_tolerance to an evaluated row."""
+def _comp_dict(elements, parts: dict[str, float]) -> dict[str, float]:
+    return {el: round(float(parts.get(el, 0.0)), 6) for el in elements}
+
+
+def _position(r: dict, entry: dict, elements) -> dict | None:
+    """Where the row sits in the composition triangle / temperature, for the explorer."""
+    q = r["quantity"]
+    try:
+        if q == "solubility_limit":
+            fixed = parse_fixed(r["composition"])
+            vary, balance = r["vary"], entry.get("balance")
+            if not balance:
+                return None
+
+            def at(x):
+                parts = dict(fixed)
+                parts[vary] = x
+                parts[balance] = 1.0 - sum(parts.values())
+                return _comp_dict(elements, parts)
+            model = entry.get("model")
+            return {"composition": at(parse_number(r["value"])),
+                    "model_composition": None if model is None else at(float(model)),
+                    "T_K": parse_number(r["T_K"])}
+        comp = _comp_dict(elements, parse_composition(r["composition"]))
+        if q == "phases_at_T":
+            return {"composition": comp, "model_composition": None, "T_K": parse_number(r["T_K"])}
+        if q in ("t_liquidus_K", "t_solidus_K", "t_upper_stability_K"):
+            model = entry.get("model")
+            return {"composition": comp, "model_composition": None, "T_K": None,
+                    "T_reference_K": parse_number(r["value"]), "T_model_K": None if model is None else float(model)}
+    except (ValueError, KeyError):
+        return None
+    return None
+
+
+def compare(r: dict, e: dict, elements=None) -> dict:
+    """Adds reference, difference, state, evidence and position to an evaluated row."""
     q = r["quantity"]
     entry = {"id": r["id"], "class": r["class"], "quantity": q, "composition": r["composition"],
              "T_K": r.get("T_K") or None, "phase": r["phase"] or None, "vary": r["vary"] or None,
              "side": r["side"] or None, "reference": r.get("value"), "tolerance": r.get("tolerance") or None,
+             "evidence": r["evidence"], "in_sample": r["in_sample"], "ref_id": r["ref_id"] or None,
              "source": r.get("source", ""), "note": r.get("note", ""), **e}
-    if "error" in e:
-        entry["within_tolerance"] = None
-        return entry
-    model = e.get("model")
-    if q == "phases_at_T":
-        ref = "+".join(sorted(p.strip().upper() for p in r["value"].split("+")))
-        entry["reference"] = ref
-        entry["within_tolerance"] = model == ref
+    if "error" not in e:
+        model = e.get("model")
+        try:
+            if q == "phases_at_T":
+                ref = "+".join(sorted(p.strip().upper() for p in r["value"].split("+")))
+                entry["reference"] = ref
+                entry["_pass"] = model == ref
+            else:
+                ref = parse_number(r["value"])
+                tol = parse_number(r["tolerance"])
+                entry["difference"] = None if model is None else round(model - ref, 5 if q == "solubility_limit" else 1)
+                entry["_pass"] = model is not None and abs(model - ref) <= tol
+        except ValueError as exc:
+            entry["error"] = f"{type(exc).__name__}: {exc}"
+    if "error" in entry:
+        entry["state"] = "error"
+    elif entry.get("model") is None:
+        entry["state"] = "not_evaluable"
     else:
-        ref = parse_number(r["value"])
-        tol = parse_number(r["tolerance"])
-        entry["difference"] = None if model is None else round(model - ref, 5 if q == "solubility_limit" else 1)
-        entry["within_tolerance"] = model is not None and abs(model - ref) <= tol
+        entry["state"] = "pass" if entry["_pass"] else "fail"
+    entry.pop("_pass", None)
+    entry["position"] = None if entry["state"] == "error" or elements is None else _position(r, entry, elements)
     return entry
+
+
+def _version(pkg: str) -> str:
+    try:
+        return metadata.version(pkg)
+    except metadata.PackageNotFoundError:
+        return "unknown"
 
 
 def run_reference_points(tdb: Path, elements, refs: Path, tmin, tmax, workers=1,
                          min_fraction=MIN_FRACTION) -> dict:
+    """Evaluates the reference CSV against the TDB; returns a calphad-reference-report/1."""
     rows = read_reference_rows(refs)
     elements = [e.upper() for e in elements]
     groups: dict = {}
@@ -460,18 +528,20 @@ def run_reference_points(tdb: Path, elements, refs: Path, tmin, tmax, workers=1,
     else:
         results = [_ref_job(j) for j in jobs]
     evaluated = dict(item for res in results for item in res)
-    entries = [compare(r, evaluated[r["_index"]]) for r in rows]
-    summary = {}
-    for e in entries:
-        s = summary.setdefault(e["class"], {"rows": 0, "within": 0, "errors": 0})
-        s["rows"] += 1
-        s["within"] += bool(e.get("within_tolerance"))
-        s["errors"] += "error" in e
-    return {"tdb_file": Path(tdb).name, "tdb_sha256": sha256_file(Path(tdb)), "elements": elements,
+    entries = [compare(r, evaluated[r["_index"]], elements) for r in rows]
+    return {"schema": vs.REPORT_SCHEMA,
+            "created_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "checker": {"name": "check_dataset.py", "version": CHECKER_VERSION,
+                        "script_sha256": sha256_file(Path(__file__)), "pycalphad": _version("pycalphad"),
+                        "numpy": np.__version__, "python": platform.python_version()},
+            "tdb": {"file": Path(tdb).name, "sha256": sha256_file(Path(tdb))},
+            "reference_set": {"csv_file": Path(refs).name, "csv_sha256": sha256_file(Path(refs))},
+            "dataset": None,
+            "elements": elements,
             "settings": {"min_fraction_phases_at_T": min_fraction, "single_phase_fraction": SINGLE_PHASE,
                          "present_fraction": PRESENT, "composition_step": X_STEP,
                          "upper_stability_scan_K": [float(tmin), float(tmax), UPPER_COARSE_K, 1.0]},
-            "points": entries, "summary": summary}
+            "summary": vs.summarize(entries), "rows": entries}
 
 
 # ---------------------------------------------------------------------------
@@ -602,29 +672,29 @@ def _fmt_value(q, v):
 
 def markdown_b2(b2: dict) -> list[str]:
     st = b2["settings"]
-    L = [f"B2 reference points, computed directly with pycalphad from `{b2['tdb_file']}` "
-         f"(sha256 `{b2['tdb_sha256'][:16]}…`) at the given compositions. Settings (defaults unless changed): "
+    L = [f"B2 reference points, computed directly with pycalphad from `{b2['tdb']['file']}` "
+         f"(sha256 `{b2['tdb']['sha256'][:16]}…`) at the given compositions; reference set `{b2['reference_set']['csv_file']}` "
+         f"(sha256 `{b2['reference_set']['csv_sha256'][:16]}…`). Settings (defaults unless changed): "
          f"phases_at_T counts phases ≥ {st['min_fraction_phases_at_T']} (smaller ones listed in brackets); "
          f"single phase = fraction ≥ {st['single_phase_fraction']}; present = fraction ≥ {st['present_fraction']}; "
          f"composition step {st['composition_step']} (edge refined to {st['composition_step'] / 20:g}); "
          f"upper stability searched {st['upper_stability_scan_K'][0]:.0f}–{st['upper_stability_scan_K'][1]:.0f} K.", ""]
     order = ["hard", "soft"] + sorted(c for c in b2["summary"] if c not in ("hard", "soft"))
     for cls in order:
-        rows = [p for p in b2["points"] if p["class"] == cls]
+        rows = [p for p in b2["rows"] if p["class"] == cls]
         if not rows:
             continue
         s = b2["summary"][cls]
-        L += [f"**{cls.capitalize()}** ({s['within']}/{s['rows']} within tolerance"
-              + (f", {s['errors']} errors" if s["errors"] else "") + "):", "",
-              "| Id | Quantity | Phase | Composition | T (K) | Reference | Model | Difference | Tolerance | Within | Detail | Source |",
-              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        extra = "".join(f", {s[k]} {k.replace('_', ' ')}" for k in ("fail", "not_evaluable", "error") if s[k])
+        L += [f"**{cls.capitalize()}** ({s['pass']}/{s['total']} pass{extra}):", "",
+              "| Id | Quantity | Phase | Composition | T (K) | Reference | Model | Difference | Tolerance | State | Evidence | In sample | Detail | Source |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for p in rows:
             q = p["quantity"]
             if "error" in p:
-                model, within, detail = "—", "error", p["error"]
+                model, detail = "—", p["error"]
             else:
                 model = _fmt_value(q, p.get("model"))
-                within = "yes" if p.get("within_tolerance") else "no"
                 detail = p.get("detail", "")
                 if q == "phases_at_T":
                     fr = p.get("fractions") or {}
@@ -640,7 +710,8 @@ def markdown_b2(b2: dict) -> list[str]:
             diff = p.get("difference")
             L.append(f"| {p['id']} | {q} | {p['phase'] or '—'} | {p['composition']} | {p['T_K'] or '—'} | "
                      f"{p['reference']} | {model} | {'—' if diff is None else f'{diff:+g}'} | "
-                     f"{p['tolerance'] or '—'} | {within} | {detail} | {p['source']} |")
+                     f"{p['tolerance'] or '—'} | {p['state'].replace('_', ' ')} | {p['evidence'].replace('_', ' ')} | "
+                     f"{p['in_sample']} | {detail} | {p['source']} |")
         L.append("")
     return L
 
@@ -657,10 +728,13 @@ def main(argv=None) -> int:
                     help=f"phases_at_T: smallest phase fraction counted (default {MIN_FRACTION})")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--out", type=Path, help="writes <out>.md and <out>.json")
+    ap.add_argument("--report", type=Path, help="writes the reference-point result as a calphad-reference-report/1 (needs --refs)")
     a = ap.parse_args(argv)
     if a.dataset:
         ds = json.loads(a.dataset.read_text())
         res = run_checks(ds, a.tdb, a.refs, a.workers, a.min_fraction)
+        if res.get("B2"):
+            res["B2"]["dataset"] = {"file": a.dataset.name, "sha256": sha256_file(a.dataset)}
         md = markdown(res, ds)
         code = 0 if res["A_pass"] else 1
     else:
@@ -669,6 +743,15 @@ def main(argv=None) -> int:
         res = run_reference_points(a.tdb, a.elements, a.refs, a.tmin, a.tmax, a.workers, a.min_fraction)
         md = "\n".join([f"# Reference points: {'–'.join(res['elements'])}", ""] + markdown_b2(res)) + "\n"
         code = 0
+    if a.report:
+        rep = res.get("B2") if a.dataset else res
+        if not rep:
+            ap.error("--report needs --refs")
+        problems = vs.validate_report(rep)
+        if problems:
+            raise SystemExit("report does not validate:\n  " + "\n  ".join(problems))
+        a.report.parent.mkdir(parents=True, exist_ok=True)
+        a.report.write_text(json.dumps(rep, indent=1), encoding="utf-8")
     print(md)
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)

@@ -1,7 +1,7 @@
 # Reference points for check_dataset.py --refs (copy this file, fill in sourced values; filled copies stay private).
 # One row per value. Lines starting with # are ignored. Every point is computed directly with pycalphad
 # at the given composition (not read from the dataset grid).
-#   id          short name, e.g. TAU1_Si_poor_1373
+#   id          short unique name, e.g. TAU1_Si_poor_1373
 #   quantity    t_liquidus_K | t_solidus_K | phases_at_T | solubility_limit | t_upper_stability_K
 #   composition mole fractions, e.g. FE:0.857;LA:1/14;SI:0.0714 (semicolons; fractions like 1/14 allowed; normalised)
 #               solubility_limit: only the FIXED elements, e.g. LA:1/14 (the third element is the balance)
@@ -14,11 +14,16 @@
 #   vary        solubility_limit: the element scanned (e.g. SI)
 #   side        solubility_limit: low or high edge of the single-phase region in x(vary)
 #   class       optional: hard or soft (reported separately)
+#   evidence    optional: measured | inferred | assessment_target | model_formula   (how the reference value is known:
+#               measured directly; inferred from neighbouring measurements; a target the assessment was fitted to;
+#               the model's own formula)
+#   in_sample   optional: yes | no   (was the TDB fitted to this datum; empty = unknown)
+#   ref_id      optional: key of the reference in your bibliography
 #   source      where the value comes from (paper, table, figure); required
 #   note        free text, e.g. a conversion (Niitsu's x in La(Fe1-xSix)13 is not x(Si): x(Si) = 13/14 x)
 # Examples (format only, not data):
-# example_set,phases_at_T,FE:0.82;LA:0.07;SI:0.11,1400,BCC_A2+TAU1,,,,,hard,<your source>,<note>
-# example_liq,t_liquidus_K,FE:0.80;LA:0.10;SI:0.10,,1600,20,,,,soft,<your source>,<note>
-# example_edge,solubility_limit,LA:1/14,1373,0.09,0.01,TAU1,SI,low,hard,<your source>,<note>
-# example_top,t_upper_stability_K,FE:0.82;LA:0.07;SI:0.11,,1650,15,TAU1,,,hard,<your source>,<note>
-id,quantity,composition,T_K,value,tolerance,phase,vary,side,class,source,note
+# example_set,phases_at_T,FE:0.82;LA:0.07;SI:0.11,1400,BCC_A2+TAU1,,,,,hard,measured,no,Ref1,<your source>,<note>
+# example_liq,t_liquidus_K,FE:0.80;LA:0.10;SI:0.10,,1600,20,,,,soft,measured,unknown,,<your source>,<note>
+# example_edge,solubility_limit,LA:1/14,1373,0.09,0.01,TAU1,SI,low,hard,measured,yes,Ref2,<your source>,<note>
+# example_top,t_upper_stability_K,FE:0.82;LA:0.07;SI:0.11,,1650,15,TAU1,,,hard,assessment_target,yes,,<your source>,<note>
+id,quantity,composition,T_K,value,tolerance,phase,vary,side,class,evidence,in_sample,ref_id,source,note
