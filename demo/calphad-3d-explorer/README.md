@@ -123,6 +123,8 @@ Check the placement of rows without WebGL (element symbols to vertices, temperat
 
 Check the TypeScript validators against files written by Python (and that corrupted copies are rejected): `npx tsx tools/check_validation_files.mts report.json card.json` (from `demo/calphad-3d-explorer`).
 
+Examples: `examples/validation/` has three packages (Nd–Fe–B for two TDBs, La–Fe–Si paper build) with report, model card and steps to reproduce.
+
 What is shipped: reports and model cards only. Reference CSVs (published measurements with their sources) and third-party TDB files are not part of this repository; the user loads their own copy of the TDB and the hash check confirms its identity.
 
 ## Status of the connection to the real pipeline

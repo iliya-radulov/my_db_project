@@ -1,0 +1,42 @@
+{
+ "schema": "calphad-model-card/1",
+ "title": "La-Fe-Si, paper build (Feng et al. 2023 tau1/tau2 on merged binaries)",
+ "system": {
+  "elements": [
+   "FE",
+   "LA",
+   "SI"
+  ],
+  "label": "Fe-La-Si"
+ },
+ "tdb": {
+  "file": "paperbuild_FeLa-23Su_LaSi-10Zho_FeSi-12Ohn.tdb",
+  "sha256": "f5ba75a5d1aea2314e830144212e529048e1e132d0d9973149958457331a0f8b",
+  "source_note": "Reconstruction of the Feng et al., Calphad 83 (2023) 102643 assessment (tau1/tau2 from Table 5, sign-corrected) on FeLa-23Su + LaSi-10Zho + FeSi-12Ohn; tau3-tau6 are not reconstructed. This is the build that reproduces the descriptor of the paper (D = 1.76 kJ/mol-atom at La(Fe11.5Si1.5), 1373 K)."
+ },
+ "reference_sets": [
+  {
+   "csv_sha256": "73496a95d2967dc10b8318a7574d28ec540a3c584bcb81a1583f82d5c2d7b581",
+   "description": "LaFeSi_refs_paperbuild.csv (not shipped; private): hard: 8 rows (3 pass, 5 fail, 0 not evaluable, 0 error); soft: 6 rows (2 pass, 4 fail, 0 not evaluable, 0 error)"
+  }
+ ],
+ "validity": {
+  "qualitative_min_K": null,
+  "qualitative_max_K": 1323.0,
+  "note": "Qualitative use up to about 1050 C (1323 K), where the driving-force descriptor D is within the first-order estimate of 8-19 % (borderline for x <= 1.6, not material for x >= 1.8). Above that the description is systematically too stable."
+ },
+ "status": "reference",
+ "limitations": [
+  "For this build (the paper build) the tau1 and tau2 upper stabilities are too high against the Niitsu and Kainuma DSC data (Table 8): tau1 by 302-394 K (Si 10-25 at.%), tau2 by 243-280 K (Si 29-36.5 at.%). The Cui-based merged build (M0) is 281-455 K too high for both phases.",
+  "The tau1 single-phase window does not move with temperature (Si-poor edge x(Si) 0.077-0.082 at 1173-1573 K; measured 0.080, 0.089, 0.150) and is 0.02-0.04 too wide; three of the five hard edges at 1173/1373 K are outside 0.005 (all within about 0.02).",
+  "Realistic LaFeSi and LaFe2Si2 do not control the tau1 window; the earlier effective phases lowered the tau1 upper limit only because they were far more stable than the liquid (tested in a pre-registered sequence: liquid, compounds, tau constants). Within linear temperature terms the low-temperature edges and the DSC upper stabilities conflict; a non-linear term works only with a heat-capacity offset of about -19 J/mol-atom/K.",
+  "The 1373 K phase assemblages are reproduced only partly (2 of the 7 evaluable groups by the centroid test).",
+  "tau3-tau6 are absent; the descriptor D is overestimated at the Si-poor end at 1150-1200 C (Addendum D.1); results near the tau1 melting range (above about 1500 C) should not be used.",
+  "The authors' own TDB was requested on 21 Nov 2026; whether the flat window belongs to the published assessment is open.",
+  "The 1373 K Feng alloy rows (Feng et al. 2023, Table 4) are the data that assessment was optimised on (in sample); the optimisation data named in its conclusion are those of this work only, so the use of the Niitsu and Kainuma data in the fit is not stated (their rows are marked unknown)."
+ ],
+ "approval": {
+  "by": "Iliya Radulov",
+  "date": "2026-11"
+ }
+}

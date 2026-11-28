@@ -1,0 +1,604 @@
+{
+ "schema": "calphad-reference-report/1",
+ "created_utc": "2026-11-28T22:53:50Z",
+ "checker": {
+  "name": "check_dataset.py",
+  "version": "2",
+  "script_sha256": "1a7e959526fa662ceb79db789d6b8030ffb9d09c71645b410592ceed124a6e19",
+  "pycalphad": "0.11.2",
+  "numpy": "2.5.5",
+  "python": "3.13.18"
+ },
+ "tdb": {
+  "file": "paperbuild_FeLa-23Su_LaSi-10Zho_FeSi-12Ohn.tdb",
+  "sha256": "f5ba75a5d1aea2314e830144212e529048e1e132d0d9973149958457331a0f8b"
+ },
+ "reference_set": {
+  "csv_file": "LaFeSi_refs_paperbuild.csv",
+  "csv_sha256": "73496a95d2967dc10b8318a7574d28ec540a3c584bcb81a1583f82d5c2d7b581"
+ },
+ "dataset": null,
+ "elements": [
+  "FE",
+  "LA",
+  "SI"
+ ],
+ "settings": {
+  "min_fraction_phases_at_T": 0.01,
+  "single_phase_fraction": 0.999,
+  "present_fraction": 0.001,
+  "composition_step": 0.002,
+  "upper_stability_scan_K": [
+   800.0,
+   2600.0,
+   10.0,
+   1.0
+  ]
+ },
+ "summary": {
+  "hard": {
+   "total": 8,
+   "pass": 3,
+   "fail": 5,
+   "not_evaluable": 0,
+   "error": 0
+  },
+  "soft": {
+   "total": 6,
+   "pass": 2,
+   "fail": 4,
+   "not_evaluable": 0,
+   "error": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "TAU1_Si_poor_1173",
+   "class": "hard",
+   "quantity": "solubility_limit",
+   "composition": "LA:1/14",
+   "T_K": "1173",
+   "phase": "TAU1",
+   "vary": "SI",
+   "side": "low",
+   "reference": "0.07986",
+   "tolerance": "0.005",
+   "evidence": "measured",
+   "in_sample": "unknown",
+   "ref_id": "Niitsu2012",
+   "source": "Niitsu2012 \u00a74.1 / Table 2",
+   "note": "x=0.086",
+   "model": 0.0818,
+   "detail": "single-phase TAU1 0.082\u20130.216 (coarse)",
+   "failed_points": 0,
+   "rejected_points": 0,
+   "bridged_gaps": 0,
+   "single_phase_regions": [
+    [
+     0.082,
+     0.216
+    ]
+   ],
+   "balance": "FE",
+   "difference": 0.00194,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.848711,
+     "LA": 0.071429,
+     "SI": 0.07986
+    },
+    "model_composition": {
+     "FE": 0.846771,
+     "LA": 0.071429,
+     "SI": 0.0818
+    },
+    "T_K": 1173.0
+   }
+  },
+  {
+   "id": "TAU1_Si_rich_1173",
+   "class": "hard",
+   "quantity": "solubility_limit",
+   "composition": "LA:1/14",
+   "T_K": "1173",
+   "phase": "TAU1",
+   "vary": "SI",
+   "side": "high",
+   "reference": "0.19593",
+   "tolerance": "0.005",
+   "evidence": "measured",
+   "in_sample": "unknown",
+   "ref_id": "Niitsu2012",
+   "source": "Niitsu2012 \u00a74.1 / Table 2",
+   "note": "x=0.211",
+   "model": 0.2176,
+   "detail": "single-phase TAU1 0.082\u20130.216 (coarse)",
+   "failed_points": 0,
+   "rejected_points": 0,
+   "bridged_gaps": 0,
+   "single_phase_regions": [
+    [
+     0.082,
+     0.216
+    ]
+   ],
+   "balance": "FE",
+   "difference": 0.02167,
+   "state": "fail",
+   "position": {
+    "composition": {
+     "FE": 0.732641,
+     "LA": 0.071429,
+     "SI": 0.19593
+    },
+    "model_composition": {
+     "FE": 0.710971,
+     "LA": 0.071429,
+     "SI": 0.2176
+    },
+    "T_K": 1173.0
+   }
+  },
+  {
+   "id": "TAU1_Si_poor_1373",
+   "class": "hard",
+   "quantity": "solubility_limit",
+   "composition": "LA:1/14",
+   "T_K": "1373",
+   "phase": "TAU1",
+   "vary": "SI",
+   "side": "low",
+   "reference": "0.08914",
+   "tolerance": "0.005",
+   "evidence": "measured",
+   "in_sample": "unknown",
+   "ref_id": "Niitsu2012",
+   "source": "Niitsu2012 \u00a74.1 / Table 3",
+   "note": "x=0.096",
+   "model": 0.0788,
+   "detail": "single-phase TAU1 0.080\u20130.220 (coarse)",
+   "failed_points": 0,
+   "rejected_points": 0,
+   "bridged_gaps": 0,
+   "single_phase_regions": [
+    [
+     0.08,
+     0.22
+    ]
+   ],
+   "balance": "FE",
+   "difference": -0.01034,
+   "state": "fail",
+   "position": {
+    "composition": {
+     "FE": 0.839431,
+     "LA": 0.071429,
+     "SI": 0.08914
+    },
+    "model_composition": {
+     "FE": 0.849771,
+     "LA": 0.071429,
+     "SI": 0.0788
+    },
+    "T_K": 1373.0
+   }
+  },
+  {
+   "id": "TAU1_Si_rich_1373",
+   "class": "hard",
+   "quantity": "solubility_limit",
+   "composition": "LA:1/14",
+   "T_K": "1373",
+   "phase": "TAU1",
+   "vary": "SI",
+   "side": "high",
+   "reference": "0.21264",
+   "tolerance": "0.005",
+   "evidence": "measured",
+   "in_sample": "unknown",
+   "ref_id": "Niitsu2012",
+   "source": "Niitsu2012 \u00a74.1 / Table 3",
+   "note": "x=0.229",
+   "model": 0.2208,
+   "detail": "single-phase TAU1 0.080\u20130.220 (coarse)",
+   "failed_points": 0,
+   "rejected_points": 0,
+   "bridged_gaps": 0,
+   "single_phase_regions": [
+    [
+     0.08,
+     0.22
+    ]
+   ],
+   "balance": "FE",
+   "difference": 0.00816,
+   "state": "fail",
+   "position": {
+    "composition": {
+     "FE": 0.715931,
+     "LA": 0.071429,
+     "SI": 0.21264
+    },
+    "model_composition": {
+     "FE": 0.707771,
+     "LA": 0.071429,
+     "SI": 0.2208
+    },
+    "T_K": 1373.0
+   }
+  },
+  {
+   "id": "TAU2_Si_poor_1373",
+   "class": "hard",
+   "quantity": "solubility_limit",
+   "composition": "LA:1/14",
+   "T_K": "1373",
+   "phase": "TAU2",
+   "vary": "SI",
+   "side": "low",
+   "reference": "0.24700",
+   "tolerance": "0.005",
+   "evidence": "measured",
+   "in_sample": "unknown",
+   "ref_id": "Niitsu2012",
+   "source": "Niitsu2012 \u00a74.1 / Table 3",
+   "note": "x=0.266",
+   "model": 0.2507,
+   "detail": "single-phase TAU2 0.252\u20130.406 (coarse)",
+   "failed_points": 0,
+   "rejected_points": 0,
+   "bridged_gaps": 0,
+   "single_phase_regions": [
+    [
+     0.252,
+     0.406
+    ]
+   ],
+   "balance": "FE",
+   "difference": 0.0037,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.681571,
+     "LA": 0.071429,
+     "SI": 0.247
+    },
+    "model_composition": {
+     "FE": 0.677871,
+     "LA": 0.071429,
+     "SI": 0.2507
+    },
+    "T_K": 1373.0
+   }
+  },
+  {
+   "id": "TAU1_Si_poor_1573",
+   "class": "soft",
+   "quantity": "solubility_limit",
+   "composition": "LA:1/14",
+   "T_K": "1573",
+   "phase": "TAU1",
+   "vary": "SI",
+   "side": "low",
+   "reference": "0.15043",
+   "tolerance": "0.005",
+   "evidence": "measured",
+   "in_sample": "unknown",
+   "ref_id": "Niitsu2012",
+   "source": "Niitsu2012 \u00a74.1",
+   "note": "x=0.162 (Table 4 tau1/Liq: 16.2 at.% Si)",
+   "model": 0.0787,
+   "detail": "single-phase TAU1 0.080\u20130.224 (coarse)",
+   "failed_points": 0,
+   "rejected_points": 0,
+   "bridged_gaps": 0,
+   "single_phase_regions": [
+    [
+     0.08,
+     0.224
+    ]
+   ],
+   "balance": "FE",
+   "difference": -0.07173,
+   "state": "fail",
+   "position": {
+    "composition": {
+     "FE": 0.778141,
+     "LA": 0.071429,
+     "SI": 0.15043
+    },
+    "model_composition": {
+     "FE": 0.849871,
+     "LA": 0.071429,
+     "SI": 0.0787
+    },
+    "T_K": 1573.0
+   }
+  },
+  {
+   "id": "TAU1_Si_rich_1573",
+   "class": "soft",
+   "quantity": "solubility_limit",
+   "composition": "LA:1/14",
+   "T_K": "1573",
+   "phase": "TAU1",
+   "vary": "SI",
+   "side": "high",
+   "reference": "0.25907",
+   "tolerance": "0.005",
+   "evidence": "measured",
+   "in_sample": "unknown",
+   "ref_id": "Niitsu2012",
+   "source": "Niitsu2012 \u00a74.1 / Table 4",
+   "note": "x=0.279",
+   "model": 0.2241,
+   "detail": "single-phase TAU1 0.080\u20130.224 (coarse)",
+   "failed_points": 0,
+   "rejected_points": 0,
+   "bridged_gaps": 0,
+   "single_phase_regions": [
+    [
+     0.08,
+     0.224
+    ]
+   ],
+   "balance": "FE",
+   "difference": -0.03497,
+   "state": "fail",
+   "position": {
+    "composition": {
+     "FE": 0.669501,
+     "LA": 0.071429,
+     "SI": 0.25907
+    },
+    "model_composition": {
+     "FE": 0.704471,
+     "LA": 0.071429,
+     "SI": 0.2241
+    },
+    "T_K": 1573.0
+   }
+  },
+  {
+   "id": "TAU1_plus_A2_1373",
+   "class": "hard",
+   "quantity": "phases_at_T",
+   "composition": "FE:0.75;LA:0.06;SI:0.19",
+   "T_K": "1373",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "BCC_A2+TAU1",
+   "tolerance": null,
+   "evidence": "measured",
+   "in_sample": "yes",
+   "ref_id": "Feng2023",
+   "source": "Feng2023 Table 4 alloy 17",
+   "note": "La6Fe75Si19",
+   "model": "BCC_A2+TAU1",
+   "minor_phases": [],
+   "fractions": {
+    "BCC_A2": 0.16,
+    "TAU1": 0.84
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.75,
+     "LA": 0.06,
+     "SI": 0.19
+    },
+    "model_composition": null,
+    "T_K": 1373.0
+   }
+  },
+  {
+   "id": "TAU2_plus_B2_1373",
+   "class": "soft",
+   "quantity": "phases_at_T",
+   "composition": "FE:0.73;LA:0.04;SI:0.23",
+   "T_K": "1373",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "BCC_A2+TAU2",
+   "tolerance": null,
+   "evidence": "measured",
+   "in_sample": "yes",
+   "ref_id": "Feng2023",
+   "source": "Feng2023 Table 4 alloy 19",
+   "note": "measured tau2 + B2; B2 only as BCC_A2 (no ordered phase in the TDBs)",
+   "model": "BCC_A2+TAU2",
+   "minor_phases": [],
+   "fractions": {
+    "TAU2": 0.56,
+    "BCC_A2": 0.44
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.73,
+     "LA": 0.04,
+     "SI": 0.23
+    },
+    "model_composition": null,
+    "T_K": 1373.0
+   }
+  },
+  {
+   "id": "TAU2_plus_D03_1373",
+   "class": "soft",
+   "quantity": "phases_at_T",
+   "composition": "FE:0.71;LA:0.03;SI:0.26",
+   "T_K": "1373",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "BCC_A2+TAU2",
+   "tolerance": null,
+   "evidence": "measured",
+   "in_sample": "yes",
+   "ref_id": "Feng2023",
+   "source": "Feng2023 Table 4 alloy 20",
+   "note": "measured tau2 + D03; D03 only as BCC_A2",
+   "model": "BCC_A2+TAU2",
+   "minor_phases": [],
+   "fractions": {
+    "TAU2": 0.42,
+    "BCC_A2": 0.58
+   },
+   "failed": false,
+   "state": "pass",
+   "position": {
+    "composition": {
+     "FE": 0.71,
+     "LA": 0.03,
+     "SI": 0.26
+    },
+    "model_composition": null,
+    "T_K": 1373.0
+   }
+  },
+  {
+   "id": "TAU1_TAU2_TAU3_1373",
+   "class": "soft",
+   "quantity": "phases_at_T",
+   "composition": "FE:0.71;LA:0.07;SI:0.22",
+   "T_K": "1373",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "TAU1+TAU2+TAU3",
+   "tolerance": null,
+   "evidence": "measured",
+   "in_sample": "yes",
+   "ref_id": "Feng2023",
+   "source": "Feng2023 Table 4 alloy 13",
+   "note": "TAU3 not in the TDBs",
+   "model": "BCC_A2+TAU1+TAU2",
+   "minor_phases": [],
+   "fractions": {
+    "BCC_A2": 0.02,
+    "TAU1": 0.9553,
+    "TAU2": 0.0248
+   },
+   "failed": false,
+   "state": "fail",
+   "position": {
+    "composition": {
+     "FE": 0.71,
+     "LA": 0.07,
+     "SI": 0.22
+    },
+    "model_composition": null,
+    "T_K": 1373.0
+   }
+  },
+  {
+   "id": "FE2SI_plus_TAU2_1373",
+   "class": "soft",
+   "quantity": "phases_at_T",
+   "composition": "FE:0.66;LA:0.02;SI:0.32",
+   "T_K": "1373",
+   "phase": null,
+   "vary": null,
+   "side": null,
+   "reference": "FE2SI+TAU2",
+   "tolerance": null,
+   "evidence": "measured",
+   "in_sample": "yes",
+   "ref_id": "Feng2023",
+   "source": "Feng2023 Table 4 alloy 12",
+   "note": "",
+   "model": "BCC_A2+FE2SI+TAU2",
+   "minor_phases": [],
+   "fractions": {
+    "FE2SI": 0.605,
+    "BCC_A2": 0.115,
+    "TAU2": 0.28
+   },
+   "failed": false,
+   "state": "fail",
+   "position": {
+    "composition": {
+     "FE": 0.66,
+     "LA": 0.02,
+     "SI": 0.32
+    },
+    "model_composition": null,
+    "T_K": 1373.0
+   }
+  },
+  {
+   "id": "TAU1_upper_Si18.9",
+   "class": "hard",
+   "quantity": "t_upper_stability_K",
+   "composition": "FE:0.73957;LA:1/14;SI:0.189",
+   "T_K": null,
+   "phase": "TAU1",
+   "vary": null,
+   "side": null,
+   "reference": "1665",
+   "tolerance": "20",
+   "evidence": "measured",
+   "in_sample": "unknown",
+   "ref_id": "Niitsu2012",
+   "source": "Niitsu2012 Table 8 (DSC heating curve, x = 0.204)",
+   "note": "highest T of tau1 at Si 18.9 at.% (1665 K, also 1665 K at Si 20.8); Table 8 gives 1568 K at Si 10.0 and 1638 K at Si 13.0; tolerance 20 K (DSC); replaces the earlier row at Fe82La7Si11 (1665 K, 15 K), decided 28 Nov 2026",
+   "model": 2006.0,
+   "detail": "above: LASI2_X 0.19 + LIQUID 0.81",
+   "failed_points": 0,
+   "rejected_points": 0,
+   "difference": 341.0,
+   "state": "fail",
+   "position": {
+    "composition": {
+     "FE": 0.739571,
+     "LA": 0.071429,
+     "SI": 0.189
+    },
+    "model_composition": null,
+    "T_K": null,
+    "T_reference_K": 1665.0,
+    "T_model_K": 2006.0
+   }
+  },
+  {
+   "id": "TAU2_upper_Si29.0",
+   "class": "hard",
+   "quantity": "t_upper_stability_K",
+   "composition": "FE:0.63857;LA:1/14;SI:0.290",
+   "T_K": null,
+   "phase": "TAU2",
+   "vary": null,
+   "side": null,
+   "reference": "1625",
+   "tolerance": "20",
+   "evidence": "measured",
+   "in_sample": "unknown",
+   "ref_id": "Niitsu2012",
+   "source": "Niitsu2012 Table 8 (DSC heating curve, x = 0.312)",
+   "note": "highest T of tau2 at Si 29.0 at.% (1625 K); tolerance 20 K (DSC); replaces the earlier row at Fe65La7Si28 (1623 K, 15 K), decided 28 Nov 2026",
+   "model": 1905.0,
+   "detail": "above: LASI2_X 0.20 + LIQUID 0.80",
+   "failed_points": 0,
+   "rejected_points": 0,
+   "difference": 280.0,
+   "state": "fail",
+   "position": {
+    "composition": {
+     "FE": 0.638571,
+     "LA": 0.071429,
+     "SI": 0.29
+    },
+    "model_composition": null,
+    "T_K": null,
+    "T_reference_K": 1625.0,
+    "T_model_K": 1905.0
+   }
+  }
+ ]
+}

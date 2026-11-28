@@ -1,0 +1,40 @@
+{
+ "schema": "calphad-model-card/1",
+ "title": "Nd-Fe-B, Nd-Fe-B.TDB (parameter set of Chen et al. 2019)",
+ "system": {
+  "elements": [
+   "FE",
+   "ND",
+   "B"
+  ],
+  "label": "Fe-Nd-B"
+ },
+ "tdb": {
+  "file": "Nd-Fe-B.TDB",
+  "sha256": "a9fcd84995e0b7bae9b7cbaf7b9b27e05cce07d731d5c6f018903d19d02ac4ac",
+  "source_note": "File has no reference list; its parameters match Table 1 of T.L. Chen et al., Calphad 66 (2019) 101627 (compared by eye: liquid, bcc/fcc, FE2B, FEB, Nd2Fe14B with Einstein term, Nd1.11Fe4B4, Nd5Fe2B6). Third-party file, not distributed here."
+ },
+ "reference_sets": [
+  {
+   "csv_sha256": "c032c15da44a04dd4889e66dbf18f25e4504633e00a5d25e4526d0160897ed4e",
+   "description": "NdFeB_refs_Chen2019.csv (not shipped; private): hard: 3 rows (3 pass, 0 fail, 0 not evaluable, 0 error); soft: 11 rows (11 pass, 0 fail, 0 not evaluable, 0 error)"
+  }
+ ],
+ "validity": {
+  "qualitative_min_K": null,
+  "qualitative_max_K": 1800.0,
+  "note": "Validation exists only at 873-1073 K (phase sets, Fe-rich and Nd-rich corner) and for the upper-stability temperature of Nd2Fe14B (about 1450 K). No liquidus or solidification-path validation has been performed, and the B-rich region is not covered by the reference rows. The 1800 K limit is the upper end of the Nd functions in the file, not a validation limit."
+ },
+ "status": "exploratory",
+ "limitations": [
+  "Nd2Fe14B (FE14ND2B) and Nd1.11Fe4B4 (FE4NDB4) are line compounds: no solubility; the eta formula is not experimentally fixed (Matsuura 1985: close to Nd2Fe7B6; Chen 2019: Nd1.11Fe4B4; Fu 2016 EDS Nd/(Nd+Fe) 0.225 +- 0.019, B not measured).",
+  "Chen 2019 compared its calculated sections with the Fu et al. 2016 data used here; the phase-set agreement is not independent.",
+  "In the B-rich region at 873 K this file disagrees with 4 of the 31 alloys of Fu et al. 2016 that were compared (Fe2B / FeB / NdB4 / tau2 competition, where the XRD assignments are ambiguous); the NIMS file agrees with all 31.",
+  "Chen 2019 reports a calculated upper stability of Nd2Fe14B of 1451.7 K against 1453 K of Schneider et al. (p. 13) and notes that many invariant reactions of the ternary are predicted, not measured; whether this value was a fitting target is not stated in the parts read, so the row is not claimed to be an independent test.",
+  "Provenance rests on a parameter comparison, not on a statement in the file."
+ ],
+ "approval": {
+  "by": "Iliya Radulov",
+  "date": "2026-11"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "calphad-model-card/1",
+ "title": "Nd-Fe-B, bfend_hal.tdb (NIMS file after Hallemans et al.)",
+ "system": {
+  "elements": [
+   "FE",
+   "ND",
+   "B"
+  ],
+  "label": "Fe-Nd-B"
+ },
+ "tdb": {
+  "file": "bfend_hal.tdb",
+  "sha256": "b94f679e1d59f5ae5bbec934a53e2c79ecf2f340b445426f80b4640ff05b0019",
+  "source_note": "NIMS TDB (K. Hashimoto, T. Abe, Y. Sawada, 2012/2013), parameters after B. Hallemans, P. Wollants, J.R. Roos, J. Phase Equilib. 16 (1995) 137 and Z. Metallkd. 85 (1994); third-party file, not distributed here."
+ },
+ "reference_sets": [
+  {
+   "csv_sha256": "7977b3758c2e5f213ec66258c816e73e77b1115452a76875a6c2d81fd11a27fe",
+   "description": "NdFeB_refs_bfend_hal.csv (not shipped; private): hard: 3 rows (3 pass, 0 fail, 0 not evaluable, 0 error); soft: 11 rows (11 pass, 0 fail, 0 not evaluable, 0 error)"
+  }
+ ],
+ "validity": {
+  "qualitative_min_K": null,
+  "qualitative_max_K": 1800.0,
+  "note": "Validation exists only at 873-1073 K (phase sets, Fe-rich and Nd-rich corner) and for the upper-stability temperature of Nd2Fe14B (about 1450 K). No liquidus or solidification-path validation has been performed, and the B-rich region is not covered by the reference rows. The 1800 K limit is the upper end of the Nd functions in the file, not a validation limit."
+ },
+ "status": "exploratory",
+ "limitations": [
+  "Nd2Fe14B (FE14ND2B) and Nd1.11Fe4B4 (FE4NDB4) are line compounds: no solubility; the eta formula is not experimentally fixed (Matsuura 1985: close to Nd2Fe7B6; Chen 2019: Nd1.11Fe4B4; Fu 2016 EDS Nd/(Nd+Fe) 0.225 +- 0.019, B not measured).",
+  "The upper stability of Nd2Fe14B (experimental values 1403-1453 K; the reference row uses 1453 +- 20 K, provisional) is a calculated quantity that the assessments were compared with (Hallemans' calculated value is 1443.2 K, as listed by Chen 2019); whether it was a fitting target is not stated in the parts read, so the row is not claimed to be an independent test.",
+  "The three hard rows (Nd2Fe14B at 1073 K, Nd2Fe14B + alpha-Fe, Nd2Fe14B + Nd-rich at 873 K) pass; the phase-set rows rest on tie lines between neighbouring three-phase fields observed by Fu et al. 2016, not on alloys exactly on the tie lines.",
+  "Agrees by phase set with all 50 annealed alloys of Fu et al. 2016 that were compared (873 and 1073 K; 2 of the 52 were left out because their printed compositions do not sum to 100 at.%), but the comparison is weak (sets only) and not independent of the assessments.",
+  "The two Nd-Fe-B TDBs agree on every row used and are not independent confirmations of each other."
+ ],
+ "approval": {
+  "by": "Iliya Radulov",
+  "date": "2026-11"
+ }
+}
