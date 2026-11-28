@@ -16,7 +16,8 @@ import {
 } from './components/PhaseDiagramCanvas';
 import { TdbImportModal } from './components/TdbImportModal';
 import { ValidationFiles } from './components/ValidationPanel';
-import { LoadedValidationFile, loadValidationFile } from './calphad/validation';
+import { LoadedValidationFile, ValidationView, loadValidationFile } from './calphad/validation';
+import { sameElements } from './calphad/validationGeometry';
 
 const DEFAULT_LAYERS: LayerVisibility = {
   liquidus: true,
@@ -69,6 +70,17 @@ export default function App() {
   const validationInputRef = useRef<HTMLInputElement | null>(null);
   const [validationFiles, setValidationFiles] = useState<ValidationFiles>({ reports: [], cards: [] });
   const [validationErrors, setValidationErrors] = useState<string[]>([]);
+  const [validationView, setValidationView] = useState<ValidationView>({ markers: false, gaps: false, range: false });
+  // files whose TDB hash is that of the active dataset: what the 3D layer and the panel use
+  const activeValidation = useMemo(() => {
+    const sha = activeSystem.computed?.tdbSha256;
+    if (!sha) return null;
+    const reports = validationFiles.reports.filter(
+      (r) => r.tdb.sha256 === sha && sameElements(activeSystem, r.elements),
+    );
+    const card = validationFiles.cards.find((c) => c.tdb.sha256 === sha) ?? null;
+    return reports.length > 0 || card ? { reports, card } : null;
+  }, [activeSystem, validationFiles]);
 
   const handleSelectSystem = useCallback(
     (nextId: string) => {
@@ -221,6 +233,8 @@ export default function App() {
         explodeFactor={explodeFactor}
         layers={layers}
         autoRotate={autoRotate}
+        validation={activeValidation}
+        validationView={validationView}
         onProbeChange={handleProbeChange}
       />
 
@@ -409,6 +423,8 @@ export default function App() {
         collapsed={dockCollapsed}
         onToggleCollapsed={() => setDockCollapsed((v) => !v)}
         validationFiles={validationFiles}
+        validationView={validationView}
+        onValidationViewChange={setValidationView}
       />
 
       {/* Custom .TDB File Upload & Ternary Element Selector Modal */}

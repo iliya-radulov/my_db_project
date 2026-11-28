@@ -113,6 +113,14 @@ Validate any report or card: `python demo/calphad-3d-explorer/tools/validation_s
 - per matching report: counts per class (e.g. `hard 3/8 pass (5 fail)`, `soft 2/6 pass (4 fail)`), and an expandable per-row table (state, reference, model, signed difference, tolerance, evidence, in-sample flag, source; the note and detail are in the tooltip). There is no single colour per model;
 - files loaded for other TDB files are listed as not matching; the active system being a toy or imported TDB (no hash) gets an explanation instead of a panel; an invalid file is rejected with the first problems named. Loading a file again replaces the earlier one for the same TDB and reference set.
 
+**In the 3D scene** (three toggles in the Validation tab, all off by default; they act only for files paired with the active dataset):
+- *Check markers*: the reference point of each row at its composition and temperature; shape = kind of quantity (sphere: phase set at T, diamond: solubility edge, cube: melting / upper-stability temperature), colour = state (green pass, red fail, grey not evaluable). Hover shows the row (id, class, state, reference, model, difference, evidence, in-sample).
+- *Gap arrows*: from the reference value to what the model gives: along the temperature axis for liquidus, solidus and upper-stability rows (the La–Fe–Si upper stabilities show as long arrows upward), along the composition for solubility edges; coloured by state, not drawn for gaps smaller than 0.03 scene units.
+- *Qualitative range*: a translucent amber slab over the part of the temperature range that the model card gives as qualitative only, with the boundary outlined and labelled.
+Markers and arrows are drawn through the surfaces (no depth test) so that they stay readable; the explode slider does not move them (they sit at true compositions and temperatures). Rows whose elements are not those of the system, or that have no position (errors), are not drawn; temperatures outside the diagram are drawn at its edge.
+
+Check the placement of rows without WebGL (element symbols to vertices, temperature to height, model versus reference, qualitative intervals): `npx tsx tools/check_validation_geometry.mts`.
+
 Check the TypeScript validators against files written by Python (and that corrupted copies are rejected): `npx tsx tools/check_validation_files.mts report.json card.json` (from `demo/calphad-3d-explorer`).
 
 What is shipped: reports and model cards only. Reference CSVs (published measurements with their sources) and third-party TDB files are not part of this repository; the user loads their own copy of the TDB and the hash check confirms its identity.
@@ -122,5 +130,5 @@ What is shipped: reports and model cards only. Reference CSVs (published measure
 - Step 1, pycalphad export (`tools/export_ternary.py`): done.
 - Step 2, loading datasets in the explorer: done.
 - Step 3, checks: done for the pipeline (A) and for sourced reference points (B2, direct evaluation).
-- Validation layer: schemas and checker output done (report, model card, validator); explorer panel (Load validation, Validation tab) done; 3D markers / range shading and the demo packages follow.
+- Validation layer: schemas and checker output done (report, model card, validator); explorer panel (Load validation, Validation tab) done; 3D markers, gap arrows and range shading done; the demo packages follow.
 - Later: link datasets to the project database (dataset hash, TDB hash), and decide which files are shown for the hand-in.
