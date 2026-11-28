@@ -125,6 +125,12 @@ Check the TypeScript validators against files written by Python (and that corrup
 
 Examples: `examples/validation/` has three packages (Nd–Fe–B for two TDBs, La–Fe–Si paper build) with report, model card and steps to reproduce.
 
+**Comparing TDBs** (*Compare* tab of the dock). Two things, both from files computed offline:
+- *Liquidus against another dataset*: load a second dataset of the same elements and the same grid (each computed from its own TDB with the same `--grid`); choose it under *Compare with*. The tab gives the statistics of ΔT = T_liq(other) − T_liq(this) (nodes compared, mean, mean |ΔT|, maximum and where, share of nodes above 50 K), and *Colour the liquidus by ΔT* paints the liquidus surface on a diverging scale (blue: the other liquidus is lower, red: higher, grey: not comparable; the scale is the 95th percentile of |ΔT| rounded to a round number). Nodes are matched by element symbol and grid node, so the order of the elements does not matter; nodes whose liquidus is above the computed range in either dataset are left out. Datasets with other elements or another grid are listed as not comparable, with the reason.
+- *Validation reports side by side*: with two or more loaded reports for the same elements, the rows are matched by id and shown as one table with a column per TDB (counts and card status in the header; state and model value in each cell). *Only rows where the TDBs differ* hides the rest. A `≠` marks a row whose question differs between the reference sets (quantity, composition, temperature, reference, tolerance), so the TDBs were not asked the same thing. Reports for the same TDB but different reference sets are told apart by the CSV name.
+
+Check the comparison logic without WebGL (liquidus difference on synthetic datasets, element order, skipped nodes, report alignment on the example packages): `npx tsx tools/check_compare.mts` (from `demo/calphad-3d-explorer`).
+
 What is shipped: reports and model cards only. Reference CSVs (published measurements with their sources) and third-party TDB files are not part of this repository; the user loads their own copy of the TDB and the hash check confirms its identity.
 
 ## Status of the connection to the real pipeline
@@ -132,5 +138,5 @@ What is shipped: reports and model cards only. Reference CSVs (published measure
 - Step 1, pycalphad export (`tools/export_ternary.py`): done.
 - Step 2, loading datasets in the explorer: done.
 - Step 3, checks: done for the pipeline (A) and for sourced reference points (B2, direct evaluation).
-- Validation layer: schemas and checker output done (report, model card, validator); explorer panel (Load validation, Validation tab) done; 3D markers, gap arrows and range shading done; the demo packages follow.
+- Validation layer: schemas and checker output done (report, model card, validator); explorer panel (Load validation, Validation tab) done; 3D markers, gap arrows and range shading done; example packages done; TDB comparison (liquidus difference, reports side by side) done.
 - Later: link datasets to the project database (dataset hash, TDB hash), and decide which files are shown for the hand-in.

@@ -50,6 +50,8 @@ interface PhaseDiagramCanvasProps {
   /** Reports and model card paired with this dataset (by the TDB hash), or null. */
   validation?: { reports: ValidationReport[]; card: ModelCard | null } | null;
   validationView?: ValidationView;
+  /** Liquidus difference to another dataset (K per node of this diagram); null = normal colours. */
+  liquidusDelta?: { deltaK: Float32Array; scaleK: number } | null;
 }
 
 // Pre-allocated module-scope scratch objects (zero GC in render/raycast loops)
@@ -98,6 +100,7 @@ export const PhaseDiagramCanvas = forwardRef<
     onProbeChange,
     validation = null,
     validationView = { markers: false, gaps: false, range: false },
+    liquidusDelta = null,
   },
   ref,
 ) {
@@ -113,6 +116,8 @@ export const PhaseDiagramCanvas = forwardRef<
   const autoRotateRef = useRef(autoRotate);
   const onProbeRef = useRef(onProbeChange);
   const validationViewRef = useRef(validationView);
+  const liquidusDeltaRef = useRef(liquidusDelta);
+  liquidusDeltaRef.current = liquidusDelta;
   const [validationHover, setValidationHover] = useState<{ row: ReportRow; x: number; y: number } | null>(null);
 
   validationViewRef.current = validationView;
@@ -761,6 +766,9 @@ export const PhaseDiagramCanvas = forwardRef<
 
     eng.scene.add(nextSurfaces.root);
     eng.surfaces = nextSurfaces;
+    if (liquidusDeltaRef.current) {
+      nextSurfaces.setLiquidusDelta(liquidusDeltaRef.current.deltaK, liquidusDeltaRef.current.scaleK);
+    }
 
     // Clear stale pin when system or parameters change
     eng.pinned = false;
@@ -775,6 +783,14 @@ export const PhaseDiagramCanvas = forwardRef<
 
     eng.requestRender();
   }, [diagram]);
+
+  // 2a. Liquidus coloured by the difference to another dataset (only the vertex colours change)
+  useEffect(() => {
+    const eng = engineRef.current;
+    if (!eng?.surfaces) return;
+    eng.surfaces.setLiquidusDelta(liquidusDelta ? liquidusDelta.deltaK : null, liquidusDelta ? liquidusDelta.scaleK : 1);
+    eng.requestRender();
+  }, [liquidusDelta]);
 
   // 2b. Validation layer: rebuilt when the dataset or the paired files change; shown by the toggles
   useEffect(() => {

@@ -9,6 +9,7 @@ import {
   Pin,
   PinOff,
   RotateCcw,
+  Columns2,
   ShieldCheck,
   SlidersHorizontal,
   Upload,
@@ -16,6 +17,9 @@ import {
 import { useState } from 'react';
 import { formatSystemAsTdb } from '../calphad/systems';
 import { ValidationView } from '../calphad/validation';
+import { CalphadSystem } from '../calphad/types';
+import { LiquidusDifference } from '../calphad/compare';
+import { ComparePanel, CompareState } from './ComparePanel';
 import { ValidationFiles, ValidationPanel } from './ValidationPanel';
 import {
   CameraPresetId,
@@ -24,7 +28,7 @@ import {
   ThermodynamicProbeResult,
 } from '../calphad/types';
 
-type DockTab = 'slice' | 'camera' | 'calphad' | 'tdb' | 'validation';
+type DockTab = 'slice' | 'camera' | 'calphad' | 'tdb' | 'validation' | 'compare';
 
 interface ControlDockProps {
   diagram: ComputedPhaseDiagram;
@@ -50,6 +54,10 @@ interface ControlDockProps {
   validationFiles: ValidationFiles;
   validationView: ValidationView;
   onValidationViewChange: (v: ValidationView) => void;
+  systems: CalphadSystem[];
+  compare: CompareState;
+  onCompareChange: (s: CompareState) => void;
+  liquidusDiff: LiquidusDifference | null;
 }
 
 export function ControlDock({
@@ -76,6 +84,10 @@ export function ControlDock({
   validationFiles,
   validationView,
   onValidationViewChange,
+  systems,
+  compare,
+  onCompareChange,
+  liquidusDiff,
 }: ControlDockProps) {
   const [activeTab, setActiveTab] = useState<DockTab>('slice');
   const [copiedTdb, setCopiedTdb] = useState(false);
@@ -286,6 +298,19 @@ export function ControlDock({
                         .join(' ')}
                     </span>
                   )}
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('compare')}
+                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  activeTab === 'compare'
+                    ? 'bg-slate-800 text-slate-50'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+                data-testid="compare-tab"
+              >
+                <Columns2 className="w-3.5 h-3.5" />
+                <span>Compare</span>
               </button>
             </div>
 
@@ -536,6 +561,19 @@ export function ControlDock({
                 )}
               </div>
             </div>
+          )}
+
+          {/* TAB 6: COMPARE (liquidus against another dataset; validation reports side by side) */}
+          {activeTab === 'compare' && (
+            <ComparePanel
+              active={system}
+              systems={systems}
+              reports={validationFiles.reports}
+              cards={validationFiles.cards}
+              state={compare}
+              onChange={onCompareChange}
+              diff={liquidusDiff}
+            />
           )}
 
           {/* TAB 5: VALIDATION (reference report and model card paired by the TDB hash) */}
