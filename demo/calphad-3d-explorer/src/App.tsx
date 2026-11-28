@@ -18,6 +18,8 @@ import { TdbImportModal } from './components/TdbImportModal';
 import { ValidationFiles } from './components/ValidationPanel';
 import { LoadedValidationFile, ValidationView, loadValidationFile } from './calphad/validation';
 import { sameElements } from './calphad/validationGeometry';
+import { liquidusDifference } from './calphad/compare';
+import { CompareState } from './components/ComparePanel';
 
 const DEFAULT_LAYERS: LayerVisibility = {
   liquidus: true,
@@ -71,6 +73,20 @@ export default function App() {
   const [validationFiles, setValidationFiles] = useState<ValidationFiles>({ reports: [], cards: [] });
   const [validationErrors, setValidationErrors] = useState<string[]>([]);
   const [validationView, setValidationView] = useState<ValidationView>({ markers: false, gaps: false, range: false });
+  // comparison with a second dataset (liquidus difference) and reports side by side
+  const [compare, setCompare] = useState<CompareState>({ otherId: null, showDelta: false, diffOnly: false });
+  const compareOther = useMemo(
+    () => systems.find((s) => s.id === compare.otherId && s.id !== activeSystem.id) ?? null,
+    [systems, compare.otherId, activeSystem.id],
+  );
+  const liquidusDiff = useMemo(
+    () => (compareOther ? liquidusDifference(activeSystem, compareOther) : null),
+    [activeSystem, compareOther],
+  );
+  const liquidusDelta = useMemo(
+    () => (compare.showDelta && liquidusDiff ? { deltaK: liquidusDiff.deltaK, scaleK: liquidusDiff.scaleK } : null),
+    [compare.showDelta, liquidusDiff],
+  );
   // files whose TDB hash is that of the active dataset: what the 3D layer and the panel use
   const activeValidation = useMemo(() => {
     const sha = activeSystem.computed?.tdbSha256;
@@ -235,6 +251,7 @@ export default function App() {
         autoRotate={autoRotate}
         validation={activeValidation}
         validationView={validationView}
+        liquidusDelta={liquidusDelta}
         onProbeChange={handleProbeChange}
       />
 
@@ -425,6 +442,10 @@ export default function App() {
         validationFiles={validationFiles}
         validationView={validationView}
         onValidationViewChange={setValidationView}
+        systems={systems}
+        compare={compare}
+        onCompareChange={setCompare}
+        liquidusDiff={liquidusDiff}
       />
 
       {/* Custom .TDB File Upload & Ternary Element Selector Modal */}

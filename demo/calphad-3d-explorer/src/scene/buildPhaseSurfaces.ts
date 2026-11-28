@@ -9,6 +9,7 @@ import {
   tempToY,
 } from '../calphad/solver';
 import { ComputedPhaseDiagram } from '../calphad/types';
+import { deltaColor } from '../calphad/compare';
 import {
   GIBBS_UV_A,
   GIBBS_UV_B,
@@ -29,6 +30,8 @@ export interface PhaseSurfacesAssembly {
   isothermWaferMat: THREE.MeshBasicMaterial;
   raycastTargets: THREE.Object3D[];
   updateIsothermTexture: (tempK: number, maxAnisotropy: number) => void;
+  /** Colours the liquidus by a per-node difference (K, NaN = not comparable) on a diverging scale; null restores the phase colours. */
+  setLiquidusDelta: (deltaK: Float32Array | null, scaleK: number) => void;
   dispose: () => void;
 }
 
@@ -106,6 +109,7 @@ export function buildPhaseSurfaces(
     liqCol[i * 3 + 2] = tmpColor.b;
   }
 
+  const baseLiqCol = liqCol.slice();
   const liqGeo = trackGeo(new THREE.BufferGeometry());
   liqGeo.setAttribute('position', new THREE.BufferAttribute(liqPos, 3));
   liqGeo.setAttribute('color', new THREE.BufferAttribute(liqCol, 3));
@@ -155,6 +159,22 @@ export function buildPhaseSurfaces(
         float lineMask = 1.0 - smoothstep(0.025, 0.025 + fw * 1.35, dist);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.98, 0.99, 1.0), lineMask * 0.28);`,
       );
+  };
+
+  const setLiquidusDelta = (deltaK: Float32Array | null, scaleK: number) => {
+    const attr = liqGeo.getAttribute('color') as THREE.BufferAttribute;
+    const arr = attr.array as Float32Array;
+    if (!deltaK) {
+      arr.set(baseLiqCol);
+    } else {
+      for (let k = 0; k < nodes.length; k++) {
+        const [r, g, b] = deltaColor(deltaK[k], scaleK);
+        arr[k * 3] = r;
+        arr[k * 3 + 1] = g;
+        arr[k * 3 + 2] = b;
+      }
+    }
+    attr.needsUpdate = true;
   };
 
   const liqMesh = new THREE.Mesh(liqGeo, liqMat);
@@ -543,6 +563,7 @@ export function buildPhaseSurfaces(
     isothermWaferMat,
     raycastTargets,
     updateIsothermTexture,
+    setLiquidusDelta,
     dispose,
   };
 }

@@ -1,6 +1,6 @@
 {
  "schema": "calphad-reference-report/1",
- "created_utc": "2026-11-28T22:42:39Z",
+ "created_utc": "2026-11-28T23:23:59Z",
  "checker": {
   "name": "check_dataset.py",
   "version": "2",
@@ -10,7 +10,7 @@
   "python": "3.13.18"
  },
  "tdb": {
-  "file": "1eadd649-bfend_hal.tdb",
+  "file": "bfend_hal.tdb",
   "sha256": "b94f679e1d59f5ae5bbec934a53e2c79ecf2f340b445426f80b4640ff05b0019"
  },
  "reference_set": {
