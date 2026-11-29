@@ -1,9 +1,9 @@
-// Drives the thickness tool in a headless browser: node tests/ui_thickness_tool.cjs URL [screenshot.png]
+// Drives the thickness tool in a headless browser: node tests/ui_thickness_tool.cjs URL [screenshot.png]   (SHOT_HEIGHT=1130 for a taller screenshot)
 const { chromium } = require('playwright');
 (async () => {
   const url = process.argv[2], shot = process.argv[3];
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1500, height: 900 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 1500, height: +process.env.SHOT_HEIGHT || 900 }, deviceScaleFactor: 1 });
   const errors = []; page.on('pageerror', (e) => errors.push(String(e))); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   const out = {};
   await page.goto(url); await page.waitForFunction(() => document.getElementById('file').textContent.length > 0);

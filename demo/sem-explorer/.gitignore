@@ -1,0 +1,3 @@
+# The thickness tool saves its record next to the image that was measured (IMAGE.thickness.json). Images of real samples and
+# everything derived from them stay private, so records are never committed from here.
+*.thickness.json
