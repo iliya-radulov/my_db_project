@@ -42,8 +42,13 @@ def test_a_small_rotated_region_does_not_drag_the_dominant_axis_away():
     assert 0.6 < m.aligned_fraction < 0.8
 
 
-def test_noise_has_no_common_direction_and_coarse_pixels_are_refused():
-    noise = np.clip(128 + 30 * np.random.default_rng(3).normal(size=(420, 640)), 0, 255).astype(np.uint8)
+def test_an_isotropic_texture_has_no_common_direction_and_coarse_pixels_are_refused():
+    from scipy import ndimage as ndi
+
+    rng = np.random.default_rng(3)
+    tex = ndi.gaussian_filter(rng.normal(size=(420, 640)), 4.0)                       # blobs of the platelet scale, no direction, good signal
+    tex = 128 + 25 * tex / tex.std() + 1.5 * rng.normal(size=tex.shape)
+    noise = np.clip(tex, 0, 255).astype(np.uint8)
     m = measure_aligned_area(noise, PX)
     assert m.status == "determined" and m.aligned_fraction < 0.1 and m.axis_deg is None and m.display["direction"] == "hidden"
     coarse = measure_aligned_area(_stripes((420, 640), 30.0), 27.03)
@@ -98,3 +103,18 @@ def test_truth_of_the_aligned_area_fraction_is_consistent_with_the_label_map():
     seeds = make_seeds(_ms(misaligned_area_fraction=0.6), 384 * 13.87, 256 * 13.87)
     lab, ids = fine_labels(seeds, 384, 256, 13.87, 2, return_seed_ids=True)
     assert len(ids) == lab.max() + 1 and ids.max() < len(seeds.xy)
+
+
+def test_signal_to_noise_guard_refuses_images_whose_texture_is_as_weak_as_their_noise():
+    from semexp.alignmap import signal_to_noise
+
+    strong = _stripes((420, 640), 30.0, noise=0.02)
+    weak = np.clip(128 + 0.8 * (_stripes((420, 640), 30.0, noise=0.0).astype(float) - 128) + 8.0 * np.random.default_rng(4).normal(size=(420, 640)), 0, 255).astype(np.uint8)
+    flat_noise = np.clip(128 + 8.0 * np.random.default_rng(5).normal(size=(420, 640)), 0, 255).astype(np.uint8)
+    assert signal_to_noise(strong, PX) > 5.0 > signal_to_noise(weak, PX) > signal_to_noise(flat_noise, PX)
+    ok = measure_aligned_area(strong, PX)
+    assert ok.status == "determined" and ok.signal_to_noise > 5.0
+    refused = measure_aligned_area(flat_noise, PX)
+    assert refused.status == "not_determined" and refused.aligned_fraction is None and refused.display["alignment"] == "hidden" and "noise" in refused.reasons[0]
+    off = measure_aligned_area(flat_noise, PX, AlignMapSettings(min_signal_to_noise=0.0))
+    assert off.status == "determined"                       # the guard can be switched off: the old behaviour (a noise image has no common direction)

@@ -50,7 +50,7 @@ class AlignMapSettings:
     min_oriented_fraction: float = 0.05
     border_sigmas: float = 2.0
     two_direction_ratio: float = 0.8
-    min_signal_to_noise: float = 0.0       # image-level guard (see ``signal_to_noise``); the value is set from the validation images below
+    min_signal_to_noise: float = 0.9       # image-level guard (see ``signal_to_noise``): the floor of the lowest ratio of the validation images (0.97 to 3.96)
 
 
 @dataclass
