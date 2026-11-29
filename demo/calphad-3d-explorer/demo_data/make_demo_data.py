@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the licence-clean demo data of the CALPHAD 3D explorer from the open SGTE binary datasets.
 
-  python demo/calphad-3d-explorer/demo_data/make_demo_data.py [--sgte-dir DIR] [--skip-safety] [--skip-dataset]
+  python demo/calphad-3d-explorer/demo_data/make_demo_data.py [--sgte-dir DIR] [--skip-safety] [--skip-dataset | --dataset-only]
 
 Inputs: the three binary datasets FeLa-23Su.tdb, LaSi-10Zho.tdb and FeSi-12Ohn.tdb of the open-access SGTE collection of binary
 datasets (B. Hallstedt, Calphad 89 (2025) 102833, doi:10.1016/j.calphad.2025.102833, CC BY 4.0), read from ``--sgte-dir`` (default:
@@ -52,7 +52,7 @@ FESI_ORIGINAL = " PHASE BCC_4SL %BZ 5 0.25 0.25 0.25 0.25 1 !"
 FESI_CHANGED = " PHASE BCC_4SL %BZ 5 0.25 0.25 0.25 0.25 3 !"
 MERGED = HERE / "FeLaSi_binaries_merged.tdb"
 DATASET = HERE / "FeLaSi_binaries_dataset.json"
-DATASET_ARGS = ["--elements", "FE", "LA", "SI", "--tmin", "800", "--tmax", "2600", "--dt", "20", "--grid", "24", "--workers", "4"]
+DATASET_ARGS = ["--elements", "FE", "LA", "SI", "--tmin", "800", "--tmax", "2600", "--dt", "10", "--grid", "24", "--workers", "4"]
 HEADER = """$ FeLaSi_binaries_merged.tdb: a plain merge of three binary datasets. NO ternary parameters. A demonstration file, not a La-Fe-Si study database.
 $ Inputs (open-access SGTE collection of binary datasets, B. Hallstedt, Calphad 89 (2025) 102833,
 $ doi:10.1016/j.calphad.2025.102833, licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/):
@@ -178,7 +178,11 @@ def main() -> None:
     ap.add_argument("--sgte-dir", type=Path, default=os.environ.get("SGTE_BINARY_DIR"), help="folder of the SGTE binary collection (default: $SGTE_BINARY_DIR)")
     ap.add_argument("--skip-safety", action="store_true", help="skip the safety check of the merged TDB")
     ap.add_argument("--skip-dataset", action="store_true", help="do not compute the dataset")
+    ap.add_argument("--dataset-only", action="store_true", help="compute the dataset from the existing merged TDB (no merge, no checks, no inputs needed)")
     a = ap.parse_args()
+    if a.dataset_only:
+        build_dataset()
+        return
     if not a.sgte_dir:
         sys.exit("give --sgte-dir or set SGTE_BINARY_DIR (the folder of the SGTE binary collection)")
     paths = {n: Path(a.sgte_dir) / n for n in INPUTS}
@@ -218,8 +222,12 @@ def main() -> None:
             sys.exit("safety check failed; no output written")
         tmp.replace(MERGED)
     print(f"output: {sha256(MERGED)}  {MERGED.relative_to(REPO)}")
-    if a.skip_dataset:
-        return
+    if not a.skip_dataset:
+        build_dataset()
+
+
+def build_dataset() -> None:
+    print(f"input:  {sha256(MERGED)}  {MERGED.relative_to(REPO)}")
     cmd = [sys.executable, str(EXPLORER / "tools" / "export_ternary.py"), "--tdb", str(MERGED.relative_to(REPO)), *DATASET_ARGS, "--out", str(DATASET.relative_to(REPO))]
     print("dataset:", " ".join(cmd[1:]))
     subprocess.run(cmd, cwd=REPO, check=True)
