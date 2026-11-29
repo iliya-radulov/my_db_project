@@ -181,3 +181,136 @@ def measure_aligned_area(image_u8: np.ndarray, pixel_nm: float, settings: AlignM
                                None if second_axis is None else float(math.degrees(second_axis)), second_fraction,
                                {"alignment": "result" if status == "determined" else "hidden", "direction": "result" if status == "determined" else "hidden"}, sd, snr)
     return (m, maps) if return_maps else m
+
+
+# --------------------------------------------------------------------------------------------------
+# region map: four classes instead of one fraction
+# --------------------------------------------------------------------------------------------------
+REGION_CLASSES = ("aligned", "other_direction", "isotropic", "no_texture")
+
+
+@dataclass(frozen=True)
+class RegionMapSettings(AlignMapSettings):
+    """Settings of ``classify_regions``: those of the aligned area fraction plus the texture test."""
+    texture_ratio: float = 1.0              # a pixel is textured only when its local platelet-scale energy is at least this many times the noise-only expectation (a floor)
+    relative_texture: float = 0.35          # ... and at least this fraction of the energy of the textured part of the image (the 85th percentile of the local energy)
+    reference_percentile: float = 85.0
+    max_no_texture_fraction: float = 0.8    # more of the area without texture than this: the image is not measurable
+    min_signal_to_noise: float = 1.5        # below this the platelet-scale texture is too weak against the noise for the texture test (development images: errors up to 0.18 below 1.5)
+
+
+@dataclass
+class RegionMapMeasurement:
+    status: str
+    reasons: list
+    shares: Optional[dict]                  # share of the valid area in each class (they add up to 1)
+    axis_deg: Optional[float]
+    second_axis_deg: Optional[float]
+    second_share: Optional[float]
+    display: dict
+    settings: dict = field(default_factory=dict)
+    signal_to_noise: Optional[float] = None
+
+
+def noise_model(a: np.ndarray) -> tuple:
+    """(total standard deviation, correlation length in pixels) of the pixel noise, from the differences at lag 1 and lag 2 (robust: the texture of the
+    platelets is smooth at that scale and its edges are sparse). Gaussian-correlated noise is assumed: rho(k) = exp(-k^2 / (4 sigma_c^2)), so that
+    var2 / var1 = 1 + rho1 + rho1^2 + rho1^3. White noise gives sigma_c = 0."""
+    def rvar(d):
+        d = d.ravel()
+        return (1.4826 * np.median(np.abs(d - np.median(d)))) ** 2 + 1e-12
+    v1, v2 = rvar(a[:, 1:] - a[:, :-1]), rvar(a[:, 2:] - a[:, :-2])
+    q = min(max(v2 / v1, 1.0), 3.99)
+    lo_r, hi_r = 0.0, 0.999
+    for _ in range(40):                                   # solve 1 + r + r^2 + r^3 = q
+        mid = 0.5 * (lo_r + hi_r)
+        if 1 + mid + mid**2 + mid**3 < q:
+            lo_r = mid
+        else:
+            hi_r = mid
+    rho1 = 0.5 * (lo_r + hi_r)
+    sigma = math.sqrt(v1 / (2.0 * (1.0 - rho1)))
+    sigma_c = 0.0 if rho1 < 0.05 else 1.0 / (2.0 * math.sqrt(-math.log(rho1)))
+    return float(sigma), float(sigma_c)
+
+
+def _noise_energy(shape, sigma: float, sigma_c: float, lo: float, hi: float, sw: float) -> float:
+    """Mean of the windowed squared band-pass of simulated noise with the fitted correlation: what pure noise gives at the platelet scale."""
+    n = np.random.default_rng(12345).normal(size=shape)
+    if sigma_c > 0:
+        n = ndi.gaussian_filter(n, sigma_c)
+    n *= sigma / (n.std() + 1e-12)
+    b = ndi.gaussian_filter(n, lo) - ndi.gaussian_filter(n, hi)
+    return float(ndi.gaussian_filter(b * b, sw).mean())
+
+
+def classify_regions(image_u8: np.ndarray, pixel_nm: float, settings: RegionMapSettings = RegionMapSettings(), return_maps: bool = False):
+    """Label every pixel of the valid area as ``aligned`` (textured, oriented, along the dominant axis), ``other_direction`` (textured, oriented, along another
+    direction), ``isotropic`` (textured but without a common direction: equiaxed grains, platelets seen face-on, platelets in random directions) or
+    ``no_texture`` (the local platelet-scale energy is not above the noise: smooth blocks, flat or noise-dominated regions). Returns the shares of the four classes."""
+    s = settings
+    sd = asdict(s)
+    reasons: list = []
+    if s.expected_thickness_nm / pixel_nm < s.min_px_per_platelet:
+        reasons.append(f"platelets of {s.expected_thickness_nm:g} nm are only {s.expected_thickness_nm / pixel_nm:.1f} px thick at {pixel_nm:g} nm/px; "
+                       f"at least {s.min_px_per_platelet:g} px are needed (pixel size of at most {s.expected_thickness_nm / s.min_px_per_platelet:.0f} nm)")
+        m = RegionMapMeasurement("not_determined", reasons, None, None, None, None, display_policy("not_determined"), sd)
+        return (m, None) if return_maps else m
+    a = image_u8.astype(np.float64)
+    sigma, sigma_c = noise_model(a)
+    lo = max(1.0, s.gradient_nm / pixel_nm)
+    hi = max(2.0 * lo + 1.0, 45.0 / pixel_nm)
+    sw = max(3.0, s.window_sigma_nm / pixel_nm)
+    bp = ndi.gaussian_filter(a, lo) - ndi.gaussian_filter(a, hi)
+    energy = ndi.gaussian_filter(bp * bp, sw)
+    e_noise = _noise_energy(a.shape, sigma, sigma_c, lo, hi, sw)
+    nv0 = energy.shape
+    b0 = int(math.ceil(s.border_sigmas * sw))
+    core = energy[b0:nv0[0] - b0, b0:nv0[1] - b0] if min(nv0) > 2 * b0 + 10 else energy
+    e_ref = float(np.percentile(core, s.reference_percentile))
+    threshold = max(s.texture_ratio * e_noise, s.relative_texture * e_ref)
+    textured = energy >= threshold
+    snr = float(math.sqrt(bp.var() / max(_noise_energy(a.shape, sigma, sigma_c, lo, hi, 1e-3), 1e-12)))      # band-pass std over the noise-only band-pass std
+    if snr < s.min_signal_to_noise:
+        reasons.append(f"the platelet-scale texture is too weak against the noise (signal-to-noise {snr:.2f}, at least {s.min_signal_to_noise:g} is needed): "
+                       "smooth and textured regions cannot be told apart")
+        m = RegionMapMeasurement("not_determined", reasons, None, None, None, None, display_policy("not_determined"), sd, snr)
+        return (m, None) if return_maps else m
+    f = orientation_field(image_u8.astype(np.float32) / 255.0, pixel_nm, s)
+    th, coh = f["theta"], f["coherence"]
+    h, w = th.shape
+    b = int(math.ceil(s.border_sigmas * sw))
+    valid = np.zeros((h, w), bool)
+    valid[b:h - b, b:w - b] = True
+    if valid.sum() < 100:
+        valid[:] = True
+    nv = float(valid.sum())
+    oriented = textured & (coh >= s.min_coherence) & valid
+    no_tex = ~textured & valid
+    axis = _dominant_axis(th[oriented], coh[oriented], math.radians(s.trim_deg)) if oriented.sum() > s.min_oriented_fraction * nv else None
+    if axis is None:
+        aligned = np.zeros_like(oriented)
+    else:
+        aligned = oriented & (_axis_diff(th, axis) <= math.radians(s.tolerance_deg))
+    other = oriented & ~aligned
+    iso = textured & valid & ~oriented
+    shares = {"aligned": float(aligned.sum() / nv), "other_direction": float(other.sum() / nv), "isotropic": float(iso.sum() / nv), "no_texture": float(no_tex.sum() / nv)}
+    status = "determined"
+    if shares["no_texture"] > s.max_no_texture_fraction:
+        status = "not_determined"
+        reasons.append(f"{100 * shares['no_texture']:.0f} % of the area has no platelet-scale texture above the noise (signal-to-noise of the image {snr:.2f}): the image cannot be measured")
+    second_axis = second_share = None
+    if status == "determined" and axis is not None:
+        rest = other & valid
+        if rest.sum() > 0.02 * nv:
+            second_axis = _dominant_axis(th[rest], coh[rest], math.radians(s.trim_deg))
+            if second_axis is not None:
+                second_share = float(((_axis_diff(th, second_axis) <= math.radians(s.tolerance_deg)) & oriented).sum() / nv)
+                if shares["aligned"] > 0 and second_share >= s.two_direction_ratio * shares["aligned"]:
+                    status = "low_confidence"
+                    reasons.append(f"a second direction ({math.degrees(second_axis):.0f} deg) covers {100 * second_share:.0f} % of the area, almost as much as the first ({100 * shares['aligned']:.0f} %): "
+                                   "which one is dominant is ambiguous")
+    m = RegionMapMeasurement(status, reasons, shares if status != "not_determined" else None, None if axis is None else float(math.degrees(axis)),
+                             None if second_axis is None else float(math.degrees(second_axis)), second_share, display_policy(status), sd, snr)
+    maps = {"aligned": aligned, "other_direction": other, "isotropic": iso, "no_texture": no_tex, "valid": valid, "theta": th, "coherence": coh, "textured": textured}
+    return (m, maps) if return_maps else m

@@ -1,0 +1,1898 @@
+{
+ "criteria": {
+  "R0_determined": 0.7,
+  "R1_abs": 0.1,
+  "R1_fraction": 0.85,
+  "R2_bias": 0.05,
+  "R3_control_aligned": 0.9,
+  "R3_control_other": 0.1,
+  "R4_axis_deg": 5.0,
+  "R4_fraction": 0.95,
+  "R4_min_truth": 0.3,
+  "R5_noise_only_max_share": 0.5,
+  "R6_refused": 1.0,
+  "R7_fraction": 0.8,
+  "R8_pearson": 0.9,
+  "R8_min_images": 8
+ },
+ "settings": {
+  "expected_thickness_nm": 75.0,
+  "min_px_per_platelet": 3.0,
+  "gradient_nm": 12.0,
+  "window_sigma_nm": 150.0,
+  "min_coherence": 0.4,
+  "tolerance_deg": 20.0,
+  "extra_tolerances_deg": [
+   10.0,
+   30.0
+  ],
+  "trim_deg": 30.0,
+  "min_oriented_fraction": 0.05,
+  "border_sigmas": 2.0,
+  "two_direction_ratio": 0.8,
+  "min_signal_to_noise": 1.5,
+  "texture_ratio": 1.0,
+  "relative_texture": 0.35,
+  "reference_percentile": 85.0,
+  "max_no_texture_fraction": 0.8
+ },
+ "verdict": {
+  "images": 40,
+  "determined_or_low_confidence": 36,
+  "refused": 4,
+  "low_confidence": 0,
+  "R0": {
+   "pass": true,
+   "fraction": 0.9
+  },
+  "R1": {
+   "aligned": {
+    "within_0.10": 1.0,
+    "max_abs_error": 0.08108394199216684,
+    "mean_abs_error": 0.014616693615801828
+   },
+   "other_direction": {
+    "within_0.10": 1.0,
+    "max_abs_error": 0.0513881957991199,
+    "mean_abs_error": 0.017785351422082103
+   },
+   "isotropic": {
+    "within_0.10": 0.9444444444444444,
+    "max_abs_error": 0.10881203664352836,
+    "mean_abs_error": 0.03962212682227317
+   },
+   "no_texture": {
+    "within_0.10": 0.9722222222222222,
+    "max_abs_error": 0.10932798015999029,
+    "mean_abs_error": 0.0289086143637919
+   },
+   "pass": true
+  },
+  "R2": {
+   "aligned": 0.0012584059121294054,
+   "other_direction": 0.009812865549043742,
+   "isotropic": 0.00796908374253041,
+   "no_texture": -0.019040355203703563,
+   "pass": true
+  },
+  "R3": {
+   "control_images": 5,
+   "lowest_aligned": 0.9995838645700524,
+   "highest_other": 0.0004161354299475617,
+   "pass": true
+  },
+  "R4": {
+   "pass": true,
+   "within_5deg": 1.0,
+   "images": 36,
+   "max_error_deg": 2.0832211042203284
+  },
+  "R5": {
+   "images": 1,
+   "refused": 1,
+   "max_textured_share_if_measured": 0.0,
+   "pass": true
+  },
+  "R6": {
+   "images": 1,
+   "refused": 1,
+   "pass": true
+  },
+  "R7": {
+   "strata": {
+    "0.0": {
+     "images": 8,
+     "aligned": 1.0,
+     "other_direction": 1.0,
+     "isotropic": 1.0,
+     "no_texture": 1.0
+    },
+    "0.6": {
+     "images": 21,
+     "aligned": 1.0,
+     "other_direction": 1.0,
+     "isotropic": 0.9523809523809523,
+     "no_texture": 0.9523809523809523
+    },
+    "1.2": {
+     "images": 7,
+     "aligned": 1.0,
+     "other_direction": 1.0,
+     "isotropic": 0.8571428571428571,
+     "no_texture": 1.0
+    }
+   },
+   "pass": true
+  },
+  "R8": {
+   "pearson": {
+    "aligned": 0.9924918922596495,
+    "other_direction": 0.9915141767747846,
+    "isotropic": 0.9397398343434994,
+    "no_texture": 0.9466074781639975
+   },
+   "pass": true
+  }
+ },
+ "informational": {
+  "kind=none": {
+   "images": 8,
+   "aligned": {
+    "bias": 0.006708052730251435,
+    "mean_abs_error": 0.0069773602336749285
+   },
+   "other_direction": {
+    "bias": 0.006098414816750814,
+    "mean_abs_error": 0.006098414816750814
+   },
+   "isotropic": {
+    "bias": 0.012730134468937367,
+    "mean_abs_error": 0.012730134468937367
+   },
+   "no_texture": {
+    "bias": -0.025536602015939602,
+    "mean_abs_error": 0.025590463516624307
+   }
+  },
+  "kind=equiaxed": {
+   "images": 13,
+   "aligned": {
+    "bias": 0.014824886560184717,
+    "mean_abs_error": 0.01926908432672174
+   },
+   "other_direction": {
+    "bias": 0.031395774871558715,
+    "mean_abs_error": 0.031395774871558715
+   },
+   "isotropic": {
+    "bias": -0.043827290418105354,
+    "mean_abs_error": 0.043827290418105354
+   },
+   "no_texture": {
+    "bias": -0.002393371013638084,
+    "mean_abs_error": 0.025575024566821966
+   }
+  },
+  "kind=random": {
+   "images": 5,
+   "aligned": {
+    "bias": -0.0010472485457089897,
+    "mean_abs_error": 0.004806980098574898
+   },
+   "other_direction": {
+    "bias": 0.007751614813205005,
+    "mean_abs_error": 0.007751614813205005
+   },
+   "isotropic": {
+    "bias": 0.015178048953548151,
+    "mean_abs_error": 0.015178048953548151
+   },
+   "no_texture": {
+    "bias": -0.02188241522104416,
+    "mean_abs_error": 0.02188241522104416
+   }
+  },
+  "kind=rotated": {
+   "images": 10,
+   "aligned": {
+    "bias": -0.019584909155920927,
+    "mean_abs_error": 0.019584909155920927
+   },
+   "other_direction": {
+    "bias": -0.014242730616471999,
+    "mean_abs_error": 0.014458218526466105
+   },
+   "isotropic": {
+    "bias": 0.06789104696472247,
+    "mean_abs_error": 0.06789104696472247
+   },
+   "no_texture": {
+    "bias": -0.03406340719232956,
+    "mean_abs_error": 0.03940990134896076
+   }
+  },
+  "family=R1": {
+   "images": 21,
+   "aligned": {
+    "bias": 0.00151232327730086,
+    "mean_abs_error": 0.005043817140474384
+   },
+   "other_direction": {
+    "bias": 0.00394186801143332,
+    "mean_abs_error": 0.0063360872564813
+   },
+   "isotropic": {
+    "bias": 0.023576461413337507,
+    "mean_abs_error": 0.032509389545160666
+   },
+   "no_texture": {
+    "bias": -0.029030652702071676,
+    "mean_abs_error": 0.03585381214954052
+   }
+  },
+  "family=R3": {
+   "images": 15,
+   "aligned": {
+    "bias": 0.0009029216008893689,
+    "mean_abs_error": 0.02801872068126025
+   },
+   "other_direction": {
+    "bias": 0.018032262101698334,
+    "mean_abs_error": 0.03381432125392323
+   },
+   "isotropic": {
+    "bias": -0.01388124499659952,
+    "mean_abs_error": 0.04957995901023066
+   },
+   "no_texture": {
+    "bias": -0.005053938705988206,
+    "mean_abs_error": 0.01918533746374384
+   }
+  },
+  "pixel=5.55": {
+   "images": 8,
+   "aligned": {
+    "bias": 0.007839790409653838,
+    "mean_abs_error": 0.01682128869331155
+   },
+   "other_direction": {
+    "bias": 0.010090126873232621,
+    "mean_abs_error": 0.010090126873232621
+   },
+   "isotropic": {
+    "bias": 0.0011832932601430523,
+    "mean_abs_error": 0.014532202210830349
+   },
+   "no_texture": {
+    "bias": -0.01911321054302953,
+    "mean_abs_error": 0.03127504574392475
+   }
+  },
+  "pixel=13.87": {
+   "images": 28,
+   "aligned": {
+    "bias": -0.0006219896585918609,
+    "mean_abs_error": 0.013986809307941907
+   },
+   "other_direction": {
+    "bias": 0.00973364802784692,
+    "mean_abs_error": 0.019983987007467674
+   },
+   "isotropic": {
+    "bias": 0.009907881023212514,
+    "mean_abs_error": 0.04679067671125683
+   },
+   "no_texture": {
+    "bias": -0.01901953939246757,
+    "mean_abs_error": 0.028232491112325366
+   }
+  },
+  "noise=0.02": {
+   "images": 14,
+   "aligned": {
+    "bias": 0.004290785259081331,
+    "mean_abs_error": 0.015667209524032364
+   },
+   "other_direction": {
+    "bias": 0.010498642173637092,
+    "mean_abs_error": 0.014839605078135906
+   },
+   "isotropic": {
+    "bias": 0.0022806289537854263,
+    "mean_abs_error": 0.0295036227637465
+   },
+   "no_texture": {
+    "bias": -0.017070056386503864,
+    "mean_abs_error": 0.027489579833082905
+   }
+  },
+  "noise=0.03": {
+   "images": 15,
+   "aligned": {
+    "bias": 0.0016013835765217126,
+    "mean_abs_error": 0.014576938817270317
+   },
+   "other_direction": {
+    "bias": 0.01093521273079284,
+    "mean_abs_error": 0.020103177976106154
+   },
+   "isotropic": {
+    "bias": 0.009788331680596873,
+    "mean_abs_error": 0.0465865089483874
+   },
+   "no_texture": {
+    "bias": -0.02232492798791142,
+    "mean_abs_error": 0.031706174938219145
+   }
+  },
+  "noise=0.04": {
+   "images": 7,
+   "aligned": {
+    "bias": -0.005541304919757961,
+    "mean_abs_error": 0.01260085065333685
+   },
+   "other_direction": {
+    "bias": 0.006036282624680411,
+    "mean_abs_error": 0.018710072922780107
+   },
+   "isotropic": {
+    "bias": 0.015447604881306531,
+    "mean_abs_error": 0.04493545895479597
+   },
+   "no_texture": {
+    "bias": -0.015942582586228996,
+    "mean_abs_error": 0.025751910765722922
+   }
+  },
+  "noise_corr=0.0": {
+   "images": 8,
+   "aligned": {
+    "bias": 0.0028247774708410195,
+    "mean_abs_error": 0.01384129893280446
+   },
+   "other_direction": {
+    "bias": 0.011855063866458893,
+    "mean_abs_error": 0.01948421341549795
+   },
+   "isotropic": {
+    "bias": -0.0007404111772205749,
+    "mean_abs_error": 0.048147385725079095
+   },
+   "no_texture": {
+    "bias": -0.013939430160079336,
+    "mean_abs_error": 0.030592963474524254
+   }
+  },
+  "noise_corr=0.6": {
+   "images": 21,
+   "aligned": {
+    "bias": 0.0010134218661349004,
+    "mean_abs_error": 0.014645089900467192
+   },
+   "other_direction": {
+    "bias": 0.009011188990651531,
+    "mean_abs_error": 0.016129761026350643
+   },
+   "isotropic": {
+    "bias": 0.006669620929625795,
+    "mean_abs_error": 0.03464756816076299
+   },
+   "no_texture": {
+    "bias": -0.016694231786412238,
+    "mean_abs_error": 0.02691035681062958
+   }
+  },
+  "noise_corr=1.2": {
+   "images": 7,
+   "aligned": {
+    "bias": 0.000203219125871076,
+    "mean_abs_error": 0.015417670113802724
+   },
+   "other_direction": {
+    "bias": 0.009883954290031634,
+    "mean_abs_error": 0.020810566045372677
+   },
+   "isotropic": {
+    "bias": 0.02182118066095967,
+    "mean_abs_error": 0.044802649775025474
+   },
+   "no_texture": {
+    "bias": -0.03190835407686237,
+    "mean_abs_error": 0.0329784166110133
+   }
+  },
+  "with smooth blocks": {
+   "images": 23,
+   "aligned": {
+    "bias": 0.009539778524726003,
+    "mean_abs_error": 0.014899638679968985
+   },
+   "other_direction": {
+    "bias": 0.019666648054093912,
+    "mean_abs_error": 0.021852674321311633
+   },
+   "isotropic": {
+    "bias": 0.004873070478349961,
+    "mean_abs_error": 0.046260812221934865
+   },
+   "no_texture": {
+    "bias": -0.03407949705716988,
+    "mean_abs_error": 0.04097106400499694
+   }
+  },
+  "without smooth blocks": {
+   "images": 13,
+   "aligned": {
+    "bias": -0.013393253325541497,
+    "mean_abs_error": 0.014116098502275319
+   },
+   "other_direction": {
+    "bias": -0.007620749652198865,
+    "mean_abs_error": 0.010589318600368323
+   },
+   "isotropic": {
+    "bias": 0.01344664567146505,
+    "mean_abs_error": 0.02787676034594862
+   },
+   "no_texture": {
+    "bias": 0.007567357306275294,
+    "mean_abs_error": 0.007567357306275294
+   }
+  }
+ },
+ "rows": [
+  {
+   "seed": 1900,
+   "family": "R1",
+   "kind": "none",
+   "nominal_f": 0.0,
+   "equiaxed_nm": null,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": 20,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": 20.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "axis_deg": 19.06120869978781,
+   "axis_error_deg": 0.9387913002121877,
+   "signal_to_noise": 9.748967471223992,
+   "second_share": null
+  },
+  {
+   "seed": 1900,
+   "family": "R1",
+   "kind": "none",
+   "nominal_f": 0.0,
+   "equiaxed_nm": null,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": 20,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": 20.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.9999085092317137,
+    "other_direction": 0.0,
+    "isotropic": 2.6561835954101147e-05,
+    "no_texture": 6.492893233224725e-05
+   },
+   "axis_deg": 19.50460238259023,
+   "axis_error_deg": 0.49539761740976473,
+   "signal_to_noise": 2.451823360124268,
+   "second_share": null
+  },
+  {
+   "seed": 1900,
+   "family": "R1",
+   "kind": "none",
+   "nominal_f": 0.0,
+   "equiaxed_nm": null,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": 20,
+   "pixel_nm": 13.87,
+   "noise": 0.04,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": 20.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.9996015724606885,
+    "other_direction": 0.0,
+    "isotropic": 0.00039842753931151724,
+    "no_texture": 0.0
+   },
+   "axis_deg": 19.494111212025093,
+   "axis_error_deg": 0.5058887879749108,
+   "signal_to_noise": 1.6816609345086344,
+   "second_share": null
+  },
+  {
+   "seed": 1900,
+   "family": "R1",
+   "kind": "none",
+   "nominal_f": 0.0,
+   "equiaxed_nm": null,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": 20,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 0.0,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": 20.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.9998288237238514,
+    "other_direction": 0.0,
+    "isotropic": 2.065920574207867e-05,
+    "no_texture": 0.00015051707040657317
+   },
+   "axis_deg": 19.503630788180796,
+   "axis_error_deg": 0.4963692118192,
+   "signal_to_noise": 3.0371813538255266,
+   "second_share": null
+  },
+  {
+   "seed": 1900,
+   "family": "R1",
+   "kind": "none",
+   "nominal_f": 0.0,
+   "equiaxed_nm": null,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": 20,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 1.2,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": 20.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.9995838645700524,
+    "other_direction": 0.0,
+    "isotropic": 0.00041613542994758463,
+    "no_texture": 0.0
+   },
+   "axis_deg": 19.502285240914304,
+   "axis_error_deg": 0.49771475908569585,
+   "signal_to_noise": 2.550713087625183,
+   "second_share": null
+  },
+  {
+   "seed": 1901,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_f": 0.5,
+   "equiaxed_nm": 300,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": -35,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": -35.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "axis_deg": -34.471746175000916,
+   "axis_error_deg": 0.5282538249990836,
+   "signal_to_noise": 6.041471194320142,
+   "second_share": null
+  },
+  {
+   "seed": 1901,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_f": 0.5,
+   "equiaxed_nm": 300,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": -35,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.8158704018510649,
+    "other_direction": 0.0,
+    "isotropic": 0.18412959814893518,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": -35.0,
+   "status": "not_determined",
+   "reasons": [
+    "the platelet-scale texture is too weak against the noise (signal-to-noise 1.18, at least 1.5 is needed): smooth and textured regions cannot be told apart"
+   ],
+   "measured": null,
+   "axis_deg": null,
+   "axis_error_deg": null,
+   "signal_to_noise": 1.1819839814422086,
+   "second_share": null
+  },
+  {
+   "seed": 1901,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_f": 0.5,
+   "equiaxed_nm": 300,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": -35,
+   "pixel_nm": 13.87,
+   "noise": 0.04,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.8158704018510649,
+    "other_direction": 0.0,
+    "isotropic": 0.18412959814893518,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": -35.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.8142442272276527,
+    "other_direction": 0.007596685082872928,
+    "isotropic": 0.14752443688907776,
+    "no_texture": 0.030634650800396658
+   },
+   "axis_deg": -33.682166061663686,
+   "axis_error_deg": 1.317833938336321,
+   "signal_to_noise": 1.6222230279928607,
+   "second_share": null
+  },
+  {
+   "seed": 1901,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_f": 0.5,
+   "equiaxed_nm": 300,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": -35,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 0.0,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.8158704018510649,
+    "other_direction": 0.0,
+    "isotropic": 0.18412959814893518,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": -35.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.8205688954998347,
+    "other_direction": 0.01169901308022855,
+    "isotropic": 0.12693901402464938,
+    "no_texture": 0.04079307739528734
+   },
+   "axis_deg": -33.72865232915479,
+   "axis_error_deg": 1.2713476708452163,
+   "signal_to_noise": 2.288435435927928,
+   "second_share": null
+  },
+  {
+   "seed": 1901,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_f": 0.5,
+   "equiaxed_nm": 300,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": -35,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 1.2,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.8158704018510649,
+    "other_direction": 0.0,
+    "isotropic": 0.18412959814893518,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": -35.0,
+   "status": "not_determined",
+   "reasons": [
+    "the platelet-scale texture is too weak against the noise (signal-to-noise 1.21, at least 1.5 is needed): smooth and textured regions cannot be told apart"
+   ],
+   "measured": null,
+   "axis_deg": null,
+   "axis_error_deg": null,
+   "signal_to_noise": 1.2144272628719648,
+   "second_share": null
+  },
+  {
+   "seed": 1902,
+   "family": "R3",
+   "kind": "equiaxed",
+   "nominal_f": 0.4,
+   "equiaxed_nm": 400,
+   "block_fraction": 0.2,
+   "scatter": 12,
+   "orientation": 40,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.5935822407718248,
+    "other_direction": 0.0,
+    "isotropic": 0.13644543241240606,
+    "no_texture": 0.26997232681576916
+   },
+   "truth_axis_deg": 40.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.6746661827639916,
+    "other_direction": 0.0513881957991199,
+    "isotropic": 0.11330127478110964,
+    "no_texture": 0.16064434665577887
+   },
+   "axis_deg": 38.75848218112764,
+   "axis_error_deg": 1.241517818872353,
+   "signal_to_noise": 6.864599232998147,
+   "second_share": 0.05972039498555853
+  },
+  {
+   "seed": 1902,
+   "family": "R3",
+   "kind": "equiaxed",
+   "nominal_f": 0.4,
+   "equiaxed_nm": 400,
+   "block_fraction": 0.2,
+   "scatter": 12,
+   "orientation": 40,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.5849831184775937,
+    "other_direction": 0.0,
+    "isotropic": 0.22427928885111206,
+    "no_texture": 0.19073759267129434
+   },
+   "truth_axis_deg": 40.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.6095380601596071,
+    "other_direction": 0.04374439250129858,
+    "isotropic": 0.16108868111630542,
+    "no_texture": 0.18562886622278887
+   },
+   "axis_deg": 39.22854604509167,
+   "axis_error_deg": 0.7714539549083383,
+   "signal_to_noise": 2.6042459812356142,
+   "second_share": 0.01107923690796619
+  },
+  {
+   "seed": 1902,
+   "family": "R3",
+   "kind": "equiaxed",
+   "nominal_f": 0.4,
+   "equiaxed_nm": 400,
+   "block_fraction": 0.2,
+   "scatter": 12,
+   "orientation": 40,
+   "pixel_nm": 13.87,
+   "noise": 0.04,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.5849831184775937,
+    "other_direction": 0.0,
+    "isotropic": 0.22427928885111206,
+    "no_texture": 0.19073759267129434
+   },
+   "truth_axis_deg": 40.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.5988365915852104,
+    "other_direction": 0.034456603862681214,
+    "isotropic": 0.2016279454124758,
+    "no_texture": 0.16507885913963263
+   },
+   "axis_deg": 39.266084764770056,
+   "axis_error_deg": 0.7339152352299436,
+   "signal_to_noise": 2.060066246375752,
+   "second_share": 0.009072342635878548
+  },
+  {
+   "seed": 1902,
+   "family": "R3",
+   "kind": "equiaxed",
+   "nominal_f": 0.4,
+   "equiaxed_nm": 400,
+   "block_fraction": 0.2,
+   "scatter": 12,
+   "orientation": 40,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 0.0,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.5849831184775937,
+    "other_direction": 0.0,
+    "isotropic": 0.22427928885111206,
+    "no_texture": 0.19073759267129434
+   },
+   "truth_axis_deg": 40.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.6093432733626104,
+    "other_direction": 0.04355255701940785,
+    "isotropic": 0.16041578127213485,
+    "no_texture": 0.18668838834584692
+   },
+   "axis_deg": 39.22705364875802,
+   "axis_error_deg": 0.7729463512419841,
+   "signal_to_noise": 4.176689367103968,
+   "second_share": 0.011135311894980402
+  },
+  {
+   "seed": 1902,
+   "family": "R3",
+   "kind": "equiaxed",
+   "nominal_f": 0.4,
+   "equiaxed_nm": 400,
+   "block_fraction": 0.2,
+   "scatter": 12,
+   "orientation": 40,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 1.2,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.5849831184775937,
+    "other_direction": 0.0,
+    "isotropic": 0.22427928885111206,
+    "no_texture": 0.19073759267129434
+   },
+   "truth_axis_deg": 40.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.6040102469660481,
+    "other_direction": 0.03889833309722812,
+    "isotropic": 0.1936151248996553,
+    "no_texture": 0.1634762950370685
+   },
+   "axis_deg": 39.2685811989117,
+   "axis_error_deg": 0.7314188010882958,
+   "signal_to_noise": 1.7004719536333432,
+   "second_share": 0.009730485904519054
+  },
+  {
+   "seed": 1903,
+   "family": "R1",
+   "kind": "random",
+   "nominal_f": 0.5,
+   "equiaxed_nm": null,
+   "block_fraction": 0.15,
+   "scatter": 16,
+   "orientation": 5,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.7130154697636438,
+    "other_direction": 0.0,
+    "isotropic": 0.23740340848946756,
+    "no_texture": 0.049581121746888654
+   },
+   "truth_axis_deg": 5.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.7176012037079043,
+    "other_direction": 0.001096341998215609,
+    "isotropic": 0.24791316971374133,
+    "no_texture": 0.03338928458013882
+   },
+   "axis_deg": 3.738870311100721,
+   "axis_error_deg": 1.261129688899274,
+   "signal_to_noise": 9.20005654043608,
+   "second_share": null
+  },
+  {
+   "seed": 1903,
+   "family": "R1",
+   "kind": "random",
+   "nominal_f": 0.5,
+   "equiaxed_nm": null,
+   "block_fraction": 0.15,
+   "scatter": 16,
+   "orientation": 5,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.4731105680691316,
+    "other_direction": 0.0,
+    "isotropic": 0.44667858997969495,
+    "no_texture": 0.08021084195117344
+   },
+   "truth_axis_deg": 5.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.47554245171648485,
+    "other_direction": 0.010763446191622988,
+    "isotropic": 0.4554292392690183,
+    "no_texture": 0.058264862822873874
+   },
+   "axis_deg": 5.16169604541005,
+   "axis_error_deg": 0.16169604541005356,
+   "signal_to_noise": 2.2741240363442694,
+   "second_share": null
+  },
+  {
+   "seed": 1903,
+   "family": "R1",
+   "kind": "random",
+   "nominal_f": 0.5,
+   "equiaxed_nm": null,
+   "block_fraction": 0.15,
+   "scatter": 16,
+   "orientation": 5,
+   "pixel_nm": 13.87,
+   "noise": 0.04,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.4731105680691316,
+    "other_direction": 0.0,
+    "isotropic": 0.44667858997969495,
+    "no_texture": 0.08021084195117344
+   },
+   "truth_axis_deg": 5.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.46366931104500164,
+    "other_direction": 0.007224819379515512,
+    "isotropic": 0.4735385087595032,
+    "no_texture": 0.0555673608159796
+   },
+   "axis_deg": 5.204201166388685,
+   "axis_error_deg": 0.20420116638868535,
+   "signal_to_noise": 1.9865146191912195,
+   "second_share": null
+  },
+  {
+   "seed": 1903,
+   "family": "R1",
+   "kind": "random",
+   "nominal_f": 0.5,
+   "equiaxed_nm": null,
+   "block_fraction": 0.15,
+   "scatter": 16,
+   "orientation": 5,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 0.0,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.4731105680691316,
+    "other_direction": 0.0,
+    "isotropic": 0.44667858997969495,
+    "no_texture": 0.08021084195117344
+   },
+   "truth_axis_deg": 5.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.4754922793596827,
+    "other_direction": 0.010618831751428437,
+    "isotropic": 0.4554351418992303,
+    "no_texture": 0.05845374698965859
+   },
+   "axis_deg": 5.152387778231792,
+   "axis_error_deg": 0.15238777823179817,
+   "signal_to_noise": 3.744496258513559,
+   "second_share": null
+  },
+  {
+   "seed": 1903,
+   "family": "R1",
+   "kind": "random",
+   "nominal_f": 0.5,
+   "equiaxed_nm": null,
+   "block_fraction": 0.15,
+   "scatter": 16,
+   "orientation": 5,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 1.2,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.4731105680691316,
+    "other_direction": 0.0,
+    "isotropic": 0.44667858997969495,
+    "no_texture": 0.08021084195117344
+   },
+   "truth_axis_deg": 5.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.46791625348255184,
+    "other_direction": 0.00905463474524248,
+    "isotropic": 0.467691953534495,
+    "no_texture": 0.055337158237710724
+   },
+   "axis_deg": 5.191068847048866,
+   "axis_error_deg": 0.19106884704886795,
+   "signal_to_noise": 2.9861938762364817,
+   "second_share": null
+  },
+  {
+   "seed": 1904,
+   "family": "R3",
+   "kind": "rotated",
+   "nominal_f": 0.5,
+   "equiaxed_nm": null,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": -50,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": -50.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.9937319481619259,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.006268051838074067
+   },
+   "axis_deg": -49.66086428524784,
+   "axis_error_deg": 0.3391357147521603,
+   "signal_to_noise": 8.596306314186796,
+   "second_share": null
+  },
+  {
+   "seed": 1904,
+   "family": "R3",
+   "kind": "rotated",
+   "nominal_f": 0.5,
+   "equiaxed_nm": null,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": -50,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.5831887188931388,
+    "other_direction": 0.4168112811068612,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": -50.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.5427261887897247,
+    "other_direction": 0.39000448599896115,
+    "isotropic": 0.06080594512914955,
+    "no_texture": 0.006463380082164612
+   },
+   "axis_deg": -47.91677889577967,
+   "axis_error_deg": 2.0832211042203284,
+   "signal_to_noise": 2.2361950370996437,
+   "second_share": 0.3754515512112197
+  },
+  {
+   "seed": 1904,
+   "family": "R3",
+   "kind": "rotated",
+   "nominal_f": 0.5,
+   "equiaxed_nm": null,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": -50,
+   "pixel_nm": 13.87,
+   "noise": 0.04,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.5831887188931388,
+    "other_direction": 0.4168112811068612,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": -50.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.5377414175756717,
+    "other_direction": 0.38329024413278556,
+    "isotropic": 0.07527034046371063,
+    "no_texture": 0.003697997827832082
+   },
+   "axis_deg": -47.98214722123127,
+   "axis_error_deg": 2.0178527787687273,
+   "signal_to_noise": 1.9539706115837239,
+   "second_share": 0.3706202483826793
+  },
+  {
+   "seed": 1904,
+   "family": "R3",
+   "kind": "rotated",
+   "nominal_f": 0.5,
+   "equiaxed_nm": null,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": -50,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 0.0,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.5831887188931388,
+    "other_direction": 0.4168112811068612,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": -50.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.5427734098314209,
+    "other_direction": 0.38994841101194694,
+    "isotropic": 0.060720356991075225,
+    "no_texture": 0.006557822165556972
+   },
+   "axis_deg": -47.92518002845878,
+   "axis_error_deg": 2.074819971541217,
+   "signal_to_noise": 2.989966904234609,
+   "second_share": 0.37536891438825143
+  },
+  {
+   "seed": 1904,
+   "family": "R3",
+   "kind": "rotated",
+   "nominal_f": 0.5,
+   "equiaxed_nm": null,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": -50,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 1.2,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.5831887188931388,
+    "other_direction": 0.4168112811068612,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": -50.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.539674528970109,
+    "other_direction": 0.3856365396420645,
+    "isotropic": 0.07094371251829816,
+    "no_texture": 0.0037452188695282617
+   },
+   "axis_deg": -47.93090031188867,
+   "axis_error_deg": 2.069099688111322,
+   "signal_to_noise": 2.9413765892264947,
+   "second_share": 0.37255926240732873
+  },
+  {
+   "seed": 1905,
+   "family": "R1",
+   "kind": "none",
+   "nominal_f": 0.0,
+   "equiaxed_nm": null,
+   "block_fraction": 0.3,
+   "scatter": 8,
+   "orientation": 60,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.8397374827987721,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.16026251720122792
+   },
+   "truth_axis_deg": 60.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.8527121232742064,
+    "other_direction": 0.012025737573530523,
+    "isotropic": 0.03298099169804473,
+    "no_texture": 0.10228114745421828
+   },
+   "axis_deg": 57.95367699431629,
+   "axis_error_deg": 2.0463230056837176,
+   "signal_to_noise": 5.559053436369728,
+   "second_share": null
+  },
+  {
+   "seed": 1905,
+   "family": "R1",
+   "kind": "none",
+   "nominal_f": 0.0,
+   "equiaxed_nm": null,
+   "block_fraction": 0.3,
+   "scatter": 8,
+   "orientation": 60,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.7878004438777919,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.21219955612220806
+   },
+   "truth_axis_deg": 60.0,
+   "status": "not_determined",
+   "reasons": [
+    "the platelet-scale texture is too weak against the noise (signal-to-noise 1.40, at least 1.5 is needed): smooth and textured regions cannot be told apart"
+   ],
+   "measured": null,
+   "axis_deg": null,
+   "axis_error_deg": null,
+   "signal_to_noise": 1.3999051635767565,
+   "second_share": null
+  },
+  {
+   "seed": 1905,
+   "family": "R1",
+   "kind": "none",
+   "nominal_f": 0.0,
+   "equiaxed_nm": null,
+   "block_fraction": 0.3,
+   "scatter": 8,
+   "orientation": 60,
+   "pixel_nm": 13.87,
+   "noise": 0.04,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.7878004438777919,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.21219955612220806
+   },
+   "truth_axis_deg": 60.0,
+   "status": "not_determined",
+   "reasons": [
+    "the platelet-scale texture is too weak against the noise (signal-to-noise 1.31, at least 1.5 is needed): smooth and textured regions cannot be told apart"
+   ],
+   "measured": null,
+   "axis_deg": null,
+   "axis_error_deg": null,
+   "signal_to_noise": 1.305971527892776,
+   "second_share": null
+  },
+  {
+   "seed": 1905,
+   "family": "R1",
+   "kind": "none",
+   "nominal_f": 0.0,
+   "equiaxed_nm": null,
+   "block_fraction": 0.3,
+   "scatter": 8,
+   "orientation": 60,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 0.0,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.7878004438777919,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.21219955612220806
+   },
+   "truth_axis_deg": 60.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.8091915757661614,
+    "other_direction": 0.017935141899230296,
+    "isotropic": 0.030127024602162725,
+    "no_texture": 0.14274625773244556
+   },
+   "axis_deg": 58.96638914255408,
+   "axis_error_deg": 1.0336108574459217,
+   "signal_to_noise": 1.7662387879581665,
+   "second_share": null
+  },
+  {
+   "seed": 1905,
+   "family": "R1",
+   "kind": "none",
+   "nominal_f": 0.0,
+   "equiaxed_nm": null,
+   "block_fraction": 0.3,
+   "scatter": 8,
+   "orientation": 60,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 1.2,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.7878004438777919,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.21219955612220806
+   },
+   "truth_axis_deg": 60.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.8081763233696936,
+    "other_direction": 0.01882643906124569,
+    "isotropic": 0.037871275440336215,
+    "no_texture": 0.13512596212872455
+   },
+   "axis_deg": 58.94316649937604,
+   "axis_error_deg": 1.0568335006239522,
+   "signal_to_noise": 1.9772892438422436,
+   "second_share": null
+  },
+  {
+   "seed": 1906,
+   "family": "R3",
+   "kind": "equiaxed",
+   "nominal_f": 0.6,
+   "equiaxed_nm": 500,
+   "block_fraction": 0.3,
+   "scatter": 12,
+   "orientation": 15,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.9490163165933252,
+    "other_direction": 0.0,
+    "isotropic": 0.04451526561720274,
+    "no_texture": 0.0064684177894720925
+   },
+   "truth_axis_deg": 15.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.9217552057342467,
+    "other_direction": 0.015133300065024422,
+    "isotropic": 0.014263787445749973,
+    "no_texture": 0.0488477067549789
+   },
+   "axis_deg": 14.617113672920453,
+   "axis_error_deg": 0.3828863270795466,
+   "signal_to_noise": 7.75244178365991,
+   "second_share": null
+  },
+  {
+   "seed": 1906,
+   "family": "R3",
+   "kind": "equiaxed",
+   "nominal_f": 0.6,
+   "equiaxed_nm": 500,
+   "block_fraction": 0.3,
+   "scatter": 12,
+   "orientation": 15,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.6533060631817538,
+    "other_direction": 0.0,
+    "isotropic": 0.15298141852009256,
+    "no_texture": 0.19371251829815367
+   },
+   "truth_axis_deg": 15.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.6673808849223214,
+    "other_direction": 0.04213887708362846,
+    "isotropic": 0.07900670538792086,
+    "no_texture": 0.21147353260612928
+   },
+   "axis_deg": 14.00289439765507,
+   "axis_error_deg": 0.9971056023449307,
+   "signal_to_noise": 4.024917090871764,
+   "second_share": 0.08520151579543844
+  },
+  {
+   "seed": 1906,
+   "family": "R3",
+   "kind": "equiaxed",
+   "nominal_f": 0.6,
+   "equiaxed_nm": 500,
+   "block_fraction": 0.3,
+   "scatter": 12,
+   "orientation": 15,
+   "pixel_nm": 13.87,
+   "noise": 0.04,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.6533060631817538,
+    "other_direction": 0.0,
+    "isotropic": 0.15298141852009256,
+    "no_texture": 0.19371251829815367
+   },
+   "truth_axis_deg": 15.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.6641610001416631,
+    "other_direction": 0.03733413609104217,
+    "isotropic": 0.10903043396137319,
+    "no_texture": 0.18947442980592152
+   },
+   "axis_deg": 14.048927311340018,
+   "axis_error_deg": 0.951072688659977,
+   "signal_to_noise": 2.700446083219457,
+   "second_share": 0.05394708882277943
+  },
+  {
+   "seed": 1906,
+   "family": "R3",
+   "kind": "equiaxed",
+   "nominal_f": 0.6,
+   "equiaxed_nm": 500,
+   "block_fraction": 0.3,
+   "scatter": 12,
+   "orientation": 15,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 0.0,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.6533060631817538,
+    "other_direction": 0.0,
+    "isotropic": 0.15298141852009256,
+    "no_texture": 0.19371251829815367
+   },
+   "truth_axis_deg": 15.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.6671388770836285,
+    "other_direction": 0.041551565377532226,
+    "isotropic": 0.07848432261415687,
+    "no_texture": 0.21282523492468244
+   },
+   "axis_deg": 13.997323524613279,
+   "axis_error_deg": 1.0026764753867212,
+   "signal_to_noise": 4.571384464679796,
+   "second_share": 0.07016751664541719
+  },
+  {
+   "seed": 1906,
+   "family": "R3",
+   "kind": "equiaxed",
+   "nominal_f": 0.6,
+   "equiaxed_nm": 500,
+   "block_fraction": 0.3,
+   "scatter": 12,
+   "orientation": 15,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 1.2,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.6533060631817538,
+    "other_direction": 0.0,
+    "isotropic": 0.15298141852009256,
+    "no_texture": 0.19371251829815367
+   },
+   "truth_axis_deg": 15.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.668576167540256,
+    "other_direction": 0.0406514142701988,
+    "isotropic": 0.10321044057231903,
+    "no_texture": 0.18756197761722623
+   },
+   "axis_deg": 14.053774184329788,
+   "axis_error_deg": 0.9462258156702177,
+   "signal_to_noise": 2.4384107859716826,
+   "second_share": 0.05599825282145724
+  },
+  {
+   "seed": 1907,
+   "family": "R1",
+   "kind": "rotated",
+   "nominal_f": 0.3,
+   "equiaxed_nm": null,
+   "block_fraction": 0.2,
+   "scatter": 12,
+   "orientation": -20,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.9356182612772006,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.06438173872279938
+   },
+   "truth_axis_deg": -20.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.9332214308397223,
+    "other_direction": 0.0010774395499705122,
+    "isotropic": 0.0193712289615751,
+    "no_texture": 0.04632990064873203
+   },
+   "axis_deg": -18.770476575124338,
+   "axis_error_deg": 1.2295234248756657,
+   "signal_to_noise": 9.202805486311993,
+   "second_share": null
+  },
+  {
+   "seed": 1907,
+   "family": "R1",
+   "kind": "rotated",
+   "nominal_f": 0.3,
+   "equiaxed_nm": null,
+   "block_fraction": 0.2,
+   "scatter": 12,
+   "orientation": -20,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.5668000661094583,
+    "other_direction": 0.15837937384898712,
+    "isotropic": 0.0,
+    "no_texture": 0.27482056004155453
+   },
+   "truth_axis_deg": -20.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.5636451102611324,
+    "other_direction": 0.15479942862539547,
+    "isotropic": 0.09004462388440289,
+    "no_texture": 0.19151083722906928
+   },
+   "axis_deg": -18.18311445744909,
+   "axis_error_deg": 1.8168855425509065,
+   "signal_to_noise": 3.018045854090567,
+   "second_share": 0.1311711998866695
+  },
+  {
+   "seed": 1907,
+   "family": "R1",
+   "kind": "rotated",
+   "nominal_f": 0.3,
+   "equiaxed_nm": null,
+   "block_fraction": 0.2,
+   "scatter": 12,
+   "orientation": -20,
+   "pixel_nm": 13.87,
+   "noise": 0.04,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.5668000661094583,
+    "other_direction": 0.15837937384898712,
+    "isotropic": 0.0,
+    "no_texture": 0.27482056004155453
+   },
+   "truth_axis_deg": -20.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.5602156821079473,
+    "other_direction": 0.14754214477971384,
+    "isotropic": 0.10881203664352836,
+    "no_texture": 0.1834301364688105
+   },
+   "axis_deg": -18.19924053407949,
+   "axis_error_deg": 1.8007594659205068,
+   "signal_to_noise": 1.8585520051001019,
+   "second_share": 0.1264402417717335
+  },
+  {
+   "seed": 1907,
+   "family": "R1",
+   "kind": "rotated",
+   "nominal_f": 0.3,
+   "equiaxed_nm": null,
+   "block_fraction": 0.2,
+   "scatter": 12,
+   "orientation": -20,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 0.0,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.5668000661094583,
+    "other_direction": 0.15837937384898712,
+    "isotropic": 0.0,
+    "no_texture": 0.27482056004155453
+   },
+   "truth_axis_deg": -20.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.5633204655994711,
+    "other_direction": 0.1547256457477452,
+    "isotropic": 0.09000330547291874,
+    "no_texture": 0.19195058317986494
+   },
+   "axis_deg": -18.1777595891398,
+   "axis_error_deg": 1.8222404108602035,
+   "signal_to_noise": 3.664330128190498,
+   "second_share": 0.13120071303772962
+  },
+  {
+   "seed": 1907,
+   "family": "R1",
+   "kind": "rotated",
+   "nominal_f": 0.3,
+   "equiaxed_nm": null,
+   "block_fraction": 0.2,
+   "scatter": 12,
+   "orientation": -20,
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "noise_corr_px": 1.2,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.5668000661094583,
+    "other_direction": 0.15837937384898712,
+    "isotropic": 0.0,
+    "no_texture": 0.27482056004155453
+   },
+   "truth_axis_deg": -20.0,
+   "status": "determined",
+   "reasons": [],
+   "measured": {
+    "aligned": 0.5626741275912547,
+    "other_direction": 0.15131097417009018,
+    "isotropic": 0.10293891958256599,
+    "no_texture": 0.18307597865608916
+   },
+   "axis_deg": -18.228501064483826,
+   "axis_error_deg": 1.7714989355161777,
+   "signal_to_noise": 2.798236984107481,
+   "second_share": 0.12827595976767248
+  },
+  {
+   "seed": 1902,
+   "family": "R3",
+   "kind": "equiaxed",
+   "nominal_f": 0.4,
+   "equiaxed_nm": 400,
+   "block_fraction": 0.2,
+   "scatter": 12,
+   "orientation": 40,
+   "pixel_nm": 27.03,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 1.0,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 0.5614396042658205,
+    "other_direction": 0.0,
+    "isotropic": 0.29810616076150187,
+    "no_texture": 0.1404542349726776
+   },
+   "truth_axis_deg": 40.0,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 75 nm are only 2.8 px thick at 27.03 nm/px; at least 3 px are needed (pixel size of at most 25 nm)"
+   ],
+   "measured": null,
+   "axis_deg": null,
+   "axis_error_deg": null,
+   "signal_to_noise": null,
+   "second_share": null
+  },
+  {
+   "seed": 1900,
+   "family": "R1",
+   "kind": "none",
+   "nominal_f": 0.0,
+   "equiaxed_nm": null,
+   "block_fraction": 0.0,
+   "scatter": 12,
+   "orientation": 20,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "contrast": 0.05,
+   "tau": 1.0,
+   "kappa": 0.35,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "truth_axis_deg": 20.0,
+   "status": "not_determined",
+   "reasons": [
+    "the platelet-scale texture is too weak against the noise (signal-to-noise 1.25, at least 1.5 is needed): smooth and textured regions cannot be told apart"
+   ],
+   "measured": null,
+   "axis_deg": null,
+   "axis_error_deg": null,
+   "signal_to_noise": 1.251125977613465,
+   "second_share": null
+  }
+ ],
+ "note": "development images (seeds 1900-1907) with the final settings; not the fresh set"
+}
