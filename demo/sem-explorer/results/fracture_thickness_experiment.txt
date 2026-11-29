@@ -1,0 +1,11 @@
+measured median chord / true median chord (edge-chord detector) on synthetic fracture images with known truth
+
+setting                                                   F1        F2        F3        F4        F6        F7        F8
+true median chord (nm)                                   305       190       153       296       225       365       157
+... in pixels                                           22.0      13.7      11.0      21.3       8.3      26.3      11.3
+default (across 12 nm, along 60 nm, prominence 3)       1.14      1.54      1.82      1.08      2.28      1.06      1.68
+prominence 2                                            0.95      1.32      1.45      0.94      1.68      0.76      1.50
+prominence 1.5, along 30, across 8                      0.77      1.17      1.36      0.75      1.44      0.57      1.32
+across 20 nm, prominence 2                              1.09      1.54      1.82      1.08      1.68      0.95      1.76
+
+A reliable estimator would give about 1.00 everywhere; the ratio runs from about 0.6 to 2.5 depending on the thickness.

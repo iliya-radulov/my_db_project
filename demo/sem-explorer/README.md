@@ -12,14 +12,15 @@ Goal of the whole work: reliable **grain size** (target for the hot-deformed mag
 | `semexp/stats.py` | grain statistics (size, share in range, shape, alignment): **the same definitions for the truth and for a measurement** |
 | `semexp/analysis.py` | **the scale-aware analysis** (round 2; `analysis_r1.py` is the frozen round-1 version that reproduces `results/grid_v1.*`) |
 | `semexp/regions.py` | per-grain measures from a label map (second moments), shared by truth and measurement |
+| `semexp/fracture.py`, `semexp/fracture_synth.py` | **fracture surfaces**: alignment of platelets by the structure tensor, and the synthetic topographic images with truth it is validated on |
 | `semexp/metadata.py` | pixel size and acquisition data **from the image file itself** (Zeiss, Tescan, FEI-style; see below) |
 | `semexp/baseline.py` | runs the existing analyzer on a synthetic image |
 | `legacy/` | the existing analyzer, copied unchanged (provenance and SHA-256 in `legacy/README.md`) |
 | `tools/make_case.py` | write one synthetic image (TIFF) and its truth (JSON) |
 | `tools/run_baseline.py`, `tools/diagnose_markers.py` | the baseline run and the diagnostic behind its explanation |
 | `tools/run_grid.py` | the held-out grid and the criteria of step 2 |
-| `tests/` | 35 tests (`python -m pytest tests`, about 50 s) |
-| `results/` | baseline and grid results (`grid_v1.*` round 1, `grid_v2.*` round 2), `acceptance_v1.md` and `acceptance_v2.md` (the criteria, each written before its grid was run), `dev_sweeps.txt`, two example images with their truth |
+| `tests/` | 41 tests (`python -m pytest tests`, about 65 s) |
+| `results/` | baseline and grid results (`grid_v1.*` round 1, `grid_v2.*` round 2), `acceptance_v1.md`, `acceptance_v2.md` and `acceptance_fracture_v1.md` (the criteria, each written before its grid was run), `dev_sweeps.txt`, two example images with their truth |
 
 ```bash
 cd demo/sem-explorer
@@ -144,6 +145,33 @@ Where the grains are at least 14 pixels across (48 images): the 19 "determined" 
 
 **Honest limits of round 2.** C1 passed with one violation to spare. The analysis was tuned on the development images (on which it met C1 19 of 19 and C4 0.80); grid v2 is the first time it met other images, and C3 and C4 failed. Grid v2 is now itself a development set: a round 3 would need another fresh grid. The noise levels are still guesses; real images are needed to calibrate them and to say whether any of this holds for the instrument. The thick-boundary family showed that the analysis assumes a thin boundary phase.
 
+## Fracture surfaces (SE-like images, topographic contrast): alignment measured, thickness not
+
+Most real quality-control images of aligned platelets are fracture surfaces seen in secondary electrons: platelets edge-on, stacked, with bright edges and shadows, **no boundary phase**. The grain analysis above was built for polished BSE images and does not apply. Two quantities were attempted.
+
+**Apparent thickness (chord across the platelets): not reliable, not reported.** On synthetic fracture images with known truth an edge-chord detector gives a median chord between 0.6 and 2.5 times the true one, depending on the thickness, for every setting of its smoothing scales and prominence (`results/fracture_thickness_experiment.txt`, reproducible with `tools/fracture_thickness_check.py`); thin platelets are over-estimated, noise splits thick ones. A spectral estimate (centroid across the platelets) is dominated by the width of the bright rims (66 to 75 nm whatever the true thickness). `fracture.detect_chords` is kept only to reproduce this finding. The autocorrelation across real platelets also has no peak: there is no regular period, the thickness is a broad distribution.
+
+**Alignment (`semexp/fracture.py`, `analyze_fracture`): measured without segmentation.** Gradient structure tensor (the method of the OrientationJ plugin): order parameter S (same definition as above), mean axis direction, angular spread; status (not determined when the platelets are fewer than 3 px thick; low confidence when the four quarters of the image disagree); the display policy of the grain analysis (alignment a result only when determined; direction only when S ≥ 0.3). The synthetic images (`fracture_synth.py`: aligned platelets as elongated cells with a height map; edge, tilt and shading terms; beam blur, noise) are 2-D models that are **cleaner than real fracture surfaces**.
+
+![alignment on the fresh grid](results/fracture_grid_v1.png)
+
+Criteria `results/acceptance_fracture_v1.md` were committed before the fresh grid (75 images: 5 families × 5 pixel sizes × 3 noise levels; microstructure seeds 300 to 304; 3 images excluded because the frame holds no complete platelet, see the addendum there). **Five of eight criteria passed; G2, G4 and G6 failed.**
+
+| criterion | result |
+|---|---|
+| G1 axis direction within 5° (determined cases with S ≥ 0.5) | pass: 30 of 30 |
+| G2 \|S measured − S true\| ≤ 0.20 in ≥ 95 % | **FAIL: 43 of 51 (84 %)** |
+| G3 no false alignment on round grains (measured S < 0.3) | pass: 12 of 12 |
+| G4 Spearman correlation of measured and true S ≥ 0.9 | **FAIL: 0.883** |
+| G5 true chord below 2.5 px always refused | pass |
+| G6 independence of the pixel size (S spread ≤ 0.15, axes within 3°) | **FAIL**: only the round-grain family |
+| G7 alignment hidden unless determined | pass |
+| G8 coverage (clean/good, ≥ 4 px): ≥ 80 % determined | pass: 89 % |
+
+The direction is accurate (all within 5°; the aligned families within 1.5° across pixel sizes). What fails is the **number S**: the structure-tensor S is a property of the texture, not of the platelets: it runs 0.10 below the platelets' order parameter on the aligned families, 0.17 below on the weakly aligned one (A2: 0.53–0.56 against 0.75–0.76, which accounts for four of the eight G2 exceptions; the others: A4 at noise 0.05 and the round-grain family at 55 nm/px), and it runs **above** it on round grains as the grains approach the pixel size (S 0.05 at 5.55 nm/px, 0.10, 0.14, 0.26 to 0.30 at 55 nm/px, true 0.01 to 0.07): the same texture gives a different S at a different pixel size, which is what G6 and G4 caught. Six images are low confidence (quarters disagree), all at 5.55 nm/px where the frame holds few platelets. The numbers of S can therefore be compared **within one pixel size and one kind of image**, and the direction used as it is; S is not yet an absolute order parameter. About 0.13 s per image.
+
+The criteria were not relaxed and the analysis was not re-tuned on this grid, which is now a development set. The measurement was applied to real images held privately; those results are not reproduced here, and there is no reference for them yet.
+
 ## Pixel size from the file (`semexp/metadata.py`)
 
 The scale-aware analysis needs the pixel size, and it must come from the file, not from a guess. `read_metadata(path)` returns the pixel size with its `source` and `kind` (`read` or `derived`); where nothing can be read it returns `pixel_nm = None` and says so.
@@ -159,6 +187,7 @@ The project's own parser reads the Tescan information only from a sidecar file, 
 
 ## Next steps (not done here)
 
-1. Real images from the database (a few, with magnification, one per instrument if possible) to calibrate the noise and contrast of the synthetic images and as a check; the three instrument metadata formats (pixel size from the file).
-2. Round 3 (only on a fresh grid, criteria first): scale the unexplained-evidence tolerance with the boundary width, a better small-grain recovery at about 12 px per grain, and a C3 that compares each measurement with its own truth.
-3. Optional and later: BSE on fracture surfaces, Kerr/domain option, coupling to the advisor. The display of the results in an app: alignment only as a result when determined (done in the data layer here), size marked as indicative when low confidence.
+1. **References on real images** (the operator's own direction and degree of alignment for a few fracture images, a typical platelet thickness range): without them no accuracy statement about real data is possible. Real images are held privately; the noise levels of the synthetic images were calibrated against them (real noise floors 0.004 to 0.03 of full scale) and the pixel size is read from the files for the instruments seen (see above).
+2. **Platelet thickness on fracture surfaces:** not measurable automatically with the methods tried; proposed: an interactive tool in which the operator confirms the edges along a few lines across the platelets and the tool computes the distribution from the confirmed chords.
+3. Round 3 of the grain analysis (only on a fresh grid, criteria first): scale the unexplained-evidence tolerance with the boundary width, a better small-grain recovery at about 12 px per grain, and a C3 that compares each measurement with its own truth. The alignment number of the fracture measurement: calibrate or redefine only once real references exist.
+4. Optional and later: Kerr/domain option, coupling to the advisor, the display in an app (alignment only as a result when determined, size marked as indicative when low confidence: done in the data layer).

@@ -1,0 +1,1640 @@
+{
+ "criteria": {
+  "G1_axis_deg": 5.0,
+  "G1_min_S_true": 0.5,
+  "G1_fraction": 0.95,
+  "G2_S": 0.2,
+  "G2_fraction": 0.95,
+  "G3_S_true_max": 0.2,
+  "G3_S_meas_max": 0.3,
+  "G3_fraction": 0.95,
+  "G4_rho": 0.9,
+  "G5_unresolved_px": 2.5,
+  "G6_S_spread": 0.15,
+  "G6_axis_deg": 3.0,
+  "G8_noise_max": 0.03,
+  "G8_min_px": 4.0,
+  "G8_coverage": 0.8
+ },
+ "verdict": {
+  "G1": {
+   "pass": true,
+   "fraction_ok": 1.0,
+   "n": 30,
+   "exceptions": []
+  },
+  "G2": {
+   "pass": false,
+   "fraction_ok": 0.8431372549019608,
+   "n": 51,
+   "exceptions": [
+    "A2 0.01 27.0: S 0.56 vs 0.76",
+    "A2 0.03 27.0: S 0.55 vs 0.76",
+    "A2 0.05 13.87: S 0.54 vs 0.75",
+    "A2 0.05 27.0: S 0.53 vs 0.76",
+    "A4 0.05 13.87: S 0.77 vs 0.97",
+    "N1 0.01 55.0: S 0.30 vs 0.01",
+    "N1 0.03 55.0: S 0.28 vs 0.01",
+    "N1 0.05 55.0: S 0.26 vs 0.01"
+   ]
+  },
+  "G3": {
+   "pass": true,
+   "fraction_ok": 1.0,
+   "n": 12,
+   "exceptions": []
+  },
+  "G4": {
+   "pass": false,
+   "spearman": 0.8826259004642616,
+   "n": 51
+  },
+  "G5": {
+   "pass": true,
+   "exceptions": []
+  },
+  "G6": {
+   "pass": false,
+   "groups": [
+    {
+     "group": "A1 noise 0.01",
+     "S_spread": 0.07410192489624023,
+     "axis_range_deg": 1.2488830142639102
+    },
+    {
+     "group": "A1 noise 0.03",
+     "S_spread": 0.07108551263809204,
+     "axis_range_deg": 1.3122552169305806
+    },
+    {
+     "group": "A1 noise 0.05",
+     "S_spread": 0.06785118579864502,
+     "axis_range_deg": 1.3630820696392334
+    },
+    {
+     "group": "A2 noise 0.01",
+     "S_spread": 0.10848253965377808,
+     "axis_range_deg": 1.2189838611721768
+    },
+    {
+     "group": "A2 noise 0.03",
+     "S_spread": 0.09993213415145874,
+     "axis_range_deg": 1.195662180251162
+    },
+    {
+     "group": "A2 noise 0.05",
+     "S_spread": 0.08811134099960327,
+     "axis_range_deg": 1.2261623899898666
+    },
+    {
+     "group": "A3 noise 0.01",
+     "S_spread": 0.025373980402946472,
+     "axis_range_deg": 0.0
+    },
+    {
+     "group": "A3 noise 0.03",
+     "S_spread": 0.023712947964668274,
+     "axis_range_deg": 0.0
+    },
+    {
+     "group": "A3 noise 0.05",
+     "S_spread": 0.0197763592004776,
+     "axis_range_deg": 0.0
+    },
+    {
+     "group": "A4 noise 0.01",
+     "S_spread": 0.06922042369842529,
+     "axis_range_deg": 1.431654607585216
+    },
+    {
+     "group": "A4 noise 0.03",
+     "S_spread": 0.07526719570159912,
+     "axis_range_deg": 1.4571286518684303
+    },
+    {
+     "group": "A4 noise 0.05",
+     "S_spread": 0.08396995067596436,
+     "axis_range_deg": 1.455287062113456
+    },
+    {
+     "group": "N1 noise 0.01",
+     "S_spread": 0.25044771283864975,
+     "axis_range_deg": 0.0
+    },
+    {
+     "group": "N1 noise 0.03",
+     "S_spread": 0.23503698781132698,
+     "axis_range_deg": 0.0
+    },
+    {
+     "group": "N1 noise 0.05",
+     "S_spread": 0.20785139873623848,
+     "axis_range_deg": 0.0
+    }
+   ],
+   "exceptions": [
+    "N1 noise 0.01: S spread 0.25, axis range 0.0",
+    "N1 noise 0.03: S spread 0.24, axis range 0.0",
+    "N1 noise 0.05: S spread 0.21, axis range 0.0"
+   ]
+  },
+  "G7": {
+   "pass": true,
+   "exceptions": []
+  },
+  "G8": {
+   "pass": true,
+   "coverage": 0.8947368421052632,
+   "n": 38
+  }
+ },
+ "excluded": [
+  "A4 noise 0.01 5.55: fewer than 5 complete platelets in the frame",
+  "A4 noise 0.03 5.55: fewer than 5 complete platelets in the frame",
+  "A4 noise 0.05 5.55: fewer than 5 complete platelets in the frame"
+ ],
+ "rows": [
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 5.55,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.9806426471733334,
+    "axis_deg": 25.98311693939877,
+    "chord_median_nm": 209.04999999999998
+   },
+   "chord_px": 37.666666666666664,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.8588554263114929,
+   "axis_deg": 24.000432677325847,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.21
+  },
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 13.87,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.9682484640276556,
+    "axis_deg": 25.404656940932522,
+    "chord_median_nm": 217.29666666666665
+   },
+   "chord_px": 15.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.8611549139022827,
+   "axis_deg": 25.12459643734532,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.15
+  },
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 27.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.972832614735022,
+    "axis_deg": 24.613153889459756,
+    "chord_median_nm": 234.0
+   },
+   "chord_px": 8.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.8888376951217651,
+   "axis_deg": 24.209610635752075,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 55.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.9711167642479227,
+    "axis_deg": 24.847725701099694,
+    "chord_median_nm": 220.0
+   },
+   "chord_px": 4.0,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.9329573512077332,
+   "axis_deg": 23.875713423081415,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.13
+  },
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 110.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.9719610439604165,
+    "axis_deg": 24.87846962666877,
+    "chord_median_nm": 220.0
+   },
+   "chord_px": 2.0,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  },
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 5.55,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.9806426471733334,
+    "axis_deg": 25.98311693939877,
+    "chord_median_nm": 209.04999999999998
+   },
+   "chord_px": 37.666666666666664,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.8567667007446289,
+   "axis_deg": 23.995648129812253,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.2
+  },
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.9682484640276556,
+    "axis_deg": 25.404656940932522,
+    "chord_median_nm": 217.29666666666665
+   },
+   "chord_px": 15.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.8538866639137268,
+   "axis_deg": 25.15871152470224,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.15
+  },
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 27.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.972832614735022,
+    "axis_deg": 24.613153889459756,
+    "chord_median_nm": 234.0
+   },
+   "chord_px": 8.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.8817260265350342,
+   "axis_deg": 24.1950725781037,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 55.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.9711167642479227,
+    "axis_deg": 24.847725701099694,
+    "chord_median_nm": 220.0
+   },
+   "chord_px": 4.0,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.9249721765518188,
+   "axis_deg": 23.846456307771664,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.15
+  },
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 110.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.9719610439604165,
+    "axis_deg": 24.87846962666877,
+    "chord_median_nm": 220.0
+   },
+   "chord_px": 2.0,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  },
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 5.55,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.9806426471733334,
+    "axis_deg": 25.98311693939877,
+    "chord_median_nm": 209.04999999999998
+   },
+   "chord_px": 37.666666666666664,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.8511937260627747,
+   "axis_deg": 23.990957497399748,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.19
+  },
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 13.87,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.9682484640276556,
+    "axis_deg": 25.404656940932522,
+    "chord_median_nm": 217.29666666666665
+   },
+   "chord_px": 15.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.828403115272522,
+   "axis_deg": 25.190268706214994,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.15
+  },
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 27.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.972832614735022,
+    "axis_deg": 24.613153889459756,
+    "chord_median_nm": 234.0
+   },
+   "chord_px": 8.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.8520634770393372,
+   "axis_deg": 24.185423228353766,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.13
+  },
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 55.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.9711167642479227,
+    "axis_deg": 24.847725701099694,
+    "chord_median_nm": 220.0
+   },
+   "chord_px": 4.0,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.896254301071167,
+   "axis_deg": 23.827186636575767,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "A1 aligned platelets",
+   "pixel_nm": 110.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.9719610439604165,
+    "axis_deg": 24.87846962666877,
+    "chord_median_nm": 220.0
+   },
+   "chord_px": 2.0,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 5.55,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.632240385342482,
+    "axis_deg": -48.43921035108637,
+    "chord_median_nm": 286.75
+   },
+   "chord_px": 51.66666666666667,
+   "status": "low_confidence",
+   "reasons": [
+    "the alignment differs between the four quarters of the image (axis deviations up to 12 deg, order parameter 0.33 to 0.60): the global value is an average of different things or noise"
+   ],
+   "S": 0.4954133927822113,
+   "axis_deg": -48.933350100898515,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.2
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 13.87,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.7508243032876044,
+    "axis_deg": -39.838349022084245,
+    "chord_median_nm": 319.01
+   },
+   "chord_px": 23.0,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.5742421746253967,
+   "axis_deg": -38.95152040254512,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.13
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 27.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.7568360973548548,
+    "axis_deg": -39.796665912243846,
+    "chord_median_nm": 306.0
+   },
+   "chord_px": 11.333333333333334,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.5562242865562439,
+   "axis_deg": -38.661944287398676,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.14
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 55.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.7570298583930808,
+    "axis_deg": -40.80148673723513,
+    "chord_median_nm": 311.66666666666663
+   },
+   "chord_px": 5.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.664706826210022,
+   "axis_deg": -37.732536541372944,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 110.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.7664645505115494,
+    "axis_deg": -39.502327868466026,
+    "chord_median_nm": 293.3333333333333
+   },
+   "chord_px": 2.6666666666666665,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 5.55,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.632240385342482,
+    "axis_deg": -48.43921035108637,
+    "chord_median_nm": 286.75
+   },
+   "chord_px": 51.66666666666667,
+   "status": "low_confidence",
+   "reasons": [
+    "the alignment differs between the four quarters of the image (axis deviations up to 11 deg, order parameter 0.33 to 0.60): the global value is an average of different things or noise"
+   ],
+   "S": 0.49501141905784607,
+   "axis_deg": -48.84180849054742,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.23
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.7508243032876044,
+    "axis_deg": -39.838349022084245,
+    "chord_median_nm": 319.01
+   },
+   "chord_px": 23.0,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.5667977333068848,
+   "axis_deg": -39.07730175120549,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.13
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 27.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.7568360973548548,
+    "axis_deg": -39.796665912243846,
+    "chord_median_nm": 306.0
+   },
+   "chord_px": 11.333333333333334,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.5518661141395569,
+   "axis_deg": -38.82648695959887,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 55.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.7570298583930808,
+    "axis_deg": -40.80148673723513,
+    "chord_median_nm": 311.66666666666663
+   },
+   "chord_px": 5.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.6517982482910156,
+   "axis_deg": -37.88163957095433,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.13
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 110.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.7664645505115494,
+    "axis_deg": -39.502327868466026,
+    "chord_median_nm": 293.3333333333333
+   },
+   "chord_px": 2.6666666666666665,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 5.55,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.632240385342482,
+    "axis_deg": -48.43921035108637,
+    "chord_median_nm": 286.75
+   },
+   "chord_px": 51.66666666666667,
+   "status": "low_confidence",
+   "reasons": [
+    "the alignment differs between the four quarters of the image (axis deviations up to 11 deg, order parameter 0.33 to 0.59): the global value is an average of different things or noise"
+   ],
+   "S": 0.4905497431755066,
+   "axis_deg": -48.725138614239846,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.22
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 13.87,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.7508243032876044,
+    "axis_deg": -39.838349022084245,
+    "chord_median_nm": 319.01
+   },
+   "chord_px": 23.0,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.5448160767555237,
+   "axis_deg": -39.27484789747518,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.13
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 27.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.7568360973548548,
+    "axis_deg": -39.796665912243846,
+    "chord_median_nm": 306.0
+   },
+   "chord_px": 11.333333333333334,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.5264471173286438,
+   "axis_deg": -39.155784039863526,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.11
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 55.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.7570298583930808,
+    "axis_deg": -40.80148673723513,
+    "chord_median_nm": 311.66666666666663
+   },
+   "chord_px": 5.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.6145584583282471,
+   "axis_deg": -38.048685507485324,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "A2 weaker alignment",
+   "pixel_nm": 110.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.7664645505115494,
+    "axis_deg": -39.502327868466026,
+    "chord_median_nm": 293.3333333333333
+   },
+   "chord_px": 2.6666666666666665,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 5.55,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.7251378497033036,
+    "axis_deg": 53.601846469913966,
+    "chord_median_nm": 296.0
+   },
+   "chord_px": 53.333333333333336,
+   "status": "low_confidence",
+   "reasons": [
+    "the alignment differs between the four quarters of the image (axis deviations up to 13 deg, order parameter 0.25 to 0.53): the global value is an average of different things or noise"
+   ],
+   "S": 0.39938831329345703,
+   "axis_deg": 56.68125714817252,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.29
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 13.87,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.2819981584176083,
+    "axis_deg": 72.06211952325756,
+    "chord_median_nm": 305.14
+   },
+   "chord_px": 22.0,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.23250846564769745,
+   "axis_deg": 68.22270248689038,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.21
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 27.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.3791509975900889,
+    "axis_deg": 72.67168841397483,
+    "chord_median_nm": 333.0
+   },
+   "chord_px": 12.333333333333334,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.24727259576320648,
+   "axis_deg": 68.45494940923832,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 55.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.38240534298597173,
+    "axis_deg": 71.79184803533484,
+    "chord_median_nm": 348.3333333333333
+   },
+   "chord_px": 6.333333333333333,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.2578824460506439,
+   "axis_deg": 65.44096451343012,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 110.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.3810537261380244,
+    "axis_deg": 70.53913711197413,
+    "chord_median_nm": 330.0
+   },
+   "chord_px": 3.0,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 5.55,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.7251378497033036,
+    "axis_deg": 53.601846469913966,
+    "chord_median_nm": 296.0
+   },
+   "chord_px": 53.333333333333336,
+   "status": "low_confidence",
+   "reasons": [
+    "the alignment differs between the four quarters of the image (axis deviations up to 12 deg, order parameter 0.26 to 0.53): the global value is an average of different things or noise"
+   ],
+   "S": 0.39888304471969604,
+   "axis_deg": 56.68831273358514,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.2
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.2819981584176083,
+    "axis_deg": 72.06211952325756,
+    "chord_median_nm": 305.14
+   },
+   "chord_px": 22.0,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.23068846762180328,
+   "axis_deg": 68.4244799353509,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.13
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 27.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.3791509975900889,
+    "axis_deg": 72.67168841397483,
+    "chord_median_nm": 333.0
+   },
+   "chord_px": 12.333333333333334,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.246312215924263,
+   "axis_deg": 68.9125925741967,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.13
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 55.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.38240534298597173,
+    "axis_deg": 71.79184803533484,
+    "chord_median_nm": 348.3333333333333
+   },
+   "chord_px": 6.333333333333333,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.25440141558647156,
+   "axis_deg": 65.77459876381774,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.13
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 110.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.3810537261380244,
+    "axis_deg": 70.53913711197413,
+    "chord_median_nm": 330.0
+   },
+   "chord_px": 3.0,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 5.55,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.7251378497033036,
+    "axis_deg": 53.601846469913966,
+    "chord_median_nm": 296.0
+   },
+   "chord_px": 53.333333333333336,
+   "status": "low_confidence",
+   "reasons": [
+    "the alignment differs between the four quarters of the image (axis deviations up to 11 deg, order parameter 0.26 to 0.53): the global value is an average of different things or noise"
+   ],
+   "S": 0.39655178785324097,
+   "axis_deg": 56.60286706706828,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.26
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 13.87,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.2819981584176083,
+    "axis_deg": 72.06211952325756,
+    "chord_median_nm": 305.14
+   },
+   "chord_px": 22.0,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.2242368906736374,
+   "axis_deg": 68.92387604670554,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.16
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 27.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.3791509975900889,
+    "axis_deg": 72.67168841397483,
+    "chord_median_nm": 333.0
+   },
+   "chord_px": 12.333333333333334,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.2390923798084259,
+   "axis_deg": 69.50205155994713,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.17
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 55.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.38240534298597173,
+    "axis_deg": 71.79184803533484,
+    "chord_median_nm": 348.3333333333333
+   },
+   "chord_px": 6.333333333333333,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.244013249874115,
+   "axis_deg": 66.2253161169577,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.11
+  },
+  {
+   "family": "A3 poor alignment",
+   "pixel_nm": 110.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.3810537261380244,
+    "axis_deg": 70.53913711197413,
+    "chord_median_nm": 330.0
+   },
+   "chord_px": 3.0,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  },
+  {
+   "family": "A4 thick platelets",
+   "pixel_nm": 13.87,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.9715917292788887,
+    "axis_deg": -11.445393825881503,
+    "chord_median_nm": 346.75
+   },
+   "chord_px": 25.0,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.8366040587425232,
+   "axis_deg": -10.597144365206919,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.13
+  },
+  {
+   "family": "A4 thick platelets",
+   "pixel_nm": 27.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.9490786889411801,
+    "axis_deg": -9.026543782929341,
+    "chord_median_nm": 369.0
+   },
+   "chord_px": 13.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.8381859064102173,
+   "axis_deg": -9.165489757621701,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "A4 thick platelets",
+   "pixel_nm": 55.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.957892664461061,
+    "axis_deg": -10.074033874108544,
+    "chord_median_nm": 366.66666666666663
+   },
+   "chord_px": 6.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.9058244824409485,
+   "axis_deg": -9.427139790572904,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.11
+  },
+  {
+   "family": "A4 thick platelets",
+   "pixel_nm": 110.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.9584489403108949,
+    "axis_deg": -10.061138428022312,
+    "chord_median_nm": 366.66666666666663
+   },
+   "chord_px": 3.333333333333333,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  },
+  {
+   "family": "A4 thick platelets",
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.9715917292788887,
+    "axis_deg": -11.445393825881503,
+    "chord_median_nm": 346.75
+   },
+   "chord_px": 25.0,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.8193894028663635,
+   "axis_deg": -10.521263524849015,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "A4 thick platelets",
+   "pixel_nm": 27.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.9490786889411801,
+    "axis_deg": -9.026543782929341,
+    "chord_median_nm": 369.0
+   },
+   "chord_px": 13.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.8222600817680359,
+   "axis_deg": -9.06413487298059,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.13
+  },
+  {
+   "family": "A4 thick platelets",
+   "pixel_nm": 55.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.957892664461061,
+    "axis_deg": -10.074033874108544,
+    "chord_median_nm": 366.66666666666663
+   },
+   "chord_px": 6.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.8946565985679626,
+   "axis_deg": -9.372410338527239,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.11
+  },
+  {
+   "family": "A4 thick platelets",
+   "pixel_nm": 110.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.9584489403108949,
+    "axis_deg": -10.061138428022312,
+    "chord_median_nm": 366.66666666666663
+   },
+   "chord_px": 3.333333333333333,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  },
+  {
+   "family": "A4 thick platelets",
+   "pixel_nm": 13.87,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.9715917292788887,
+    "axis_deg": -11.445393825881503,
+    "chord_median_nm": 346.75
+   },
+   "chord_px": 25.0,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.7713873386383057,
+   "axis_deg": -10.403337747507807,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.13
+  },
+  {
+   "family": "A4 thick platelets",
+   "pixel_nm": 27.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.9490786889411801,
+    "axis_deg": -9.026543782929341,
+    "chord_median_nm": 369.0
+   },
+   "chord_px": 13.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.7736889123916626,
+   "axis_deg": -8.948050685394346,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "A4 thick platelets",
+   "pixel_nm": 55.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.957892664461061,
+    "axis_deg": -10.074033874108544,
+    "chord_median_nm": 366.66666666666663
+   },
+   "chord_px": 6.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.85535728931427,
+   "axis_deg": -9.283951704812758,
+   "display": {
+    "alignment": "result",
+    "direction": "result"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "A4 thick platelets",
+   "pixel_nm": 110.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.9584489403108949,
+    "axis_deg": -10.061138428022312,
+    "chord_median_nm": 366.66666666666663
+   },
+   "chord_px": 3.333333333333333,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 5.55,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.023101652238082932,
+    "axis_deg": -89.25130219871747,
+    "chord_median_nm": 314.5
+   },
+   "chord_px": 56.66666666666667,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.04851550608873367,
+   "axis_deg": -14.799590714333807,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.21
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 13.87,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.0710302711305279,
+    "axis_deg": 11.240725535898214,
+    "chord_median_nm": 342.12666666666667
+   },
+   "chord_px": 24.666666666666668,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.11842107772827148,
+   "axis_deg": 11.180417760890267,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.16
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 27.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.03256177182000423,
+    "axis_deg": -9.220897963696459,
+    "chord_median_nm": 342.0
+   },
+   "chord_px": 12.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.16943733394145966,
+   "axis_deg": 2.2251467117695705,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 55.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.0066120728024077055,
+    "axis_deg": 68.95599320629006,
+    "chord_median_nm": 348.3333333333333
+   },
+   "chord_px": 6.333333333333333,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.2989632189273834,
+   "axis_deg": 0.06909093863182265,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 110.0,
+   "noise": 0.01,
+   "truth": {
+    "S": 0.00472155128377882,
+    "axis_deg": -54.56565274319316,
+    "chord_median_nm": 366.66666666666663
+   },
+   "chord_px": 3.333333333333333,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 5.55,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.023101652238082932,
+    "axis_deg": -89.25130219871747,
+    "chord_median_nm": 314.5
+   },
+   "chord_px": 56.66666666666667,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.0478670708835125,
+   "axis_deg": -14.766466004406537,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.2
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 13.87,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.0710302711305279,
+    "axis_deg": 11.240725535898214,
+    "chord_median_nm": 342.12666666666667
+   },
+   "chord_px": 24.666666666666668,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.11360213160514832,
+   "axis_deg": 11.195903507285978,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.14
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 27.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.03256177182000423,
+    "axis_deg": -9.220897963696459,
+    "chord_median_nm": 342.0
+   },
+   "chord_px": 12.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.1573043316602707,
+   "axis_deg": 2.4844610334680395,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 55.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.0066120728024077055,
+    "axis_deg": 68.95599320629006,
+    "chord_median_nm": 348.3333333333333
+   },
+   "chord_px": 6.333333333333333,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.2829040586948395,
+   "axis_deg": 0.2705368827937557,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 110.0,
+   "noise": 0.03,
+   "truth": {
+    "S": 0.00472155128377882,
+    "axis_deg": -54.56565274319316,
+    "chord_median_nm": 366.66666666666663
+   },
+   "chord_px": 3.333333333333333,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 5.55,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.023101652238082932,
+    "axis_deg": -89.25130219871747,
+    "chord_median_nm": 314.5
+   },
+   "chord_px": 56.66666666666667,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.047985922545194626,
+   "axis_deg": -15.11842223724271,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.19
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 13.87,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.0710302711305279,
+    "axis_deg": 11.240725535898214,
+    "chord_median_nm": 342.12666666666667
+   },
+   "chord_px": 24.666666666666668,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.1038208156824112,
+   "axis_deg": 11.374204741795515,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.13
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 27.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.03256177182000423,
+    "axis_deg": -9.220897963696459,
+    "chord_median_nm": 342.0
+   },
+   "chord_px": 12.666666666666666,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.14022180438041687,
+   "axis_deg": 2.702325711858052,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.13
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 55.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.0066120728024077055,
+    "axis_deg": 68.95599320629006,
+    "chord_median_nm": 348.3333333333333
+   },
+   "chord_px": 6.333333333333333,
+   "status": "determined",
+   "reasons": [],
+   "S": 0.2558373212814331,
+   "axis_deg": 0.458069144646991,
+   "display": {
+    "alignment": "result",
+    "direction": "hidden"
+   },
+   "seconds": 0.12
+  },
+  {
+   "family": "N1 round grains (negative control)",
+   "pixel_nm": 110.0,
+   "noise": 0.05,
+   "truth": {
+    "S": 0.00472155128377882,
+    "axis_deg": -54.56565274319316,
+    "chord_median_nm": 366.66666666666663
+   },
+   "chord_px": 3.333333333333333,
+   "status": "not_determined",
+   "reasons": [
+    "platelets of 200 nm are only 1.8 px thick at 110 nm/px; at least 3 px are needed (pixel size of at most 67 nm)"
+   ],
+   "S": null,
+   "axis_deg": null,
+   "display": {
+    "alignment": "hidden",
+    "direction": "hidden"
+   },
+   "seconds": 0.0
+  }
+ ]
+}
