@@ -210,17 +210,49 @@ class RegionMapMeasurement:
     display: dict
     settings: dict = field(default_factory=dict)
     signal_to_noise: Optional[float] = None
+    noise: Optional[dict] = None            # the noise estimate that the texture floor and the signal-to-noise guard use: sigma (grey levels), correlation length (px), method
+
+    @property
+    def non_lamellar(self) -> Optional[float]:
+        """Share of the area that is not lamellar and aligned or along another direction: isotropic + no texture. The two are not validated separately (coarse equiaxed grains
+        and smooth areas are confused where the grains are large), their sum is."""
+        return None if self.shares is None else float(self.shares["isotropic"] + self.shares["no_texture"])
+
+
+_SECOND_DIFFERENCE = np.array([[1.0, -2.0, 1.0], [-2.0, 4.0, -2.0], [1.0, -2.0, 1.0]])
+SATURATED_LAG_RATIO = 3.0         # var(lag 2) / var(lag 1) at or above this: a noise correlation of 1.1 px or more (the validated range ends at 1.2 px) cannot be told from the texture
+NOISE_BLOCK_PX = 16               # the noise is read in blocks of this size ...
+NOISE_BLOCK_PERCENTILE = 15.0     # ... from the smoothest blocks (the lowest variance of the lag-1 differences): the texture contributes least there
+
+
+def noise_second_difference(a: np.ndarray) -> float:
+    """White-noise standard deviation from a second-difference mask (it suppresses smooth texture; for white noise the response has a standard deviation of
+    6 sigma). Accurate for white or weakly correlated noise; it under-estimates noise that is correlated over a pixel or more."""
+    r = ndi.convolve(a, _SECOND_DIFFERENCE, mode="reflect")[1:-1, 1:-1].ravel()
+    return float(1.4826 * np.median(np.abs(r - np.median(r))) / 6.0)
 
 
 def noise_model(a: np.ndarray) -> tuple:
-    """(total standard deviation, correlation length in pixels) of the pixel noise, from the differences at lag 1 and lag 2 (robust: the texture of the
-    platelets is smooth at that scale and its edges are sparse). Gaussian-correlated noise is assumed: rho(k) = exp(-k^2 / (4 sigma_c^2)), so that
-    var2 / var1 = 1 + rho1 + rho1^2 + rho1^3. White noise gives sigma_c = 0."""
-    def rvar(d):
-        d = d.ravel()
-        return (1.4826 * np.median(np.abs(d - np.median(d)))) ** 2 + 1e-12
-    v1, v2 = rvar(a[:, 1:] - a[:, :-1]), rvar(a[:, 2:] - a[:, :-2])
-    q = min(max(v2 / v1, 1.0), 3.99)
+    """(total standard deviation, correlation length in pixels, method) of the pixel noise. Method ``lag``: from the differences at lag 1 and lag 2 in the smoothest
+    blocks of the image (version 1 used the whole image, where the texture of the platelets inflates the differences), assuming Gaussian-correlated noise,
+    rho(k) = exp(-k^2 / (4 sigma_c^2)), so that var2 / var1 = 1 + rho1 + rho1^2 + rho1^3; white noise gives sigma_c = 0. When that ratio is 3.0 or more the differences
+    are dominated by the texture (version 1 returned a noise of 50 to 150 grey levels and a correlation length of 12 px on very clean images): method ``second_difference``,
+    a white-noise estimate that suppresses smooth texture. Noise correlated over about 1.1 px or more cannot be told from texture and is under-estimated there."""
+    d1 = a[:, 1:-1] - a[:, :-2]
+    d2 = a[:, 2:] - a[:, :-2]
+    h, w = d1.shape
+    b = NOISE_BLOCK_PX
+    ny, nx = h // b, w // b
+    if ny * nx < 20:                                       # a small image: all pixels as one block
+        v1, v2 = float(d1.var()) + 1e-12, float(d2.var()) + 1e-12
+    else:
+        V1 = d1[:ny * b, :nx * b].reshape(ny, b, nx, b).var(axis=(1, 3)).ravel()
+        V2 = d2[:ny * b, :nx * b].reshape(ny, b, nx, b).var(axis=(1, 3)).ravel()
+        sel = V1 <= np.percentile(V1, NOISE_BLOCK_PERCENTILE)
+        v1, v2 = float(np.median(V1[sel])) + 1e-12, float(np.median(V2[sel])) + 1e-12
+    if v2 / v1 >= SATURATED_LAG_RATIO:
+        return noise_second_difference(a), 0.0, "second_difference"
+    q = max(v2 / v1, 1.0)
     lo_r, hi_r = 0.0, 0.999
     for _ in range(40):                                   # solve 1 + r + r^2 + r^3 = q
         mid = 0.5 * (lo_r + hi_r)
@@ -231,7 +263,7 @@ def noise_model(a: np.ndarray) -> tuple:
     rho1 = 0.5 * (lo_r + hi_r)
     sigma = math.sqrt(v1 / (2.0 * (1.0 - rho1)))
     sigma_c = 0.0 if rho1 < 0.05 else 1.0 / (2.0 * math.sqrt(-math.log(rho1)))
-    return float(sigma), float(sigma_c)
+    return float(sigma), float(sigma_c), "lag"
 
 
 def _noise_energy(shape, sigma: float, sigma_c: float, lo: float, hi: float, sw: float) -> float:
@@ -257,7 +289,7 @@ def classify_regions(image_u8: np.ndarray, pixel_nm: float, settings: RegionMapS
         m = RegionMapMeasurement("not_determined", reasons, None, None, None, None, display_policy("not_determined"), sd)
         return (m, None) if return_maps else m
     a = image_u8.astype(np.float64)
-    sigma, sigma_c = noise_model(a)
+    sigma, sigma_c, noise_method = noise_model(a)
     lo = max(1.0, s.gradient_nm / pixel_nm)
     hi = max(2.0 * lo + 1.0, 45.0 / pixel_nm)
     sw = max(3.0, s.window_sigma_nm / pixel_nm)
@@ -274,7 +306,7 @@ def classify_regions(image_u8: np.ndarray, pixel_nm: float, settings: RegionMapS
     if snr < s.min_signal_to_noise:
         reasons.append(f"the platelet-scale texture is too weak against the noise (signal-to-noise {snr:.2f}, at least {s.min_signal_to_noise:g} is needed): "
                        "smooth and textured regions cannot be told apart")
-        m = RegionMapMeasurement("not_determined", reasons, None, None, None, None, display_policy("not_determined"), sd, snr)
+        m = RegionMapMeasurement("not_determined", reasons, None, None, None, None, display_policy("not_determined"), sd, snr, {"sigma": sigma, "correlation_px": sigma_c, "method": noise_method})
         return (m, None) if return_maps else m
     f = orientation_field(image_u8.astype(np.float32) / 255.0, pixel_nm, s)
     th, coh = f["theta"], f["coherence"]
@@ -311,6 +343,7 @@ def classify_regions(image_u8: np.ndarray, pixel_nm: float, settings: RegionMapS
                     reasons.append(f"a second direction ({math.degrees(second_axis):.0f} deg) covers {100 * second_share:.0f} % of the area, almost as much as the first ({100 * shares['aligned']:.0f} %): "
                                    "which one is dominant is ambiguous")
     m = RegionMapMeasurement(status, reasons, shares if status != "not_determined" else None, None if axis is None else float(math.degrees(axis)),
-                             None if second_axis is None else float(math.degrees(second_axis)), second_share, display_policy(status), sd, snr)
+                             None if second_axis is None else float(math.degrees(second_axis)), second_share, display_policy(status), sd, snr,
+                             {"sigma": sigma, "correlation_px": sigma_c, "method": noise_method})
     maps = {"aligned": aligned, "other_direction": other, "isotropic": iso, "no_texture": no_tex, "valid": valid, "theta": th, "coherence": coh, "textured": textured}
     return (m, maps) if return_maps else m

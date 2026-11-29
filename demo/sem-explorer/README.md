@@ -361,6 +361,24 @@ python tools/validate_region_map.py --set fresh --out results/region_map_validat
 
 **What can be used**: the shares of **aligned** and **other direction** are reliable on the synthetic images. **Isotropic and no texture are not validated as a pair**: until a version that separates coarse grains from smooth areas passes new criteria, report them together as "not lamellar and aligned / not textured", and look at the overlay. Not tested: real images (real noise is line-wise and anisotropic, contrast varies across an image, smooth regions are never exactly flat), the physical reading of "isotropic" (coarse equiaxed grains or platelets seen face-on), and block or grain sizes other than those of the generator. A region whose texture is weaker than 0.35 times that of the textured part of the same image counts as "no texture" whatever the cause (charging, a different phase).
 
+### Region map, version 2: a noise estimate that does not fail on clean images, and the non-lamellar share
+
+The first use of the region map on real fracture images (private) found that its noise estimate **hit its bound on 10 of 22 images**: images with a texture of 14 to 18 grey levels and a noise of about 1 (below the lowest noise of the version 1 validation, 5 grey levels) have differences at lag 1 and lag 2 that are dominated by the texture, so the fit returned a noise of 50 to 150 grey levels, a meaningless signal-to-noise, and two clear images were refused. Version 2 (`results/acceptance_region_map_v2.md`, committed before the fresh run; `results/region_map_dev_v2.md`: what was tried; `results/region_map_validation_v2.md`: result):
+
+- **The lag fit is read in the smoothest blocks** (16 × 16 px, the 15 % with the lowest variance of the lag-1 differences), where the texture contributes least, and **falls back to a second-difference mask** (which suppresses smooth texture; a white-noise estimate) when the ratio of the lag-2 to the lag-1 variance is 3.0 or more, which corresponds to a noise correlation of about 1.1 px, the top of the validated range (noise correlated over more than that cannot be told from texture). The result carries the noise it used (`noise`: standard deviation, correlation, method).
+- **`non_lamellar`** (isotropic + no texture) is an output of its own (`RegionMapMeasurement.non_lamellar`, in the overlay and the CLI), because the two are not validated separately.
+- Everything else (texture test, thresholds, classes, status rules, the guard of 1.5) is unchanged.
+
+| criterion (fresh set: 18 microstructures, 9 conditions including clean ones of 1 to 2.6 grey levels of noise, low-contrast and 27 nm/px images; 218 images) | result |
+|---|---|
+| V1 at most 5 % false refusals (true signal-to-noise ≥ 2) | **FAIL: 5.8 %** (10 of 173, all two fine-platelet microstructures at 13.87 nm/px: textured everywhere, so the noise fit is inflated by the texture to 23 to 26 grey levels whatever the true noise) |
+| V2 at least 90 % of the noise-dominated images refused | pass: 24 of 24 |
+| V3 error ≤ 0.10: aligned ≥ 90 %, other direction ≥ 95 %, non-lamellar ≥ 85 % | pass: **1.00, 0.96, 0.90** |
+| V4 axis; V5 controls; V6 27 nm/px | pass: 149 of 149 within 5° (at most 2.2°); lowest control 0.992; 2 of 2 refused |
+| V7 aligned and non-lamellar ≥ 80 % for each noise correlation | pass: non-lamellar 0.88 / 0.89 / 0.94 |
+
+The isotropic and no-texture shares separately were not judged again (0.86 and 0.78 within 0.10, as before they are confused where grains are large or blocks are many); **their sum, the non-lamellar share, is validated (0.90)**. The misses of the non-lamellar share are in the microstructures with many smooth blocks and coarse cells, as in version 1. **Not tested:** real images (the clean-image failure is repaired on synthetic images of the same noise level, not verified on real ones in this validation), noise correlated over more than 1.2 px, and fine platelets textured everywhere at 13.87 nm/px, which the guard can still refuse (its reason, "texture too weak against the noise", is then wrong): read a refusal with the image.
+
 ## Pixel size from the file (`semexp/metadata.py`)
 
 The scale-aware analysis needs the pixel size, and it must come from the file, not from a guess. `read_metadata(path)` returns the pixel size with its `source` and `kind` (`read` or `derived`); where nothing can be read it returns `pixel_nm = None` and says so.

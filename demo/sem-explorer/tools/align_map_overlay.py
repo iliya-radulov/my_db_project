@@ -71,7 +71,7 @@ def overlay_regions(img: np.ndarray, maps: dict, measurement) -> np.ndarray:
         p0, p1 = (int(cx - L * np.cos(t)), int(cy + L * np.sin(t))), (int(cx + L * np.cos(t)), int(cy - L * np.sin(t)))
         cv2.line(out, p0, p1, (255, 255, 255), 3, cv2.LINE_AA)
         cv2.line(out, p0, p1, (20, 20, 20), 1, cv2.LINE_AA)
-    cv2.rectangle(out, (0, 0), (min(w, 400), 26 if measurement.shares is None else 26 + 18 * 4), (0, 0, 0), -1)
+    cv2.rectangle(out, (0, 0), (min(w, 400), 26 if measurement.shares is None else 26 + 18 * 5), (0, 0, 0), -1)
     if measurement.shares is None:
         cv2.putText(out, f"not determined ({measurement.status})", (6, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 1, cv2.LINE_AA)
     else:
@@ -80,6 +80,7 @@ def overlay_regions(img: np.ndarray, maps: dict, measurement) -> np.ndarray:
             y = 34 + 18 * i
             cv2.rectangle(out, (8, y - 10), (22, y + 2), col, -1)
             cv2.putText(out, f"{REGION_LABELS[k]} {100 * measurement.shares[k]:.0f} %", (30, y), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
+        cv2.putText(out, f"(isotropic + no texture = non-lamellar {100 * measurement.non_lamellar:.0f} %)", (8, 34 + 18 * 4), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (200, 200, 200), 1, cv2.LINE_AA)
     return out
 
 
@@ -99,7 +100,7 @@ def main() -> None:
         m, maps = classify_regions(img, px, RegionMapSettings(), return_maps=True)
         print(f"{Path(a.image).name}: {img.shape[1]} x {img.shape[0]} px, {px:g} nm/px, status {m.status}", end="")
         if m.shares is not None:
-            print(", shares " + ", ".join(f"{REGION_LABELS[k]} {v:.3f}" for k, v in m.shares.items()) + f", dominant axis {m.axis_deg if m.axis_deg is None else round(m.axis_deg, 1)} deg, signal-to-noise {m.signal_to_noise:.2f}")
+            print(", shares " + ", ".join(f"{REGION_LABELS[k]} {v:.3f}" for k, v in m.shares.items()) + f", non-lamellar (isotropic + no texture) {m.non_lamellar:.3f}, dominant axis {m.axis_deg if m.axis_deg is None else round(m.axis_deg, 1)} deg, signal-to-noise {m.signal_to_noise:.2f} (noise {m.noise["sigma"]:.1f} grey levels, {m.noise["method"]})")
         else:
             print()
         for r in m.reasons:
