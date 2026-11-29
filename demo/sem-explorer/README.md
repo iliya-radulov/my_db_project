@@ -131,11 +131,11 @@ The criteria were **not** relaxed and the analysis was **not** re-tuned on this 
 | C4 coverage of the clean/good cases with ≥ 14 px per grain ≥ 80 % | **FAIL: 18 of 24 (75 %)** |
 | C5 median error of the "determined" cases ≤ 0.05 | pass (0.003) |
 | C6a alignment hidden and size not a "result" whenever the status is not "determined" | pass |
-| C6b alignment shown as a result is within the limits (≥ 95 %) | pass (7 of 7: S within 0.02 of the truth, axis within 1.3°) |
+| C6b alignment shown as a result is within the limits (≥ 95 %) | pass (23 of 23: for the 7 platelet cases S within 0.03 of the truth and the axis within 1.1°; for the 16 equiaxed cases the measured S is below 0.16) |
 
 Where the grains are at least 14 pixels across (48 images): the 19 "determined" cases have a median error of 0.4 % in the median diameter (largest 9 %); the 29 "low confidence" cases have a median error of 10 % (90 % within 25 %, largest 50 %); the existing analyzer gave a number in 35 of the 48, with a median error of 69 % and none within 25 %. Round 1 had a C1 result of 79 % and the same C4 coverage of 75 %. Time: about 1 s per 768 × 512 image (round 1: 0.5 s).
 
-**What the display policy did.** Of the 13 low-confidence cases with aligned platelets (true S 0.81 or 0.96), **11 would have shown a wrong alignment** (off by more than 0.15) had it been displayed; all 13 are hidden. The 7 displayed alignments are accurate.
+**What the display policy did.** Of the 13 low-confidence cases with aligned platelets (true S 0.81 or 0.96), **11 would have shown a wrong alignment** (off by more than 0.15) had it been displayed; all 13 are hidden. The 23 displayed alignments (7 platelet, 16 equiaxed cases) are accurate.
 
 **Why C3 and C4 failed (checked on the data, not fixed):**
 - *C3.* The M3 family (broad size distribution) at 5, 11 and 22 nm/pixel gives medians of 248, 262 and 276 nm. About 4 % of the 11 % is the **true** median differing between the three frames (247, 256, 257 nm): the criterion as written compares the measured medians of different frames, so it mixes sampling with measurement error. The rest comes from the 22 nm/px image (11.7 px per grain), where the smallest grains are lost (2310 counted of 2607). A better criterion would compare each measurement with its own truth; it was not changed after the run.
