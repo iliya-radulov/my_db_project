@@ -118,3 +118,117 @@ def test_signal_to_noise_guard_refuses_images_whose_texture_is_as_weak_as_their_
     assert refused.status == "not_determined" and refused.aligned_fraction is None and refused.display["alignment"] == "hidden" and "noise" in refused.reasons[0]
     off = measure_aligned_area(flat_noise, PX, AlignMapSettings(min_signal_to_noise=0.0))
     assert off.status == "determined"                       # the guard can be switched off: the old behaviour (a noise image has no common direction)
+
+
+# ---- generator additions for the region map: equiaxed domains and smooth blocks, with the four-class truth -------------------------------------
+
+def test_equiaxed_domains_replace_the_platelets_by_isotropic_cells_of_the_requested_size():
+    ms = _ms(misaligned_area_fraction=0.5, misaligned_mode="equiaxed", equiaxed_grain_nm=300.0, seed=6)
+    s = make_seeds(ms, 12000.0, 8000.0)
+    inside = s.misaligned
+    assert inside is not None and inside.any() and np.ndim(s.su) == 1 and np.all(s.su[inside] == 1.0) and np.all(s.sv[inside] == 1.0)
+    assert np.all(s.su[~inside] > 1.5)                                              # the platelets keep their stretched metric
+    lab, ids = fine_labels(s, 600, 400, 20.0, 2, return_seed_ids=True)
+    assert 0.2 < inside[ids][lab].mean() < 0.8                                       # area share of the domains (the seed share is smaller: the cells are larger)
+    from semexp.regions import grain_table
+    t = grain_table(lab, 10.0)
+    flagged = inside[ids]
+    ar = (t["major_nm"] / np.maximum(t["minor_nm"], 1e-9))[~t["touches_border"]]
+    fl = flagged[~t["touches_border"]]
+    assert np.median(ar[fl]) < 1.8 < np.median(ar[~fl])                              # equiaxed cells are round, platelets are elongated
+    eqd = np.sqrt(4 * t["area_nm2"][~t["touches_border"]][fl] / math.pi)
+    assert 200.0 < np.median(eqd) < 380.0
+    plain = make_seeds(_ms(misaligned_area_fraction=0.5, misaligned_mode="equiaxed"), 12000.0, 8000.0)         # default size: the cell area of the platelets
+    assert plain.misaligned is not None
+
+
+def test_smooth_blocks_are_off_by_default_frame_independent_and_do_not_move_the_other_seeds():
+    s0, s1 = make_seeds(_ms(), 8000.0, 6000.0), make_seeds(_ms(block_area_fraction=0.3), 8000.0, 6000.0)
+    assert s0.blocks is None and s1.blocks is not None and len(s1.blocks) >= 1
+    assert np.array_equal(s0.xy, s1.xy) and np.array_equal(s0.cos, s1.cos)
+    large = make_seeds(_ms(block_area_fraction=0.3), 20000.0, 14000.0)
+    assert all(any(np.allclose(r, q) for q in large.blocks) for r in s1.blocks)       # the same blocks on a larger frame
+
+
+def test_region_truth_has_four_classes_that_cover_the_frame_and_blocks_are_flat():
+    acq = Acquisition(pixel_nm=13.87, width_px=384, height_px=256, supersample=2, noise=0.0, noise_corr_px=0.0, grain_level=0.5, psf_fwhm_nm=12.0, seed=2)
+    r = render_fracture(_ms(misaligned_area_fraction=0.4, misaligned_mode="equiaxed", equiaxed_grain_nm=300.0, block_area_fraction=0.25), acq)
+    sh = r.truth["population_shares"]
+    assert set(sh) == {"aligned_population", "rotated_population", "isotropic", "no_texture"} and abs(sum(sh.values()) - 1.0) < 1e-9
+    assert sh["isotropic"] > 0.02 and sh["no_texture"] > 0.02 and sh["rotated_population"] == 0.0
+    ss = acq.supersample
+    cls = r.region_class_label[r.labels][ss // 2::ss, ss // 2::ss]
+    h, w = r.micrograph.shape
+    blk = cls[:h, :w] == 3
+    from scipy import ndimage as ndi
+    inner = ndi.binary_erosion(blk, iterations=6)
+    a = r.micrograph.astype(float)
+    detail = a - ndi.gaussian_filter(a, 3.0)                                          # platelet-scale detail (shading is slow, noise is off)
+    assert inner.any() and detail[inner].std() < 0.3 * detail[ndi.binary_erosion(~blk, iterations=6)].std()
+    r0 = render_fracture(_ms(), acq)
+    assert r0.truth["population_shares"]["aligned_population"] == 1.0 and r0.truth["population_shares"]["no_texture"] == 0.0
+    rr = render_fracture(_ms(misaligned_area_fraction=0.5, misaligned_mode="rotated", misaligned_rotation_deg=60.0), acq)
+    assert rr.truth["population_shares"]["rotated_population"] > 0.05 and rr.truth["population_shares"]["isotropic"] == 0.0
+
+
+# ---- region map: aligned / other direction / isotropic / no texture --------------------------------------------------------------------------
+
+def _blobs(shape, seed, sigma=4.0, amp=25.0):
+    from scipy import ndimage as ndi
+
+    rng = np.random.default_rng(seed)
+    tex = ndi.gaussian_filter(rng.normal(size=shape), sigma)
+    return 128 + amp * tex / tex.std() + 1.5 * rng.normal(size=shape)
+
+
+def _flat(shape, seed, noise=1.5):
+    return 128 + noise * np.random.default_rng(seed).normal(size=shape)
+
+
+def test_region_map_shares_add_up_and_pure_stripes_are_aligned():
+    from semexp.alignmap import classify_regions
+
+    m = classify_regions(_stripes((420, 640), 25.0, noise=0.02), PX)
+    assert m.status == "determined" and abs(sum(m.shares.values()) - 1.0) < 1e-9
+    assert m.shares["aligned"] > 0.97 and m.shares["no_texture"] < 0.02 and abs(((m.axis_deg - 25.0 + 90) % 180) - 90) < 2.0
+
+
+def test_region_map_finds_smooth_isotropic_and_rotated_parts():
+    from semexp.alignmap import classify_regions
+
+    h, w = 420, 960
+    img = np.zeros((h, w))
+    img[:, :320] = _stripes((h, 320), 20.0, noise=0.02)                                   # aligned third
+    img[:, 320:640] = np.clip(_blobs((h, 320), 1, sigma=2.5, amp=70.0), 0, 255)           # isotropic texture of a comparable energy in the platelet band
+    img[:, 640:] = _flat((h, 320), 2)                                                      # smooth third
+    m = classify_regions(np.clip(img, 0, 255).astype(np.uint8), PX)
+    assert m.status == "determined"
+    for k in ("aligned", "isotropic", "no_texture"):
+        assert abs(m.shares[k] - 1.0 / 3.0) < 0.08, (k, m.shares)
+    assert m.shares["other_direction"] < 0.05
+    rot = np.hstack([_stripes((h, 600), 20.0, noise=0.02), _stripes((h, 360), 100.0, noise=0.02, seed=3)])
+    r = classify_regions(rot, PX)
+    assert r.status == "determined" and abs(r.shares["aligned"] - 0.625) < 0.08 and abs(r.shares["other_direction"] - 0.375) < 0.08
+
+
+def test_region_map_flags_two_equal_directions_and_refuses_noise_and_coarse_pixels():
+    from semexp.alignmap import classify_regions
+
+    two = classify_regions(np.hstack([_stripes((420, 320), 20.0), _stripes((420, 320), 100.0, seed=1)]), PX)
+    assert two.status == "low_confidence" and two.display["alignment"] == "hidden" and "ambiguous" in two.reasons[-1]
+    noise = classify_regions(np.clip(_flat((420, 640), 5, noise=8.0), 0, 255).astype(np.uint8), PX)
+    assert noise.status == "not_determined" and noise.shares is None and "noise" in noise.reasons[0]
+    coarse = classify_regions(_stripes((420, 640), 30.0), 27.03)
+    assert coarse.status == "not_determined" and coarse.shares is None
+    assert classify_regions(_stripes((420, 640), 30.0), PX, return_maps=True)[1]["valid"].any()
+
+
+def test_region_map_on_synthetic_fracture_image_matches_the_truth_roughly():
+    from semexp.alignmap import classify_regions
+
+    acq = Acquisition(pixel_nm=13.87, width_px=768, height_px=512, supersample=3, noise=0.02, noise_corr_px=0.6, grain_level=0.5, psf_fwhm_nm=12.0, shading=0.05, seed=11)
+    r = render_fracture(_ms(misaligned_area_fraction=0.5, misaligned_mode="equiaxed", equiaxed_grain_nm=300.0, block_area_fraction=0.2, seed=1902), acq)
+    m = classify_regions(r.micrograph, 13.87)
+    t = r.truth["population_shares"]
+    assert m.status == "determined"
+    assert abs(m.shares["aligned"] - t["aligned_population"]) < 0.15 and abs(m.shares["isotropic"] - t["isotropic"]) < 0.15 and abs(m.shares["no_texture"] - t["no_texture"]) < 0.15

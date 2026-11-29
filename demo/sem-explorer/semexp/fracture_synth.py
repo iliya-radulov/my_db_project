@@ -78,6 +78,7 @@ class FractureImage:
     labels: Optional[np.ndarray] = None     # the fine label map (platelet ids), for validations that need the true edges
     pixel_fine_nm: float = 0.0
     misaligned_label: Optional[np.ndarray] = None   # per label: the platelet belongs to a misaligned domain (truth of the aligned area fraction)
+    region_class_label: Optional[np.ndarray] = None  # per label: 0 lamellar, aligned population; 1 lamellar, rotated population; 2 isotropic (random directions or equiaxed); 3 smooth block
 
 
 def render_fracture(ms: Microstructure, acq: Acquisition, topo: Topography = Topography(), target_nm: float = 300.0) -> FractureImage:
@@ -88,9 +89,14 @@ def render_fracture(ms: Microstructure, acq: Acquisition, topo: Topography = Top
     pf = acq.pixel_nm / ss
     tab = grain_table(lab, pf)
     mis_label = np.zeros(int(lab.max()) + 1, bool)
+    cls_label = np.zeros(int(lab.max()) + 1, np.int8)
+    n_seed = len(seeds.xy)
+    n_abn = 0 if seeds.abn is None else len(seeds.abn)
+    regular = seed_ids < n_seed
     if seeds.misaligned is not None:
-        regular = seed_ids < len(seeds.xy)
         mis_label[regular] = seeds.misaligned[seed_ids[regular]]
+        cls_label[mis_label] = 1 if ms.misaligned_mode == "rotated" else 2
+    cls_label[seed_ids >= n_seed + n_abn] = 3                            # smooth blocks
     n = int(lab.max()) + 1
     rng = np.random.default_rng(acq.seed)
     hf, wf = lab.shape
@@ -144,5 +150,6 @@ def render_fracture(ms: Microstructure, acq: Acquisition, topo: Topography = Top
         "alignment_S": ts.get("alignment_S"), "axis_direction_deg": ts.get("axis_direction_deg"),
         "angular_spread_deg": ts.get("angular_spread_deg"), "n_platelets": ts["n"], "target_nm": target_nm,
         "aligned_area_fraction": float(1.0 - mis_label[lab].mean()),
+        "population_shares": {k: float((cls_label[lab] == i).mean()) for i, k in enumerate(("aligned_population", "rotated_population", "isotropic", "no_texture"))},
     }
-    return FractureImage(micro, {"microstructure": asdict(ms), "acquisition": asdict(acq), "topography": asdict(topo)}, truth, chords, tab, lab, pf, mis_label)
+    return FractureImage(micro, {"microstructure": asdict(ms), "acquisition": asdict(acq), "topography": asdict(topo)}, truth, chords, tab, lab, pf, mis_label, cls_label)
