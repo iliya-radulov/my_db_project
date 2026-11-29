@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Platelet thickness: operator-confirmed edges</title>
+<title>Platelet length and thickness: operator-confirmed edges</title>
 <style>
   :root { --bg:#f6f7f9; --panel:#ffffff; --ink:#1b2330; --muted:#5b6678; --line:#d5dae3; --accent:#1769aa; --ok:#1b8a4b; --warn:#b26a00; --cand:#8791a3; --bad:#b3261e; }
   @media (prefers-color-scheme: dark) { :root { --bg:#0e1420; --panel:#151d2c; --ink:#e6eaf2; --muted:#9aa5b8; --line:#2a3550; --accent:#5aaaf0; --ok:#4cc27d; --warn:#f0a53c; --cand:#7c879c; --bad:#ff7b72; } }
@@ -43,8 +43,8 @@
 </head>
 <body>
 <header>
-  <h1>Platelet thickness: operator-confirmed edges</h1>
-  <div class="banner"><b>Nothing is measured automatically.</b> The tool proposes lines across the platelets and candidate edges; <b>you</b> confirm, remove or add edges. The apparent thickness is the distance between neighbouring edges you confirmed (a projection on a fracture surface of unknown tilt).</div>
+  <h1 id="h1">Platelet length: operator-confirmed edges</h1>
+  <div class="banner" id="banner"></div>
 </header>
 <div id="resume"></div>
 <div class="bar">
@@ -69,7 +69,7 @@
 <main>
   <section class="panel">
     <canvas id="imgcanvas" width="800" height="600" aria-label="image with the lines"></canvas>
-    <div class="hint" style="margin-top:6px">Blue = sampling lines (stratified random positions, perpendicular to the suggested platelet axis, so you do not choose the regions); orange = your own lines (flagged in the record); green ticks = confirmed edges. Click a line to select it.</div>
+    <div class="hint" style="margin-top:6px">Blue = sampling lines (stratified random positions, <span id="dirword">parallel to</span> the suggested platelet axis, so you do not choose the regions); orange = your own lines (flagged in the record); green ticks = confirmed edges. Click a line to select it.</div>
   </section>
   <section class="panel">
     <h2>Line <span id="linelabel">–</span> <span id="linestate" class="hint"></span></h2>
@@ -94,7 +94,7 @@
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
-const S = { info: null, img: new Image(), scale: 1, lines: [], sel: -1, pixelNm: null, pixelOverridden: false, prof: {}, summary: null,
+const S = { touched: { linelen: false, width: false }, mode: "along", word: "length", info: null, img: new Image(), scale: 1, lines: [], sel: -1, pixelNm: null, pixelOverridden: false, prof: {}, summary: null,
             ownMode: false, drag: null, saveTimer: null, sumTimer: null, nextId: 1 };
 
 async function api(path, body) {
@@ -113,10 +113,18 @@ async function init() {
   const i = S.info;
   $("file").textContent = `${i.file} (${i.width} × ${i.height} px, databar cut at row ${i.crop_rows})`;
   S.pixelNm = i.pixel_nm;
+  S.mode = i.mode;
+  const along = S.mode === "along";
+  S.word = along ? "length" : "thickness";
+  $("h1").textContent = `Platelet ${S.word}: operator-confirmed edges`;
+  document.title = `Platelet ${S.word}: operator-confirmed edges`;
+  $("banner").innerHTML = `<b>Nothing is measured automatically.</b> The tool proposes lines ${along ? "along" : "across"} the platelets and candidate edges; <b>you</b> confirm, remove or add edges. The apparent ${S.word} is the distance between neighbouring edges you confirmed (a projection on a fracture surface of unknown tilt).`;
+  $("dirword").textContent = along ? "parallel to" : "perpendicular to";
   $("pix").value = i.pixel_nm ?? "";
   $("pixsrc").textContent = i.pixel_nm ? `${i.pixel_kind}: ${i.pixel_source}` : "no pixel size in the file: enter it";
   $("pixsrc").className = "src " + (i.pixel_kind || "");
   $("operator").value = i.operator || "";
+  applyModeDefaults();
   await new Promise((res) => { S.img.onload = res; S.img.src = "/api/image.png"; });
   const cw = Math.min(S.img.width, Math.max(300, Math.min(window.innerWidth - 700, 900)));
   S.scale = Math.min(1.5, Math.max(0.3, cw / S.img.width));
@@ -129,13 +137,27 @@ async function init() {
     $("newbtn").onclick = () => { $("resume").style.display = "none"; };
   }
   draw(); renderAll();
-  msg(i.axis_deg === null ? "No pixel size: enter it, then generate lines." : `Suggested platelet axis ${fmt(i.axis_deg, 1)}° (structure tensor); the sampling lines run perpendicular to it.`);
+  msg(i.axis_deg === null ? "No pixel size: enter it, then generate lines." : `Suggested platelet axis ${fmt(i.axis_deg, 1)}° (structure tensor); the sampling lines run ${along ? "parallel" : "perpendicular"} to it (${S.word}).`);
 }
+
+// default line length and profile width of the mode; kept until the operator edits the field
+function applyModeDefaults() {
+  const d = S.info.mode_defaults[S.mode];
+  if (!S.touched.linelen) $("linelen").value = d.length_nm;
+  if (!S.touched.width) {
+    if (S.mode === "along" && S.pixelNm) { const r = S.info.width_rule_along; $("width").value = Math.min(r.max_px, Math.max(r.min_px, Math.round(r.nm / S.pixelNm))); }
+    else $("width").value = d.width_px;
+  }
+}
+$("linelen").addEventListener("input", () => { S.touched.linelen = true; });
+$("width").addEventListener("input", () => { S.touched.width = true; });
 
 function loadRecord(r) {
   S.lines = r.lines.map((l) => ({ ...l }));
   S.nextId = Math.max(0, ...S.lines.map((l) => l.id)) + 1;
   const st = r.settings || {};
+  if (st.width_px !== undefined) S.touched.width = true;
+  if (st.length_nm !== undefined) S.touched.linelen = true;
   for (const [k, id] of [["width_px", "width"], ["smooth_nm", "smooth"], ["prominence", "prom"], ["target_nm", "target"], ["n", "nlines"], ["length_nm", "linelen"], ["seed", "seed"]]) if (st[k] !== undefined) $(id).value = st[k];
   $("operator").value = r.operator || $("operator").value;
   if (r.pixel && r.pixel.overridden_by_operator) { S.pixelNm = r.pixel.nm; $("pix").value = r.pixel.nm; S.pixelOverridden = true; }
@@ -267,7 +289,7 @@ function go(d) { if (!S.lines.length) return; select((S.sel + d + S.lines.length
 function delLine() { if (S.sel < 0) return; S.lines.splice(S.sel, 1); S.sel = Math.min(S.sel, S.lines.length - 1); select(S.sel); changed(); }
 $("accept").onclick = acceptAll; $("clear").onclick = clearEdges; $("done").onclick = doneNext;
 $("prev").onclick = () => go(-1); $("next").onclick = () => go(1); $("del").onclick = delLine;
-$("own").onclick = () => { S.ownMode = !S.ownMode; $("own").classList.toggle("on", S.ownMode); msg(S.ownMode ? "Drag across the platelets on the image to add your own line (it is flagged as operator-placed)." : ""); };
+$("own").onclick = () => { S.ownMode = !S.ownMode; $("own").classList.toggle("on", S.ownMode); msg(S.ownMode ? `Drag ${S.mode === "along" ? "along" : "across"} the platelets on the image to add your own line (it is flagged as operator-placed).` : ""); };
 $("gen").onclick = async () => {
   if (!S.pixelNm) { msg("Enter the pixel size first."); return; }
   if (S.info.axis_deg === null) { msg("No suggested platelet axis (no pixel size in the file): reload with --pixel-nm."); return; }
@@ -286,7 +308,7 @@ document.addEventListener("keydown", (e) => {
   if (keys[k]) { e.preventDefault(); keys[k](); }       // preventDefault: Enter must not re-activate the button that has the focus
 });
 document.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => b.blur()));
-$("pix").addEventListener("change", () => { const v = +$("pix").value; if (v > 0) { S.pixelNm = v; S.pixelOverridden = true; S.prof = {}; S.lines.forEach((l) => { l.candidates_nm = null; }); $("pixsrc").textContent = "entered by the operator (recorded)"; $("pixsrc").className = "src given"; select(S.sel); updateSummary(); scheduleSave(); } });
+$("pix").addEventListener("change", () => { const v = +$("pix").value; if (v > 0) { S.pixelNm = v; S.pixelOverridden = true; S.prof = {}; S.lines.forEach((l) => { l.candidates_nm = null; }); $("pixsrc").textContent = "entered by the operator (recorded)"; $("pixsrc").className = "src given"; applyModeDefaults(); select(S.sel); updateSummary(); scheduleSave(); } });
 for (const id of ["width", "smooth", "prom"]) $(id).addEventListener("change", () => { S.prof = {}; S.lines.forEach((l) => { if (!l.done) l.candidates_nm = null; }); select(S.sel); });
 $("target").addEventListener("change", () => { updateSummary(); scheduleSave(); });
 $("operator").addEventListener("change", scheduleSave);
@@ -309,11 +331,15 @@ function renderStats() {
   if (!s) { el.innerHTML = ""; return; }
   $("status").textContent = s.status === "sufficient" ? "sufficient sample" : "preliminary"; $("status").className = "tag " + (s.status === "sufficient" ? "result" : "prelim");
   const ci = (a, d, sc = 1) => a ? ` (90 % interval ${fmt(a[0] * sc, d)}–${fmt(a[1] * sc, d)})` : "";
+  const w = S.word, T = s.target_nm;
   el.innerHTML = `<div>lines used</div><div>${s.n_lines}</div><div>confirmed chords</div><div>${s.n_chords}</div>` +
-    (s.n_chords ? `<div>median</div><div>${fmt(s.median_nm)} nm${ci(s.median_ci90_nm, 0)}</div><div>mean</div><div>${fmt(s.mean_nm)} nm</div>
+    (s.n_chords ? `<div>median ${w}</div><div>${fmt(s.median_nm)} nm${ci(s.median_ci90_nm, 0)}</div><div>mean</div><div>${fmt(s.mean_nm)} nm</div>
      <div>D10 – D90</div><div>${fmt(s.d10_nm)} – ${fmt(s.d90_nm)} nm</div>
-     <div>share ≤ ${s.target_nm} nm</div><div>${fmt(s.share_le_target * 100)} %${ci(s.share_ci90, 0, 100)}</div>` : "") +
-    (s.estimator === "edge-corrected" ? `<div></div><div class="hint">edge-corrected: a line only holds the chords that fit inside it, so short chords are over-represented; each chord is weighted by 1/(line length − chord). Plain median: ${fmt(s.unweighted.median_nm)} nm, plain share: ${fmt(s.unweighted.share_le_target * 100)} %</div>` : "") +
+     <div>share ≤ ${T} nm, by number</div><div>${fmt(s.share_le_target * 100)} %${ci(s.share_ci90, 0, 100)}</div>
+     <div>share ≤ ${T} nm, by length</div><div>${fmt(s.share_le_target_by_length * 100)} %${ci(s.share_by_length_ci90, 0, 100)}</div>` : "") +
+    (s.n_chords ? `<div></div><div class="hint">by number: every chord counts once; by length: chords count in proportion to their length (the part of the line that lies in chords ≤ ${T} nm). Line-based proxies for the share of grains by number and by area, not identical to them.</div>` : "") +
+    (s.estimator === "edge-corrected" ? `<div></div><div class="hint">edge-corrected: a line only holds the chords that fit inside it, so short chords are over-represented; each chord is weighted by 1/(line length − chord). Plain median: ${fmt(s.unweighted.median_nm)} nm, plain shares: ${fmt(s.unweighted.share_le_target * 100)} % / ${fmt(s.unweighted.share_le_target_by_length * 100)} %</div>` : "") +
+    (s.resolution_warning ? `<div></div><div style="color:var(--warn);font-weight:600">${s.resolution_warning}</div>` : "") +
     (s.status === "preliminary" ? `<div></div><div class="hint">preliminary until ${S.info.min_lines} lines with chords and ${S.info.min_chords} chords exist</div>` : `<div></div><div class="hint">"sufficient sample" says only that enough lines and chords exist, not that the edges are right</div>`) +
     (s.review ? `<div>lines accepted unchanged</div><div>${s.review.n_unchanged} of ${s.review.n_done}</div>` : "") +
     (s.review && s.review.warning ? `<div></div><div style="color:var(--warn);font-weight:600">${s.review.warning}</div>` : "");
@@ -338,7 +364,7 @@ $("save").onclick = saveNow;
 $("csv").onclick = () => {
   const rows = ["line_id,origin,chord_index,chord_nm"];
   S.lines.filter((l) => l.done).forEach((l) => [...(l.confirmed_nm || [])].sort((a, b) => a - b).forEach((s, k, a) => { if (k) rows.push(`${l.id},${l.origin},${k},${(s - a[k - 1]).toFixed(1)}`); }));
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.join("\n") + "\n"], { type: "text/csv" })); a.download = S.info.file.replace(/\.[^.]+$/, "") + ".chords.csv"; a.click();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.join("\n") + "\n"], { type: "text/csv" })); a.download = S.info.file.replace(/\.[^.]+$/, "") + `.${S.word}_chords.csv`; a.click();
 };
 init().catch((e) => msg("Start failed: " + e.message));
 </script>

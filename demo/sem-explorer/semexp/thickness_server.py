@@ -37,7 +37,11 @@ def load_gray8(path) -> tuple:
 
 
 class Session:
-    def __init__(self, image_path, pixel_nm: Optional[float] = None, operator: str = "", out: Optional[str] = None, crop_rows: Optional[int] = None):
+    def __init__(self, image_path, pixel_nm: Optional[float] = None, operator: str = "", out: Optional[str] = None, crop_rows: Optional[int] = None,
+                 mode: str = "along"):
+        if mode not in th.MODES:
+            raise ValueError(f"mode must be one of {th.MODES}")
+        self.mode = mode
         self.path = Path(image_path)
         a8, keep = load_gray8(self.path)
         if crop_rows:
@@ -50,7 +54,7 @@ class Session:
         else:
             self.pixel_nm, self.pixel_source, self.pixel_kind = md["pixel_nm"], md["source"], md["kind"]
         self.operator = operator
-        self.record_path = Path(out) if out else self.path.with_suffix(".thickness.json")
+        self.record_path = Path(out) if out else self.path.with_suffix(".length.json" if mode == "along" else ".thickness.json")
         self.sha256 = th.file_sha256(self.path)
         self.axis_deg: Optional[float] = None
         if self.pixel_nm:
@@ -61,7 +65,8 @@ class Session:
         if self.record_path.exists():
             try:
                 r = json.loads(self.record_path.read_text())
-                return r if r.get("image", {}).get("sha256") == self.sha256 else None
+                same = r.get("image", {}).get("sha256") == self.sha256 and r.get("mode", "across") == self.mode   # records of version 0.2 have no mode: across
+                return r if same else None
             except (OSError, ValueError):
                 return None
         return None
@@ -71,7 +76,9 @@ class Session:
         return {"file": self.path.name, "width": w, "height": h, "crop_rows": self.crop_rows, "pixel_nm": self.pixel_nm, "pixel_source": self.pixel_source,
                 "pixel_kind": self.pixel_kind, "format": self.metadata["format"], "axis_deg": self.axis_deg, "operator": self.operator,
                 "record_path": str(self.record_path), "existing_record": self.existing_record(), "tool_version": th.TOOL_VERSION,
-                "min_lines": th.MIN_LINES, "min_chords": th.MIN_CHORDS}
+                "min_lines": th.MIN_LINES, "min_chords": th.MIN_CHORDS, "mode": self.mode,
+                "mode_defaults": {m: th.mode_defaults(m, self.pixel_nm or 10.0) for m in th.MODES},
+                "width_rule_along": {"nm": 25.0, "min_px": 1, "max_px": 7}}
 
     def png(self) -> bytes:
         ok, buf = cv2.imencode(".png", self.img)
@@ -118,21 +125,25 @@ def make_handler(session: Session):
                     self._json({"s_nm": s[::step].tolist(), "values": v[::step].tolist(), "cand_nm": pos.tolist(), "cand_strength": strength.tolist()})
                 elif self.path == "/api/lines":
                     lines = th.sampling_lines(session.img.shape, float(body["pixel_nm"]), float(body["axis_deg"]), int(body.get("n", 16)),
-                                              float(body.get("length_nm", 1500)), int(body.get("seed", 0)))
+                                              float(body.get("length_nm", th.mode_defaults(session.mode, body["pixel_nm"])["length_nm"])),
+                                              int(body.get("seed", 0)), mode=session.mode)
                     self._json({"lines": lines})
                 elif self.path == "/api/summary":
                     done = [l for l in body["lines"] if l.get("done")]
                     chords = [th.chords_from_edges(l.get("confirmed_nm", [])) for l in done]
                     px = float(body["pixel_nm"]) if body.get("pixel_nm") else None
                     lengths = [th.line_length_nm(l, px) for l in done] if px and all("p0" in l and "p1" in l for l in done) else None
-                    self._json({**th.summarize(chords, float(body.get("target_nm", 300)), line_lengths_nm=lengths), "review": th.review_stats(body["lines"])})
+                    self._json({**th.summarize(chords, float(body.get("target_nm", 300)), line_lengths_nm=lengths, pixel_nm=px), "mode": session.mode,
+                                "review": th.review_stats(body["lines"])})
                 elif self.path == "/api/save":
                     with session.lock:
                         rec = th.make_record(
                             image_path=session.path, image_shape=session.img.shape, crop_rows=session.crop_rows, pixel_nm=float(body["pixel_nm"]),
                             pixel_source=session.pixel_source, pixel_kind=session.pixel_kind, pixel_overridden=bool(body.get("pixel_overridden", False)),
-                            axis_deg_suggested=session.axis_deg, line_angle_note="sampling lines run perpendicular to the suggested platelet axis",
-                            settings=body.get("settings", {}), lines=body["lines"], operator=str(body.get("operator", ""))[:80], target_nm=float(body.get("target_nm", 300)))
+                            axis_deg_suggested=session.axis_deg,
+                            line_angle_note="sampling lines run " + ("parallel to" if session.mode == "along" else "perpendicular to") + " the suggested platelet axis",
+                            settings=body.get("settings", {}), lines=body["lines"], operator=str(body.get("operator", ""))[:80], target_nm=float(body.get("target_nm", 300)),
+                            mode=session.mode)
                         th.save_record(rec, session.record_path)
                     self._json({"path": str(session.record_path), "summary": rec["summary"]})
                 else:

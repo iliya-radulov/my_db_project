@@ -41,6 +41,10 @@ class Microstructure:
     jitter: Optional[float] = 0.2      # seed jitter in units of the lattice spacing; None = Poisson seeds
     boundary_nm: float = 4.0           # thickness of the bright boundary phase
     seed: int = 0
+    # abnormal grains: a minority of much larger grains (ellipses with the platelet aspect ratio, laid over the tessellation); 0 = none.
+    # They are defined in physical coordinates on a fixed 70 x 50 um domain (the same microstructure at any pixel size and frame).
+    abnormal_area_fraction: float = 0.0   # nominal share of the area (overlaps and the frame edge make the covered share a little smaller)
+    abnormal_length_nm: float = 2500.0    # mean length of an abnormal grain (lognormal, sigma 0.25)
 
 
 @dataclass(frozen=True)
@@ -70,6 +74,7 @@ class Seeds:
     su: float
     sv: float
     tree: cKDTree
+    abn: Optional[np.ndarray] = None   # abnormal grains: rows (cx, cy, cos, sin, a_long, a_short) in nm
 
 
 def make_seeds(ms: Microstructure, width_nm: float, height_nm: float) -> Seeds:
@@ -100,8 +105,40 @@ def make_seeds(ms: Microstructure, width_nm: float, height_nm: float) -> Seeds:
     xy = np.c_[c0 * su * g[:, 0] - s0 * sv * g[:, 1], s0 * su * g[:, 0] + c0 * sv * g[:, 1]]
     th = th0 + math.radians(ms.orientation_scatter_deg) * rng.normal(size=n)
     w = np.exp(ms.size_spread * rng.normal(size=n))
-    return Seeds(xy, np.cos(th), np.sin(th), w * w, su, sv, cKDTree(xy))
+    return Seeds(xy, np.cos(th), np.sin(th), w * w, su, sv, cKDTree(xy), _abnormal_grains(ms, width_nm, height_nm))
 
+
+ABN_DOMAIN_NM = (-5000.0, 65000.0, -5000.0, 45000.0)   # x0, x1, y0, y1 of the fixed domain the abnormal grains are drawn on
+
+
+def _abnormal_grains(ms: Microstructure, width_nm: float, height_nm: float) -> Optional[np.ndarray]:
+    """Abnormal grains as ellipses (own random stream, so the tessellation does not change): drawn on a fixed physical domain and
+    reduced to those that touch the frame, so the same ``Microstructure`` gives the same grains at any pixel size and frame."""
+    if ms.abnormal_area_fraction <= 0.0:
+        return None
+    rng = np.random.default_rng([ms.seed, 7919])
+    x0, x1, y0, y1 = ABN_DOMAIN_NM
+    a_mean = 0.5 * ms.abnormal_length_nm
+    area_mean = math.pi * a_mean * (a_mean / ms.aspect_ratio) * math.exp(2 * 0.25**2)
+    n = rng.poisson(ms.abnormal_area_fraction * (x1 - x0) * (y1 - y0) / area_mean)
+    cx, cy = rng.uniform(x0, x1, n), rng.uniform(y0, y1, n)
+    a = a_mean * np.exp(0.25 * rng.normal(size=n))
+    th = math.radians(ms.orientation_deg) + math.radians(ms.orientation_scatter_deg) * rng.normal(size=n)
+    e = np.c_[cx, cy, np.cos(th), np.sin(th), a, a / ms.aspect_ratio]
+    near = (e[:, 0] > -e[:, 4]) & (e[:, 0] < width_nm + e[:, 4]) & (e[:, 1] > -e[:, 4]) & (e[:, 1] < height_nm + e[:, 4])
+    return e[near] if near.any() else None
+
+
+def _apply_abnormal(seeds: Seeds, x: np.ndarray, y: np.ndarray, lab: np.ndarray) -> np.ndarray:
+    """Give the points inside an abnormal ellipse a label of their own (later ellipses overwrite earlier ones)."""
+    if seeds.abn is None:
+        return lab
+    base = len(seeds.xy)
+    for k, (cx, cy, c, s, a, b) in enumerate(seeds.abn):
+        dx, dy = x - cx, y - cy
+        u, v = c * dx + s * dy, -s * dx + c * dy
+        lab[(u / a) ** 2 + (v / b) ** 2 <= 1.0] = base + k
+    return lab
 
 def label_points(seeds: Seeds, x: np.ndarray, y: np.ndarray, k: int = K_CANDIDATES, workers: int = -1) -> np.ndarray:
     """Index of the owning seed for each point: minimum of the weighted anisotropic distance among the k nearest seeds."""
@@ -128,7 +165,7 @@ def fine_labels(seeds: Seeds, width_px: int, height_px: int, pixel_nm: float, su
         r1 = min(hf, r0 + block_rows)
         ys = (hf - np.arange(r0, r1) - 0.5) * pf
         X, Y = np.meshgrid(xs, ys)
-        out[r0:r1] = label_points(seeds, X.ravel(), Y.ravel()).reshape(r1 - r0, wf)
+        out[r0:r1] = _apply_abnormal(seeds, X.ravel(), Y.ravel(), label_points(seeds, X.ravel(), Y.ravel())).reshape(r1 - r0, wf)
     return _one_region_per_seed(out)
 
 

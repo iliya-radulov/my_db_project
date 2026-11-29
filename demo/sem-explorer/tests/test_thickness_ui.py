@@ -81,3 +81,39 @@ def test_browser_session_end_to_end(tmp_path):
     rec = json.loads(ses.record_path.read_text())
     assert rec["schema"] == "sem-thickness-record/1" and rec["operator"] == "tester" and rec["image"]["crop_rows"] == 480
     assert sum(1 for l in rec["lines"] if l["done"]) >= 10 and rec["pixel"]["kind"] == "given"
+
+
+def test_server_modes_record_names_and_line_direction(tmp_path):
+    import urllib.request
+
+    p = _image(tmp_path)
+    for mode, suffix, parallel in (("along", ".length.json", 1.0), ("across", ".thickness.json", 0.0)):
+        srv, ses = make_server(p, port=0, pixel_nm=13.87, mode=mode)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{srv.server_address[1]}"
+        try:
+            def post(path, body):
+                req = urllib.request.Request(base + path, json.dumps(body).encode(), {"Content-Type": "application/json"})
+                return json.loads(urllib.request.urlopen(req).read())
+
+            assert ses.record_path.name.endswith(suffix) and ses.mode == mode
+            info = json.loads(urllib.request.urlopen(base + "/api/info").read())
+            assert info["mode"] == mode and info["mode_defaults"]["along"]["length_nm"] == 2400.0
+            lines = post("/api/lines", {"pixel_nm": 13.87, "axis_deg": info["axis_deg"], "n": 8, "seed": 1})["lines"]   # length from the mode
+            ax = np.array([np.cos(np.radians(info["axis_deg"])), -np.sin(np.radians(info["axis_deg"]))])
+            for ln in lines:
+                d = np.array(ln["p1"]) - np.array(ln["p0"])
+                assert abs(abs(np.dot(d, ax)) / np.linalg.norm(d) - parallel) < 1e-6
+            for ln in lines:
+                ln.update(confirmed_nm=[0.0, 150.0, 400.0, 700.0], done=True, review="edited")
+            summ = post("/api/summary", {"lines": lines, "pixel_nm": 13.87, "target_nm": 300})
+            assert summ["mode"] == mode and "share_le_target_by_length" in summ and summ["n_chords"] == 24
+            saved = post("/api/save", {"lines": lines, "pixel_nm": 13.87, "settings": {}, "operator": "t", "target_nm": 300})
+            rec = json.loads(Path(saved["path"]).read_text())
+            assert rec["mode"] == mode and rec["tool_version"] == "0.3.0"
+        finally:
+            srv.shutdown()
+    # a record of the other mode is not offered for resuming
+    srv, ses = make_server(p, port=0, pixel_nm=13.87, mode="along", out=str(tmp_path / "synthetic_fracture.thickness.json"))
+    assert ses.existing_record() is None
+    srv.server_close()
