@@ -1,0 +1,28 @@
+{
+ "round": {
+  "n": 1139,
+  "ecd_median_nm": 296.596,
+  "ecd_d10_nm": 241.388,
+  "ecd_d90_nm": 353.916,
+  "ecd_cv": 0.15,
+  "share_le_target_number": 0.529,
+  "share_le_target_area": 0.413,
+  "aspect_median": 1.277,
+  "alignment_S": 0.034,
+  "axis_direction_deg": -26.07,
+  "angular_spread_deg": 74.555
+ },
+ "aligned platelets": {
+  "n": 1134,
+  "ecd_median_nm": 294.552,
+  "ecd_d10_nm": 238.491,
+  "ecd_d90_nm": 355.277,
+  "ecd_cv": 0.154,
+  "share_le_target_number": 0.54,
+  "share_le_target_area": 0.418,
+  "aspect_median": 2.954,
+  "alignment_S": 0.959,
+  "axis_direction_deg": 19.837,
+  "angular_spread_deg": 8.287
+ }
+}
