@@ -103,6 +103,13 @@ def _axis_diff(theta: np.ndarray, axis: float) -> np.ndarray:
     return d
 
 
+def _weighted_median(x: np.ndarray, w: np.ndarray) -> float:
+    o = np.argsort(x)
+    x, w = x[o], w[o]
+    c = np.cumsum(w)
+    return float(x[min(int(np.searchsorted(c, 0.5 * c[-1])), len(x) - 1)])
+
+
 def _dominant_axis(theta: np.ndarray, weight: np.ndarray, trim: float, n_iter: int = 3) -> Optional[float]:
     if weight.sum() <= 0:
         return None
@@ -195,6 +202,8 @@ class RegionMapSettings(AlignMapSettings):
     texture_ratio: float = 1.0              # a pixel is textured only when its local platelet-scale energy is at least this many times the noise-only expectation (a floor)
     relative_texture: float = 0.35          # ... and at least this fraction of the energy of the textured part of the image (the 85th percentile of the local energy)
     reference_percentile: float = 85.0
+    lamellar_band_deg: float = 45.0         # the lamellar areas for the orientation scatter: oriented pixels within this angle of the dominant axis
+    min_lamellar_fraction: float = 0.15     # no scatter is given when they cover less than this share of the valid area (granular images have 5 to 9 % oriented pixels by chance)
     max_no_texture_fraction: float = 0.8    # more of the area without texture than this: the image is not measurable
     min_signal_to_noise: float = 1.5        # below this the platelet-scale texture is too weak against the noise for the texture test (development images: errors up to 0.18 below 1.5)
 
@@ -211,6 +220,8 @@ class RegionMapMeasurement:
     settings: dict = field(default_factory=dict)
     signal_to_noise: Optional[float] = None
     noise: Optional[dict] = None            # the noise estimate that the texture floor and the signal-to-noise guard use: sigma (grey levels), correlation length (px), method
+    lamellar_scatter_deg: Optional[float] = None    # robust scatter (1.4826 x the coherence-weighted median of the absolute deviation) of the local orientation from the dominant axis, over the oriented pixels within 45 deg of it
+    lamellar_fraction: Optional[float] = None       # share of the valid area that these pixels cover
 
     @property
     def non_lamellar(self) -> Optional[float]:
@@ -325,6 +336,12 @@ def classify_regions(image_u8: np.ndarray, pixel_nm: float, settings: RegionMapS
     else:
         aligned = oriented & (_axis_diff(th, axis) <= math.radians(s.tolerance_deg))
     other = oriented & ~aligned
+    lamellar_scatter = lamellar_fraction = None
+    if axis is not None:
+        lam = oriented & (_axis_diff(th, axis) <= math.radians(s.lamellar_band_deg))
+        if lam.sum() > s.min_lamellar_fraction * nv:
+            lamellar_scatter = float(math.degrees(1.4826 * _weighted_median(_axis_diff(th[lam], axis), coh[lam])))
+            lamellar_fraction = float(lam.sum() / nv)
     iso = textured & valid & ~oriented
     shares = {"aligned": float(aligned.sum() / nv), "other_direction": float(other.sum() / nv), "isotropic": float(iso.sum() / nv), "no_texture": float(no_tex.sum() / nv)}
     status = "determined"
@@ -344,6 +361,6 @@ def classify_regions(image_u8: np.ndarray, pixel_nm: float, settings: RegionMapS
                                    "which one is dominant is ambiguous")
     m = RegionMapMeasurement(status, reasons, shares if status != "not_determined" else None, None if axis is None else float(math.degrees(axis)),
                              None if second_axis is None else float(math.degrees(second_axis)), second_share, display_policy(status), sd, snr,
-                             {"sigma": sigma, "correlation_px": sigma_c, "method": noise_method})
+                             {"sigma": sigma, "correlation_px": sigma_c, "method": noise_method}, lamellar_scatter, lamellar_fraction)
     maps = {"aligned": aligned, "other_direction": other, "isotropic": iso, "no_texture": no_tex, "valid": valid, "theta": th, "coherence": coh, "textured": textured}
     return (m, maps) if return_maps else m

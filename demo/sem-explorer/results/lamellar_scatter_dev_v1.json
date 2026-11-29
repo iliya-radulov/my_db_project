@@ -1,0 +1,834 @@
+{
+ "criteria": {
+  "S1_spearman": 0.9,
+  "S2_gap_deg": 8,
+  "S2_concordance": 0.9,
+  "S3_median_shift_deg": 1.0,
+  "S3_max_shift_deg": 2.5,
+  "S4_ratio_low": 0.7,
+  "S4_ratio_high": 1.4,
+  "S4_fraction": 0.8,
+  "S5_no_value": 1.0
+ },
+ "verdict": {
+  "images": 38,
+  "regular_images": 36,
+  "with_value": 36,
+  "S1": {
+   "spearman": 0.9692335450289927,
+   "images": 36,
+   "pass": true
+  },
+  "S2": {
+   "pairs": 108,
+   "concordant": 1.0,
+   "pass": true
+  },
+  "S3": {
+   "cells": 18,
+   "median_shift_deg": -0.03984247213448655,
+   "max_abs_shift_deg": 1.3978636919346066,
+   "pass": true
+  },
+  "S4": {
+   "pairs": 12,
+   "within": 1.0,
+   "median_ratio": 1.1323794493484134,
+   "pass": true
+  },
+  "S5": {
+   "control_images": 2,
+   "no_value": 2,
+   "pass": true
+  },
+  "informational": {
+   "median_measured_by_true_scatter": {
+    "5": 3.1130595859986876,
+    "8": 3.4921428098783465,
+    "12": 4.492164050679733,
+    "16": 5.5294910907805095,
+    "20": 6.39566106797187,
+    "26": 7.286737020564111
+   },
+   "iqr_measured_by_true_scatter": {
+    "5": [
+     2.6337651270846196,
+     3.295745599098754
+    ],
+    "8": [
+     3.2401742364208967,
+     3.5974248589733335
+    ],
+    "12": [
+     4.465860626770893,
+     4.526677484572824
+    ],
+    "16": [
+     5.243712870903179,
+     5.68553444428321
+    ],
+    "20": [
+     6.11367266768949,
+     6.670958424039517
+    ],
+    "26": [
+     7.193469990706021,
+     7.849721430159452
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "seed": 1900,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 5,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 2.4754483881468716,
+   "lamellar_fraction": 1.0,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.0
+  },
+  {
+   "seed": 1900,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 5,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 3.1174038280995124,
+   "lamellar_fraction": 1.0,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.0
+  },
+  {
+   "seed": 1900,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 5,
+   "pixel_nm": 13.87,
+   "noise": 0.004,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 3.1087153438978627,
+   "lamellar_fraction": 1.0,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.0
+  },
+  {
+   "seed": 1902,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 5,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 2.4483702916955776,
+   "lamellar_fraction": 0.8955942173630329,
+   "truth": {
+    "aligned": 0.8685599358828956,
+    "other_direction": 0.0,
+    "isotropic": 0.13144006411710446,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.10440578263696713
+  },
+  {
+   "seed": 1902,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 5,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 3.355192856098501,
+   "lamellar_fraction": 0.8297799499456958,
+   "truth": {
+    "aligned": 0.8141970061859565,
+    "other_direction": 0.0,
+    "isotropic": 0.18580299381404353,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.16550679983000427
+  },
+  {
+   "seed": 1902,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 5,
+   "pixel_nm": 13.87,
+   "noise": 0.004,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 3.3606206271149164,
+   "lamellar_fraction": 0.8322679085800633,
+   "truth": {
+    "aligned": 0.8141970061859565,
+    "other_direction": 0.0,
+    "isotropic": 0.18580299381404353,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.16233118477593617
+  },
+  {
+   "seed": 1904,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 8,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 2.7243562455787407,
+   "lamellar_fraction": 1.0,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.0
+  },
+  {
+   "seed": 1904,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 8,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 3.491494717816685,
+   "lamellar_fraction": 0.9987368371346272,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.00126316286537281
+  },
+  {
+   "seed": 1904,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 8,
+   "pixel_nm": 13.87,
+   "noise": 0.004,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 3.492790901940008,
+   "lamellar_fraction": 0.9984623648297681,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.0015376351702318554
+  },
+  {
+   "seed": 1906,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 8,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 3.1564007426223006,
+   "lamellar_fraction": 0.9505738783287211,
+   "truth": {
+    "aligned": 0.9312215518153911,
+    "other_direction": 0.0,
+    "isotropic": 0.06877844818460888,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.04942612167127886
+  },
+  {
+   "seed": 1906,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 8,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 3.6323028446511088,
+   "lamellar_fraction": 0.834555177787222,
+   "truth": {
+    "aligned": 0.8129013788544175,
+    "other_direction": 0.0,
+    "isotropic": 0.18709862114558248,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.1593769183548189
+  },
+  {
+   "seed": 1906,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 8,
+   "pixel_nm": 13.87,
+   "noise": 0.004,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 3.6702364831352337,
+   "lamellar_fraction": 0.8376894744298059,
+   "truth": {
+    "aligned": 0.8129013788544175,
+    "other_direction": 0.0,
+    "isotropic": 0.18709862114558248,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.1552775416725693
+  },
+  {
+   "seed": 1908,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 12,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 4.571823678852549,
+   "lamellar_fraction": 1.0,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.0
+  },
+  {
+   "seed": 1908,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 12,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 4.518467474588572,
+   "lamellar_fraction": 0.9977747084100675,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.002225291589932474
+  },
+  {
+   "seed": 1908,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 12,
+   "pixel_nm": 13.87,
+   "noise": 0.004,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 4.529414154567574,
+   "lamellar_fraction": 0.9974648203239364,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.002535179676063654
+  },
+  {
+   "seed": 1910,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 12,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 4.352626791872474,
+   "lamellar_fraction": 0.2873096523461719,
+   "truth": {
+    "aligned": 0.24625353475782183,
+    "other_direction": 0.0,
+    "isotropic": 0.7537464652421781,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.6957953394123606
+  },
+  {
+   "seed": 1910,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 12,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 4.465860626770893,
+   "lamellar_fraction": 0.8597328469566039,
+   "truth": {
+    "aligned": 0.8485119469235491,
+    "other_direction": 0.0,
+    "isotropic": 0.15148805307645086,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.13889774283420692
+  },
+  {
+   "seed": 1910,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 12,
+   "pixel_nm": 13.87,
+   "noise": 0.004,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 4.465860626770893,
+   "lamellar_fraction": 0.862633989705813,
+   "truth": {
+    "aligned": 0.8485119469235491,
+    "other_direction": 0.0,
+    "isotropic": 0.15148805307645086,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.1353974831184776
+  },
+  {
+   "seed": 1912,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 16,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 5.1495167403160655,
+   "lamellar_fraction": 0.9920836546749535,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.0079163453250465
+  },
+  {
+   "seed": 1912,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 16,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 5.736485619412114,
+   "lamellar_fraction": 0.9912021296689805,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.008797870331019503
+  },
+  {
+   "seed": 1912,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 16,
+   "pixel_nm": 13.87,
+   "noise": 0.004,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 5.7381868610739755,
+   "lamellar_fraction": 0.9924977570005195,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.007502242999480568
+  },
+  {
+   "seed": 1914,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 16,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 4.981438114699542,
+   "lamellar_fraction": 1.0,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.0
+  },
+  {
+   "seed": 1914,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 16,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 5.5326809188965,
+   "lamellar_fraction": 0.9331320536431034,
+   "truth": {
+    "aligned": 0.949836497143127,
+    "other_direction": 0.0,
+    "isotropic": 0.05016350285687302,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.06672038060159607
+  },
+  {
+   "seed": 1914,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 16,
+   "pixel_nm": 13.87,
+   "noise": 0.004,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 5.526301262664519,
+   "lamellar_fraction": 0.9371665013930207,
+   "truth": {
+    "aligned": 0.949836497143127,
+    "other_direction": 0.0,
+    "isotropic": 0.05016350285687302,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.06262100391934645
+  },
+  {
+   "seed": 1916,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 20,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 5.480387990671187,
+   "lamellar_fraction": 0.9436782652089098,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.05632173479109014
+  },
+  {
+   "seed": 1916,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 20,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 6.662011715657051,
+   "lamellar_fraction": 0.9308565896963688,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.0691434103036313
+  },
+  {
+   "seed": 1916,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 20,
+   "pixel_nm": 13.87,
+   "noise": 0.004,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 6.673940660167006,
+   "lamellar_fraction": 0.9427267790527459,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.057273220947254094
+  },
+  {
+   "seed": 1918,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 20,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 6.878251682605794,
+   "lamellar_fraction": 0.8408678492038288,
+   "truth": {
+    "aligned": 0.862768225740598,
+    "other_direction": 0.0,
+    "isotropic": 0.13723177425940208,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.15885995554144172
+  },
+  {
+   "seed": 1918,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 20,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 6.129310420286689,
+   "lamellar_fraction": 0.8769626245454974,
+   "truth": {
+    "aligned": 0.8957861122916372,
+    "other_direction": 0.0,
+    "isotropic": 0.10421388770836285,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.12296359257685224
+  },
+  {
+   "seed": 1918,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 20,
+   "pixel_nm": 13.87,
+   "noise": 0.004,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 6.1084600834904235,
+   "lamellar_fraction": 0.881551919535345,
+   "truth": {
+    "aligned": 0.8957861122916372,
+    "other_direction": 0.0,
+    "isotropic": 0.10421388770836285,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.11833002786041459
+  },
+  {
+   "seed": 1920,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 26,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 7.165731144144986,
+   "lamellar_fraction": 0.8877383598723707,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.11226164012762933
+  },
+  {
+   "seed": 1920,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 26,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 7.276686530389126,
+   "lamellar_fraction": 0.8513983330972281,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.14860166690277188
+  },
+  {
+   "seed": 1920,
+   "family": "R1",
+   "kind": "none",
+   "nominal_fraction": 0.0,
+   "true_scatter": 26,
+   "pixel_nm": 13.87,
+   "noise": 0.004,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 7.2967875107390965,
+   "lamellar_fraction": 0.8661165415309062,
+   "truth": {
+    "aligned": 1.0,
+    "other_direction": 0.0,
+    "isotropic": 0.0,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.13388345846909383
+  },
+  {
+   "seed": 1922,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 26,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 6.77080004407001,
+   "lamellar_fraction": 0.31597710535468554,
+   "truth": {
+    "aligned": 0.42710081809796,
+    "other_direction": 0.0,
+    "isotropic": 0.5728991819020399,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.6720727668647642
+  },
+  {
+   "seed": 1922,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 26,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 8.034032736632904,
+   "lamellar_fraction": 0.5551276148651839,
+   "truth": {
+    "aligned": 0.6822230485904519,
+    "other_direction": 0.0,
+    "isotropic": 0.3177769514095481,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.4359977806110403
+  },
+  {
+   "seed": 1922,
+   "family": "R1",
+   "kind": "equiaxed",
+   "nominal_fraction": 0.3,
+   "true_scatter": 26,
+   "pixel_nm": 13.87,
+   "noise": 0.004,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": 8.10925192153949,
+   "lamellar_fraction": 0.5724488832223639,
+   "truth": {
+    "aligned": 0.6822230485904519,
+    "other_direction": 0.0,
+    "isotropic": 0.3177769514095481,
+    "no_texture": 0.0
+   },
+   "non_lamellar": 0.4177557019407848
+  },
+  {
+   "seed": 1990,
+   "family": "R1",
+   "kind": "granular",
+   "nominal_fraction": 1.0,
+   "true_scatter": 0,
+   "pixel_nm": 5.55,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": null,
+   "lamellar_fraction": null,
+   "truth": null,
+   "non_lamellar": 0.9077900769707693
+  },
+  {
+   "seed": 1990,
+   "family": "R1",
+   "kind": "granular",
+   "nominal_fraction": 1.0,
+   "true_scatter": 0,
+   "pixel_nm": 13.87,
+   "noise": 0.02,
+   "noise_corr_px": 0.6,
+   "status": "determined",
+   "measured": null,
+   "lamellar_fraction": null,
+   "truth": null,
+   "non_lamellar": 0.8739139160409879
+  }
+ ],
+ "note": "development images (seeds 1900-1990) with the final settings; not the fresh set"
+}

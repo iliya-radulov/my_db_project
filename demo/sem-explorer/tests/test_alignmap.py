@@ -270,3 +270,22 @@ def test_non_lamellar_is_isotropic_plus_no_texture_and_missing_when_refused():
     assert m.status == "determined" and abs(m.non_lamellar - (m.shares["isotropic"] + m.shares["no_texture"])) < 1e-12 and 0.4 < m.non_lamellar < 0.6
     r = classify_regions(_stripes((420, 640), 30.0), 27.03)
     assert r.non_lamellar is None
+
+
+# ---- orientation scatter inside the lamellar areas ------------------------------------------------------------------------------------------
+
+def test_lamellar_scatter_is_small_for_parallel_stripes_larger_for_spread_directions_and_missing_for_granular_images():
+    from semexp.alignmap import classify_regions
+
+    pure = classify_regions(_stripes((420, 640), 25.0, noise=0.02), PX)
+    assert pure.status == "determined" and pure.lamellar_scatter_deg < 3.0 and pure.lamellar_fraction > 0.9
+    spread = classify_regions(np.hstack([_stripes((420, 320), 10.0, noise=0.02), _stripes((420, 320), 40.0, noise=0.02, seed=1)]), PX)
+    assert spread.lamellar_scatter_deg > 3 * pure.lamellar_scatter_deg + 3.0                        # two directions 30 deg apart: a scatter of about 20 deg around either axis
+    granular = classify_regions(np.clip(_blobs((420, 640), 5, sigma=2.5, amp=70.0), 0, 255).astype(np.uint8), PX)
+    assert granular.status == "determined" and granular.lamellar_scatter_deg is None and granular.lamellar_fraction is None
+
+
+def test_lamellar_scatter_is_missing_when_not_determined():
+    from semexp.alignmap import classify_regions
+
+    assert classify_regions(_stripes((420, 640), 30.0), 27.03).lamellar_scatter_deg is None
