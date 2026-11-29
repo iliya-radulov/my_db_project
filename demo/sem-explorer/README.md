@@ -14,16 +14,17 @@ Goal of the whole work: reliable **grain size** (target for the hot-deformed mag
 | `semexp/regions.py` | per-grain measures from a label map (second moments), shared by truth and measurement |
 | `semexp/fracture.py`, `semexp/fracture_synth.py` | **fracture surfaces**: alignment of platelets by the structure tensor, and the synthetic topographic images with truth it is validated on |
 | `semexp/metadata.py` | pixel size and acquisition data **from the image file itself** (Zeiss, Tescan, FEI-style; see below) |
+| `semexp/alignmap.py`, `tools/align_map_overlay.py` | the **aligned area fraction**: the share of the area in which the platelets are parallel to the dominant direction of the image, and a tool that draws it over an image |
 | `semexp/grains.py`, `semexp/grains_ui/` | the **grain-by-grain mode**: random points, the operator marks each platelet tip to tip and side to side; shares by area and by number; the page |
 | `semexp/thickness.py`, `semexp/thickness_server.py`, `semexp/thickness_ui/` | **interactive thickness tool**: sampling lines, edge proposals, operator-confirmed edges, edge-corrected statistics, record; local server and page |
-| `tools/thickness_tool.py`, `tools/validate_thickness_tool.py`, `tools/validate_modes_real_size.py`, `tools/validate_grain_mode.py` | start the tool on an image (`--mode along` or `across`); the simulated-operator validations (coarse platelets; real platelet size, both modes) |
+| `tools/thickness_tool.py`, `tools/validate_thickness_tool.py`, `tools/validate_modes_real_size.py`, `tools/validate_grain_mode.py`, `tools/validate_aligned_area.py` | start the tool on an image (`--mode along` or `across`); the simulated-operator validations (coarse platelets; real platelet size, both modes) |
 | `semexp/baseline.py` | runs the existing analyzer on a synthetic image |
 | `legacy/` | the existing analyzer, copied unchanged (provenance and SHA-256 in `legacy/README.md`) |
 | `tools/make_case.py` | write one synthetic image (TIFF) and its truth (JSON) |
 | `tools/run_baseline.py`, `tools/diagnose_markers.py` | the baseline run and the diagnostic behind its explanation |
 | `tools/run_grid.py` | the held-out grid and the criteria of step 2 |
-| `tests/` | 67 tests (`python -m pytest tests`, about 105 s; the browser test needs node with playwright and is skipped without it) |
-| `results/` | baseline and grid results (`grid_v1.*` round 1, `grid_v2.*` round 2), `acceptance_v1.md`, `acceptance_v2.md` and `acceptance_fracture_v1.md`, `acceptance_thickness_tool_v1.md`, `_v2.md`, `acceptance_modes_real_size_v1.md` and `acceptance_grain_mode_v1.md` (the criteria, each written before its grid was run), `dev_sweeps.txt`, two example images with their truth |
+| `tests/` | 75 tests (`python -m pytest tests`, about 110 s; the browser test needs node with playwright and is skipped without it) |
+| `results/` | baseline and grid results (`grid_v1.*` round 1, `grid_v2.*` round 2), `acceptance_v1.md`, `acceptance_v2.md` and `acceptance_fracture_v1.md`, `acceptance_thickness_tool_v1.md`, `_v2.md`, `acceptance_modes_real_size_v1.md`, `acceptance_grain_mode_v1.md` and `acceptance_aligned_area_v1.md` (the criteria, each written before its grid was run), `dev_sweeps.txt`, two example images with their truth |
 
 ```bash
 cd demo/sem-explorer
@@ -289,6 +290,39 @@ What it says about use:
 - **Resolution is the limit**: on the images that are not eligible the shares come out too low even for a perfect operator (by 0.12 to 0.29 for the share by area on the three 27 nm/px images with platelets of 2.5 to 3.2 px, which are skipped: only 40 to 76 of 100 points can be measured); the skip and resolution warnings fire there (G4, G6). Platelets of 75 to 85 nm need 13.87 nm/px or finer (about 6 px per thickness), 5.55 nm/px for comfort (14 px); thinner ones (about 60 nm) are below the limit at 13.87 nm/px.
 - A realistic operator's errors move the share by number by up to +0.05 (overlooked boundaries make platelets look longer) and the share by area by up to −0.05.
 - **Not tested and not claimed**: that the tips and sides can be seen on real fracture surfaces (the platelets overlap and hide each other there), that a real operator skips without bias (platelets cut by the frame, abnormal grains among them, are skipped, which favours small platelets), how long a point takes, and how people differ. The number share rests on the thickness marks and on the ellipse approximation of the area.
+
+## Aligned area fraction: how much of an image is aligned
+
+One order parameter per image (see the fracture section) cannot describe a sample whose alignment changes from place to place: on real fields of one hot-deformed sample it was 0.81 in one image and 0.22 in another. `semexp/alignmap.py` measures the **share of the area in which the platelets are parallel to the dominant direction of the image**, with the same structure tensor (same gradient scale and conventions) evaluated locally.
+
+![the aligned area fraction on a synthetic image](results/aligned_area_overlay.png)
+
+*Synthetic image with random-direction domains (untinted); green = aligned. Measured 0.58, true 0.55, dominant axis 18.8° (true 20°).*
+
+```bash
+python tools/align_map_overlay.py IMAGE.tif [--pixel-nm 5.55] [--out OUT.png]     # prints the result and draws the overlay
+```
+
+- **Method**: local structure tensor (gradient scale 12 nm, Gaussian window of sigma 150 nm, so about 4 to 5 platelet thicknesses at every pixel size); a pixel is *oriented* if its coherence is at least 0.4 and *aligned* if its axis is also within ±20° of the **dominant axis** (a trimmed circular mean of the oriented pixels, so a rotated or random region does not drag it away). The fractions for ±10° and ±30° and the oriented fraction are given too.
+- **Status**: *not determined* when the platelets are thinner than 3 pixels (at 27 nm/px a platelet of 75 nm is 2.8 px); *low confidence* when a second direction takes at least 0.8 of the area of the first (which one is dominant is ambiguous; the value is then hidden); otherwise *determined*. An image with less than 5 % oriented area has no common direction and measures 0. As for the other measurements, a value is a result only when determined.
+- **Relative to the dominant direction of each image, not to the pressing direction.** It is also the **well-aligned** area: regions where the platelets are only weakly parallel (coherence below 0.4) do not count.
+- The generator (`synthetic.py`) got optional **misaligned domains** (ellipses of about 3 µm: *random* platelet directions, or the mean direction *rotated* by 60°; defined in physical coordinates like the abnormal grains, off by default) and an exact truth: the area share of the largest direction-consistent population.
+
+**Validation** (`results/acceptance_aligned_area_v1.md`, committed before the fresh run; `aligned_area_dev_v1.md` is the development evidence, where the settings chosen beforehand turned out best of nine and the Pearson correlation replaced a rank correlation; fresh set: 16 microstructures × 3 conditions (5.55 and 13.87 nm/px, noise 0.02 and 0.05) + 4 at 27 nm/px + 16 split composites, `results/aligned_area_validation_v1.{md,json}`, `python tools/validate_aligned_area.py --set fresh --out ...`, about 4 minutes): **six of seven criteria passed, A3 failed**.
+
+| criterion (64 images; accuracy, bias, tracking and axis on the 54 determined ones) | result |
+|---|---|
+| A1 \|measured − true\| ≤ 0.10 in at least 90 % | pass: **92.6 %** (mean absolute error 0.034, maximum 0.185) |
+| A2 \|bias\| ≤ 0.04 | pass: −0.021 |
+| A3 Pearson correlation of measured and true fraction ≥ 0.97 | **FAIL: 0.962** |
+| A4 dominant axis within 5° (true fraction ≥ 0.3) | pass: 54 of 54, at most 4.8° |
+| A5 images without misaligned domains ≥ 0.90 | pass: lowest 0.998 |
+| A6 two-direction flag: near-equal splits flagged (≥ 70 %), dominated splits and other images not (≥ 90 %) | pass: 8 of 8 flagged, 8 of 8 and 100 % not flagged |
+| A7 every image at 27 nm/px "not determined" | pass: 4 of 4 |
+
+The four images with an error above 0.10 (−0.11 to −0.18) have platelet scatter of 16° in the aligned part, and the **bias grows with the scatter**: +0.007 at 8°, −0.014 at 12°, **−0.073 at 16°** (rotated domains −0.055; noise 0.05 −0.047): where the platelets inside an aligned region are widely scattered, part of that region has a coherence below 0.4 and is not counted. It tracks the truth (mean absolute error 0.034, 93 % within 0.10) but **underestimates**, by up to 0.18 for widely scattered platelets, and the correlation falls just short of the limit. The limits were not relaxed and the settings were not tuned on these images; a version that does not depend on the scatter (for example a threshold relative to the coherence of the best-aligned region) would be judged on a new set with new criteria. Until then: **compare samples with the aligned fraction only when the platelet scatter is similar**, and read it as "well-aligned area".
+
+Not tested: real fracture surfaces (misalignment there is gradual, the contrast varies, charging, shadowing), and the choice of the tolerance of ±20° (the ±10° and ±30° fractions are reported to show the dependence). On the synthetic domains with sharp edges a window of 350 nm is the easy case.
 
 ## Pixel size from the file (`semexp/metadata.py`)
 
