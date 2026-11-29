@@ -228,7 +228,7 @@ def main() -> None:
 
 def build_dataset() -> None:
     print(f"input:  {sha256(MERGED)}  {MERGED.relative_to(REPO)}")
-    cmd = [sys.executable, str(EXPLORER / "tools" / "export_ternary.py"), "--tdb", str(MERGED.relative_to(REPO)), *DATASET_ARGS, "--out", str(DATASET.relative_to(REPO))]
+    cmd = [sys.executable, str((EXPLORER / "tools" / "export_ternary.py").relative_to(REPO)), "--tdb", str(MERGED.relative_to(REPO)), *DATASET_ARGS, "--out", str(DATASET.relative_to(REPO))]
     print("dataset:", " ".join(cmd[1:]))
     subprocess.run(cmd, cwd=REPO, check=True)
     print(f"output: {sha256(DATASET)}  {DATASET.relative_to(REPO)}  ({DATASET.stat().st_size / 1e6:.2f} MB)")
