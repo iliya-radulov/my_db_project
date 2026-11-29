@@ -232,3 +232,41 @@ def test_region_map_on_synthetic_fracture_image_matches_the_truth_roughly():
     t = r.truth["population_shares"]
     assert m.status == "determined"
     assert abs(m.shares["aligned"] - t["aligned_population"]) < 0.15 and abs(m.shares["isotropic"] - t["isotropic"]) < 0.15 and abs(m.shares["no_texture"] - t["no_texture"]) < 0.15
+
+
+# ---- region map, version 2: noise estimate on clean images, non-lamellar share -----------------------------------------------------------------
+
+def test_noise_model_reads_white_noise_and_does_not_saturate_on_clean_textured_images():
+    from semexp.alignmap import noise_model
+
+    for sigma in (3.0, 8.0):
+        s, c, method = noise_model(_flat((420, 640), 7, noise=sigma))
+        assert abs(s - sigma) < 0.2 * sigma and c < 0.3 and method == "lag"
+    clean = _stripes((420, 640), 25.0, noise=0.004)                        # noise of about 1 grey level against a texture of tens of grey levels
+    s, c, method = noise_model(clean.astype(float))
+    assert s < 3.0 and method in ("lag", "second_difference")              # version 1 returned 50 or more grey levels here
+    from scipy import ndimage as ndi
+    smooth = np.clip(ndi.gaussian_filter(np.random.default_rng(2).normal(size=(420, 640)), 5.0) * 600 + 128 + np.random.default_rng(3).normal(size=(420, 640)), 0, 255)
+    s2, c2, m2 = noise_model(smooth)                                        # smooth texture, white noise of 1 grey level
+    assert s2 < 3.0
+
+
+def test_clean_images_are_not_refused_and_report_a_large_signal_to_noise():
+    from semexp.alignmap import classify_regions
+
+    m = classify_regions(_stripes((420, 640), 25.0, noise=0.004), PX)
+    assert m.status == "determined" and m.signal_to_noise > 10.0 and m.noise["sigma"] < 3.0
+    assert m.shares["aligned"] > 0.97
+
+
+def test_non_lamellar_is_isotropic_plus_no_texture_and_missing_when_refused():
+    from semexp.alignmap import classify_regions
+
+    h, w = 420, 960
+    img = np.zeros((h, w))
+    img[:, :480] = _stripes((h, 480), 20.0, noise=0.02)
+    img[:, 480:] = _flat((h, 480), 2)
+    m = classify_regions(np.clip(img, 0, 255).astype(np.uint8), PX)
+    assert m.status == "determined" and abs(m.non_lamellar - (m.shares["isotropic"] + m.shares["no_texture"])) < 1e-12 and 0.4 < m.non_lamellar < 0.6
+    r = classify_regions(_stripes((420, 640), 30.0), 27.03)
+    assert r.non_lamellar is None
