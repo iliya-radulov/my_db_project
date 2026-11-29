@@ -368,6 +368,7 @@ The first use of the region map on real fracture images (private) found that its
 - **The lag fit is read in the smoothest blocks** (16 × 16 px, the 15 % with the lowest variance of the lag-1 differences), where the texture contributes least, and **falls back to a second-difference mask** (which suppresses smooth texture; a white-noise estimate) when the ratio of the lag-2 to the lag-1 variance is 3.0 or more, which corresponds to a noise correlation of about 1.1 px, the top of the validated range (noise correlated over more than that cannot be told from texture). The result carries the noise it used (`noise`: standard deviation, correlation, method).
 - **`non_lamellar`** (isotropic + no texture) is an output of its own (`RegionMapMeasurement.non_lamellar`, in the overlay and the CLI), because the two are not validated separately.
 - Everything else (texture test, thresholds, classes, status rules, the guard of 1.5) is unchanged.
+- **Known weakness found on real images, not changed here:** the two-direction flag (*low confidence*) can fire when the oriented pixels outside the ±20° band are scattered on both sides of the dominant axis (curved lamellae): the "second direction" is then within about 10° of the first, so the two bands overlap and it is not a second population (`sem_report.py` annotates such cases). A version that requires the second direction to be at least 40° from the first would be judged by new criteria.
 
 | criterion (fresh set: 18 microstructures, 9 conditions including clean ones of 1 to 2.6 grey levels of noise, low-contrast and 27 nm/px images; 218 images) | result |
 |---|---|
@@ -378,6 +379,31 @@ The first use of the region map on real fracture images (private) found that its
 | V7 aligned and non-lamellar ≥ 80 % for each noise correlation | pass: non-lamellar 0.88 / 0.89 / 0.94 |
 
 The isotropic and no-texture shares separately were not judged again (0.86 and 0.78 within 0.10, as before they are confused where grains are large or blocks are many); **their sum, the non-lamellar share, is validated (0.90)**. The misses of the non-lamellar share are in the microstructures with many smooth blocks and coarse cells, as in version 1. **Not tested:** real images (the clean-image failure is repaired on synthetic images of the same noise level, not verified on real ones in this validation), noise correlated over more than 1.2 px, and fine platelets textured everywhere at 13.87 nm/px, which the guard can still refuse (its reason, "texture too weak against the noise", is then wrong): read a refusal with the image.
+
+## From images to a decision in one command: `tools/sem_report.py`
+
+The measures above work on one image. `sem_report.py` takes a **folder of images and a table of samples** and writes a **report with the decisions**: the step that turns "feed in the data" into "the program evaluates and decides" (rule-based, with every rule written in the report).
+
+```bash
+python tools/sem_report.py --images FOLDER --samples samples.csv --out REPORT_DIR [--title TEXT] [--no-montage]
+```
+`samples.csv` has one row per file name or pattern (`*`, `?`; the first matching row wins):
+```
+file,sample,group,group_order,compare,note,pixel_nm
+230705-2_*,2,50 MPa,50,yes,,
+230705-4_*,4,failed run,,no,temperature control issue,
+S43_*,S43,,,yes,polished section,5.55
+```
+`sample` = which sample the image is from; `group` and `group_order` = the condition of the sample and its order (for example a pressure; empty = not a series); `compare` = `no` keeps a sample (a failed run, an edge field) out of the trend decision but still reports it; `pixel_nm` only when the file does not carry its pixel size.
+
+**Per image**: the region map with the default settings (status, the four shares, the non-lamellar share, the dominant axis, the noise and the signal-to-noise used). **Per sample**: the median over the measured fields and the spread between them. **Per group**: the median of the sample medians. **Decisions, by fixed rules** (also printed in the report):
+- an image is a **result only when determined**; low confidence hides the alignment values, not determined gives none, and the report says why (resolution, noise, two directions; a two-direction flag whose second axis is within 40° of the first is annotated as probably curved lamellae, a known weakness);
+- a sample with **fewer than 3 measured fields** is flagged (fields of one sample can differ by 0.3 in the aligned share);
+- a **trend over the ordered groups** is reported only with at least 4 groups, strictly monotone medians of the aligned share, and a range of the medians larger than the largest spread between fields of one sample; otherwise "no trend detectable" (with the rank correlation and the exact p-value, and a note that no significance can be claimed: the smallest possible p with k groups is 2/k!).
+Outputs: `report.md` (decisions, warnings, samples, groups, images, montage of the region maps), `results.json`, `results.csv`, `region_maps.png`.
+
+**How it was checked**: unit tests (the trend rule on constructed cases, a left-out sample, an end-to-end report from synthetic images and a table, error messages for a bad table) and, on a private set of 33 real images with their sample tables, it **reproduced the numbers of an earlier manual analysis exactly** (same statuses, same shares to the last digit, same group medians and decisions). No image or number from those is in this repository.
+**Limits**: `.tif` images only; the decisions are only as good as the measure (the synthetic validation does not cover real images, and the isotropic and no-texture shares are validated only as their sum); the rule-based statements are about the images, not about the process; look at the montage before reading a number. Not yet there: a watched folder, a link to the database of the project, other measures (thickness, length) in the same report.
 
 ## Pixel size from the file (`semexp/metadata.py`)
 
