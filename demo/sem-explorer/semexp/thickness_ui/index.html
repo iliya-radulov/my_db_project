@@ -119,7 +119,7 @@ async function init() {
   $("h1").textContent = `Platelet ${S.word}: operator-confirmed edges`;
   document.title = `Platelet ${S.word}: operator-confirmed edges`;
   $("banner").innerHTML = `<b>Nothing is measured automatically.</b> The tool proposes lines ${along ? "along" : "across"} the platelets and candidate edges; <b>you</b> confirm, remove or add edges. The apparent ${S.word} is the distance between neighbouring edges you confirmed (a projection on a fracture surface of unknown tilt).` +
-    (along ? ` <b>An intercept is shorter than the platelet itself</b> (a line meets a platelet at some offset from its axis and at an angle, not tip to tip): in the validation on synthetic images the median intercept was about 0.6 times the median platelet length, so the shares below are not the share of platelets.` : "");
+    (along ? ` <b>An intercept is shorter than the platelet itself</b> (a line meets a platelet at some offset from its axis and at an angle, not tip to tip): in the validation on synthetic images the median intercept was 0.56 to 0.71 times the median platelet length, so the shares below are not the share of platelets (README).` : "");
   $("dirword").textContent = along ? "parallel to" : "perpendicular to";
   $("pix").value = i.pixel_nm ?? "";
   $("pixsrc").textContent = i.pixel_nm ? `${i.pixel_kind}: ${i.pixel_source}` : "no pixel size in the file: enter it";
