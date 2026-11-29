@@ -71,7 +71,9 @@ def test_status_skips_resolution_and_effective_sample_warnings():
     ok = summarize_values([{"status": "measured", "length_nm": 250.0 + i, "thickness_nm": 70.0} for i in range(80)] + [{"status": "skipped"}] * 5, 300.0, n_boot=0)
     assert "skip_warning" not in ok
     coarse = summarize_values([{"status": "measured", "length_nm": 250.0 + i, "thickness_nm": 70.0} for i in range(80)], 300.0, n_boot=0, pixel_nm=27.0)
-    assert coarse["median_thickness_px"] < 4 and "pixels" in coarse["resolution_warning"]
+    assert coarse["median_thickness_px"] < 6 and "pixels" in coarse["resolution_warning"]
+    near = summarize_values([{"status": "measured", "length_nm": 250.0 + i, "thickness_nm": 70.0} for i in range(80)], 300.0, n_boot=0, pixel_nm=13.87)
+    assert near["median_thickness_px"] < 6 and "resolution_warning" in near            # 5 px: warned (the platelets near the 3 px floor are skipped)
     fine = summarize_values([{"status": "measured", "length_nm": 250.0 + i, "thickness_nm": 70.0} for i in range(80)], 300.0, n_boot=0, pixel_nm=5.55)
     assert "resolution_warning" not in fine
     spread = [{"status": "measured", "length_nm": 250.0, "thickness_nm": t} for t in [1.0] * 5 + [100.0] * 75]   # a few tiny areas dominate the weights

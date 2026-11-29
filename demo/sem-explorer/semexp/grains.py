@@ -38,7 +38,8 @@ RECORD_SCHEMA = "sem-grain-record/1"
 MIN_MEASURED = 60          # fewer measured platelets: the result is preliminary
 SKIP_WARN_SHARE = 0.25     # more skipped points than this share of the points done: warning
 MIN_DONE_FOR_SKIP_WARN = 10
-MIN_THICKNESS_PX = 4.0     # a median thickness below this many pixels: sides closer than about 3 px cannot be told apart
+MIN_THICKNESS_PX = 6.0     # measured median thickness (by area) below this many pixels: platelets under about 3 px cannot be marked and are skipped, so the
+                           # measured platelets are biased towards thick ones (on the development images the measured median is 4.2 px when the true one is 3.2 px)
 MIN_LENGTH_PX = 8.0
 MIN_EFFECTIVE_N = 30.0     # effective sample size of the 1/area weights below which the share by number is flagged
 ELLIPSE = math.pi / 4.0
@@ -145,10 +146,10 @@ def summarize_values(values: Sequence[dict], target_nm: float = 300.0, n_boot: i
             mtp = out["median_thickness_area_nm"] / float(pixel_nm)
             out["median_thickness_px"] = mtp
             if mtp < MIN_THICKNESS_PX:
-                warn.append(f"the median thickness is only {mtp:.1f} pixels")
+                warn.append(f"the median thickness of the measured platelets is only {mtp:.1f} pixels")
         if warn:
-            out["resolution_warning"] = ("; ".join(warn) + ": the tips and sides of such platelets cannot be placed reliably (edges closer than about 3 pixels "
-                                         "cannot be told apart); use a finer pixel size")
+            out["resolution_warning"] = ("; ".join(warn) + ": platelets thinner than about 3 pixels cannot be marked and are skipped, so the measured ones are biased towards "
+                                         "thick (and long) platelets and the shares towards too low; use a finer pixel size")
     return out
 
 

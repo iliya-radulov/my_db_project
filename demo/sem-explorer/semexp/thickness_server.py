@@ -15,11 +15,14 @@ import cv2
 import numpy as np
 import tifffile
 
+from . import grains as gr
 from . import thickness as th
 from .fracture import FractureSettings, structure_tensor_orientation
 from .metadata import read_metadata
 
 UI_DIR = Path(__file__).resolve().parent / "thickness_ui"
+GRAINS_UI_DIR = Path(__file__).resolve().parent / "grains_ui"
+SESSION_MODES = th.MODES + ("grains",)
 MAX_BODY = 5_000_000
 
 
@@ -39,8 +42,8 @@ def load_gray8(path) -> tuple:
 class Session:
     def __init__(self, image_path, pixel_nm: Optional[float] = None, operator: str = "", out: Optional[str] = None, crop_rows: Optional[int] = None,
                  mode: str = "along"):
-        if mode not in th.MODES:
-            raise ValueError(f"mode must be one of {th.MODES}")
+        if mode not in SESSION_MODES:
+            raise ValueError(f"mode must be one of {SESSION_MODES}")
         self.mode = mode
         self.path = Path(image_path)
         a8, keep = load_gray8(self.path)
@@ -54,7 +57,7 @@ class Session:
         else:
             self.pixel_nm, self.pixel_source, self.pixel_kind = md["pixel_nm"], md["source"], md["kind"]
         self.operator = operator
-        self.record_path = Path(out) if out else self.path.with_suffix(".length.json" if mode == "along" else ".thickness.json")
+        self.record_path = Path(out) if out else self.path.with_suffix({"along": ".length.json", "across": ".thickness.json", "grains": ".grains.json"}[mode])
         self.sha256 = th.file_sha256(self.path)
         self.axis_deg: Optional[float] = None
         if self.pixel_nm:
@@ -77,7 +80,8 @@ class Session:
                 "pixel_kind": self.pixel_kind, "format": self.metadata["format"], "axis_deg": self.axis_deg, "operator": self.operator,
                 "record_path": str(self.record_path), "existing_record": self.existing_record(), "tool_version": th.TOOL_VERSION,
                 "min_lines": th.MIN_LINES, "min_chords": th.MIN_CHORDS, "mode": self.mode,
-                "mode_defaults": {m: th.mode_defaults(m, self.pixel_nm or 10.0) for m in th.MODES},
+                "mode_defaults": {m: th.mode_defaults(m, self.pixel_nm or 10.0) for m in th.MODES}, "grains_defaults": {"n_points": 100, "view_nm": 1500.0},
+                "min_measured": gr.MIN_MEASURED, "skip_reasons": list(gr.SKIP_REASONS),
                 "width_rule_along": {"nm": 25.0, "min_px": 1, "max_px": 7}}
 
     def png(self) -> bytes:
@@ -103,7 +107,8 @@ def make_handler(session: Session):
 
         def do_GET(self):
             if self.path in ("/", "/index.html"):
-                self._send(200, (UI_DIR / "index.html").read_bytes(), "text/html; charset=utf-8")
+                page = (GRAINS_UI_DIR if session.mode == "grains" else UI_DIR) / "index.html"
+                self._send(200, page.read_bytes(), "text/html; charset=utf-8")
             elif self.path == "/api/info":
                 self._json(session.info())
             elif self.path == "/api/image.png":
@@ -117,7 +122,20 @@ def make_handler(session: Session):
                 if n > MAX_BODY:
                     return self._json({"error": "request too large"}, 413)
                 body = json.loads(self.rfile.read(n) or b"{}")
-                if self.path == "/api/profile":
+                if self.path == "/api/points" and session.mode == "grains":
+                    pts = gr.sample_points(session.img.shape, float(body["pixel_nm"]), int(body.get("n", 100)), int(body.get("seed", 0)))
+                    self._json({"points": pts})
+                elif self.path == "/api/gsummary" and session.mode == "grains":
+                    self._json({**gr.summarize(body["points"], float(body["pixel_nm"]), float(body.get("target_nm", 300))), "mode": "grains"})
+                elif self.path == "/api/gsave" and session.mode == "grains":
+                    with session.lock:
+                        rec = gr.make_record(image_path=session.path, image_shape=session.img.shape, crop_rows=session.crop_rows, pixel_nm=float(body["pixel_nm"]),
+                                             pixel_source=session.pixel_source, pixel_kind=session.pixel_kind, pixel_overridden=bool(body.get("pixel_overridden", False)),
+                                             axis_deg_suggested=session.axis_deg, settings=body.get("settings", {}), points=body["points"],
+                                             operator=str(body.get("operator", ""))[:80], target_nm=float(body.get("target_nm", 300)))
+                        gr.save_record(rec, session.record_path)
+                    self._json({"path": str(session.record_path), "summary": rec["summary"]})
+                elif self.path == "/api/profile":
                     px = float(body["pixel_nm"])
                     s, v = th.sample_line(session.img, body["p0"], body["p1"], px, float(body.get("width_px", 7)))
                     pos, strength = th.candidate_edges(s, v, float(body.get("smooth_nm", 12)), float(body.get("prominence", 2)))
