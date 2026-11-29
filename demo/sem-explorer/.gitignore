@@ -2,3 +2,4 @@
 # everything derived from them stay private, so records are never committed from here.
 *.thickness.json
 *.length.json
+*.grains.json

@@ -5,8 +5,9 @@
 
 Starts a local server (127.0.0.1 only) and opens the browser. Nothing is measured automatically: the tool proposes lines and candidate
 edges, you confirm, remove or add edges, and it computes the distribution of the distances between the confirmed edges.
---mode along (default): lines parallel to the platelets, the apparent LENGTH (the dimension of the 300 nm target);
+--mode along (default): lines parallel to the platelets, the intercept LENGTH (shorter than the platelets themselves);
 --mode across: lines perpendicular to them, the apparent THICKNESS.
+--mode grains: random points, each platelet marked tip to tip and side to side: its LENGTH and THICKNESS (IMAGE.grains.json); the shares by area and by number.
 The record is saved next to the image as IMAGE.length.json or IMAGE.thickness.json (image hash, pixel size and its source, lines,
 candidates, confirmed edges, operator, settings). Stop with Ctrl+C.
 """
@@ -24,7 +25,7 @@ from semexp.thickness_server import make_server  # noqa: E402
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("image")
-    ap.add_argument("--mode", choices=("along", "across"), default="along", help="along: length of the platelets (default); across: thickness")
+    ap.add_argument("--mode", choices=("along", "across", "grains"), default="along", help="along: intercept length along the platelets (default); across: thickness; grains: grain by grain, each platelet marked tip to tip")
     ap.add_argument("--pixel-nm", type=float, help="pixel size in nm (default: read from the file)")
     ap.add_argument("--operator", default="")
     ap.add_argument("--out", help="record file (default: IMAGE.thickness.json)")

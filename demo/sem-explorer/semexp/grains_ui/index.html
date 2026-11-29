@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platelets grain by grain: operator-marked tips and sides</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#ffffff; --ink:#1b2330; --muted:#5b6678; --line:#d5dae3; --accent:#1769aa; --ok:#1b8a4b; --warn:#b26a00; --len:#0aa3b8; --thk:#c2339a; --bad:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0e1420; --panel:#151d2c; --ink:#e6eaf2; --muted:#9aa5b8; --line:#2a3550; --accent:#5aaaf0; --ok:#4cc27d; --warn:#f0a53c; --len:#3ad0e6; --thk:#ff72d0; --bad:#ff7b72; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:12px 16px; border-bottom:1px solid var(--line); background:var(--panel); }
+  h1 { margin:0 0 4px; font-size:17px; }
+  .banner { color:var(--muted); font-size:13px; max-width:1150px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel); }
+  .bar label { color:var(--muted); font-size:12px; display:flex; align-items:center; gap:5px; }
+  input[type=number], input[type=text], select { padding:3px 5px; border:1px solid var(--line); border-radius:5px; background:var(--bg); color:var(--ink); font:inherit; }
+  input[type=number] { width:78px; } input[type=text] { width:120px; }
+  button { padding:5px 10px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--ink); cursor:pointer; font:inherit; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .src { font-size:12px; color:var(--muted); } .src.derived, .src.given { color:var(--warn); }
+  main { display:grid; grid-template-columns:minmax(300px, 800px) 620px; gap:12px; padding:12px 16px; align-items:start; }
+  @media (max-width: 1500px) { main { grid-template-columns:1fr; } }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px; }
+  canvas { display:block; max-width:100%; }
+  #zoom { cursor:crosshair; border-radius:4px; }
+  #overview { cursor:pointer; border-radius:4px; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; align-items:center; }
+  h2 { margin:0 0 6px; font-size:14px; }
+  .stat { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; font-variant-numeric:tabular-nums; }
+  .stat div:nth-child(odd) { color:var(--muted); }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; }
+  .tag.prelim { background:color-mix(in srgb, var(--warn) 20%, transparent); color:var(--warn); }
+  .tag.result { background:color-mix(in srgb, var(--ok) 20%, transparent); color:var(--ok); }
+  #msg { padding:6px 16px; font-size:12px; color:var(--muted); min-height:26px; }
+  .hint { font-size:12px; color:var(--muted); }
+  .warnline { color:var(--warn); font-weight:600; }
+  #resume { display:none; padding:8px 16px; background:color-mix(in srgb, var(--warn) 14%, transparent); border-bottom:1px solid var(--line); }
+  kbd { border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Platelets grain by grain: operator-marked tips and sides</h1>
+  <div class="banner"><b>Nothing is measured automatically.</b> The tool puts random points on the image (stratified, the seed is stored; you do not choose which platelets are measured). For the platelet <b>under the cross</b> you click its two <b>tips</b> (the length, along the platelet's own axis) and then its two <b>sides</b> (the thickness). A platelet that is cut by the frame, or whose ends you cannot see, is <b>skipped</b> with a reason. The share at or below the target <b>by area</b> is the fraction of the measured points; the share <b>by number</b> weights each platelet by 1/area (length and thickness needed). Targets: the complete platelets of the frame.</div>
+</header>
+<div id="resume"></div>
+<div class="bar">
+  <span id="file" style="font-weight:600"></span>
+  <label>pixel size <input id="pix" type="number" step="0.01" min="0.01"> nm/px</label>
+  <span id="pixsrc" class="src"></span>
+  <label>target <input id="target" type="number" step="10" min="10" value="300"> nm</label>
+  <label>operator <input id="operator" type="text" placeholder="name"></label>
+</div>
+<div class="bar">
+  <label>points <input id="npts" type="number" min="20" max="400" value="100"></label>
+  <label>seed <input id="seed" type="number" value="1"></label>
+  <button id="gen" class="primary">Generate sampling points</button>
+  <label>view <input id="view" type="number" min="200" step="100" value="1500"> nm</label>
+  <label><input id="stretch" type="checkbox" checked> stretch contrast</label>
+  <button id="save">Save record</button>
+  <button id="csv">Export CSV</button>
+</div>
+<div id="msg" role="status"></div>
+<main>
+  <div class="panel">
+    <h2 id="ptitle">No points yet: generate sampling points.</h2>
+    <canvas id="zoom" width="760" height="620" aria-label="zoomed view around the current point"></canvas>
+    <div class="hint" id="step" style="margin-top:6px"></div>
+    <div class="row">
+      <button id="undo"><kbd>Backspace</kbd> undo last click</button>
+      <button id="done" class="primary"><kbd>Enter</kbd> done &amp; next</button>
+      <button id="skip"><kbd>S</kbd> skip</button>
+      <select id="reason"></select>
+      <button id="prev"><kbd>P</kbd> previous</button>
+      <button id="next"><kbd>N</kbd> next</button>
+    </div>
+    <div class="hint"><kbd>1</kbd> skip: cut by the frame · <kbd>2</kbd> skip: ends not visible · <kbd>3</kbd> skip: other. Cyan = length (tip to tip), magenta = thickness (side to side).</div>
+  </div>
+  <div>
+    <div class="panel">
+      <h2>Overview</h2>
+      <canvas id="overview" width="580" height="400" aria-label="the image with the sampling points"></canvas>
+      <div class="hint">grey = open, green = measured, orange = skipped, blue ring = current. Click a point to select it.</div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h2>Result <span id="status" class="tag prelim">preliminary</span></h2>
+      <div id="stats" class="stat"></div>
+      <canvas id="hist" width="580" height="140" aria-label="histogram of the measured lengths" style="margin-top:8px"></canvas>
+    </div>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const S = { info: null, img: new Image(), pixelNm: null, pixelOverridden: false, points: [], sel: -1, clicks: [], summary: null, saveTimer: null, sumTimer: null, off: document.createElement("canvas") };
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || r.statusText); return j;
+}
+const msg = (t) => { $("msg").textContent = t; };
+const fmt = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v)) ? "–" : v.toFixed(d);
+const cur = () => (S.sel >= 0 ? S.points[S.sel] : null);
+const settings = () => ({ n: +$("npts").value, seed: +$("seed").value, view_nm: +$("view").value, target_nm: +$("target").value, stretch: $("stretch").checked });
+
+async function init() {
+  S.info = await api("/api/info");
+  const i = S.info;
+  $("file").textContent = `${i.file} (${i.width} × ${i.height} px, databar cut at row ${i.crop_rows})`;
+  S.pixelNm = i.pixel_nm; $("pix").value = i.pixel_nm ?? "";
+  $("pixsrc").textContent = i.pixel_nm ? `${i.pixel_kind}: ${i.pixel_source}` : "no pixel size in the file: enter it";
+  $("pixsrc").className = "src " + (i.pixel_kind || "");
+  $("operator").value = i.operator || "";
+  $("npts").value = i.grains_defaults.n_points; $("view").value = i.grains_defaults.view_nm;
+  for (const r of i.skip_reasons) { const o = document.createElement("option"); o.value = r; o.textContent = r; $("reason").appendChild(o); }
+  $("reason").value = "ends not visible";
+  await new Promise((res) => { S.img.onload = res; S.img.src = "/api/image.png"; });
+  const ov = $("overview"); ov.height = Math.round(ov.width * S.img.height / S.img.width);
+  if (i.existing_record && i.existing_record.points && i.existing_record.points.length) {
+    const r = i.existing_record, d = r.points.filter((p) => p.status !== "open").length;
+    $("resume").style.display = "block";
+    $("resume").innerHTML = `A record of this image exists (${r.points.length} points, ${d} done, operator "${r.operator || ""}", ${r.created_utc}). <button id="resumebtn" class="primary">Resume it</button> <button id="newbtn">Start new</button>`;
+    $("resumebtn").onclick = () => { loadRecord(r); $("resume").style.display = "none"; };
+    $("newbtn").onclick = () => { $("resume").style.display = "none"; };
+  }
+  drawAll(); msg(i.pixel_nm ? "Generate sampling points, then mark the platelet under the cross in each view." : "No pixel size: enter it first.");
+}
+function loadRecord(r) {
+  S.points = r.points.map((p) => ({ ...p }));
+  const st = r.settings || {};
+  for (const [k, id] of [["n", "npts"], ["seed", "seed"], ["view_nm", "view"], ["target_nm", "target"]]) if (st[k] !== undefined) $(id).value = st[k];
+  if (st.stretch !== undefined) $("stretch").checked = st.stretch;
+  $("operator").value = r.operator || $("operator").value;
+  if (r.pixel && r.pixel.overridden_by_operator) { S.pixelNm = r.pixel.nm; $("pix").value = r.pixel.nm; S.pixelOverridden = true; }
+  const first = S.points.findIndex((p) => p.status === "open");
+  select(first >= 0 ? first : 0); updateSummary();
+}
+
+// ---------------------------------------------------------------- zoom view
+let VIEW = null;   // {sx, sy, k} of the last drawing: image origin of the view and the zoom factor
+function drawZoom() {
+  const z = $("zoom"), g = z.getContext("2d"), p = cur();
+  g.fillStyle = "#000"; g.fillRect(0, 0, z.width, z.height);
+  if (!p || !S.pixelNm) { VIEW = null; return; }
+  const wpx = +$("view").value / S.pixelNm, k = z.width / wpx, hpx = z.height / k;
+  const sx = Math.round(p.x - wpx / 2), sy = Math.round(p.y - hpx / 2), sw = Math.ceil(wpx), sh = Math.ceil(hpx);
+  VIEW = { sx, sy, k };
+  const o = S.off; o.width = sw; o.height = sh; const og = o.getContext("2d", { willReadFrequently: true });
+  og.fillStyle = "#000"; og.fillRect(0, 0, sw, sh);
+  const ix0 = Math.max(0, sx), iy0 = Math.max(0, sy), ix1 = Math.min(S.img.width, sx + sw), iy1 = Math.min(S.img.height, sy + sh);
+  if (ix1 > ix0 && iy1 > iy0) og.drawImage(S.img, ix0, iy0, ix1 - ix0, iy1 - iy0, ix0 - sx, iy0 - sy, ix1 - ix0, iy1 - iy0);
+  if ($("stretch").checked) {
+    const d = og.getImageData(0, 0, sw, sh), a = d.data, hist = new Uint32Array(256); let n = 0;
+    for (let i = 0; i < a.length; i += 4) { hist[a[i]]++; n++; }
+    let c = 0, lo = 0, hi = 255; for (let v = 0; v < 256; v++) { c += hist[v]; if (c >= 0.02 * n) { lo = v; break; } }
+    c = 0; for (let v = 255; v >= 0; v--) { c += hist[v]; if (c >= 0.02 * n) { hi = v; break; } }
+    const sc = 255 / Math.max(hi - lo, 8);
+    for (let i = 0; i < a.length; i += 4) { const v = Math.max(0, Math.min(255, (a[i] - lo) * sc)); a[i] = a[i + 1] = a[i + 2] = v; }
+    og.putImageData(d, 0, 0);
+  }
+  g.imageSmoothingEnabled = false; g.drawImage(o, 0, 0, sw, sh, 0, 0, sw * k, sh * k);
+  const Z = (x, y) => [(x - sx + 0.5) * k, (y - sy + 0.5) * k];
+  const [cx, cy] = Z(p.x, p.y);
+  g.strokeStyle = "rgba(255,255,255,0.9)"; g.lineWidth = 1; g.beginPath(); g.moveTo(cx - 14, cy); g.lineTo(cx + 14, cy); g.moveTo(cx, cy - 14); g.lineTo(cx, cy + 14); g.stroke();
+  const seg = (pts, color, label) => {
+    if (!pts || pts.length === 0) return;
+    g.strokeStyle = color; g.fillStyle = color; g.lineWidth = 2;
+    const q = pts.map((m) => Z(m[0], m[1]));
+    q.forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); });
+    if (q.length === 2) { g.beginPath(); g.moveTo(q[0][0], q[0][1]); g.lineTo(q[1][0], q[1][1]); g.stroke(); if (label) { g.font = "bold 13px system-ui"; g.fillText(label, (q[0][0] + q[1][0]) / 2 + 8, (q[0][1] + q[1][1]) / 2 - 8); } }
+  };
+  const cl = S.clicks;
+  const lens = cl.slice(0, 2), thk = cl.slice(2, 4);
+  seg(lens, getComputedStyle(document.body).getPropertyValue("--len"), lens.length === 2 ? `${fmt(Math.hypot(lens[1][0] - lens[0][0], lens[1][1] - lens[0][1]) * S.pixelNm)} nm` : "");
+  seg(thk, getComputedStyle(document.body).getPropertyValue("--thk"), thk.length === 2 ? `${fmt(thickOf(lens, thk))} nm` : "");
+  // scale bar of 200 nm
+  const sbpx = 200 / S.pixelNm * k; g.fillStyle = "#fff"; g.fillRect(14, z.height - 22, sbpx, 4); g.font = "12px system-ui"; g.fillText("200 nm", 14, z.height - 28);
+}
+function thickOf(len, thk) {
+  if (len.length < 2 || thk.length < 2) return null;
+  const dx = len[1][0] - len[0][0], dy = len[1][1] - len[0][1], d = Math.hypot(dx, dy); if (d === 0) return null;
+  return Math.abs((thk[1][0] - thk[0][0]) * (-dy / d) + (thk[1][1] - thk[0][1]) * (dx / d)) * S.pixelNm;
+}
+function stepText() {
+  const n = S.clicks.length, p = cur();
+  if (!p) return "";
+  if (p.status === "measured") return "Measured. Click on the view to start over, or go on (N).";
+  if (p.status === "skipped") return `Skipped (${p.skip_reason}). Click on the view to measure it after all.`;
+  return ["Click the first TIP of the platelet under the cross.", "Click the second TIP (the other end of the same platelet).", "Click one SIDE of the platelet (across it), or press Enter to leave the thickness out.",
+          "Click the other SIDE of the platelet, then Enter."][Math.min(n, 3)] + (n === 4 ? " Press Enter." : "");
+}
+$("zoom").addEventListener("click", (e) => {
+  const p = cur(); if (!p || !VIEW) return;
+  const r = $("zoom").getBoundingClientRect(), s = $("zoom").width / r.width;
+  const x = VIEW.sx + ((e.clientX - r.left) * s) / VIEW.k - 0.5, y = VIEW.sy + ((e.clientY - r.top) * s) / VIEW.k - 0.5;
+  if (p.status !== "open") { p.status = "open"; p.length_ends = null; p.thickness_ends = null; p.skip_reason = null; S.clicks = []; }
+  if (S.clicks.length >= 4) return;
+  S.clicks.push([x, y]); drawAll();
+});
+function commitClicks(p) {
+  const cl = S.clicks;
+  p.length_ends = cl.length >= 2 ? [cl[0], cl[1]] : null;
+  p.thickness_ends = cl.length >= 4 ? [cl[2], cl[3]] : null;
+}
+function finishPoint(status, reason) {
+  const p = cur(); if (!p) return;
+  if (status === "measured") {
+    if (S.clicks.length < 2) { msg("Mark the two tips first (two clicks)."); return; }
+    commitClicks(p); p.status = "measured"; p.skip_reason = null;
+  } else { p.status = "skipped"; p.skip_reason = reason; p.length_ends = null; p.thickness_ends = null; }
+  scheduleSave(); updateSummary(); goNext(true);
+}
+function goNext(onlyOpen) {
+  if (!S.points.length) return;
+  for (let k = 1; k <= S.points.length; k++) { const j = (S.sel + k) % S.points.length; if (!onlyOpen || S.points[j].status === "open") { select(j); return; } }
+  select(S.sel); msg("All points are done. Check the result, then save.");
+}
+function select(i) {
+  if (i < 0 || i >= S.points.length) return;
+  S.sel = i; const p = S.points[i];
+  S.clicks = []; if (p.status === "measured") { S.clicks = [...(p.length_ends || []), ...(p.thickness_ends || [])]; }
+  drawAll();
+}
+function drawAll() {
+  const p = cur(), n = S.points.length, done = S.points.filter((q) => q.status !== "open").length;
+  $("ptitle").textContent = p ? `Point ${p.id} of ${n} (${done} done)` : "No points yet: generate sampling points.";
+  $("step").textContent = stepText();
+  drawZoom(); drawOverview(); renderStats();
+}
+function drawOverview() {
+  const c = $("overview"), g = c.getContext("2d"), k = c.width / S.img.width;
+  g.clearRect(0, 0, c.width, c.height); if (S.img.complete) g.drawImage(S.img, 0, 0, c.width, c.height);
+  S.points.forEach((p, i) => {
+    g.fillStyle = p.status === "measured" ? "#2fd07a" : p.status === "skipped" ? "#ff9f1a" : "rgba(220,220,230,0.9)";
+    g.beginPath(); g.arc(p.x * k, p.y * k, 3.5, 0, 7); g.fill();
+    if (i === S.sel) { g.strokeStyle = "#3aa0ff"; g.lineWidth = 2; g.beginPath(); g.arc(p.x * k, p.y * k, 8, 0, 7); g.stroke(); }
+  });
+}
+$("overview").addEventListener("click", (e) => {
+  const r = $("overview").getBoundingClientRect(), k = $("overview").width / S.img.width, s = $("overview").width / r.width;
+  const x = ((e.clientX - r.left) * s) / k, y = ((e.clientY - r.top) * s) / k;
+  let best = -1, bd = 1e9; S.points.forEach((p, i) => { const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = i; } });
+  if (best >= 0 && bd * k < 16) select(best);
+});
+
+// ---------------------------------------------------------------- generate, summary, save
+$("gen").onclick = async (e) => {
+  e.target.blur();
+  if (!S.pixelNm) { msg("Enter the pixel size first."); return; }
+  if (S.points.some((p) => p.status !== "open") && !confirm("This replaces the current points and their marks. Continue?")) return;
+  const st = settings(); const j = await api("/api/points", { pixel_nm: S.pixelNm, n: st.n, seed: st.seed });
+  S.points = j.points; select(0); updateSummary(); scheduleSave();
+  msg(`${S.points.length} points placed (seed ${st.seed}). Mark the platelet under the cross; skip it if it is cut by the frame or its ends cannot be seen.`);
+};
+function slim() { return S.points.map((p) => ({ id: p.id, x: p.x, y: p.y, status: p.status, length_ends: p.length_ends, thickness_ends: p.thickness_ends, skip_reason: p.skip_reason })); }
+function updateSummary() { clearTimeout(S.sumTimer); S.sumTimer = setTimeout(async () => { try { S.summary = await api("/api/gsummary", { points: slim(), pixel_nm: S.pixelNm, target_nm: +$("target").value }); renderStats(); } catch (e) { msg(e.message); } }, 120); }
+function renderStats() {
+  const s = S.summary, el = $("stats"); if (!s) { el.innerHTML = ""; return; }
+  $("status").textContent = s.status === "sufficient" ? "sufficient sample" : "preliminary"; $("status").className = "tag " + (s.status === "sufficient" ? "result" : "prelim");
+  const ci = (a, d, sc = 1) => a ? ` (90 % interval ${fmt(a[0] * sc, d)}–${fmt(a[1] * sc, d)})` : "", T = s.target_nm;
+  el.innerHTML = `<div>points done</div><div>${s.n_done} of ${s.n_points} (measured ${s.n_measured}, skipped ${s.n_skipped})</div>` +
+    (s.n_measured ? `<div>share ≤ ${T} nm, by area</div><div><b>${fmt(s.share_by_area * 100)} %</b>${ci(s.share_by_area_ci90, 0, 100)}</div>
+      <div>share ≤ ${T} nm, by number</div><div>${s.share_by_number !== undefined ? `<b>${fmt(s.share_by_number * 100)} %</b>${ci(s.share_by_number_ci90, 0, 100)}` : "needs the thickness marks"}</div>
+      <div>median length, by area</div><div>${fmt(s.median_length_area_nm)} nm${ci(s.median_length_area_ci90_nm, 0)}</div>
+      <div>median length, by number</div><div>${s.median_length_number_nm !== undefined ? fmt(s.median_length_number_nm) + " nm" + ci(s.median_length_number_ci90_nm, 0) : "–"}</div>
+      <div>median thickness</div><div>${s.median_thickness_area_nm !== undefined ? `${fmt(s.median_thickness_area_nm)} nm by area, ${fmt(s.median_thickness_number_nm)} nm by number` : "–"}</div>
+      <div>median aspect ratio</div><div>${fmt(s.median_aspect_area, 1)}</div>` : "") +
+    `<div></div><div class="hint">by area: every point counts once, a platelet is met with a probability proportional to its area (so large platelets weigh more); by number: each platelet counts once (weights 1/area from your marks). Complete platelets of the frame only.</div>` +
+    (s.skip_warning ? `<div></div><div class="warnline">${s.skip_warning}</div>` : "") + (s.number_warning ? `<div></div><div class="warnline">${s.number_warning}</div>` : "") +
+    (s.resolution_warning ? `<div></div><div class="warnline">${s.resolution_warning}</div>` : "") +
+    (s.status === "preliminary" ? `<div></div><div class="hint">preliminary until ${S.info.min_measured} platelets are measured</div>` : `<div></div><div class="hint">"sufficient sample" says only that enough platelets were measured, not that the marks are right</div>`);
+  drawHist();
+}
+function drawHist() {
+  const c = $("hist"), g = c.getContext("2d"); g.clearRect(0, 0, c.width, c.height);
+  const s = S.summary; if (!s || !s.histogram) return;
+  const cnt = s.histogram.counts, e = s.histogram.bin_edges_nm, mx = Math.max(1, ...cnt), n = cnt.length, bw = (c.width - 20) / n;
+  cnt.forEach((v, i) => {
+    const h = (v / mx) * (c.height - 40), x = 10 + i * bw, hi = e[i + 1], le = hi !== null && hi <= s.target_nm;
+    g.fillStyle = le ? "#35d07f" : "#3aa0ff"; g.fillRect(x + 2, c.height - 22 - h, bw - 4, h);
+    g.fillStyle = getComputedStyle(document.body).getPropertyValue("--muted"); g.font = "10px system-ui";
+    g.fillText(hi === null ? ">" + e[i] : String(hi), x + 2, c.height - 8); if (v) g.fillText(String(v), x + 4, c.height - 26 - h);
+  });
+}
+function record() { return { points: slim(), settings: settings(), operator: $("operator").value, pixel_nm: S.pixelNm, pixel_overridden: S.pixelOverridden, target_nm: +$("target").value }; }
+async function saveNow() { try { const j = await api("/api/gsave", record()); msg(`Saved ${j.path} (${j.summary.n_measured} platelets measured, ${j.summary.n_skipped} skipped).`); } catch (e) { msg("Save failed: " + e.message); } }
+function scheduleSave() { clearTimeout(S.saveTimer); S.saveTimer = setTimeout(saveNow, 600); }
+$("save").onclick = (e) => { e.target.blur(); saveNow(); };
+$("csv").onclick = (e) => {
+  e.target.blur();
+  const rows = ["point_id,x_px,y_px,status,skip_reason,length_nm,thickness_nm"];
+  S.points.forEach((p) => {
+    let L = "", Th = "";
+    if (p.status === "measured" && p.length_ends) { L = (Math.hypot(p.length_ends[1][0] - p.length_ends[0][0], p.length_ends[1][1] - p.length_ends[0][1]) * S.pixelNm).toFixed(1); if (p.thickness_ends) Th = thickOf(p.length_ends, p.thickness_ends).toFixed(1); }
+    rows.push([p.id, p.x.toFixed(1), p.y.toFixed(1), p.status, p.skip_reason || "", L, Th].join(","));
+  });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.join("\n") + "\n"], { type: "text/csv" })); a.download = S.info.file.replace(/\.[^.]+$/, "") + ".grains.csv"; a.click();
+};
+$("pix").addEventListener("change", () => { const v = +$("pix").value; if (v > 0) { S.pixelNm = v; S.pixelOverridden = true; $("pixsrc").textContent = "entered by the operator (recorded)"; $("pixsrc").className = "src given"; updateSummary(); scheduleSave(); drawAll(); } });
+for (const id of ["view", "stretch"]) $(id).addEventListener("change", drawAll);
+$("target").addEventListener("change", () => { updateSummary(); scheduleSave(); });
+$("operator").addEventListener("change", scheduleSave);
+
+// ---------------------------------------------------------------- buttons and keys
+$("undo").onclick = (e) => { e.target.blur(); undo(); };
+function undo() { const p = cur(); if (!p) return; if (p.status !== "open") { p.status = "open"; p.length_ends = null; p.thickness_ends = null; p.skip_reason = null; scheduleSave(); updateSummary(); } S.clicks.pop(); drawAll(); }
+$("done").onclick = (e) => { e.target.blur(); finishPoint("measured"); };
+$("skip").onclick = (e) => { e.target.blur(); finishPoint("skipped", $("reason").value); };
+$("prev").onclick = (e) => { e.target.blur(); if (S.points.length) select((S.sel - 1 + S.points.length) % S.points.length); };
+$("next").onclick = (e) => { e.target.blur(); goNext(false); };
+document.addEventListener("keydown", (e) => {
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName) && document.activeElement.type !== "checkbox") return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key; let handled = true;
+  if (k === "Enter") finishPoint("measured");
+  else if (k === "Backspace" || k === "Escape") undo();
+  else if (k === "s" || k === "S") finishPoint("skipped", $("reason").value);
+  else if (k === "1") finishPoint("skipped", "cut by the frame");
+  else if (k === "2") finishPoint("skipped", "ends not visible");
+  else if (k === "3") finishPoint("skipped", "other");
+  else if (k === "n" || k === "N") goNext(false);
+  else if (k === "p" || k === "P") { if (S.points.length) select((S.sel - 1 + S.points.length) % S.points.length); }
+  else handled = false;
+  if (handled) { e.preventDefault(); if (document.activeElement && document.activeElement.blur && document.activeElement.type !== "checkbox") document.activeElement.blur(); }
+});
+init().catch((e) => msg("Start failed: " + e.message));
+</script>
+</body>
+</html>
