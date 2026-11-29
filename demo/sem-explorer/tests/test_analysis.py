@@ -70,3 +70,50 @@ def test_the_same_microstructure_gives_the_same_size_at_two_pixel_sizes():
         assert m.status == "determined", (px, m.reasons)
         sizes.append(m.stats["ecd_median_nm"])
     assert max(sizes) / min(sizes) < 1.08
+
+
+def test_display_policy_never_shows_alignment_unless_determined():
+    from semexp.analysis import display_policy
+
+    assert display_policy("determined", {"alignment_determined": True}) == {"size": "result", "alignment": "result"}
+    assert display_policy("determined", {"alignment_determined": False}) == {"size": "result", "alignment": "hidden"}
+    assert display_policy("low_confidence", {"alignment_determined": True}) == {"size": "indicative", "alignment": "hidden"}
+    assert display_policy("not_determined", {}) == {"size": "hidden", "alignment": "hidden"}
+
+
+def test_displayed_stats_leave_out_hidden_quantities():
+    from semexp.analysis import displayed_stats
+
+    r, _ = _clean(Microstructure(aspect_ratio=3.0, orientation_deg=20, orientation_scatter_deg=10, seed=14), 11.0)
+    m = analyze(r.micrograph, 11.0)
+    assert m.status == "determined"
+    shown = displayed_stats(m)
+    assert shown["size"]["level"] == "result" and shown["alignment"]["level"] == "result" and "alignment_S" in shown["alignment"]
+    m.status, m.display = "low_confidence", {"size": "indicative", "alignment": "hidden"}
+    shown = displayed_stats(m)
+    assert shown["size"]["level"] == "indicative" and "alignment" not in shown
+
+
+def test_noisy_image_does_not_show_an_alignment_number():
+    r = render(Microstructure(aspect_ratio=3.0, orientation_deg=20, orientation_scatter_deg=10, seed=15),
+               Acquisition(pixel_nm=11.0, contrast=0.5, noise=0.05, **FRAME))
+    m = analyze(r.micrograph, 11.0)
+    assert m.status != "determined"
+    assert m.display["alignment"] == "hidden"
+
+
+def test_round1_analysis_is_frozen_and_reproduces_the_recorded_grid_case():
+    """results/grid_v1.json is the record of round 1; semexp/analysis_r1.py must still give the recorded numbers."""
+    import json
+    from pathlib import Path
+
+    from semexp import analysis_r1
+
+    rec = json.loads((Path(__file__).resolve().parent.parent / "results" / "grid_v1.json").read_text())["rows"]
+    row = next(r for r in rec if r["micro"].startswith("M1") and r["quality"] == "clean" and r["pixel_nm"] == 11.0)
+    ms = Microstructure(mean_grain_nm=300, boundary_nm=4, seed=1)
+    r = render(ms, Acquisition(pixel_nm=11.0, width_px=768, height_px=512, supersample=3, contrast=1.0, noise=0.01, seed=2))
+    m = analysis_r1.analyze(r.micrograph, 11.0, analysis_r1.Settings(), keep_labels=False)
+    assert m.status == row["new"]["status"]
+    assert m.stats["n"] == row["new"]["n"]
+    assert abs(m.stats["ecd_median_nm"] - row["new"]["median_nm"]) < 1e-6
