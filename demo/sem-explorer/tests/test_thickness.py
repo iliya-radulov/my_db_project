@@ -2,6 +2,7 @@ import json
 import math
 
 import numpy as np
+import pytest
 import tifffile
 
 from semexp.thickness import (
@@ -10,6 +11,8 @@ from semexp.thickness import (
     autocrop_databar,
     candidate_edges,
     chords_from_edges,
+    edge_weights,
+    line_length_nm,
     make_record,
     sample_line,
     sampling_lines,
@@ -93,3 +96,30 @@ def test_review_stats_warns_when_most_lines_are_accepted_unchanged():
     assert ok["warning"] is None
     assert review_stats([{"done": True, "review": "accepted_all"}] * 2)["warning"] is None      # too few lines to say
     assert review_stats([])["n_done"] == 0
+
+
+def test_edge_correction_removes_the_line_end_bias():
+    """A line of finite length only holds the chords that fit inside it: the plain numbers are biased towards short chords,
+    the edge-corrected ones recover the population (log-normal chords, median 300 nm, so the share at or below 300 nm is 0.5)."""
+    rng = np.random.default_rng(5)
+    pop = rng.lognormal(math.log(300.0), 0.5, 300000)
+    edges = np.concatenate([[0.0], np.cumsum(pop)])
+    L = 1200.0
+    by_line = []
+    for start in rng.uniform(0, edges[-1] - L, 6000):
+        e = edges[(edges >= start) & (edges <= start + L)] - start
+        by_line.append(np.diff(e))
+    plain = summarize(by_line, 300.0, n_boot=0)
+    corr = summarize(by_line, 300.0, n_boot=0, line_lengths_nm=[L] * len(by_line))
+    assert plain["estimator"] == "plain" and corr["estimator"] == "edge-corrected"
+    assert plain["share_le_target"] > 0.56 and plain["median_nm"] < 280          # biased towards short chords
+    assert abs(corr["share_le_target"] - 0.5) < 0.03 and abs(corr["median_nm"] - 300.0) < 15.0
+    assert abs(corr["unweighted"]["median_nm"] - plain["median_nm"]) < 1e-9 and abs(corr["unweighted"]["share_le_target"] - plain["share_le_target"]) < 1e-12
+    with pytest.raises(ValueError):
+        summarize(by_line[:3], 300.0, line_lengths_nm=[L, L])
+
+
+def test_edge_weights_limit_one_very_long_chord():
+    w = edge_weights([100.0, 1000.0, 1190.0], 1200.0)
+    assert w[0] < w[1] and abs(w[2] - 1.0 / (0.2 * 1200.0)) < 1e-12 and np.all(np.isfinite(w))
+    assert abs(line_length_nm({"p0": [0, 0], "p1": [3, 4]}, 10.0) - 50.0) < 1e-9

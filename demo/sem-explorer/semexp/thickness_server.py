@@ -121,8 +121,11 @@ def make_handler(session: Session):
                                               float(body.get("length_nm", 1500)), int(body.get("seed", 0)))
                     self._json({"lines": lines})
                 elif self.path == "/api/summary":
-                    chords = [th.chords_from_edges(l.get("confirmed_nm", [])) for l in body["lines"] if l.get("done")]
-                    self._json({**th.summarize(chords, float(body.get("target_nm", 300))), "review": th.review_stats(body["lines"])})
+                    done = [l for l in body["lines"] if l.get("done")]
+                    chords = [th.chords_from_edges(l.get("confirmed_nm", [])) for l in done]
+                    px = float(body["pixel_nm"]) if body.get("pixel_nm") else None
+                    lengths = [th.line_length_nm(l, px) for l in done] if px and all("p0" in l and "p1" in l for l in done) else None
+                    self._json({**th.summarize(chords, float(body.get("target_nm", 300)), line_lengths_nm=lengths), "review": th.review_stats(body["lines"])})
                 elif self.path == "/api/save":
                     with session.lock:
                         rec = th.make_record(

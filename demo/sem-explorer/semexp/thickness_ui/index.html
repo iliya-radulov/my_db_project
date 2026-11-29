@@ -292,8 +292,8 @@ $("target").addEventListener("change", () => { updateSummary(); scheduleSave(); 
 $("operator").addEventListener("change", scheduleSave);
 
 // ---------------------------------------------------------------- summary, histogram, save, csv
-function slim() { return S.lines.map((l) => ({ id: l.id, confirmed_nm: l.confirmed_nm || [], done: !!l.done, review: l.review || null })); }
-function updateSummary() { clearTimeout(S.sumTimer); S.sumTimer = setTimeout(async () => { try { S.summary = await api("/api/summary", { lines: slim(), target_nm: +$("target").value }); renderStats(); } catch (e) { msg(e.message); } }, 120); }
+function slim() { return S.lines.map((l) => ({ id: l.id, p0: l.p0, p1: l.p1, confirmed_nm: l.confirmed_nm || [], done: !!l.done, review: l.review || null })); }
+function updateSummary() { clearTimeout(S.sumTimer); S.sumTimer = setTimeout(async () => { try { S.summary = await api("/api/summary", { lines: slim(), pixel_nm: S.pixelNm, target_nm: +$("target").value }); renderStats(); } catch (e) { msg(e.message); } }, 120); }
 function renderAll() {
   const l = cur();
   $("linelabel").textContent = l ? `${l.id} of ${S.lines.length}` : "–";
@@ -313,6 +313,7 @@ function renderStats() {
     (s.n_chords ? `<div>median</div><div>${fmt(s.median_nm)} nm${ci(s.median_ci90_nm, 0)}</div><div>mean</div><div>${fmt(s.mean_nm)} nm</div>
      <div>D10 – D90</div><div>${fmt(s.d10_nm)} – ${fmt(s.d90_nm)} nm</div>
      <div>share ≤ ${s.target_nm} nm</div><div>${fmt(s.share_le_target * 100)} %${ci(s.share_ci90, 0, 100)}</div>` : "") +
+    (s.estimator === "edge-corrected" ? `<div></div><div class="hint">edge-corrected: a line only holds the chords that fit inside it, so short chords are over-represented; each chord is weighted by 1/(line length − chord). Plain median: ${fmt(s.unweighted.median_nm)} nm, plain share: ${fmt(s.unweighted.share_le_target * 100)} %</div>` : "") +
     (s.status === "preliminary" ? `<div></div><div class="hint">preliminary until ${S.info.min_lines} lines with chords and ${S.info.min_chords} chords exist</div>` : `<div></div><div class="hint">"sufficient sample" says only that enough lines and chords exist, not that the edges are right</div>`) +
     (s.review ? `<div>lines accepted unchanged</div><div>${s.review.n_unchanged} of ${s.review.n_done}</div>` : "") +
     (s.review && s.review.warning ? `<div></div><div style="color:var(--warn);font-weight:600">${s.review.warning}</div>` : "");

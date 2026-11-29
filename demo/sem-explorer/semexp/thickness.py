@@ -13,7 +13,10 @@ decides which edges are platelet edges:
    line are the chords (the apparent thickness: a projection on a surface of unknown tilt).
 4. ``summarize``: the distribution of the confirmed chords (median, mean, D10/D90, share at or below the target) with a bootstrap
    interval that resamples **lines** (the chords of one line are not independent), and an honest status: "preliminary" until there
-   are enough lines and chords.
+   are enough lines and chords. A line of finite length only contains the chords that fit inside it, so short chords are
+   over-represented (a chord of length l is inside a randomly placed line of length L with probability proportional to L - l). The
+   numbers are therefore **edge-corrected**: each chord is weighted by 1 / (L - l) (``MIN_WINDOW_FRACTION`` limits the weight of
+   chords that take up most of the line); the plain, unweighted numbers are stored beside them.
 5. ``make_record`` / ``save_record``: everything is stored (image hash, pixel size and its source, the lines, the candidates, the
    confirmed edges, the operator, the settings) so that the result can be reproduced and audited.
 
@@ -32,10 +35,13 @@ import numpy as np
 from scipy import ndimage as ndi
 from scipy.signal import find_peaks
 
-TOOL_VERSION = "0.1.0"
+from .stats import _wquantile
+
+TOOL_VERSION = "0.2.0"
 RECORD_SCHEMA = "sem-thickness-record/1"
 MIN_LINES = 8          # fewer lines: the result is preliminary
 MIN_CHORDS = 30        # fewer chords: the result is preliminary
+MIN_WINDOW_FRACTION = 0.2   # edge correction: a chord longer than 80 % of its line is weighted as if it were 80 % long
 
 
 # --------------------------------------------------------------------------------------------------
@@ -125,30 +131,63 @@ def sampling_lines(shape: tuple, pixel_nm: float, axis_deg: float, n: int = 16, 
 # --------------------------------------------------------------------------------------------------
 # summary
 # --------------------------------------------------------------------------------------------------
-def summarize(chords_by_line: Sequence[Sequence[float]], target_nm: float = 300.0, n_boot: int = 2000, seed: int = 0) -> dict:
+def line_length_nm(line: dict, pixel_nm: float) -> float:
+    """Length of a line {p0, p1} in nm."""
+    (x0, y0), (x1, y1) = line["p0"], line["p1"]
+    return math.hypot(x1 - x0, y1 - y0) * float(pixel_nm)
+
+
+def edge_weights(chords, line_length: float) -> np.ndarray:
+    """Weight 1 / (L - l) of chords of one line of length L (nm): the chance that a randomly placed line contains a chord of length l
+    in full is proportional to L - l. Limited at ``MIN_WINDOW_FRACTION`` * L so that one very long chord cannot dominate."""
+    c = np.asarray(chords, dtype=float)
+    return 1.0 / np.maximum(float(line_length) - c, MIN_WINDOW_FRACTION * float(line_length))
+
+
+def _wstats(x: np.ndarray, w: np.ndarray, target_nm: float) -> tuple:
+    return (float(_wquantile(x, w, 0.5)), float(np.sum(w * x) / np.sum(w)), float(_wquantile(x, w, 0.1)), float(_wquantile(x, w, 0.9)),
+            float(np.sum(w[x <= target_nm]) / np.sum(w)))
+
+
+def summarize(chords_by_line: Sequence[Sequence[float]], target_nm: float = 300.0, n_boot: int = 2000, seed: int = 0,
+              line_lengths_nm: Optional[Sequence[float]] = None) -> dict:
     """Distribution of the confirmed chords with a bootstrap interval that resamples lines. 'preliminary' until MIN_LINES lines with
-    chords and MIN_CHORDS chords exist."""
-    lines = [np.asarray(c, dtype=float) for c in chords_by_line if len(c) > 0]
-    allc = np.concatenate(lines) if lines else np.array([])
-    out = {"n_lines": len(lines), "n_chords": int(len(allc)), "target_nm": target_nm,
-           "status": "preliminary" if (len(lines) < MIN_LINES or len(allc) < MIN_CHORDS) else "sufficient"}
-    if len(allc) == 0:
+    chords and MIN_CHORDS chords exist. With ``line_lengths_nm`` (one per entry of ``chords_by_line``, nm) the numbers are edge-corrected
+    (weights 1 / (L - l), see the module text) and the plain numbers are given as ``unweighted``; without them they are plain."""
+    lens = [None] * len(chords_by_line) if line_lengths_nm is None else list(line_lengths_nm)
+    if len(lens) != len(chords_by_line):
+        raise ValueError("line_lengths_nm must have one entry per line")
+    kept = [(np.asarray(c, dtype=float), L) for c, L in zip(chords_by_line, lens) if len(c) > 0]
+    xs = [c for c, _ in kept]
+    ws = [np.ones_like(c) if L is None else edge_weights(c, L) for c, L in kept]
+    corrected = line_lengths_nm is not None
+    allx = np.concatenate(xs) if xs else np.array([])
+    allw = np.concatenate(ws) if ws else np.array([])
+    out = {"n_lines": len(xs), "n_chords": int(len(allx)), "target_nm": target_nm, "estimator": "edge-corrected" if corrected else "plain",
+           "status": "preliminary" if (len(xs) < MIN_LINES or len(allx) < MIN_CHORDS) else "sufficient"}
+    if len(allx) == 0:
         return out
-    out.update(median_nm=float(np.median(allc)), mean_nm=float(allc.mean()), d10_nm=float(np.quantile(allc, 0.1)), d90_nm=float(np.quantile(allc, 0.9)),
-               share_le_target=float(np.mean(allc <= target_nm)))
-    if len(lines) >= 2:
+    med, mean, d10, d90, share = _wstats(allx, allw, target_nm)
+    out.update(median_nm=med, mean_nm=mean, d10_nm=d10, d90_nm=d90, share_le_target=share)
+    if corrected:
+        out["unweighted"] = {"median_nm": float(np.median(allx)), "mean_nm": float(allx.mean()), "share_le_target": float(np.mean(allx <= target_nm))}
+    if len(xs) >= 2 and n_boot > 0:
         rng = np.random.default_rng(seed)
-        med, sh = [], []
+        bm, bs = [], []
         for _ in range(n_boot):
-            pick = rng.integers(0, len(lines), len(lines))
-            c = np.concatenate([lines[i] for i in pick])
-            med.append(np.median(c))
-            sh.append(np.mean(c <= target_nm))
-        out["median_ci90_nm"] = [float(np.quantile(med, 0.05)), float(np.quantile(med, 0.95))]
-        out["share_ci90"] = [float(np.quantile(sh, 0.05)), float(np.quantile(sh, 0.95))]
+            pick = rng.integers(0, len(xs), len(xs))
+            x = np.concatenate([xs[i] for i in pick])
+            w = np.concatenate([ws[i] for i in pick])
+            if len(x) == 0:
+                continue
+            bm.append(_wquantile(x, w, 0.5))
+            bs.append(np.sum(w[x <= target_nm]) / np.sum(w))
+        out["median_ci90_nm"] = [float(np.quantile(bm, 0.05)), float(np.quantile(bm, 0.95))]
+        out["share_ci90"] = [float(np.quantile(bs, 0.05)), float(np.quantile(bs, 0.95))]
     edges = np.array([25, 50, 75, 100, 150, 200, 250, 300, 400, 500, 750, 1000, 1e9], dtype=float)
-    cnt, _ = np.histogram(allc, bins=np.r_[0, edges])
-    out["histogram"] = {"bin_edges_nm": [0] + [float(e) for e in edges[:-1]] + [None], "counts": [int(x) for x in cnt]}
+    cnt, _ = np.histogram(allx, bins=np.r_[0, edges])
+    out["histogram"] = {"bin_edges_nm": [0] + [float(e) for e in edges[:-1]] + [None], "counts": [int(x) for x in cnt],
+                        "note": "raw counts of the confirmed chords (not edge-corrected)"}
     return out
 
 
@@ -179,7 +218,9 @@ def file_sha256(path) -> str:
 def make_record(*, image_path, image_shape, crop_rows, pixel_nm, pixel_source, pixel_kind, pixel_overridden, axis_deg_suggested, line_angle_note,
                 settings: dict, lines: list, operator: str, target_nm: float) -> dict:
     """The record of a session. Each line: {id, p0, p1, origin, candidates_nm, confirmed_nm, done}."""
-    chords = [chords_from_edges(l.get("confirmed_nm", [])) for l in lines if l.get("done")]
+    done = [l for l in lines if l.get("done")]
+    chords = [chords_from_edges(l.get("confirmed_nm", [])) for l in done]
+    lengths = [line_length_nm(l, pixel_nm) for l in done] if all("p0" in l and "p1" in l for l in done) else None
     return {
         "schema": RECORD_SCHEMA, "tool_version": TOOL_VERSION, "created_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "operator": operator,
@@ -188,7 +229,7 @@ def make_record(*, image_path, image_shape, crop_rows, pixel_nm, pixel_source, p
         "orientation": {"axis_deg_suggested": axis_deg_suggested, "note": line_angle_note},
         "settings": settings,
         "lines": lines,
-        "summary": {**summarize(chords, target_nm), "review": review_stats(lines)},
+        "summary": {**summarize(chords, target_nm, line_lengths_nm=lengths), "review": review_stats(lines)},
         "note": "apparent thickness = distance between neighbouring edges confirmed by the operator along lines across the platelets; a projection on a surface of unknown tilt",
     }
 
