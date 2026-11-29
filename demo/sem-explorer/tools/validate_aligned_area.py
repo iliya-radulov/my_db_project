@@ -105,7 +105,7 @@ def _job(job):
 def verdict(rows):
     res = [r for r in rows if r["pixel_nm"] != COARSE[0]]
     coarse = [r for r in rows if r["pixel_nm"] == COARSE[0]]
-    det = [r for r in res if r["status"] in ("determined", "low_confidence") and r["measured"] is not None]
+    det = [r for r in res if r["status"] == "determined" and r["measured"] is not None]      # a value is a result only when determined (the display policy)
     err = np.array([r["measured"] - r["truth"] for r in det])
     ok = np.abs(err) <= CRIT["A1_abs"]
     a3 = float(np.corrcoef([r["measured"] for r in det], [r["truth"] for r in det])[0, 1]) if len(det) > 2 else float("nan")
@@ -121,7 +121,7 @@ def verdict(rows):
           "unflagged_random_or_aligned": float(np.mean([r["status"] == "determined" for r in nonrot])) if nonrot else None}
     a6["testable"] = len(hi) >= CRIT["A6_min_images"]
     a6["pass"] = (a6["testable"] and a6["flagged_near_equal"] >= CRIT["A6_flag_min"]) and (not lo or a6["unflagged_dominated"] >= CRIT["A6_noflag_min"]) and a6["unflagged_random_or_aligned"] >= CRIT["A6_noflag_min"]
-    return {"images": len(res), "determined_or_low_confidence": len(det),
+    return {"images": len(res), "determined": len(det), "low_confidence": int(sum(r["status"] == "low_confidence" for r in res)),
             "A1": {"pass": bool(ok.mean() >= CRIT["A1_fraction"]), "within_0.10": float(ok.mean()), "max_abs_error": float(np.abs(err).max()), "mean_abs_error": float(np.abs(err).mean())},
             "A2": {"pass": bool(abs(err.mean()) <= CRIT["A2_bias"]), "bias": float(err.mean())},
             "A3": {"pass": bool(a3 >= CRIT["A3_pearson"]), "pearson": a3},
