@@ -12,12 +12,13 @@ Goal of the whole work: reliable **grain size** (target for the hot-deformed mag
 | `semexp/stats.py` | grain statistics (size, share in range, shape, alignment): **the same definitions for the truth and for a measurement** |
 | `semexp/analysis.py` | **the scale-aware analysis** (round 2; `analysis_r1.py` is the frozen round-1 version that reproduces `results/grid_v1.*`) |
 | `semexp/regions.py` | per-grain measures from a label map (second moments), shared by truth and measurement |
+| `semexp/metadata.py` | pixel size and acquisition data **from the image file itself** (Zeiss, Tescan, FEI-style; see below) |
 | `semexp/baseline.py` | runs the existing analyzer on a synthetic image |
 | `legacy/` | the existing analyzer, copied unchanged (provenance and SHA-256 in `legacy/README.md`) |
 | `tools/make_case.py` | write one synthetic image (TIFF) and its truth (JSON) |
 | `tools/run_baseline.py`, `tools/diagnose_markers.py` | the baseline run and the diagnostic behind its explanation |
 | `tools/run_grid.py` | the held-out grid and the criteria of step 2 |
-| `tests/` | 30 tests (`python -m pytest tests`, about 45 s) |
+| `tests/` | 35 tests (`python -m pytest tests`, about 50 s) |
 | `results/` | baseline and grid results (`grid_v1.*` round 1, `grid_v2.*` round 2), `acceptance_v1.md` and `acceptance_v2.md` (the criteria, each written before its grid was run), `dev_sweeps.txt`, two example images with their truth |
 
 ```bash
@@ -142,6 +143,19 @@ Where the grains are at least 14 pixels across (48 images): the 19 "determined" 
 - *C4.* The six missing cases are five "good" images at 5 nm/pixel and the clean image of the thick-boundary family (M6) at 5 nm/pixel. Their medians are within 12 %; the new unexplained-evidence check (and, for M2, the evidence share) flags them. For the thick boundary (12 nm = 2.4 px) the check is a **false alarm**: the ridge detector sees both flanks of the wide boundary 1 to 2 px away from the drawn centre line (10 % "unexplained"), although the boundary evidence is strong (median z 31). The check assumes a boundary as narrow as the beam resolution.
 
 **Honest limits of round 2.** C1 passed with one violation to spare. The analysis was tuned on the development images (on which it met C1 19 of 19 and C4 0.80); grid v2 is the first time it met other images, and C3 and C4 failed. Grid v2 is now itself a development set: a round 3 would need another fresh grid. The noise levels are still guesses; real images are needed to calibrate them and to say whether any of this holds for the instrument. The thick-boundary family showed that the analysis assumes a thin boundary phase.
+
+## Pixel size from the file (`semexp/metadata.py`)
+
+The scale-aware analysis needs the pixel size, and it must come from the file, not from a guess. `read_metadata(path)` returns the pixel size with its `source` and `kind` (`read` or `derived`); where nothing can be read it returns `pixel_nm = None` and says so.
+
+| instrument | where the information is | kind |
+|---|---|---|
+| Zeiss | proprietary tags 34118/34119, decoded by the project's parser (copied unchanged to `legacy/`); if the parser returns no pixel size (seen at 100×), 277 300 nm / magnification (rule that held for every other Zeiss image seen) | read / derived |
+| Tescan (VEGA3) | the content of the `-tif.hdr` sidecar is **embedded in the TIFF** (private tag 50431): `PixelSizeX` | read |
+| FEI/Philips-style databar ("Acc.V Spot Magn Det WD") | tag 34680: display size × ratio / magnification = field width, divided by the image width; about 2 % from the scale bar in the databar | derived |
+| JEOL, Tescan without embedded header | the project's sidecar parsers (`.txt`, `-tif.hdr`) | read |
+
+The project's own parser reads the Tescan information only from a sidecar file, so Tescan images without one came out as "unknown format": the information was in the file all the time.
 
 ## Next steps (not done here)
 
