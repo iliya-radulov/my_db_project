@@ -13,6 +13,8 @@ __old__venv__py314/
 *.out
 *.synctex.gz
 *.tdb
+# the licence-clean demo data of the CALPHAD 3D explorer (open SGTE binary datasets, CC BY 4.0): see demo/calphad-3d-explorer/demo_data/ATTRIBUTION.md
+!demo/calphad-3d-explorer/demo_data/*.tdb
 *.pkl
 
 .DS_Store

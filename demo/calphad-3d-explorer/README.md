@@ -43,18 +43,20 @@ The app shows a "Qualitative demo" line under the title, and lists every estimat
 
 The explorer can show real equilibria computed with pycalphad instead of the toy solver.
 
-**1. Compute a dataset** (Python, from the repository root; `datasets/` is git-ignored, the file is regenerated from the TDB and the command):
+**1. Compute a dataset** (Python, from the repository root; `datasets/` is git-ignored, the file is regenerated from the TDB and the command). The commands below use the licence-clean demo data in `demo_data/` (see *Licence of the demo data* below); for your own TDB give its path and an output name in `datasets/`:
 
 ```bash
 pip install -r demo/calphad-3d-explorer/tools/requirements.txt
 python demo/calphad-3d-explorer/tools/export_ternary.py \
-    --tdb stage_four/calphad_lafesi/refit_tau12/results_addD/paperbuild_FeLa-23Su_LaSi-10Zho_FeSi-12Ohn.tdb \
-    --elements FE LA SI --tmin 800 --tmax 2600 --dt 10 --grid 30 --workers 4 \
-    --out demo/calphad-3d-explorer/datasets/lafesi_paperbuild.json
+    --tdb demo/calphad-3d-explorer/demo_data/FeLaSi_binaries_merged.tdb \
+    --elements FE LA SI --tmin 800 --tmax 2600 --dt 10 --grid 24 --workers 4 \
+    --out demo/calphad-3d-explorer/demo_data/FeLaSi_binaries_dataset.json
 python -m pytest demo/calphad-3d-explorer/tools/test_export_ternary.py
 ```
 
-Per composition (triangular grid) and temperature: equilibrium phases and fractions, molar Gibbs energy. Corners and edges are computed as pure-element and binary systems, so the triangle edges are exactly the binary diagrams (a ternary calculation needs X > 0 for every element, and in La–Fe–Si even 1e-4 La precipitates TAU1/TAU2 on the Fe–Si edge and moves the liquidus by up to ~250 K). Results that are not the minimum are rejected: an equilibrium G(T) is concave, so a point more than 200 J/mol above the chord of its temperature neighbours is a solver failure (seen in La–Fe at 1070 K: "all liquid", 5.6 kJ/mol too high); such points are stored as missing and counted separately. Per composition: liquidus and solidus (from the liquid fraction; resolution = temperature step), primary phase, solid assemblage below the solidus. Provenance in the file: TDB name, path and SHA-256, script SHA-256, package versions, command line, grid, number of points where pycalphad did not converge (stored as missing, not filled). Choose `--tmax` above the highest liquidus: in the paper-build La–Fe–Si file, LaSi₂ (`LASI2_X`) and TAU1 are still solid at 2000 K over a large part of the triangle, so 2600 K is used above (grid 30, 10 K steps: about 80 s on 4 cores).
+Per composition (triangular grid) and temperature: equilibrium phases and fractions, molar Gibbs energy. Corners and edges are computed as pure-element and binary systems, so the triangle edges are exactly the binary diagrams (a ternary calculation needs X > 0 for every element, and in La–Fe–Si even 1e-4 La precipitates TAU1/TAU2 on the Fe–Si edge and moves the liquidus by up to ~250 K). Results that are not the minimum are rejected: an equilibrium G(T) is concave, so a point more than 200 J/mol above the chord of its temperature neighbours is a solver failure (seen in La–Fe at 1070 K: "all liquid", 5.6 kJ/mol too high); such points are stored as missing and counted separately. Per composition: liquidus and solidus (from the liquid fraction; resolution = temperature step), primary phase, solid assemblage below the solidus. Provenance in the file: TDB name, path and SHA-256, script SHA-256, package versions, command line, grid, number of points where pycalphad did not converge (stored as missing, not filled). Choose `--tmax` above the highest liquidus: in the paper-build La–Fe–Si study database (not shipped), LaSi₂ (`LASI2_X`) and TAU1 are still solid at 2000 K over a large part of the triangle, so 2600 K is used above (grid 30, 10 K steps: about 80 s on 4 cores).
+
+**Licence of the demo data.** `demo_data/` holds `FeLaSi_binaries_merged.tdb` and the dataset computed from it (`FeLaSi_binaries_dataset.json`; rebuild both with `demo_data/make_demo_data.py`). They are built only from three binary datasets of the open-access SGTE collection of binary datasets (Hallstedt, Calphad 89 (2025) 102833, CC BY 4.0): Fe–La (Su et al. 2023), La–Si (Zhou et al. 2010), Fe–Si (Ohnuma et al. 2012). Sources, licence, SHA-256 of every input and output and the changes (merged into one file; one number of `FeSi-12Ohn` changed so that pycalphad accepts it) are in [`demo_data/ATTRIBUTION.md`](demo_data/ATTRIBUTION.md). **The demo data are not the La–Fe–Si study databases:** they contain only the three binaries, no ternary parameters and none of the TAU1/TAU2 terms of the La–Fe–Si literature, so TAU1 and TAU2 do not appear in them and their ternary liquidus is that of three merged binaries, not a ternary assessment. Before the TDB is written, `make_demo_data.py` runs the merge's own edge check (the merged file reproduces each binary along its edge: 30 points per edge, no mismatch) and a safety check: no calculated equilibrium lies above the mixture of the pure elements in their reference states (792 equilibria on a 10-subdivision grid, 400–2600 K, largest difference −17.5 J/mol-atom) and the Gibbs energy of the pure elements at 1373 K is not zero.
 
 **2. Load it** with the *Load dataset* button. With a dataset:
 
@@ -65,15 +67,15 @@ Per composition (triangular grid) and temperature: equilibrium phases and fracti
 - the header shows the TDB file, its SHA-256, the pycalphad version, the resolution and how many points did not converge or lie outside the temperature range (drawn at the range edge);
 - the interaction slider is disabled (the equilibria come from the TDB as it is); the data tab shows the dataset provenance.
 
-**3. Check the mapping** (TypeScript, from `demo/calphad-3d-explorer`): `npx tsx tools/check_viewer_mapping.ts datasets/<file>.json` compares the probe at grid-node compositions with the stored states (paper-build La–Fe–Si, 2600 K: 355 checks, 0 mismatches).
+**3. Check the mapping** (TypeScript, from `demo/calphad-3d-explorer`): `npx tsx tools/check_viewer_mapping.ts demo_data/FeLaSi_binaries_dataset.json` (or `datasets/<file>.json`) compares the probe at grid-node compositions with the stored states (demo data: 235 checks, 0 mismatches; paper-build La–Fe–Si study dataset, 2600 K: 355 checks, 0 mismatches). It probes the temperature indices 0, 40, 80, 120 and 180, so the dataset needs the 181 temperatures of 800–2600 K in 10 K steps.
 
 **4. Check the dataset against the model and reference data** (`tools/check_dataset.py`):
 
 ```bash
 python demo/calphad-3d-explorer/tools/check_dataset.py \
-    --dataset demo/calphad-3d-explorer/datasets/lafesi_paperbuild.json \
-    --tdb stage_four/calphad_lafesi/refit_tau12/results_addD/paperbuild_FeLa-23Su_LaSi-10Zho_FeSi-12Ohn.tdb \
-    [--refs my_reference_points.csv] --workers 4 --out demo/calphad-3d-explorer/datasets/lafesi_paperbuild_check
+    --dataset demo/calphad-3d-explorer/demo_data/FeLaSi_binaries_dataset.json \
+    --tdb demo/calphad-3d-explorer/demo_data/FeLaSi_binaries_merged.tdb \
+    [--refs my_reference_points.csv] --workers 4 --out demo/calphad-3d-explorer/datasets/FeLaSi_binaries_check
 # reference points only (no dataset needed, e.g. to compare several TDBs):
 python demo/calphad-3d-explorer/tools/check_dataset.py --tdb <file.tdb> --elements FE LA SI \
     --refs my_reference_points.csv --tmin 800 --tmax 2600 --workers 4 --out <report>
@@ -90,7 +92,9 @@ Two kinds of check, reported separately:
 
   Thresholds (single phase ≥ 0.999, present ≥ 0.001, minimum fraction 0.01) are defaults and are written into the report.
 
-Paper-build La–Fe–Si (grid 30, 800–2600 K, 10 K): **A passes** — hash yes, corners 3/3, edge liquidus 87/87, solidus 86/87, primary phase 86/87 (the two differences are within one or two grid steps: two solids appearing within one 10 K step at Fe–Si x(Si) = 0.30, and a rejected neighbour point at La-rich Fe–La). 160 of 89 776 points did not converge, 17 were rejected as not the minimum. B: Fe 1811 / La 1194 / Si 1688 K against SGTE 1811 / 1193 / 1687 K. Sourced La–Fe–Si reference points (Niitsu 2012, Feng 2023) are kept outside the repository (filled CSVs stay private); the template contains format examples only.
+Demo data (grid 24, 800–2600 K, 10 K, 325 compositions × 181 temperatures, 2.4 MB): **A passes** — hash yes, corners 3/3, edge liquidus 69/69, solidus 69/69, primary phase 63/69 (the six differences are the ordered and disordered forms of the same bcc phase carrying different names, `B2_BCC` / `BCC_4SL` / `BCC_A2`, and two near-degenerate solids: no difference in the liquidus or solidus beyond 8 K). 102 of 58 825 points did not converge, 104 were rejected as not the minimum. B: Fe 1811 / La 1194 / Si 1688 K against SGTE 1811 / 1193 / 1687 K. No sourced reference points are shipped for the demo data, so there is no validation report for it in `examples/validation/` (the existing reports belong to other TDB files by SHA-256).
+
+Study database, not shipped, paper-build La–Fe–Si (grid 30, 800–2600 K, 10 K): **A passes** — hash yes, corners 3/3, edge liquidus 87/87, solidus 86/87, primary phase 86/87 (the two differences are within one or two grid steps: two solids appearing within one 10 K step at Fe–Si x(Si) = 0.30, and a rejected neighbour point at La-rich Fe–La). 160 of 89 776 points did not converge, 17 were rejected as not the minimum. B: Fe 1811 / La 1194 / Si 1688 K against SGTE 1811 / 1193 / 1687 K. Sourced La–Fe–Si reference points (Niitsu 2012, Feng 2023) are kept outside the repository (filled CSVs stay private); the template contains format examples only.
 
 ## Validation layer: reference report and model card
 
@@ -133,7 +137,7 @@ Examples: `examples/validation/` has three packages (Nd–Fe–B for two TDBs, L
 
 Check the comparison logic without WebGL (liquidus difference on synthetic datasets, element order, skipped nodes, report alignment on the example packages): `npx tsx tools/check_compare.mts` (from `demo/calphad-3d-explorer`).
 
-What is shipped: reports and model cards only. Reference CSVs (published measurements with their sources) and third-party TDB files are not part of this repository; the user loads their own copy of the TDB and the hash check confirms its identity.
+What is shipped: reports and model cards only. Reference CSVs (published measurements with their sources) and third-party TDB files are not part of this repository, except the licence-clean demo data in `demo_data/` (CC BY 4.0, see `demo_data/ATTRIBUTION.md`); the user loads their own copy of any other TDB and the hash check confirms its identity.
 
 ## Status of the connection to the real pipeline
 
