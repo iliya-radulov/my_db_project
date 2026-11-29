@@ -23,7 +23,7 @@ Nothing else was changed: no parameter was added, removed or edited, and no tern
 | file | what | SHA-256 |
 |---|---|---|
 | `FeLaSi_binaries_merged.tdb` | the merge described above, with a comment header (sources, licence, changes) | `d28aedda5f0b1994966d157953f987517b3347017f0bc19a72c70c7da6073077` |
-| `FeLaSi_binaries_dataset.json` | the dataset computed from it with `tools/export_ternary.py` (command in the README of the explorer) | (pending: the computation is still running; filled in with the dataset commit) |
+| `FeLaSi_binaries_dataset.json` | the dataset computed from it with `tools/export_ternary.py` (grid 24, 800–2600 K in 10 K steps; 2.4 MB; command in the README of the explorer) | `007eabac9687f010c6082be50ca168173ff89b7429781ceaeda41ddb9a0e7c54` |
 | `make_demo_data.py` | builds both from the three input files; checks the SHA-256 of every input, applies and checks the one change, runs the edge check and a safety check (no equilibrium above the mixture of the pure elements in their reference states; G of the pure elements not zero) | (this repository) |
 | `ATTRIBUTION.md` | this file | |
 
