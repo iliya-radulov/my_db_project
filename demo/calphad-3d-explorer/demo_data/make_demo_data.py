@@ -88,10 +88,10 @@ def main() -> None:
     tm = load_merge_module()
     from pycalphad import Database
     db = tm.merge_databases(paths, report=print)
-    tmp = MERGED.with_suffix(".tdb.tmp")             # the output is only put in place when the edge check passes
+    tmp = HERE / "_merged_check.tdb"                  # the output is only put in place when the edge check passes
     tmp.write_text(HEADER + db.to_string(fmt="tdb", if_incompatible="ignore"), encoding="utf-8")
     print("edge check of the merged file against its three binaries:")
-    if not tm.check_edges(Database(str(tmp), fmt="tdb"), paths):
+    if not tm.check_edges(Database(str(tmp)), paths):
         tmp.unlink(missing_ok=True)
         sys.exit("the merged file does not reproduce its binaries; no output written")
     tmp.replace(MERGED)
