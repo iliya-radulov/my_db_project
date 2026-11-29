@@ -14,6 +14,7 @@ from semexp.thickness import (
     edge_weights,
     line_length_nm,
     make_record,
+    mode_defaults,
     sample_line,
     sampling_lines,
     save_record,
@@ -123,3 +124,49 @@ def test_edge_weights_limit_one_very_long_chord():
     w = edge_weights([100.0, 1000.0, 1190.0], 1200.0)
     assert w[0] < w[1] and abs(w[2] - 1.0 / (0.2 * 1200.0)) < 1e-12 and np.all(np.isfinite(w))
     assert abs(line_length_nm({"p0": [0, 0], "p1": [3, 4]}, 10.0) - 50.0) < 1e-9
+
+
+def test_sampling_lines_along_are_parallel_and_across_are_perpendicular():
+    shape = (500, 700)
+    for axis in (0.0, 30.0, 90.0, -45.0):
+        ax = np.array([math.cos(math.radians(axis)), -math.sin(math.radians(axis))])
+        for mode, expect in (("along", 1.0), ("across", 0.0)):
+            lines = sampling_lines(shape, 13.87, axis, n=16, length_nm=2400.0, seed=3, mode=mode)
+            assert len(lines) == 16
+            for ln in lines:
+                d = np.array(ln["p1"]) - np.array(ln["p0"])
+                assert abs(abs(np.dot(d, ax)) / (np.linalg.norm(d) + 1e-9) - expect) < 1e-6
+                for x, y in (ln["p0"], ln["p1"]):
+                    assert 0 <= x <= 699 and 0 <= y <= 499
+    with pytest.raises(ValueError):
+        sampling_lines(shape, 13.87, 0.0, mode="diagonal")
+
+
+def test_mode_defaults_width_follows_the_pixel_size_along_the_platelets():
+    assert mode_defaults("across", 13.87) == {"length_nm": 1500.0, "width_px": 7}
+    assert mode_defaults("along", 13.87)["width_px"] == 2 and mode_defaults("along", 5.55)["width_px"] == 5
+    assert mode_defaults("along", 55.0)["width_px"] == 1 and mode_defaults("along", 1.0)["width_px"] == 7
+    assert mode_defaults("along", 13.87)["length_nm"] == 2400.0
+
+
+def test_share_by_length_and_resolution_warning():
+    s = summarize([[100.0, 100.0, 100.0, 400.0]] * 10, 300.0, n_boot=0)
+    assert abs(s["share_le_target"] - 0.75) < 0.02 and abs(s["share_le_target_by_length"] - 300.0 / 700.0) < 0.02
+    assert "resolution_warning" not in s and "median_px" not in s
+    coarse = summarize([[100.0, 100.0, 100.0, 400.0]] * 10, 300.0, n_boot=0, pixel_nm=30.0)
+    assert coarse["median_px"] < 6 and "pixels" in coarse["resolution_warning"]
+    fine = summarize([[100.0, 100.0, 100.0, 400.0]] * 10, 300.0, n_boot=0, pixel_nm=5.0)
+    assert fine["median_px"] > 6 and "resolution_warning" not in fine
+    both = summarize([[100.0, 100.0, 100.0, 400.0]] * 10, 300.0, n_boot=50, line_lengths_nm=[2000.0] * 10)
+    lo, hi = both["share_by_length_ci90"]
+    assert lo <= both["share_le_target_by_length"] <= hi and "share_le_target_by_length" in both["unweighted"]
+
+
+def test_make_record_stores_the_mode_and_both_shares(tmp_path):
+    img = tmp_path / "a.tif"
+    tifffile.imwrite(str(img), np.zeros((20, 20), np.uint8))
+    lines = [{"id": i, "p0": [0, 0], "p1": [100, 0], "origin": "sampling", "confirmed_nm": [0, 100, 250, 800], "done": True, "review": "edited"} for i in range(10)]
+    r = make_record(image_path=img, image_shape=(20, 20), crop_rows=20, pixel_nm=10.0, pixel_source="test", pixel_kind="given", pixel_overridden=False,
+                    axis_deg_suggested=0.0, line_angle_note="x", settings={}, lines=lines, operator="t", target_nm=300.0, mode="along")
+    assert r["mode"] == "along" and "length" in r["note"]
+    assert "share_le_target_by_length" in r["summary"] and r["summary"]["median_px"] > 0
