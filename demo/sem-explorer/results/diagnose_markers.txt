@@ -1,0 +1,7 @@
+clean synthetic image, 300 nm grains at 11 nm/px: 268 complete grains, median area 562 px^2 (diameter 294 nm = 26.7 px)
+legacy detect_grains, regions after the watershed:
+  dist_thresh=0.5  min_area_px=50  regions   51  median area    73 px^2 -> diameter 106.0 nm
+  dist_thresh=0.5  min_area_px=0   regions  242  median area    21 px^2 -> diameter  56.9 nm   79 % of regions are below 50 px^2
+  dist_thresh=0.15 min_area_px=50  regions  329  median area   489 px^2 -> diameter 274.5 nm
+  dist_thresh=0.15 min_area_px=0   regions  339  median area   482 px^2 -> diameter 272.5 nm   3 % of regions are below 50 px^2
+The default (dist_thresh 0.5, min_area_px 50 as pixels) keeps the largest cores of the grains, not the grains.

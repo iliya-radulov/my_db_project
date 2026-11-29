@@ -1,0 +1,289 @@
+"""
+Synthetic BSE-like micrographs of a polycrystal with a bright boundary phase, with exact ground truth.
+
+Model (2-D section, deliberately simple; see README for what it does not cover)
+-----------------------------------------------------------------------------
+* Grains: a multiplicatively weighted, anisotropic Voronoi tessellation. Seeds come from a (jittered) hexagonal lattice, or a
+  Poisson process, drawn in an isotropic "grain frame" and mapped to the image by a stretch along the mean grain direction
+  (area preserving, so ``mean_grain_nm`` is the equivalent circular diameter of the mean grain for any aspect ratio).
+  Each grain has its own orientation (mean + Gaussian scatter) and a lognormal size weight.
+* The microstructure is a function of the physical position (nm), not of the pixel: the same ``Microstructure`` can be imaged at
+  any pixel size. Rendering and truth use a grid ``supersample`` times finer than the image pixels.
+* BSE contrast: grain interiors at one grey level (plus a small per-grain offset: orientation contrast), a bright boundary phase
+  of a given thickness; the beam/interaction volume is a Gaussian blur (``psf_fwhm_nm``); then block averaging to the pixel
+  size, slow shading, correlated Gaussian noise, 8 bit. A databar footer with text and a scale bar is appended, as on the
+  instrument images (the legacy footer detection must find it).
+* Ground truth = the connected regions of the fine label map, measured with the second moments of each region.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import asdict, dataclass
+from typing import Optional
+
+import numpy as np
+from scipy import ndimage
+from scipy.spatial import cKDTree
+from skimage.measure import label as cc_label
+
+K_CANDIDATES = 16  # nearest seeds (Euclidean) examined per point; checked against brute force in the tests
+
+
+@dataclass(frozen=True)
+class Microstructure:
+    mean_grain_nm: float = 300.0       # equivalent circular diameter of the mean grain
+    aspect_ratio: float = 1.0          # long/short axis of the grains (platelets: > 1)
+    orientation_deg: float = 0.0       # mean direction of the long axis, from +x counter-clockwise (y up)
+    orientation_scatter_deg: float = 0.0  # std of the per-grain orientation (misalignment)
+    size_spread: float = 0.15          # sigma of the lognormal cell weight (0 = equal weights)
+    jitter: Optional[float] = 0.2      # seed jitter in units of the lattice spacing; None = Poisson seeds
+    boundary_nm: float = 4.0           # thickness of the bright boundary phase
+    seed: int = 0
+
+
+@dataclass(frozen=True)
+class Acquisition:
+    pixel_nm: float = 11.0
+    width_px: int = 1024
+    height_px: int = 704               # micrograph area; the footer is added below
+    footer_px: int = 64
+    supersample: int = 4
+    psf_fwhm_nm: float = 10.0          # beam / interaction volume (Gaussian)
+    grain_level: float = 0.45          # grey level of the grain interior (fraction of full scale)
+    boundary_level: float = 0.80       # grey level of the boundary phase
+    contrast: float = 1.0              # scales all grey-level differences around grain_level (low contrast: 0.2)
+    grain_to_grain: float = 0.02       # sigma of the per-grain grey-level offset
+    noise: float = 0.04                # sigma of the pixel noise (fraction of full scale)
+    noise_corr_px: float = 0.6         # correlation length of the noise (pixels)
+    shading: float = 0.06              # amplitude of the slow multiplicative shading
+    seed: int = 1
+
+
+@dataclass
+class Seeds:
+    xy: np.ndarray
+    cos: np.ndarray
+    sin: np.ndarray
+    w2: np.ndarray
+    su: float
+    sv: float
+    tree: cKDTree
+
+
+def make_seeds(ms: Microstructure, width_nm: float, height_nm: float) -> Seeds:
+    rng = np.random.default_rng(ms.seed)
+    su = math.sqrt(ms.aspect_ratio)
+    sv = 1.0 / su
+    th0 = math.radians(ms.orientation_deg)
+    c0, s0 = math.cos(th0), math.sin(th0)
+    area = math.pi / 4.0 * ms.mean_grain_nm**2
+    pad = 3.0 * ms.mean_grain_nm * max(su, 1.0 / sv, 1.0)
+    corners = [(-pad, -pad), (width_nm + pad, -pad), (width_nm + pad, height_nm + pad), (-pad, height_nm + pad)]
+    pts = np.array([((c0 * x + s0 * y) / su, (-s0 * x + c0 * y) / sv) for x, y in corners])
+    lo, hi = pts.min(0), pts.max(0)
+    if ms.jitter is None:
+        n = rng.poisson((hi[0] - lo[0]) * (hi[1] - lo[1]) / area)
+        g = rng.uniform(lo, hi, size=(n, 2))
+    else:
+        spacing = math.sqrt(2.0 * area / math.sqrt(3.0))
+        dy = spacing * math.sqrt(3.0) / 2.0
+        rows = int(math.ceil((hi[1] - lo[1]) / dy)) + 1
+        cols = int(math.ceil((hi[0] - lo[0]) / spacing)) + 1
+        gx, gy = np.meshgrid(np.arange(cols) * spacing, np.arange(rows) * dy)
+        gx = gx + (np.arange(rows)[:, None] % 2) * spacing / 2.0
+        g = np.c_[gx.ravel() + lo[0], gy.ravel() + lo[1]]
+        g += rng.normal(0.0, ms.jitter * spacing, size=g.shape)
+    n = len(g)
+    # grain frame -> image: x = R0 diag(su, sv) g
+    xy = np.c_[c0 * su * g[:, 0] - s0 * sv * g[:, 1], s0 * su * g[:, 0] + c0 * sv * g[:, 1]]
+    th = th0 + math.radians(ms.orientation_scatter_deg) * rng.normal(size=n)
+    w = np.exp(ms.size_spread * rng.normal(size=n))
+    return Seeds(xy, np.cos(th), np.sin(th), w * w, su, sv, cKDTree(xy))
+
+
+def label_points(seeds: Seeds, x: np.ndarray, y: np.ndarray, k: int = K_CANDIDATES, workers: int = -1) -> np.ndarray:
+    """Index of the owning seed for each point: minimum of the weighted anisotropic distance among the k nearest seeds."""
+    k = min(k, len(seeds.xy))
+    _, idx = seeds.tree.query(np.c_[x, y], k=k, workers=workers)
+    idx = idx.reshape(len(x), k)
+    dx = x[:, None] - seeds.xy[idx, 0]
+    dy = y[:, None] - seeds.xy[idx, 1]
+    c, s = seeds.cos[idx], seeds.sin[idx]
+    u = c * dx + s * dy
+    v = -s * dx + c * dy
+    d2 = ((u / seeds.su) ** 2 + (v / seeds.sv) ** 2) / seeds.w2[idx]
+    return idx[np.arange(len(x)), d2.argmin(1)]
+
+
+def fine_labels(seeds: Seeds, width_px: int, height_px: int, pixel_nm: float, supersample: int, block_rows: int = 48) -> np.ndarray:
+    """Connected-grain label map on the fine grid (rows downward, 0-based labels). Physical y points up."""
+    ss = supersample
+    hf, wf = height_px * ss, width_px * ss
+    pf = pixel_nm / ss
+    xs = (np.arange(wf) + 0.5) * pf
+    out = np.empty((hf, wf), dtype=np.int32)
+    for r0 in range(0, hf, block_rows):
+        r1 = min(hf, r0 + block_rows)
+        ys = (hf - np.arange(r0, r1) - 0.5) * pf
+        X, Y = np.meshgrid(xs, ys)
+        out[r0:r1] = label_points(seeds, X.ravel(), Y.ravel()).reshape(r1 - r0, wf)
+    return _one_region_per_seed(out)
+
+
+def _one_region_per_seed(seed_map: np.ndarray) -> np.ndarray:
+    """A grain is one connected region. The weighted anisotropic metric can cut a cell into pieces: keep the largest piece of each
+    seed and give the other (small) pieces to the grain they lie in (nearest kept pixel). Returns 0-based labels."""
+    lab = cc_label(seed_map, background=-1, connectivity=1).astype(np.int32)  # 1-based pieces
+    n = int(lab.max())
+    sizes = np.bincount(lab.ravel(), minlength=n + 1)
+    seed_of = np.zeros(n + 1, np.int64)
+    seed_of[lab.ravel()] = seed_map.ravel()
+    biggest = np.zeros(int(seed_map.max()) + 1, np.int64)
+    np.maximum.at(biggest, seed_of[1:], sizes[1:])
+    frag = np.zeros(n + 1, bool)
+    frag[1:] = sizes[1:] < biggest[seed_of[1:]]
+    if frag.any():
+        boxes = ndimage.find_objects(lab)
+        for c in np.flatnonzero(frag):
+            sl = boxes[c - 1]
+            pad = 2
+            while True:
+                r0, r1 = max(sl[0].start - pad, 0), min(sl[0].stop + pad, lab.shape[0])
+                c0, c1 = max(sl[1].start - pad, 0), min(sl[1].stop + pad, lab.shape[1])
+                crop = lab[r0:r1, c0:c1]
+                void = frag[crop]
+                if not void.all():
+                    break
+                pad *= 2
+            ir, ic = ndimage.distance_transform_edt(void, return_distances=False, return_indices=True)
+            crop[void] = crop[ir[void], ic[void]]
+    keep = np.flatnonzero(np.bincount(lab.ravel(), minlength=n + 1) > 0)
+    remap = np.zeros(n + 1, np.int32)
+    remap[keep] = np.arange(len(keep), dtype=np.int32)
+    return remap[lab]
+
+
+def grain_table(labels: np.ndarray, pixel_fine_nm: float) -> dict:
+    """Per-grain size, axes, orientation of the labelled regions (second moments), and whether they touch the frame."""
+    hf, wf = labels.shape
+    n = int(labels.max()) + 1
+    lab = labels.ravel()
+    xs = (np.arange(wf) + 0.5) * pixel_fine_nm
+    ys = (hf - np.arange(hf) - 0.5) * pixel_fine_nm
+    X = np.broadcast_to(xs[None, :], labels.shape).ravel()
+    Y = np.broadcast_to(ys[:, None], labels.shape).ravel()
+    cnt = np.bincount(lab, minlength=n).astype(float)
+    sx = np.bincount(lab, X, n) / cnt
+    sy = np.bincount(lab, Y, n) / cnt
+    cxx = np.bincount(lab, X * X, n) / cnt - sx**2
+    cyy = np.bincount(lab, Y * Y, n) / cnt - sy**2
+    cxy = np.bincount(lab, X * Y, n) / cnt - sx * sy
+    # a pixel has its own variance pf^2/12 per axis: add it so that single-pixel regions have a defined size
+    cxx += pixel_fine_nm**2 / 12.0
+    cyy += pixel_fine_nm**2 / 12.0
+    tr = cxx + cyy
+    det = np.sqrt(np.maximum(((cxx - cyy) / 2.0) ** 2 + cxy**2, 0.0))
+    l1 = np.maximum(tr / 2.0 + det, 1e-12)
+    l2 = np.maximum(tr / 2.0 - det, 1e-12)
+    border = np.zeros(n, bool)
+    for e in (labels[0], labels[-1], labels[:, 0], labels[:, -1]):
+        border[np.unique(e)] = True
+    return {
+        "area_nm2": cnt * pixel_fine_nm**2,
+        "major_nm": 4.0 * np.sqrt(l1),
+        "minor_nm": 4.0 * np.sqrt(l2),
+        "theta_rad": 0.5 * np.arctan2(2.0 * cxy, cxx - cyy),
+        "touches_border": border,
+        "cx_nm": sx,
+        "cy_nm": sy,
+    }
+
+
+def _scale_bar_nm(pixel_nm: float, width_px: int) -> float:
+    for nm in (50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10):
+        if nm / pixel_nm <= 0.25 * width_px:
+            return float(nm)
+    return 10.0
+
+
+def add_footer(img: np.ndarray, acq: Acquisition, text: str) -> np.ndarray:
+    import cv2
+
+    foot = np.zeros((acq.footer_px, acq.width_px), np.uint8)
+    cv2.putText(foot, text, (12, acq.footer_px // 2 + 6), cv2.FONT_HERSHEY_SIMPLEX, 0.5, 255, 1, cv2.LINE_AA)
+    bar_nm = _scale_bar_nm(acq.pixel_nm, acq.width_px)
+    bar_px = int(round(bar_nm / acq.pixel_nm))
+    x1 = acq.width_px - 20
+    y = acq.footer_px // 2
+    foot[y - 1 : y + 2, x1 - bar_px : x1] = 255
+    foot[y - 6 : y + 7, x1 - bar_px : x1 - bar_px + 2] = 255
+    foot[y - 6 : y + 7, x1 - 2 : x1] = 255
+    lab = f"{bar_nm / 1000:g} um" if bar_nm >= 1000 else f"{bar_nm:g} nm"
+    cv2.putText(foot, lab, (x1 - bar_px, y + 24), cv2.FONT_HERSHEY_SIMPLEX, 0.4, 255, 1, cv2.LINE_AA)
+    foot[:3] = 0  # a clean dark top edge, as the databar has
+    return np.vstack([img, foot])
+
+
+@dataclass
+class Rendered:
+    image: np.ndarray            # uint8, with footer
+    micrograph: np.ndarray       # uint8, without footer
+    truth_table: dict            # per-grain truth (fine labels), see grain_table
+    boundary_fraction: float     # rendered boundary-phase area fraction
+    spec: dict
+
+
+def render(ms: Microstructure, acq: Acquisition) -> Rendered:
+    ss = acq.supersample
+    width_nm, height_nm = acq.width_px * acq.pixel_nm, acq.height_px * acq.pixel_nm
+    seeds = make_seeds(ms, width_nm, height_nm)
+    lab = fine_labels(seeds, acq.width_px, acq.height_px, acq.pixel_nm, ss)
+    pf = acq.pixel_nm / ss
+    table = grain_table(lab, pf)
+
+    rng = np.random.default_rng(acq.seed)
+    # boundary phase: 1 fine pixel wide line where the label changes; thicker ones by a distance band
+    bnd = np.zeros(lab.shape, bool)
+    bnd[:, :-1] |= lab[:, :-1] != lab[:, 1:]
+    bnd[:-1, :] |= lab[:-1, :] != lab[1:, :]
+    t = ms.boundary_nm
+    if t <= pf:
+        b = bnd.astype(np.float32) * np.float32(t / pf)
+    else:
+        d = ndimage.distance_transform_edt(~bnd, sampling=pf)
+        b = (d <= (t - pf) / 2.0).astype(np.float32)
+    g_off = acq.grain_to_grain * rng.normal(size=int(lab.max()) + 1).astype(np.float32)
+    grain = np.float32(acq.grain_level) + g_off[lab]
+    fine = (1.0 - b) * grain + b * np.float32(acq.boundary_level)
+    fine = np.float32(acq.grain_level) + np.float32(acq.contrast) * (fine - np.float32(acq.grain_level))
+    sigma = acq.psf_fwhm_nm / 2.355 / pf
+    if sigma > 0.05:
+        fine = ndimage.gaussian_filter(fine, sigma, mode="nearest")
+    img = fine.reshape(acq.height_px, ss, acq.width_px, ss).mean(axis=(1, 3)).astype(np.float64)
+
+    # slow shading
+    coarse = rng.normal(size=(5, 7))
+    field = ndimage.zoom(coarse, (acq.height_px / 5, acq.width_px / 7), order=3, mode="nearest")[: acq.height_px, : acq.width_px]
+    field = (field - field.mean()) / (field.std() + 1e-12)
+    img *= 1.0 + acq.shading * field
+    # correlated noise
+    nz = rng.normal(size=img.shape)
+    if acq.noise_corr_px > 0:
+        nz = ndimage.gaussian_filter(nz, acq.noise_corr_px)
+        nz /= nz.std() + 1e-12
+    img += acq.noise * nz
+    micro = np.clip(np.rint(img * 255.0), 0, 255).astype(np.uint8)
+    text = f"BSE  15.0 kV  WD 8.0 mm  synthetic  {acq.pixel_nm:g} nm/px"
+    full = add_footer(micro, acq, text)
+    return Rendered(full, micro, table, float(b.mean()), {"microstructure": asdict(ms), "acquisition": asdict(acq)})
+
+
+def truth_summary(r: Rendered, *, target_nm: float = 300.0, window_nm=None, complete_only: bool = True) -> dict:
+    """Ground-truth statistics of the grains of a rendered image (grains cut by the frame are left out by default)."""
+    from .stats import grain_stats
+
+    t = r.truth_table
+    m = ~t["touches_border"] if complete_only else np.ones_like(t["touches_border"])
+    return grain_stats(
+        t["area_nm2"][m], t["major_nm"][m], t["minor_nm"][m], t["theta_rad"][m], target_nm=target_nm, window_nm=window_nm
+    )
