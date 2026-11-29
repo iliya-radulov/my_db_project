@@ -1,0 +1,2808 @@
+{
+ "criteria": {
+  "C1_median_ratio": 0.1,
+  "C1_n_ratio": 0.15,
+  "C1_share": 0.07,
+  "C1_S": 0.15,
+  "C1_axis_deg": 7.0,
+  "C1_S_equiaxed_max": 0.3,
+  "C1_min_fraction": 0.95,
+  "C2_unresolved_px": 8.0,
+  "C2_severe": 0.25,
+  "C3_max_spread": 1.1,
+  "C4_min_px": 14.0,
+  "C4_coverage": 0.8,
+  "C5_median_abs_error": 0.05
+ },
+ "verdict": {
+  "C1": {
+   "pass": false,
+   "fraction_ok": 0.7857142857142857,
+   "n_determined": 14,
+   "violations": [
+    {
+     "case": "M2 clean 5 nm",
+     "violations": [
+      "count",
+      "share"
+     ]
+    },
+    {
+     "case": "M3 clean 22 nm",
+     "violations": [
+      "share"
+     ]
+    },
+    {
+     "case": "M3 good 11 nm",
+     "violations": [
+      "count",
+      "share"
+     ]
+    }
+   ]
+  },
+  "C2a": {
+   "pass": true,
+   "exceptions": []
+  },
+  "C2b": {
+   "pass": true,
+   "exceptions": []
+  },
+  "C3": {
+   "pass": true,
+   "groups": [
+    {
+     "case": "M1 clean",
+     "spread": 1.0230759062840369
+    },
+    {
+     "case": "M2 clean",
+     "spread": 1.0326127458142325
+    },
+    {
+     "case": "M3 clean",
+     "spread": 1.0723867766989517
+    },
+    {
+     "case": "M4 clean",
+     "spread": 1.0117454122636345
+    }
+   ],
+   "exceptions": []
+  },
+  "C4": {
+   "pass": false,
+   "coverage": 0.75,
+   "n_cases": 16
+  },
+  "C5": {
+   "pass": true,
+   "median_abs_error": 0.0050870865043740054
+  }
+ },
+ "rows": [
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 5.0,
+   "quality": "clean",
+   "truth": {
+    "n": 110,
+    "median_nm": 292.05243902553593,
+    "share_le_target": 0.5636363636363636,
+    "S": 0.06618031015296932,
+    "axis_deg": -37.93964801517574,
+    "aspect": 1.2467832782154233
+   },
+   "px_per_true_grain": 58.41048780510719,
+   "new": {
+    "status": "determined",
+    "reasons": [],
+    "n": 107,
+    "median_nm": 290.1602400323184,
+    "share_le_target": 0.5700934579439252,
+    "S": 0.09483003451140698,
+    "axis_deg": -28.900999622710703,
+    "snr": 8.237163543701172,
+    "support": 0.9010859610100745,
+    "seconds": 0.55,
+    "intercept_axis_deg": -56.402416356193775,
+    "intercept_mean_nm": 216.73948379030097
+   },
+   "legacy": {
+    "n": 118,
+    "median_nm": 102.87619028390841
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 11.0,
+   "quality": "clean",
+   "truth": {
+    "n": 604,
+    "median_nm": 294.4676610438645,
+    "share_le_target": 0.5562913907284768,
+    "S": 0.0028238980004618003,
+    "axis_deg": -9.941395317276658,
+    "aspect": 1.2791048699845908
+   },
+   "px_per_true_grain": 26.769787367624044,
+   "new": {
+    "status": "determined",
+    "reasons": [],
+    "n": 598,
+    "median_nm": 293.98770983863864,
+    "share_le_target": 0.5518394648829431,
+    "S": 0.05010640325234811,
+    "axis_deg": -43.57077080938719,
+    "snr": 8.641063690185547,
+    "support": 0.9743705441747135,
+    "seconds": 0.48,
+    "intercept_axis_deg": -64.75614800590377,
+    "intercept_mean_nm": 238.0838528428094
+   },
+   "legacy": {
+    "n": 127,
+    "median_nm": 113.08025799305216
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 22.0,
+   "quality": "clean",
+   "truth": {
+    "n": 2553,
+    "median_nm": 296.3942769302935,
+    "share_le_target": 0.5362318840579711,
+    "S": 0.0188859219559498,
+    "axis_deg": -2.8201438051220484,
+    "aspect": 1.267348474952633
+   },
+   "px_per_true_grain": 13.472467133195158,
+   "new": {
+    "status": "determined",
+    "reasons": [],
+    "n": 2535,
+    "median_nm": 296.85595053865785,
+    "share_le_target": 0.5368836291913215,
+    "S": 0.07159656350193563,
+    "axis_deg": -39.69617873786915,
+    "snr": 3.1552391052246094,
+    "support": 0.7824733973921095,
+    "seconds": 0.43,
+    "intercept_axis_deg": -49.62049912593794,
+    "intercept_mean_nm": 278.6797575985343
+   },
+   "legacy": {
+    "n": 33,
+    "median_nm": 254.37380695236877
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 44.0,
+   "quality": "clean",
+   "truth": {
+    "n": 10475,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5344152744630072,
+    "S": 0.011220791340362054,
+    "axis_deg": 77.62547778223355,
+    "aspect": 1.2676063365774302
+   },
+   "px_per_true_grain": 6.7283533920537595,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 39,
+    "median_nm": 498.96309244205105
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 88.0,
+   "quality": "clean",
+   "truth": {
+    "n": 42507,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5408520949490672,
+    "S": 0.0014933582232431399,
+    "axis_deg": -6.274008348224718,
+    "aspect": 1.268645022386994
+   },
+   "px_per_true_grain": 3.3641766960268797,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 62,
+    "median_nm": 960.1564074591938
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 5.0,
+   "quality": "good",
+   "truth": {
+    "n": 110,
+    "median_nm": 292.05243902553593,
+    "share_le_target": 0.5636363636363636,
+    "S": 0.06618031015296932,
+    "axis_deg": -37.93964801517574,
+    "aspect": 1.2467832782154233
+   },
+   "px_per_true_grain": 58.41048780510719,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 1.4 (< 2)",
+     "only 41 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 89,
+    "median_nm": 302.4077219592831,
+    "share_le_target": 0.47191011235955055,
+    "S": 0.26279963632084075,
+    "axis_deg": -41.37300780330089,
+    "snr": 1.4380512237548828,
+    "support": 0.4097929453024887,
+    "seconds": 0.52,
+    "intercept_axis_deg": -39.13116067309351,
+    "intercept_mean_nm": 225.05675495214777
+   },
+   "legacy": {
+    "n": 67,
+    "median_nm": 58.90312181373173
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 11.0,
+   "quality": "good",
+   "truth": {
+    "n": 604,
+    "median_nm": 294.4676610438645,
+    "share_le_target": 0.5562913907284768,
+    "S": 0.0028238980004618003,
+    "axis_deg": -9.941395317276658,
+    "aspect": 1.2791048699845908
+   },
+   "px_per_true_grain": 26.769787367624044,
+   "new": {
+    "status": "determined",
+    "reasons": [],
+    "n": 581,
+    "median_nm": 295.03393275319945,
+    "share_le_target": 0.5438898450946644,
+    "S": 0.12372644480581074,
+    "axis_deg": -43.400922405356944,
+    "snr": 3.459451198577881,
+    "support": 0.7485103821847728,
+    "seconds": 0.53,
+    "intercept_axis_deg": -53.43610398184303,
+    "intercept_mean_nm": 239.7861473650172
+   },
+   "legacy": {
+    "n": 48,
+    "median_nm": 110.65667220651389
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 22.0,
+   "quality": "good",
+   "truth": {
+    "n": 2553,
+    "median_nm": 296.3942769302935,
+    "share_le_target": 0.5362318840579711,
+    "S": 0.0188859219559498,
+    "axis_deg": -2.8201438051220484,
+    "aspect": 1.267348474952633
+   },
+   "px_per_true_grain": 13.472467133195158,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 1.2 (< 2)",
+     "only 25 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 3086,
+    "median_nm": 266.21140670519577,
+    "share_le_target": 0.7187297472456254,
+    "S": 0.09209464905715012,
+    "axis_deg": -44.28972485216275,
+    "snr": 1.2400736808776855,
+    "support": 0.24939467312348668,
+    "seconds": 0.46,
+    "intercept_axis_deg": -45.2722252968303,
+    "intercept_mean_nm": 258.3210148924435
+   },
+   "legacy": {
+    "n": 20,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 44.0,
+   "quality": "good",
+   "truth": {
+    "n": 10475,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5344152744630072,
+    "S": 0.011220791340362054,
+    "axis_deg": 77.62547778223355,
+    "aspect": 1.2676063365774302
+   },
+   "px_per_true_grain": 6.7283533920537595,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 38,
+    "median_nm": 465.73841554445255
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 88.0,
+   "quality": "good",
+   "truth": {
+    "n": 42507,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5408520949490672,
+    "S": 0.0014933582232431399,
+    "axis_deg": -6.274008348224718,
+    "aspect": 1.268645022386994
+   },
+   "px_per_true_grain": 3.3641766960268797,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 18,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 5.0,
+   "quality": "typical",
+   "truth": {
+    "n": 110,
+    "median_nm": 292.05243902553593,
+    "share_le_target": 0.5636363636363636,
+    "S": 0.06618031015296932,
+    "axis_deg": -37.93964801517574,
+    "aspect": 1.2467832782154233
+   },
+   "px_per_true_grain": 58.41048780510719,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.4 (< 2)",
+     "only 12 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 87,
+    "median_nm": 303.40603007249587,
+    "share_le_target": 0.4942528735632184,
+    "S": 0.20464003424984337,
+    "axis_deg": -86.39555440111587,
+    "snr": 0.38043949007987976,
+    "support": 0.1173847506594649,
+    "seconds": 0.51,
+    "intercept_axis_deg": -73.61583011923325,
+    "intercept_mean_nm": 208.0260586319218
+   },
+   "legacy": {
+    "n": 59,
+    "median_nm": 48.53342309955121
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 11.0,
+   "quality": "typical",
+   "truth": {
+    "n": 604,
+    "median_nm": 294.4676610438645,
+    "share_le_target": 0.5562913907284768,
+    "S": 0.0028238980004618003,
+    "axis_deg": -9.941395317276658,
+    "aspect": 1.2791048699845908
+   },
+   "px_per_true_grain": 26.769787367624044,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.8 (< 2)",
+     "only 17 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 634,
+    "median_nm": 267.65429752672367,
+    "share_le_target": 0.6529968454258676,
+    "S": 0.14962160095252333,
+    "axis_deg": -56.250920918905514,
+    "snr": 0.8229560852050781,
+    "support": 0.17076013879852528,
+    "seconds": 0.52,
+    "intercept_axis_deg": -41.499630380929396,
+    "intercept_mean_nm": 221.5751458760448
+   },
+   "legacy": {
+    "n": 3,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 22.0,
+   "quality": "typical",
+   "truth": {
+    "n": 2553,
+    "median_nm": 296.3942769302935,
+    "share_le_target": 0.5362318840579711,
+    "S": 0.0188859219559498,
+    "axis_deg": -2.8201438051220484,
+    "aspect": 1.267348474952633
+   },
+   "px_per_true_grain": 13.472467133195158,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.8 (< 2)",
+     "only 10 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 3953,
+    "median_nm": 220.64357509905807,
+    "share_le_target": 0.8479635719706552,
+    "S": 0.00329880960495843,
+    "axis_deg": 54.20521219922353,
+    "snr": 0.825325071811676,
+    "support": 0.09743332377401778,
+    "seconds": 0.51,
+    "intercept_axis_deg": -38.55268643503715,
+    "intercept_mean_nm": 237.81554812185138
+   },
+   "legacy": {
+    "n": 14,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 44.0,
+   "quality": "typical",
+   "truth": {
+    "n": 10475,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5344152744630072,
+    "S": 0.011220791340362054,
+    "axis_deg": 77.62547778223355,
+    "aspect": 1.2676063365774302
+   },
+   "px_per_true_grain": 6.7283533920537595,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 18,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 88.0,
+   "quality": "typical",
+   "truth": {
+    "n": 42507,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5408520949490672,
+    "S": 0.0014933582232431399,
+    "axis_deg": -6.274008348224718,
+    "aspect": 1.268645022386994
+   },
+   "px_per_true_grain": 3.3641766960268797,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 6,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 5.0,
+   "quality": "poor",
+   "truth": {
+    "n": 110,
+    "median_nm": 292.05243902553593,
+    "share_le_target": 0.5636363636363636,
+    "S": 0.06618031015296932,
+    "axis_deg": -37.93964801517574,
+    "aspect": 1.2467832782154233
+   },
+   "px_per_true_grain": 58.41048780510719,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.4 (< 2)",
+     "only 11 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 86,
+    "median_nm": 297.922904390097,
+    "share_le_target": 0.5116279069767442,
+    "S": 0.1941960140321933,
+    "axis_deg": 84.76440043847182,
+    "snr": 0.3504548668861389,
+    "support": 0.1117473101365381,
+    "seconds": 0.54,
+    "intercept_axis_deg": -80.23683389309723,
+    "intercept_mean_nm": 207.39672175978941
+   },
+   "legacy": {
+    "n": 22,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 11.0,
+   "quality": "poor",
+   "truth": {
+    "n": 604,
+    "median_nm": 294.4676610438645,
+    "share_le_target": 0.5562913907284768,
+    "S": 0.0028238980004618003,
+    "axis_deg": -9.941395317276658,
+    "aspect": 1.2791048699845908
+   },
+   "px_per_true_grain": 26.769787367624044,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.7 (< 2)",
+     "only 13 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 640,
+    "median_nm": 262.2749266108419,
+    "share_le_target": 0.6453125,
+    "S": 0.026922371197404628,
+    "axis_deg": -12.469635040203466,
+    "snr": 0.7268462181091309,
+    "support": 0.1316410381580018,
+    "seconds": 0.51,
+    "intercept_axis_deg": -11.226580922247077,
+    "intercept_mean_nm": 221.9897217556173
+   },
+   "legacy": {
+    "n": 43,
+    "median_nm": 101.59799697419218
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 22.0,
+   "quality": "poor",
+   "truth": {
+    "n": 2553,
+    "median_nm": 296.3942769302935,
+    "share_le_target": 0.5362318840579711,
+    "S": 0.0188859219559498,
+    "axis_deg": -2.8201438051220484,
+    "aspect": 1.267348474952633
+   },
+   "px_per_true_grain": 13.472467133195158,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "the measured grains are only 9.9 px across (at least 10 needed): not resolved"
+    ],
+    "n": 4016,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": 0.8149055242538452,
+    "support": 0.09459652293861631,
+    "seconds": 0.45,
+    "intercept_axis_deg": -44.86532133435401,
+    "intercept_mean_nm": 237.23752055098868
+   },
+   "legacy": {
+    "n": 43,
+    "median_nm": 207.69534365417852
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 44.0,
+   "quality": "poor",
+   "truth": {
+    "n": 10475,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5344152744630072,
+    "S": 0.011220791340362054,
+    "axis_deg": 77.62547778223355,
+    "aspect": 1.2676063365774302
+   },
+   "px_per_true_grain": 6.7283533920537595,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 9,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M1 equiaxed 300 nm",
+   "pixel_nm": 88.0,
+   "quality": "poor",
+   "truth": {
+    "n": 42507,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5408520949490672,
+    "S": 0.0014933582232431399,
+    "axis_deg": -6.274008348224718,
+    "aspect": 1.268645022386994
+   },
+   "px_per_true_grain": 3.3641766960268797,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 35,
+    "median_nm": 854.1882465521012
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 5.0,
+   "quality": "clean",
+   "truth": {
+    "n": 108,
+    "median_nm": 295.3459101542072,
+    "share_le_target": 0.5277777777777778,
+    "S": 0.9629074006461399,
+    "axis_deg": 19.84135899445945,
+    "aspect": 2.90454660989948
+   },
+   "px_per_true_grain": 59.069182030841446,
+   "new": {
+    "status": "determined",
+    "reasons": [],
+    "n": 87,
+    "median_nm": 306.5372381970175,
+    "share_le_target": 0.4367816091954023,
+    "S": 0.9529298227436606,
+    "axis_deg": 18.192834484038084,
+    "snr": 6.331840515136719,
+    "support": 0.7733396520208516,
+    "seconds": 0.55,
+    "intercept_axis_deg": 17.05906168648603,
+    "intercept_mean_nm": 211.6398646527366
+   },
+   "legacy": {
+    "n": 42,
+    "median_nm": 65.77922896805335
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 11.0,
+   "quality": "clean",
+   "truth": {
+    "n": 595,
+    "median_nm": 295.98972181564045,
+    "share_le_target": 0.5378151260504201,
+    "S": 0.9612238854812126,
+    "axis_deg": 20.09615114652014,
+    "aspect": 2.9098887650736547
+   },
+   "px_per_true_grain": 26.908156528694587,
+   "new": {
+    "status": "determined",
+    "reasons": [],
+    "n": 585,
+    "median_nm": 296.85595053865785,
+    "share_le_target": 0.5213675213675214,
+    "S": 0.9561118575948877,
+    "axis_deg": 19.346976235480046,
+    "snr": 6.750118255615234,
+    "support": 0.8826154160226312,
+    "seconds": 0.5,
+    "intercept_axis_deg": 17.43245012210651,
+    "intercept_mean_nm": 206.93435036394504
+   },
+   "legacy": {
+    "n": 12,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 22.0,
+   "quality": "clean",
+   "truth": {
+    "n": 2543,
+    "median_nm": 295.70041501029993,
+    "share_le_target": 0.5391270153362171,
+    "S": 0.960220436712508,
+    "axis_deg": 19.834543228736113,
+    "aspect": 2.9815440824611823
+   },
+   "px_per_true_grain": 13.440927955013633,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "only 56 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 2457,
+    "median_nm": 297.89210011321535,
+    "share_le_target": 0.525030525030525,
+    "S": 0.9483503793810403,
+    "axis_deg": 19.003354678832924,
+    "snr": 2.2184901237487793,
+    "support": 0.5639794269791157,
+    "seconds": 0.44,
+    "intercept_axis_deg": 16.847634587270058,
+    "intercept_mean_nm": 241.61679134366048
+   },
+   "legacy": {
+    "n": 24,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 44.0,
+   "quality": "clean",
+   "truth": {
+    "n": 10473,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5376682898882842,
+    "S": 0.9605147761163934,
+    "axis_deg": 20.009155563220993,
+    "aspect": 2.960272228547345
+   },
+   "px_per_true_grain": 6.7283533920537595,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 23,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 88.0,
+   "quality": "clean",
+   "truth": {
+    "n": 42480,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5437853107344632,
+    "S": 0.9590520959601664,
+    "axis_deg": 19.897720753368123,
+    "aspect": 2.917792104916952
+   },
+   "px_per_true_grain": 3.3641766960268797,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 9,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 5.0,
+   "quality": "good",
+   "truth": {
+    "n": 108,
+    "median_nm": 295.3459101542072,
+    "share_le_target": 0.5277777777777778,
+    "S": 0.9629074006461399,
+    "axis_deg": 19.84135899445945,
+    "aspect": 2.90454660989948
+   },
+   "px_per_true_grain": 59.069182030841446,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 1.0 (< 2)",
+     "only 31 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 86,
+    "median_nm": 299.9239420580396,
+    "share_le_target": 0.5116279069767442,
+    "S": 0.7905780861937022,
+    "axis_deg": 13.178941079865831,
+    "snr": 0.9746700525283813,
+    "support": 0.3143839773416953,
+    "seconds": 0.5,
+    "intercept_axis_deg": 14.9526821846834,
+    "intercept_mean_nm": 214.85515971386076
+   },
+   "legacy": {
+    "n": 55,
+    "median_nm": 55.566229816164146
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 11.0,
+   "quality": "good",
+   "truth": {
+    "n": 595,
+    "median_nm": 295.98972181564045,
+    "share_le_target": 0.5378151260504201,
+    "S": 0.9612238854812126,
+    "axis_deg": 20.09615114652014,
+    "aspect": 2.9098887650736547
+   },
+   "px_per_true_grain": 26.908156528694587,
+   "new": {
+    "status": "determined",
+    "reasons": [],
+    "n": 579,
+    "median_nm": 294.51128587202476,
+    "share_le_target": 0.5561312607944733,
+    "S": 0.93789556342934,
+    "axis_deg": 18.65933474447669,
+    "snr": 2.588102340698242,
+    "support": 0.6021018829367976,
+    "seconds": 0.55,
+    "intercept_axis_deg": 16.660284227970863,
+    "intercept_mean_nm": 208.59661652666534
+   },
+   "legacy": {
+    "n": 61,
+    "median_nm": 111.01783096888705
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 22.0,
+   "quality": "good",
+   "truth": {
+    "n": 2543,
+    "median_nm": 295.70041501029993,
+    "share_le_target": 0.5391270153362171,
+    "S": 0.960220436712508,
+    "axis_deg": 19.834543228736113,
+    "aspect": 2.9815440824611823
+   },
+   "px_per_true_grain": 13.440927955013633,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 1.0 (< 2)",
+     "only 18 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 3480,
+    "median_nm": 239.39728149588322,
+    "share_le_target": 0.7916666666666666,
+    "S": 0.5684574235336185,
+    "axis_deg": 19.166715259052996,
+    "snr": 0.9912325739860535,
+    "support": 0.1798094991252511,
+    "seconds": 0.48,
+    "intercept_axis_deg": 13.454081082586296,
+    "intercept_mean_nm": 241.87730878482148
+   },
+   "legacy": {
+    "n": 40,
+    "median_nm": 230.87875933119216
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 44.0,
+   "quality": "good",
+   "truth": {
+    "n": 10473,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5376682898882842,
+    "S": 0.9605147761163934,
+    "axis_deg": 20.009155563220993,
+    "aspect": 2.960272228547345
+   },
+   "px_per_true_grain": 6.7283533920537595,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 21,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 88.0,
+   "quality": "good",
+   "truth": {
+    "n": 42480,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5437853107344632,
+    "S": 0.9590520959601664,
+    "axis_deg": 19.897720753368123,
+    "aspect": 2.917792104916952
+   },
+   "px_per_true_grain": 3.3641766960268797,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 3,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 5.0,
+   "quality": "typical",
+   "truth": {
+    "n": 108,
+    "median_nm": 295.3459101542072,
+    "share_le_target": 0.5277777777777778,
+    "S": 0.9629074006461399,
+    "axis_deg": 19.84135899445945,
+    "aspect": 2.90454660989948
+   },
+   "px_per_true_grain": 59.069182030841446,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.4 (< 2)",
+     "only 12 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 86,
+    "median_nm": 300.63105270735923,
+    "share_le_target": 0.5,
+    "S": 0.19363182716894464,
+    "axis_deg": -77.43553581569982,
+    "snr": 0.38184478878974915,
+    "support": 0.1182455918599507,
+    "seconds": 0.63,
+    "intercept_axis_deg": -83.87132466382896,
+    "intercept_mean_nm": 210.56014437426253
+   },
+   "legacy": {
+    "n": 52,
+    "median_nm": 46.1809077155419
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 11.0,
+   "quality": "typical",
+   "truth": {
+    "n": 595,
+    "median_nm": 295.98972181564045,
+    "share_le_target": 0.5378151260504201,
+    "S": 0.9612238854812126,
+    "axis_deg": 20.09615114652014,
+    "aspect": 2.9098887650736547
+   },
+   "px_per_true_grain": 26.908156528694587,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.8 (< 2)",
+     "only 15 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 652,
+    "median_nm": 257.832744574937,
+    "share_le_target": 0.7070552147239264,
+    "S": 0.28522551456733775,
+    "axis_deg": 18.271284723896326,
+    "snr": 0.7540369629859924,
+    "support": 0.147930913317296,
+    "seconds": 0.57,
+    "intercept_axis_deg": 11.348856841260291,
+    "intercept_mean_nm": 216.14107588172428
+   },
+   "legacy": {
+    "n": 10,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 22.0,
+   "quality": "typical",
+   "truth": {
+    "n": 2543,
+    "median_nm": 295.70041501029993,
+    "share_le_target": 0.5391270153362171,
+    "S": 0.960220436712508,
+    "axis_deg": 19.834543228736113,
+    "aspect": 2.9815440824611823
+   },
+   "px_per_true_grain": 13.440927955013633,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.8 (< 2)",
+     "only 10 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 3924,
+    "median_nm": 220.64357509905807,
+    "share_le_target": 0.8445463812436289,
+    "S": 0.054005007117067266,
+    "axis_deg": 23.46070289654249,
+    "snr": 0.8124011158943176,
+    "support": 0.0982329858687017,
+    "seconds": 0.49,
+    "intercept_axis_deg": -10.802049692293467,
+    "intercept_mean_nm": 238.1496957910325
+   },
+   "legacy": {
+    "n": 14,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 44.0,
+   "quality": "typical",
+   "truth": {
+    "n": 10473,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5376682898882842,
+    "S": 0.9605147761163934,
+    "axis_deg": 20.009155563220993,
+    "aspect": 2.960272228547345
+   },
+   "px_per_true_grain": 6.7283533920537595,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 16,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 88.0,
+   "quality": "typical",
+   "truth": {
+    "n": 42480,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5437853107344632,
+    "S": 0.9590520959601664,
+    "axis_deg": 19.897720753368123,
+    "aspect": 2.917792104916952
+   },
+   "px_per_true_grain": 3.3641766960268797,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 1,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 5.0,
+   "quality": "poor",
+   "truth": {
+    "n": 108,
+    "median_nm": 295.3459101542072,
+    "share_le_target": 0.5277777777777778,
+    "S": 0.9629074006461399,
+    "axis_deg": 19.84135899445945,
+    "aspect": 2.90454660989948
+   },
+   "px_per_true_grain": 59.069182030841446,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.4 (< 2)",
+     "only 12 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 80,
+    "median_nm": 300.92982543313263,
+    "share_le_target": 0.4875,
+    "S": 0.23063260147192582,
+    "axis_deg": 88.06464082712614,
+    "snr": 0.3929426372051239,
+    "support": 0.11512341648165078,
+    "seconds": 0.66,
+    "intercept_axis_deg": -84.45645205991984,
+    "intercept_mean_nm": 211.09127916079535
+   },
+   "legacy": {
+    "n": 57,
+    "median_nm": 48.53342309955121
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 11.0,
+   "quality": "poor",
+   "truth": {
+    "n": 595,
+    "median_nm": 295.98972181564045,
+    "share_le_target": 0.5378151260504201,
+    "S": 0.9612238854812126,
+    "axis_deg": 20.09615114652014,
+    "aspect": 2.9098887650736547
+   },
+   "px_per_true_grain": 26.908156528694587,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.7 (< 2)",
+     "only 13 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 648,
+    "median_nm": 256.93489070983617,
+    "share_le_target": 0.6682098765432098,
+    "S": 0.07021574783624869,
+    "axis_deg": 18.93541990266585,
+    "snr": 0.7166532278060913,
+    "support": 0.12892051557465092,
+    "seconds": 0.64,
+    "intercept_axis_deg": -2.570314602739627,
+    "intercept_mean_nm": 218.96887124424794
+   },
+   "legacy": {
+    "n": 12,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 22.0,
+   "quality": "poor",
+   "truth": {
+    "n": 2543,
+    "median_nm": 295.70041501029993,
+    "share_le_target": 0.5391270153362171,
+    "S": 0.960220436712508,
+    "axis_deg": 19.834543228736113,
+    "aspect": 2.9815440824611823
+   },
+   "px_per_true_grain": 13.440927955013633,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "the measured grains are only 10.0 px across (at least 10 needed): not resolved"
+    ],
+    "n": 3968,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": 0.8161914944648743,
+    "support": 0.0957152605681859,
+    "seconds": 0.5,
+    "intercept_axis_deg": -51.09684505652364,
+    "intercept_mean_nm": 238.25809733762932
+   },
+   "legacy": {
+    "n": 28,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 44.0,
+   "quality": "poor",
+   "truth": {
+    "n": 10473,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5376682898882842,
+    "S": 0.9605147761163934,
+    "axis_deg": 20.009155563220993,
+    "aspect": 2.960272228547345
+   },
+   "px_per_true_grain": 6.7283533920537595,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 27,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M2 platelets (aspect 3, 20 deg, 10 deg scatter)",
+   "pixel_nm": 88.0,
+   "quality": "poor",
+   "truth": {
+    "n": 42480,
+    "median_nm": 296.0475492503654,
+    "share_le_target": 0.5437853107344632,
+    "S": 0.9590520959601664,
+    "axis_deg": 19.897720753368123,
+    "aspect": 2.917792104916952
+   },
+   "px_per_true_grain": 3.3641766960268797,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 1,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 5.0,
+   "quality": "clean",
+   "truth": {
+    "n": 119,
+    "median_nm": 256.5322603109444,
+    "share_le_target": 0.6890756302521008,
+    "S": 0.10829513970139272,
+    "axis_deg": 33.73029288157442,
+    "aspect": 1.394212533729602
+   },
+   "px_per_true_grain": 51.30645206218888,
+   "new": {
+    "status": "determined",
+    "reasons": [],
+    "n": 103,
+    "median_nm": 266.9636370679549,
+    "share_le_target": 0.6310679611650486,
+    "S": 0.03544993122884976,
+    "axis_deg": -5.201015524562145,
+    "snr": 7.263376235961914,
+    "support": 0.8573200992555832,
+    "seconds": 0.64,
+    "intercept_axis_deg": -63.305298359638066,
+    "intercept_mean_nm": 223.50223793999007
+   },
+   "legacy": {
+    "n": 19,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 11.0,
+   "quality": "clean",
+   "truth": {
+    "n": 611,
+    "median_nm": 262.48798687318634,
+    "share_le_target": 0.6317512274959084,
+    "S": 0.0322134847247917,
+    "axis_deg": -9.627967824575194,
+    "aspect": 1.3856976029526482
+   },
+   "px_per_true_grain": 23.86254426119876,
+   "new": {
+    "status": "determined",
+    "reasons": [],
+    "n": 534,
+    "median_nm": 282.4960775490545,
+    "share_le_target": 0.5711610486891385,
+    "S": 0.15535635196830894,
+    "axis_deg": -38.71421283924099,
+    "snr": 7.723894119262695,
+    "support": 0.9501498314396304,
+    "seconds": 0.59,
+    "intercept_axis_deg": -32.46442838912948,
+    "intercept_mean_nm": 248.22077994532572
+   },
+   "legacy": {
+    "n": 23,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 22.0,
+   "quality": "clean",
+   "truth": {
+    "n": 2548,
+    "median_nm": 262.5205839533331,
+    "share_le_target": 0.6212715855572999,
+    "S": 0.006208281117026463,
+    "axis_deg": 8.307070376306164,
+    "aspect": 1.4226281322559515
+   },
+   "px_per_true_grain": 11.932753816060595,
+   "new": {
+    "status": "determined",
+    "reasons": [],
+    "n": 2228,
+    "median_nm": 286.2882742511329,
+    "share_le_target": 0.5511669658886894,
+    "S": 0.10712088314293265,
+    "axis_deg": -42.35429158859957,
+    "snr": 2.999340772628784,
+    "support": 0.7410601430377114,
+    "seconds": 0.54,
+    "intercept_axis_deg": -39.16859481890837,
+    "intercept_mean_nm": 292.9316259011752
+   },
+   "legacy": {
+    "n": 21,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 44.0,
+   "quality": "clean",
+   "truth": {
+    "n": 10541,
+    "median_nm": 260.622749099708,
+    "share_le_target": 0.6258419504790816,
+    "S": 0.013767108920135777,
+    "axis_deg": 24.8021441355432,
+    "aspect": 1.421248896413015
+   },
+   "px_per_true_grain": 5.923244297720637,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 49,
+    "median_nm": 518.3474719608392
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 88.0,
+   "quality": "clean",
+   "truth": {
+    "n": 42408,
+    "median_nm": 262.71613814344124,
+    "share_le_target": 0.6223589888700245,
+    "S": 0.003836682409949415,
+    "axis_deg": 46.509806197131816,
+    "aspect": 1.4280348223323691
+   },
+   "px_per_true_grain": 2.985410660720923,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 47,
+    "median_nm": 1022.3289615625122
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 5.0,
+   "quality": "good",
+   "truth": {
+    "n": 119,
+    "median_nm": 256.5322603109444,
+    "share_le_target": 0.6890756302521008,
+    "S": 0.10829513970139272,
+    "axis_deg": 33.73029288157442,
+    "aspect": 1.394212533729602
+   },
+   "px_per_true_grain": 51.30645206218888,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 1.3 (< 2)",
+     "only 38 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 88,
+    "median_nm": 290.6434903735997,
+    "share_le_target": 0.5568181818181818,
+    "S": 0.17236293023316826,
+    "axis_deg": -59.59940515893154,
+    "snr": 1.2702280282974243,
+    "support": 0.3755974508762613,
+    "seconds": 0.62,
+    "intercept_axis_deg": -57.81869797861821,
+    "intercept_mean_nm": 227.97001521784057
+   },
+   "legacy": {
+    "n": 89,
+    "median_nm": 57.81222885281108
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 11.0,
+   "quality": "good",
+   "truth": {
+    "n": 611,
+    "median_nm": 262.48798687318634,
+    "share_le_target": 0.6317512274959084,
+    "S": 0.0322134847247917,
+    "axis_deg": -9.627967824575194,
+    "aspect": 1.3856976029526482
+   },
+   "px_per_true_grain": 23.86254426119876,
+   "new": {
+    "status": "determined",
+    "reasons": [],
+    "n": 517,
+    "median_nm": 284.3985620204526,
+    "share_le_target": 0.5570599613152805,
+    "S": 0.23204033833244386,
+    "axis_deg": -38.75436415816021,
+    "snr": 3.184608221054077,
+    "support": 0.7062693862205095,
+    "seconds": 0.64,
+    "intercept_axis_deg": -39.34229895242807,
+    "intercept_mean_nm": 248.9545925076239
+   },
+   "legacy": {
+    "n": 17,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 22.0,
+   "quality": "good",
+   "truth": {
+    "n": 2548,
+    "median_nm": 262.5205839533331,
+    "share_le_target": 0.6212715855572999,
+    "S": 0.006208281117026463,
+    "axis_deg": 8.307070376306164,
+    "aspect": 1.4226281322559515
+   },
+   "px_per_true_grain": 11.932753816060595,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 1.2 (< 2)",
+     "only 24 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 3104,
+    "median_nm": 250.71356134937238,
+    "share_le_target": 0.7287371134020618,
+    "S": 0.14522305744972955,
+    "axis_deg": -43.39575004551464,
+    "snr": 1.1679949760437012,
+    "support": 0.23943306165321562,
+    "seconds": 0.52,
+    "intercept_axis_deg": -43.776097003856954,
+    "intercept_mean_nm": 255.19348039098537
+   },
+   "legacy": {
+    "n": 34,
+    "median_nm": 253.1479008700002
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 44.0,
+   "quality": "good",
+   "truth": {
+    "n": 10541,
+    "median_nm": 260.622749099708,
+    "share_le_target": 0.6258419504790816,
+    "S": 0.013767108920135777,
+    "axis_deg": 24.8021441355432,
+    "aspect": 1.421248896413015
+   },
+   "px_per_true_grain": 5.923244297720637,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 19,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 88.0,
+   "quality": "good",
+   "truth": {
+    "n": 42408,
+    "median_nm": 262.71613814344124,
+    "share_le_target": 0.6223589888700245,
+    "S": 0.003836682409949415,
+    "axis_deg": 46.509806197131816,
+    "aspect": 1.4280348223323691
+   },
+   "px_per_true_grain": 2.985410660720923,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 27,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 5.0,
+   "quality": "typical",
+   "truth": {
+    "n": 119,
+    "median_nm": 256.5322603109444,
+    "share_le_target": 0.6890756302521008,
+    "S": 0.10829513970139272,
+    "axis_deg": 33.73029288157442,
+    "aspect": 1.394212533729602
+   },
+   "px_per_true_grain": 51.30645206218888,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.4 (< 2)",
+     "only 12 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 90,
+    "median_nm": 289.12639650812207,
+    "share_le_target": 0.5444444444444444,
+    "S": 0.20035815561425008,
+    "axis_deg": -87.69691943221726,
+    "snr": 0.37135961651802063,
+    "support": 0.11689210443535702,
+    "seconds": 0.55,
+    "intercept_axis_deg": -76.12941894148689,
+    "intercept_mean_nm": 205.94297352342159
+   },
+   "legacy": {
+    "n": 74,
+    "median_nm": 50.30246868548343
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 11.0,
+   "quality": "typical",
+   "truth": {
+    "n": 611,
+    "median_nm": 262.48798687318634,
+    "share_le_target": 0.6317512274959084,
+    "S": 0.0322134847247917,
+    "axis_deg": -9.627967824575194,
+    "aspect": 1.3856976029526482
+   },
+   "px_per_true_grain": 23.86254426119876,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.8 (< 2)",
+     "only 16 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 645,
+    "median_nm": 261.8350306705824,
+    "share_le_target": 0.641860465116279,
+    "S": 0.1023789422081202,
+    "axis_deg": -37.080167658680395,
+    "snr": 0.7984159588813782,
+    "support": 0.16084568625359924,
+    "seconds": 0.57,
+    "intercept_axis_deg": -30.099291525100387,
+    "intercept_mean_nm": 217.67616624672817
+   },
+   "legacy": {
+    "n": 48,
+    "median_nm": 107.13304171882751
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 22.0,
+   "quality": "typical",
+   "truth": {
+    "n": 2548,
+    "median_nm": 262.5205839533331,
+    "share_le_target": 0.6212715855572999,
+    "S": 0.006208281117026463,
+    "axis_deg": 8.307070376306164,
+    "aspect": 1.4226281322559515
+   },
+   "px_per_true_grain": 11.932753816060595,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.8 (< 2)",
+     "only 10 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 3905,
+    "median_nm": 223.4190750849115,
+    "share_le_target": 0.8394366197183099,
+    "S": 0.007636539038784757,
+    "axis_deg": -66.57089825126158,
+    "snr": 0.8294917345046997,
+    "support": 0.09892291954991275,
+    "seconds": 0.54,
+    "intercept_axis_deg": -53.09212278385283,
+    "intercept_mean_nm": 239.1770814200918
+   },
+   "legacy": {
+    "n": 58,
+    "median_nm": 228.86912170584432
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 44.0,
+   "quality": "typical",
+   "truth": {
+    "n": 10541,
+    "median_nm": 260.622749099708,
+    "share_le_target": 0.6258419504790816,
+    "S": 0.013767108920135777,
+    "axis_deg": 24.8021441355432,
+    "aspect": 1.421248896413015
+   },
+   "px_per_true_grain": 5.923244297720637,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 25,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 88.0,
+   "quality": "typical",
+   "truth": {
+    "n": 42408,
+    "median_nm": 262.71613814344124,
+    "share_le_target": 0.6223589888700245,
+    "S": 0.003836682409949415,
+    "axis_deg": 46.509806197131816,
+    "aspect": 1.4280348223323691
+   },
+   "px_per_true_grain": 2.985410660720923,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 25,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 5.0,
+   "quality": "poor",
+   "truth": {
+    "n": 119,
+    "median_nm": 256.5322603109444,
+    "share_le_target": 0.6890756302521008,
+    "S": 0.10829513970139272,
+    "axis_deg": 33.73029288157442,
+    "aspect": 1.394212533729602
+   },
+   "px_per_true_grain": 51.30645206218888,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.4 (< 2)",
+     "only 11 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 83,
+    "median_nm": 297.15174983059336,
+    "share_le_target": 0.5180722891566265,
+    "S": 0.1186737415708017,
+    "axis_deg": 81.55726478735869,
+    "snr": 0.35026276111602783,
+    "support": 0.11488652391332223,
+    "seconds": 0.58,
+    "intercept_axis_deg": -82.26738658697386,
+    "intercept_mean_nm": 206.6796116504854
+   },
+   "legacy": {
+    "n": 35,
+    "median_nm": 47.873073648171925
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 11.0,
+   "quality": "poor",
+   "truth": {
+    "n": 611,
+    "median_nm": 262.48798687318634,
+    "share_le_target": 0.6317512274959084,
+    "S": 0.0322134847247917,
+    "axis_deg": -9.627967824575194,
+    "aspect": 1.3856976029526482
+   },
+   "px_per_true_grain": 23.86254426119876,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.7 (< 2)",
+     "only 13 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 636,
+    "median_nm": 261.53801507119096,
+    "share_le_target": 0.6477987421383647,
+    "S": 0.023935897350542436,
+    "axis_deg": -15.495172258738807,
+    "snr": 0.7198430299758911,
+    "support": 0.13176050431535943,
+    "seconds": 0.57,
+    "intercept_axis_deg": -18.450207849776156,
+    "intercept_mean_nm": 224.06916349107757
+   },
+   "legacy": {
+    "n": 45,
+    "median_nm": 106.77353081901265
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 22.0,
+   "quality": "poor",
+   "truth": {
+    "n": 2548,
+    "median_nm": 262.5205839533331,
+    "share_le_target": 0.6212715855572999,
+    "S": 0.006208281117026463,
+    "axis_deg": 8.307070376306164,
+    "aspect": 1.4226281322559515
+   },
+   "px_per_true_grain": 11.932753816060595,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.8 (< 2)",
+     "only 9 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 3988,
+    "median_nm": 220.64357509905807,
+    "share_le_target": 0.8480441323971916,
+    "S": 0.00906365730559078,
+    "axis_deg": 78.07095124187886,
+    "snr": 0.8157833814620972,
+    "support": 0.09466525327838587,
+    "seconds": 0.5,
+    "intercept_axis_deg": -49.36025300458035,
+    "intercept_mean_nm": 237.55418909899888
+   },
+   "legacy": {
+    "n": 41,
+    "median_nm": 217.83271414824276
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 44.0,
+   "quality": "poor",
+   "truth": {
+    "n": 10541,
+    "median_nm": 260.622749099708,
+    "share_le_target": 0.6258419504790816,
+    "S": 0.013767108920135777,
+    "axis_deg": 24.8021441355432,
+    "aspect": 1.421248896413015
+   },
+   "px_per_true_grain": 5.923244297720637,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 55,
+    "median_nm": 432.8271868242023
+   }
+  },
+  {
+   "micro": "M3 irregular (Poisson, spread 0.3)",
+   "pixel_nm": 88.0,
+   "quality": "poor",
+   "truth": {
+    "n": 42408,
+    "median_nm": 262.71613814344124,
+    "share_le_target": 0.6223589888700245,
+    "S": 0.003836682409949415,
+    "axis_deg": 46.509806197131816,
+    "aspect": 1.4280348223323691
+   },
+   "px_per_true_grain": 2.985410660720923,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 40,
+    "median_nm": 815.8055191647212
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 5.0,
+   "quality": "clean",
+   "truth": {
+    "n": 265,
+    "median_nm": 198.32420831249289,
+    "share_le_target": 1.0,
+    "S": 0.025045150268200138,
+    "axis_deg": 39.615878960471285,
+    "aspect": 1.2742687726276174
+   },
+   "px_per_true_grain": 39.664841662498574,
+   "new": {
+    "status": "determined",
+    "reasons": [],
+    "n": 264,
+    "median_nm": 199.35138562068443,
+    "share_le_target": 1.0,
+    "S": 0.05058769124571109,
+    "axis_deg": -28.147640911197808,
+    "snr": 7.527720928192139,
+    "support": 0.9501055037805521,
+    "seconds": 0.91,
+    "intercept_axis_deg": -36.94679125422834,
+    "intercept_mean_nm": 151.70734146829366
+   },
+   "legacy": {
+    "n": 126,
+    "median_nm": 61.54581744998688
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 11.0,
+   "quality": "clean",
+   "truth": {
+    "n": 1412,
+    "median_nm": 197.16737608700777,
+    "share_le_target": 1.0,
+    "S": 0.009027876178176547,
+    "axis_deg": 53.46687686739563,
+    "aspect": 1.266282649652801
+   },
+   "px_per_true_grain": 17.924306917000706,
+   "new": {
+    "status": "determined",
+    "reasons": [],
+    "n": 1401,
+    "median_nm": 197.03710360758095,
+    "share_le_target": 0.9992862241256245,
+    "S": 0.05339755737880535,
+    "axis_deg": -44.59740043756592,
+    "snr": 5.859152793884277,
+    "support": 0.9584819460585902,
+    "seconds": 1.03,
+    "intercept_axis_deg": -50.89361700984366,
+    "intercept_mean_nm": 171.22594383795365
+   },
+   "legacy": {
+    "n": 7,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 22.0,
+   "quality": "clean",
+   "truth": {
+    "n": 5866,
+    "median_nm": 197.03710360758092,
+    "share_le_target": 1.0,
+    "S": 0.004264825499362251,
+    "axis_deg": -45.53870975413758,
+    "aspect": 1.267201176239773
+   },
+   "px_per_true_grain": 8.95623198216277,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "the measured grains are only 9.0 px across (at least 10 needed): not resolved"
+    ],
+    "n": 5822,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": 1.6744616031646729,
+    "support": 0.3513794952161003,
+    "seconds": 0.96,
+    "intercept_axis_deg": -51.76685966122358,
+    "intercept_mean_nm": 223.0068960908229
+   },
+   "legacy": {
+    "n": 24,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 44.0,
+   "quality": "clean",
+   "truth": {
+    "n": 23797,
+    "median_nm": 197.21078112354616,
+    "share_le_target": 0.9994537126528554,
+    "S": 0.0049323520975751,
+    "axis_deg": 39.221789974766565,
+    "aspect": 1.2650756487736776
+   },
+   "px_per_true_grain": 4.482063207353321,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 32,
+    "median_nm": 477.4900489757282
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 88.0,
+   "quality": "clean",
+   "truth": {
+    "n": 96037,
+    "median_nm": 198.5947334088102,
+    "share_le_target": 0.9994897799806325,
+    "S": 0.0012459505710718782,
+    "axis_deg": 74.4984931048572,
+    "aspect": 1.273048270437537
+   },
+   "px_per_true_grain": 2.256758334191025,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 18,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 5.0,
+   "quality": "good",
+   "truth": {
+    "n": 265,
+    "median_nm": 198.32420831249289,
+    "share_le_target": 1.0,
+    "S": 0.025045150268200138,
+    "axis_deg": 39.615878960471285,
+    "aspect": 1.2742687726276174
+   },
+   "px_per_true_grain": 39.664841662498574,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 1.3 (< 2)",
+     "only 36 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 171,
+    "median_nm": 210.49640414216975,
+    "share_le_target": 0.8596491228070176,
+    "S": 0.3318187887804479,
+    "axis_deg": -44.54188167469223,
+    "snr": 1.2563047409057617,
+    "support": 0.3566133830870859,
+    "seconds": 0.56,
+    "intercept_axis_deg": -41.0970248180805,
+    "intercept_mean_nm": 175.41250451752802
+   },
+   "legacy": {
+    "n": 92,
+    "median_nm": 59.3068818796427
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 11.0,
+   "quality": "good",
+   "truth": {
+    "n": 1412,
+    "median_nm": 197.16737608700777,
+    "share_le_target": 1.0,
+    "S": 0.009027876178176547,
+    "axis_deg": 53.46687686739563,
+    "aspect": 1.266282649652801
+   },
+   "px_per_true_grain": 17.924306917000706,
+   "new": {
+    "status": "determined",
+    "reasons": [],
+    "n": 1385,
+    "median_nm": 197.42766316546812,
+    "share_le_target": 0.9935018050541516,
+    "S": 0.1183362323852889,
+    "axis_deg": -38.23333490299733,
+    "snr": 2.5629005432128906,
+    "support": 0.6438301442096432,
+    "seconds": 0.97,
+    "intercept_axis_deg": -46.44587641273086,
+    "intercept_mean_nm": 171.76357950816507
+   },
+   "legacy": {
+    "n": 22,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 22.0,
+   "quality": "good",
+   "truth": {
+    "n": 5866,
+    "median_nm": 197.03710360758092,
+    "share_le_target": 1.0,
+    "S": 0.004264825499362251,
+    "axis_deg": -45.53870975413758,
+    "aspect": 1.267201176239773
+   },
+   "px_per_true_grain": 8.95623198216277,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "the measured grains are only 9.6 px across (at least 10 needed): not resolved"
+    ],
+    "n": 4527,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": 1.0424137115478516,
+    "support": 0.1452690146079944,
+    "seconds": 0.51,
+    "intercept_axis_deg": -46.20196090465182,
+    "intercept_mean_nm": 233.31455989931567
+   },
+   "legacy": {
+    "n": 23,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 44.0,
+   "quality": "good",
+   "truth": {
+    "n": 23797,
+    "median_nm": 197.21078112354616,
+    "share_le_target": 0.9994537126528554,
+    "S": 0.0049323520975751,
+    "axis_deg": 39.221789974766565,
+    "aspect": 1.2650756487736776
+   },
+   "px_per_true_grain": 4.482063207353321,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 37,
+    "median_nm": 441.28715019811614
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 88.0,
+   "quality": "good",
+   "truth": {
+    "n": 96037,
+    "median_nm": 198.5947334088102,
+    "share_le_target": 0.9994897799806325,
+    "S": 0.0012459505710718782,
+    "axis_deg": 74.4984931048572,
+    "aspect": 1.273048270437537
+   },
+   "px_per_true_grain": 2.256758334191025,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 30,
+    "median_nm": 896.4260995254485
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 5.0,
+   "quality": "typical",
+   "truth": {
+    "n": 265,
+    "median_nm": 198.32420831249289,
+    "share_le_target": 1.0,
+    "S": 0.025045150268200138,
+    "axis_deg": 39.615878960471285,
+    "aspect": 1.2742687726276174
+   },
+   "px_per_true_grain": 39.664841662498574,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.4 (< 2)",
+     "only 12 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 88,
+    "median_nm": 281.75194672701116,
+    "share_le_target": 0.5681818181818182,
+    "S": 0.13114067995004566,
+    "axis_deg": -81.5515736850914,
+    "snr": 0.3860946595668793,
+    "support": 0.11575645047698316,
+    "seconds": 0.54,
+    "intercept_axis_deg": 71.13760644618561,
+    "intercept_mean_nm": 225.0233662191232
+   },
+   "legacy": {
+    "n": 30,
+    "median_nm": 47.87191923170279
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 11.0,
+   "quality": "typical",
+   "truth": {
+    "n": 1412,
+    "median_nm": 197.16737608700777,
+    "share_le_target": 1.0,
+    "S": 0.009027876178176547,
+    "axis_deg": 53.46687686739563,
+    "aspect": 1.266282649652801
+   },
+   "px_per_true_grain": 17.924306917000706,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.8 (< 2)",
+     "only 15 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 694,
+    "median_nm": 253.4637009686044,
+    "share_le_target": 0.6945244956772334,
+    "S": 0.16899001184310003,
+    "axis_deg": -42.11130179298369,
+    "snr": 0.8055514097213745,
+    "support": 0.15392906636554946,
+    "seconds": 0.75,
+    "intercept_axis_deg": -42.303036947211496,
+    "intercept_mean_nm": 209.62693763447615
+   },
+   "legacy": {
+    "n": 16,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 22.0,
+   "quality": "typical",
+   "truth": {
+    "n": 5866,
+    "median_nm": 197.03710360758092,
+    "share_le_target": 1.0,
+    "S": 0.004264825499362251,
+    "axis_deg": -45.53870975413758,
+    "aspect": 1.267201176239773
+   },
+   "px_per_true_grain": 8.95623198216277,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.8 (< 2)",
+     "only 10 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 3983,
+    "median_nm": 220.64357509905807,
+    "share_le_target": 0.8481044438865177,
+    "S": 0.051366148245296867,
+    "axis_deg": -52.00930697820095,
+    "snr": 0.8293666839599609,
+    "support": 0.09943279784058884,
+    "seconds": 0.54,
+    "intercept_axis_deg": -48.17322480481997,
+    "intercept_mean_nm": 238.11039803768534
+   },
+   "legacy": {
+    "n": 39,
+    "median_nm": 201.67390514645177
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 44.0,
+   "quality": "typical",
+   "truth": {
+    "n": 23797,
+    "median_nm": 197.21078112354616,
+    "share_le_target": 0.9994537126528554,
+    "S": 0.0049323520975751,
+    "axis_deg": 39.221789974766565,
+    "aspect": 1.2650756487736776
+   },
+   "px_per_true_grain": 4.482063207353321,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 30,
+    "median_nm": 416.8689646375117
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 88.0,
+   "quality": "typical",
+   "truth": {
+    "n": 96037,
+    "median_nm": 198.5947334088102,
+    "share_le_target": 0.9994897799806325,
+    "S": 0.0012459505710718782,
+    "axis_deg": 74.4984931048572,
+    "aspect": 1.273048270437537
+   },
+   "px_per_true_grain": 2.256758334191025,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 31,
+    "median_nm": 865.6543736484045
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 5.0,
+   "quality": "poor",
+   "truth": {
+    "n": 265,
+    "median_nm": 198.32420831249289,
+    "share_le_target": 1.0,
+    "S": 0.025045150268200138,
+    "axis_deg": 39.615878960471285,
+    "aspect": 1.2742687726276174
+   },
+   "px_per_true_grain": 39.664841662498574,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.4 (< 2)",
+     "only 12 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 90,
+    "median_nm": 292.0400504540428,
+    "share_le_target": 0.5444444444444444,
+    "S": 0.1457169275637765,
+    "axis_deg": 86.11066082318816,
+    "snr": 0.4022364020347595,
+    "support": 0.1186333036961768,
+    "seconds": 0.56,
+    "intercept_axis_deg": 56.85277024451151,
+    "intercept_mean_nm": 219.22205560875142
+   },
+   "legacy": {
+    "n": 32,
+    "median_nm": 48.53231516965184
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 11.0,
+   "quality": "poor",
+   "truth": {
+    "n": 1412,
+    "median_nm": 197.16737608700777,
+    "share_le_target": 1.0,
+    "S": 0.009027876178176547,
+    "axis_deg": 53.46687686739563,
+    "aspect": 1.266282649652801
+   },
+   "px_per_true_grain": 17.924306917000706,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.7 (< 2)",
+     "only 13 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 639,
+    "median_nm": 260.95094813302745,
+    "share_le_target": 0.6588419405320813,
+    "S": 0.022259784288512507,
+    "axis_deg": -20.840053957543837,
+    "snr": 0.7229035496711731,
+    "support": 0.13034825870646766,
+    "seconds": 0.56,
+    "intercept_axis_deg": -34.93611746866695,
+    "intercept_mean_nm": 215.80384960509616
+   },
+   "legacy": {
+    "n": 28,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 22.0,
+   "quality": "poor",
+   "truth": {
+    "n": 5866,
+    "median_nm": 197.03710360758092,
+    "share_le_target": 1.0,
+    "S": 0.004264825499362251,
+    "axis_deg": -45.53870975413758,
+    "aspect": 1.267201176239773
+   },
+   "px_per_true_grain": 8.95623198216277,
+   "new": {
+    "status": "low_confidence",
+    "reasons": [
+     "weak boundaries: median ridge z-score along the boundaries is 0.8 (< 2)",
+     "only 10 % of the drawn boundary has ridge evidence (< 60 %)"
+    ],
+    "n": 3960,
+    "median_nm": 220.64357509905807,
+    "share_le_target": 0.8459595959595959,
+    "S": 0.020081100918049176,
+    "axis_deg": -62.840901940245736,
+    "snr": 0.8205785155296326,
+    "support": 0.0960272417707151,
+    "seconds": 0.52,
+    "intercept_axis_deg": -41.38013057527706,
+    "intercept_mean_nm": 238.7887722060218
+   },
+   "legacy": {
+    "n": 49,
+    "median_nm": 212.09926825565137
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 44.0,
+   "quality": "poor",
+   "truth": {
+    "n": 23797,
+    "median_nm": 197.21078112354616,
+    "share_le_target": 0.9994537126528554,
+    "S": 0.0049323520975751,
+    "axis_deg": 39.221789974766565,
+    "aspect": 1.2650756487736776
+   },
+   "px_per_true_grain": 4.482063207353321,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 6.8 px across at 44 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 18,
+    "median_nm": null
+   }
+  },
+  {
+   "micro": "M4 equiaxed 200 nm (prior 300)",
+   "pixel_nm": 88.0,
+   "quality": "poor",
+   "truth": {
+    "n": 96037,
+    "median_nm": 198.5947334088102,
+    "share_le_target": 0.9994897799806325,
+    "S": 0.0012459505710718782,
+    "axis_deg": 74.4984931048572,
+    "aspect": 1.273048270437537
+   },
+   "px_per_true_grain": 2.256758334191025,
+   "new": {
+    "status": "not_determined",
+    "reasons": [
+     "grains of 300 nm are only 3.4 px across at 88 nm/px; at least 10 px are needed (pixel size of at most 30 nm)"
+    ],
+    "n": 0,
+    "median_nm": null,
+    "share_le_target": null,
+    "S": null,
+    "axis_deg": null,
+    "snr": null,
+    "support": null,
+    "seconds": 0.0,
+    "intercept_axis_deg": null,
+    "intercept_mean_nm": null
+   },
+   "legacy": {
+    "n": 38,
+    "median_nm": 854.1102349281152
+   }
+  }
+ ]
+}
