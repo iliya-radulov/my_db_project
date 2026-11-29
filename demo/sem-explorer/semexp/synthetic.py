@@ -45,6 +45,13 @@ class Microstructure:
     # They are defined in physical coordinates on a fixed 70 x 50 um domain (the same microstructure at any pixel size and frame).
     abnormal_area_fraction: float = 0.0   # nominal share of the area (overlaps and the frame edge make the covered share a little smaller)
     abnormal_length_nm: float = 2500.0    # mean length of an abnormal grain (lognormal, sigma 0.25)
+    # misaligned domains: regions (ellipses of about ``misaligned_scale_nm``, on the same fixed domain) in which the platelet directions are not those of the rest:
+    # 'random' = every platelet has a random direction (porous or unconsolidated regions), 'rotated' = the mean direction is turned by ``misaligned_rotation_deg``
+    # (the platelets of a flowing, extruded region). 0 = none. The grains of these domains are flagged, which gives the exact truth of the aligned area fraction.
+    misaligned_area_fraction: float = 0.0
+    misaligned_mode: str = "random"
+    misaligned_rotation_deg: float = 60.0
+    misaligned_scale_nm: float = 3000.0
 
 
 @dataclass(frozen=True)
@@ -75,6 +82,7 @@ class Seeds:
     sv: float
     tree: cKDTree
     abn: Optional[np.ndarray] = None   # abnormal grains: rows (cx, cy, cos, sin, a_long, a_short) in nm
+    misaligned: Optional[np.ndarray] = None   # per seed: lies in a misaligned domain
 
 
 def make_seeds(ms: Microstructure, width_nm: float, height_nm: float) -> Seeds:
@@ -105,10 +113,51 @@ def make_seeds(ms: Microstructure, width_nm: float, height_nm: float) -> Seeds:
     xy = np.c_[c0 * su * g[:, 0] - s0 * sv * g[:, 1], s0 * su * g[:, 0] + c0 * sv * g[:, 1]]
     th = th0 + math.radians(ms.orientation_scatter_deg) * rng.normal(size=n)
     w = np.exp(ms.size_spread * rng.normal(size=n))
-    return Seeds(xy, np.cos(th), np.sin(th), w * w, su, sv, cKDTree(xy), _abnormal_grains(ms, width_nm, height_nm))
+    mis = None
+    doms = _misaligned_domains(ms, width_nm, height_nm)
+    if doms is not None:
+        mis = _in_ellipses(xy, doms)
+        rng2 = np.random.default_rng([ms.seed, 4421])          # own stream: the tessellation and the other seeds' draws do not change
+        k = int(mis.sum())
+        if ms.misaligned_mode == "random":
+            th[mis] = rng2.uniform(0.0, math.pi, k)
+        elif ms.misaligned_mode == "rotated":
+            th[mis] = th0 + math.radians(ms.misaligned_rotation_deg) + math.radians(ms.orientation_scatter_deg) * rng2.normal(size=k)
+        else:
+            raise ValueError("misaligned_mode must be 'random' or 'rotated'")
+    return Seeds(xy, np.cos(th), np.sin(th), w * w, su, sv, cKDTree(xy), _abnormal_grains(ms, width_nm, height_nm), mis)
 
 
 ABN_DOMAIN_NM = (-5000.0, 65000.0, -5000.0, 45000.0)   # x0, x1, y0, y1 of the fixed domain the abnormal grains are drawn on
+
+
+def _misaligned_domains(ms: Microstructure, width_nm: float, height_nm: float) -> Optional[np.ndarray]:
+    """Misaligned domains as ellipses (own random stream), drawn on the fixed physical domain and reduced to those near the frame:
+    rows (cx, cy, cos, sin, a, b) in nm. The same ``Microstructure`` gives the same domains at any pixel size and frame."""
+    if ms.misaligned_area_fraction <= 0.0:
+        return None
+    rng = np.random.default_rng([ms.seed, 5527])
+    x0, x1, y0, y1 = ABN_DOMAIN_NM
+    a_mean = 0.5 * ms.misaligned_scale_nm
+    area_mean = math.pi * a_mean * a_mean * 0.75 * math.exp(2 * 0.3**2)
+    n = rng.poisson(ms.misaligned_area_fraction * (x1 - x0) * (y1 - y0) / area_mean)
+    cx, cy = rng.uniform(x0, x1, n), rng.uniform(y0, y1, n)
+    a = a_mean * np.exp(0.3 * rng.normal(size=n))
+    b = a * rng.uniform(0.5, 1.0, n)
+    th = rng.uniform(0.0, math.pi, n)
+    e = np.c_[cx, cy, np.cos(th), np.sin(th), a, b]
+    pad = 3.0 * ms.mean_grain_nm * max(math.sqrt(ms.aspect_ratio), 1.0)
+    near = (e[:, 0] > -e[:, 4] - pad) & (e[:, 0] < width_nm + e[:, 4] + pad) & (e[:, 1] > -e[:, 4] - pad) & (e[:, 1] < height_nm + e[:, 4] + pad)
+    return e[near] if near.any() else None
+
+
+def _in_ellipses(xy: np.ndarray, e: np.ndarray) -> np.ndarray:
+    inside = np.zeros(len(xy), bool)
+    for cx, cy, c, s, a, b in e:
+        dx, dy = xy[:, 0] - cx, xy[:, 1] - cy
+        u, v = c * dx + s * dy, -s * dx + c * dy
+        inside |= (u / a) ** 2 + (v / b) ** 2 <= 1.0
+    return inside
 
 
 def _abnormal_grains(ms: Microstructure, width_nm: float, height_nm: float) -> Optional[np.ndarray]:
@@ -154,8 +203,9 @@ def label_points(seeds: Seeds, x: np.ndarray, y: np.ndarray, k: int = K_CANDIDAT
     return idx[np.arange(len(x)), d2.argmin(1)]
 
 
-def fine_labels(seeds: Seeds, width_px: int, height_px: int, pixel_nm: float, supersample: int, block_rows: int = 48) -> np.ndarray:
-    """Connected-grain label map on the fine grid (rows downward, 0-based labels). Physical y points up."""
+def fine_labels(seeds: Seeds, width_px: int, height_px: int, pixel_nm: float, supersample: int, block_rows: int = 48, return_seed_ids: bool = False):
+    """Connected-grain label map on the fine grid (rows downward, 0-based labels). Physical y points up. With ``return_seed_ids`` also the seed
+    (or abnormal-grain index, from len(seeds.xy) on) that every label came from."""
     ss = supersample
     hf, wf = height_px * ss, width_px * ss
     pf = pixel_nm / ss
@@ -166,10 +216,10 @@ def fine_labels(seeds: Seeds, width_px: int, height_px: int, pixel_nm: float, su
         ys = (hf - np.arange(r0, r1) - 0.5) * pf
         X, Y = np.meshgrid(xs, ys)
         out[r0:r1] = _apply_abnormal(seeds, X.ravel(), Y.ravel(), label_points(seeds, X.ravel(), Y.ravel())).reshape(r1 - r0, wf)
-    return _one_region_per_seed(out)
+    return _one_region_per_seed(out, return_seed_ids)
 
 
-def _one_region_per_seed(seed_map: np.ndarray) -> np.ndarray:
+def _one_region_per_seed(seed_map: np.ndarray, return_seed_ids: bool = False):
     """A grain is one connected region. The weighted anisotropic metric can cut a cell into pieces: keep the largest piece of each
     seed and give the other (small) pieces to the grain they lie in (nearest kept pixel). Returns 0-based labels."""
     lab = cc_label(seed_map, background=-1, connectivity=1).astype(np.int32)  # 1-based pieces
@@ -199,6 +249,8 @@ def _one_region_per_seed(seed_map: np.ndarray) -> np.ndarray:
     keep = np.flatnonzero(np.bincount(lab.ravel(), minlength=n + 1) > 0)
     remap = np.zeros(n + 1, np.int32)
     remap[keep] = np.arange(len(keep), dtype=np.int32)
+    if return_seed_ids:
+        return remap[lab], seed_of[keep]
     return remap[lab]
 
 

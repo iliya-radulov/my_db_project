@@ -1,0 +1,100 @@
+import math
+
+import numpy as np
+
+from semexp.alignmap import AlignMapSettings, measure_aligned_area, orientation_field
+from semexp.fracture_synth import render_fracture
+from semexp.synthetic import Acquisition, Microstructure, _misaligned_domains, fine_labels, make_seeds
+
+PX = 5.55
+
+
+def _stripes(shape, angle_deg, period_px=30.0, noise=0.05, seed=0):
+    """Stripes whose long direction makes angle_deg with +x (counter-clockwise, y up), grey values 0 to 1."""
+    h, w = shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    a = math.radians(angle_deg)
+    t = (xx * math.sin(a) + yy * math.cos(a)) / period_px          # distance along the normal (image coordinates, y down)
+    img = 0.5 + 0.35 * np.sin(2 * math.pi * t) + noise * np.random.default_rng(seed).normal(size=shape)
+    return np.clip(img * 255, 0, 255).astype(np.uint8)
+
+
+def test_pure_stripes_are_aligned_and_the_axis_is_found():
+    for ang in (0.0, 30.0, -50.0, 80.0):
+        m = measure_aligned_area(_stripes((420, 640), ang), PX)
+        assert m.status == "determined" and m.aligned_fraction > 0.97 and m.oriented_fraction > 0.97
+        assert abs(((m.axis_deg - ang + 90) % 180) - 90) < 2.0 and m.display["alignment"] == "result"
+        assert m.fractions_by_tolerance["10"] <= m.fractions_by_tolerance["20"] <= m.fractions_by_tolerance["30"]
+
+
+def test_two_halves_in_different_directions_are_flagged_as_ambiguous():
+    a, b = _stripes((420, 320), 20.0), _stripes((420, 320), 100.0, seed=1)
+    m = measure_aligned_area(np.hstack([a, b]), PX)
+    assert m.status == "low_confidence" and m.display["alignment"] == "hidden"
+    assert 0.35 < m.aligned_fraction < 0.6 and m.second_fraction > 0.35 and "ambiguous" in m.reasons[0]
+
+
+def test_a_small_rotated_region_does_not_drag_the_dominant_axis_away():
+    img = _stripes((420, 640), 20.0)
+    img[:, 480:] = _stripes((420, 160), 90.0, seed=2)               # a quarter of the area in another direction
+    m = measure_aligned_area(img, PX)
+    assert m.status == "determined" and abs(((m.axis_deg - 20.0 + 90) % 180) - 90) < 4.0
+    assert 0.6 < m.aligned_fraction < 0.8
+
+
+def test_noise_has_no_common_direction_and_coarse_pixels_are_refused():
+    noise = np.clip(128 + 30 * np.random.default_rng(3).normal(size=(420, 640)), 0, 255).astype(np.uint8)
+    m = measure_aligned_area(noise, PX)
+    assert m.status == "determined" and m.aligned_fraction < 0.1 and m.axis_deg is None and m.display["direction"] == "hidden"
+    coarse = measure_aligned_area(_stripes((420, 640), 30.0), 27.03)
+    assert coarse.status == "not_determined" and coarse.aligned_fraction is None and coarse.display["alignment"] == "hidden"
+
+
+def test_orientation_field_keeps_the_conventions_of_the_global_analysis():
+    from semexp.fracture import FractureSettings, structure_tensor_orientation
+
+    img = _stripes((420, 640), 35.0)
+    f = orientation_field(img, PX, AlignMapSettings())
+    g = structure_tensor_orientation(img.astype(np.float32) / 255.0, PX, FractureSettings())
+    z = (f["energy"] * np.exp(2j * f["theta"])).sum()
+    assert abs(((math.degrees(0.5 * np.angle(z)) - g["axis_deg"] + 90) % 180) - 90) < 1.0
+
+
+def _ms(**kw):
+    base = dict(mean_grain_nm=153.0, aspect_ratio=4.4, orientation_deg=20.0, orientation_scatter_deg=12.0, size_spread=0.25, jitter=0.25, seed=5)
+    base.update(kw)
+    return Microstructure(**base)
+
+
+def test_misaligned_domains_are_off_by_default_frame_independent_and_leave_the_tessellation_alone():
+    s0, s1 = make_seeds(_ms(), 6000.0, 4000.0), make_seeds(_ms(misaligned_area_fraction=0.5), 6000.0, 4000.0)
+    assert s0.misaligned is None and s1.misaligned is not None and 0.0 < s1.misaligned.mean() < 1.0
+    big = make_seeds(_ms(misaligned_area_fraction=0.5), 40000.0, 28000.0)             # many domains: the realised share is close to the nominal one
+    assert 0.2 < big.misaligned.mean() < 0.6        # a Boolean model of overlapping ellipses covers 1 - exp(-0.5) = 0.39 on average, with a seed-to-seed spread of about 0.3 to 0.5
+    assert np.array_equal(s0.xy, s1.xy) and np.array_equal(s0.w2, s1.w2)
+    ms = _ms(misaligned_area_fraction=0.5)
+    small, large = _misaligned_domains(ms, 6000.0, 4000.0), _misaligned_domains(ms, 15000.0, 10000.0)
+    assert small is not None and len(large) >= len(small) and all(any(np.allclose(r, q) for q in large) for r in small)
+
+
+def test_random_and_rotated_domains_set_the_platelet_directions():
+    base, rnd = make_seeds(_ms(), 8000.0, 6000.0), make_seeds(_ms(misaligned_area_fraction=0.5, misaligned_mode="random"), 8000.0, 6000.0)
+    rot = make_seeds(_ms(misaligned_area_fraction=0.5, misaligned_mode="rotated", misaligned_rotation_deg=60.0), 8000.0, 6000.0)
+    inside = rnd.misaligned
+    assert np.array_equal(base.cos[~inside], rnd.cos[~inside])                      # outside the domains nothing changes
+    th_rnd = np.arctan2(rnd.sin, rnd.cos)[inside] % math.pi
+    assert abs(th_rnd.mean() - math.pi / 2) < 0.2 and th_rnd.std() > 0.7             # about uniform on 0..pi
+    th_rot = (np.degrees(np.arctan2(rot.sin, rot.cos))[rot.misaligned] - 80.0 + 90) % 180 - 90
+    assert abs(th_rot.mean()) < 6.0 and th_rot.std() < 20.0                          # 20 + 60 degrees, scatter 12
+
+
+def test_truth_of_the_aligned_area_fraction_is_consistent_with_the_label_map():
+    acq = Acquisition(pixel_nm=13.87, width_px=384, height_px=256, supersample=2, noise=0.02, grain_level=0.5, psf_fwhm_nm=12.0, seed=2)
+    r0 = render_fracture(_ms(), acq)
+    assert r0.truth["aligned_area_fraction"] == 1.0
+    r1 = render_fracture(_ms(misaligned_area_fraction=0.6, misaligned_mode="random"), acq)
+    t = r1.truth["aligned_area_fraction"]
+    assert 0.0 < t < 1.0 and r1.misaligned_label is not None and abs((1 - r1.misaligned_label[r1.labels].mean()) - t) < 1e-12
+    seeds = make_seeds(_ms(misaligned_area_fraction=0.6), 384 * 13.87, 256 * 13.87)
+    lab, ids = fine_labels(seeds, 384, 256, 13.87, 2, return_seed_ids=True)
+    assert len(ids) == lab.max() + 1 and ids.max() < len(seeds.xy)

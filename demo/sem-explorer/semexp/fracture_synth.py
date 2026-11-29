@@ -77,15 +77,20 @@ class FractureImage:
     table: dict
     labels: Optional[np.ndarray] = None     # the fine label map (platelet ids), for validations that need the true edges
     pixel_fine_nm: float = 0.0
+    misaligned_label: Optional[np.ndarray] = None   # per label: the platelet belongs to a misaligned domain (truth of the aligned area fraction)
 
 
 def render_fracture(ms: Microstructure, acq: Acquisition, topo: Topography = Topography(), target_nm: float = 300.0) -> FractureImage:
     ss = acq.supersample
     width_nm, height_nm = acq.width_px * acq.pixel_nm, acq.height_px * acq.pixel_nm
     seeds = make_seeds(ms, width_nm, height_nm)
-    lab = fine_labels(seeds, acq.width_px, acq.height_px, acq.pixel_nm, ss)
+    lab, seed_ids = fine_labels(seeds, acq.width_px, acq.height_px, acq.pixel_nm, ss, return_seed_ids=True)
     pf = acq.pixel_nm / ss
     tab = grain_table(lab, pf)
+    mis_label = np.zeros(int(lab.max()) + 1, bool)
+    if seeds.misaligned is not None:
+        regular = seed_ids < len(seeds.xy)
+        mis_label[regular] = seeds.misaligned[seed_ids[regular]]
     n = int(lab.max()) + 1
     rng = np.random.default_rng(acq.seed)
     hf, wf = lab.shape
@@ -138,5 +143,6 @@ def render_fracture(ms: Microstructure, acq: Acquisition, topo: Topography = Top
         "share_le_target": float(np.mean(chords <= target_nm)) if len(chords) else None,
         "alignment_S": ts.get("alignment_S"), "axis_direction_deg": ts.get("axis_direction_deg"),
         "angular_spread_deg": ts.get("angular_spread_deg"), "n_platelets": ts["n"], "target_nm": target_nm,
+        "aligned_area_fraction": float(1.0 - mis_label[lab].mean()),
     }
-    return FractureImage(micro, {"microstructure": asdict(ms), "acquisition": asdict(acq), "topography": asdict(topo)}, truth, chords, tab, lab, pf)
+    return FractureImage(micro, {"microstructure": asdict(ms), "acquisition": asdict(acq), "topography": asdict(topo)}, truth, chords, tab, lab, pf, mis_label)
