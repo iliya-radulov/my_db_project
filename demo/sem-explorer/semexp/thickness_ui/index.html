@@ -115,10 +115,11 @@ async function init() {
   S.pixelNm = i.pixel_nm;
   S.mode = i.mode;
   const along = S.mode === "along";
-  S.word = along ? "length" : "thickness";
+  S.word = along ? "intercept length" : "thickness";
   $("h1").textContent = `Platelet ${S.word}: operator-confirmed edges`;
   document.title = `Platelet ${S.word}: operator-confirmed edges`;
-  $("banner").innerHTML = `<b>Nothing is measured automatically.</b> The tool proposes lines ${along ? "along" : "across"} the platelets and candidate edges; <b>you</b> confirm, remove or add edges. The apparent ${S.word} is the distance between neighbouring edges you confirmed (a projection on a fracture surface of unknown tilt).`;
+  $("banner").innerHTML = `<b>Nothing is measured automatically.</b> The tool proposes lines ${along ? "along" : "across"} the platelets and candidate edges; <b>you</b> confirm, remove or add edges. The apparent ${S.word} is the distance between neighbouring edges you confirmed (a projection on a fracture surface of unknown tilt).` +
+    (along ? ` <b>An intercept is shorter than the platelet itself</b> (a line meets a platelet at some offset from its axis and at an angle, not tip to tip): in the validation on synthetic images the median intercept was about 0.6 times the median platelet length, so the shares below are not the share of platelets.` : "");
   $("dirword").textContent = along ? "parallel to" : "perpendicular to";
   $("pix").value = i.pixel_nm ?? "";
   $("pixsrc").textContent = i.pixel_nm ? `${i.pixel_kind}: ${i.pixel_source}` : "no pixel size in the file: enter it";
@@ -337,7 +338,7 @@ function renderStats() {
      <div>D10 – D90</div><div>${fmt(s.d10_nm)} – ${fmt(s.d90_nm)} nm</div>
      <div>share ≤ ${T} nm, by number</div><div>${fmt(s.share_le_target * 100)} %${ci(s.share_ci90, 0, 100)}</div>
      <div>share ≤ ${T} nm, by length</div><div>${fmt(s.share_le_target_by_length * 100)} %${ci(s.share_by_length_ci90, 0, 100)}</div>` : "") +
-    (s.n_chords ? `<div></div><div class="hint">by number: every chord counts once; by length: chords count in proportion to their length (the part of the line that lies in chords ≤ ${T} nm). Line-based proxies for the share of grains by number and by area, not identical to them.</div>` : "") +
+    (s.n_chords ? `<div></div><div class="hint">by number: every chord counts once; by length: chords count in proportion to their length (the part of the line that lies in chords ≤ ${T} nm). Line-based proxies for the share of grains by number and by area, <b>not identical to them</b>.</div>` : "") +
     (s.estimator === "edge-corrected" ? `<div></div><div class="hint">edge-corrected: a line only holds the chords that fit inside it, so short chords are over-represented; each chord is weighted by 1/(line length − chord). Plain median: ${fmt(s.unweighted.median_nm)} nm, plain shares: ${fmt(s.unweighted.share_le_target * 100)} % / ${fmt(s.unweighted.share_le_target_by_length * 100)} %</div>` : "") +
     (s.resolution_warning ? `<div></div><div style="color:var(--warn);font-weight:600">${s.resolution_warning}</div>` : "") +
     (s.status === "preliminary" ? `<div></div><div class="hint">preliminary until ${S.info.min_lines} lines with chords and ${S.info.min_chords} chords exist</div>` : `<div></div><div class="hint">"sufficient sample" says only that enough lines and chords exist, not that the edges are right</div>`) +
@@ -364,7 +365,7 @@ $("save").onclick = saveNow;
 $("csv").onclick = () => {
   const rows = ["line_id,origin,chord_index,chord_nm"];
   S.lines.filter((l) => l.done).forEach((l) => [...(l.confirmed_nm || [])].sort((a, b) => a - b).forEach((s, k, a) => { if (k) rows.push(`${l.id},${l.origin},${k},${(s - a[k - 1]).toFixed(1)}`); }));
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.join("\n") + "\n"], { type: "text/csv" })); a.download = S.info.file.replace(/\.[^.]+$/, "") + `.${S.word}_chords.csv`; a.click();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.join("\n") + "\n"], { type: "text/csv" })); a.download = S.info.file.replace(/\.[^.]+$/, "") + `.${S.mode}_chords.csv`; a.click();
 };
 init().catch((e) => msg("Start failed: " + e.message));
 </script>

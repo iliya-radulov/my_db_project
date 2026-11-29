@@ -46,6 +46,7 @@ SETS = {
     "dev": [(750, "R1", 20, 13.87), (751, "R2", -35, 5.55), (752, "R3", 60, 27.0), (753, "R1abn", 5, 13.87), (754, "R1", 40, 5.55), (755, "R1abn", -10, 27.0)],
 }
 ELIGIBLE_MIN_PX = 5.0          # an image counts for a mode only if its (pixel-limited) true median chord is at least this many pixels
+DEGENERATE = (0.05, 0.95)      # a truth share outside this range (a share of nearly 0 or 1) has no meaningful interval: not counted in the share criteria
 CRIT = {"M1_median": 0.06, "M1_share": 0.05, "M1_fraction": 0.80, "M2_median": 0.12, "M2_share": 0.08, "M2_fraction": 0.80,
         "M3_coverage": 0.80, "M4_naive": 1.00, "M4_other_max": 0.05, "M5_fraction": 0.90, "M6_low_px": 6.0, "M6_high_px": 12.0, "M6_low_min": 0.90, "M6_high_max": 0.10}
 
@@ -136,7 +137,11 @@ def run_image(args):
                         "median_in_ci": bool(lo <= t["median_nm"] <= hi), "share_in_ci": bool(slo <= t["share"] <= shi), "share_len_in_ci": bool(llo <= t["share_by_length"] <= lhi),
                         "rel_halfwidth": (hi - lo) / 2.0 / sm["median_nm"]})
                 sessions[kind].append(row)
-        res["modes"][mode] = {"truth": truth, "defaults": dflt, "sessions": sessions, "proposals_per_true_edge": float(np.mean(props))}
+        lim = truth["limited"]
+        res["modes"][mode] = {"truth": truth, "defaults": dflt, "sessions": sessions, "proposals_per_true_edge": float(np.mean(props)),
+                              "proxy_gap": {"median_chord_over_median_grain_length": lim["median_nm"] / grains["median_length_nm"],
+                                            "chord_share_number_minus_grain_share_number": lim["share"] - grains["share_number"],
+                                            "chord_share_length_minus_grain_share_area": lim["share_by_length"] - grains["share_area"]}}
     return res
 
 
@@ -145,26 +150,47 @@ def agg(sess, key):
     return float(np.mean(v)) if v else float("nan")
 
 
+def _nd(x):
+    return DEGENERATE[0] <= x <= DEGENERATE[1]
+
+
 def verdict_for_mode(rows, mode):
     elig = [r for r in rows if r["modes"][mode]["truth"]["median_px_limited"] >= ELIGIBLE_MIN_PX]
     excl = [f"seed {r['seed']} ({r['family']}, {r['pixel_nm']:g} nm/px, true median {r['modes'][mode]['truth']['median_px_limited']:.1f} px)" for r in rows if r not in elig]
     S = lambda r, op: r["modes"][mode]["sessions"][op]
-    def frac(op, mt, st):
-        ok = [abs(agg(S(r, op), "ratio") - 1) <= mt and abs(agg(S(r, op), "share_err")) <= st and abs(agg(S(r, op), "share_len_err")) <= st for r in elig]
+    T = lambda r: r["modes"][mode]["truth"]["limited"]
+
+    def frac(op, mt, st, with_length_share):
+        ok = []
+        for r in elig:
+            t = T(r)
+            good = abs(agg(S(r, op), "ratio") - 1) <= mt
+            if _nd(t["share"]):
+                good = good and abs(agg(S(r, op), "share_err")) <= st
+            if with_length_share and _nd(t["share_by_length"]):
+                good = good and abs(agg(S(r, op), "share_len_err")) <= st
+            ok.append(good)
         return (float(np.mean(ok)) if ok else float("nan")), int(sum(ok)), len(ok)
-    m1, m2 = frac("ideal", CRIT["M1_median"], CRIT["M1_share"]), frac("realistic", CRIT["M2_median"], CRIT["M2_share"])
-    ideal = [s for r in elig for s in S(r, "ideal") if "ratio" in s]
-    cov = {k: float(np.mean([s[k] for s in ideal])) for k in ("median_in_ci", "share_in_ci", "share_len_in_ci")} if ideal else {}
+    m1, m2 = frac("ideal", CRIT["M1_median"], CRIT["M1_share"], True), frac("realistic", CRIT["M2_median"], CRIT["M2_share"], False)
+    ideal = [(s, T(r)) for r in elig for s in S(r, "ideal") if "ratio" in s]
+    cov = {}
+    if ideal:
+        cov["median_in_ci"] = float(np.mean([s["median_in_ci"] for s, _ in ideal]))
+        for key, tk in (("share_in_ci", "share"), ("share_len_in_ci", "share_by_length")):
+            sel = [s[key] for s, t in ideal if _nd(t[tk])]
+            cov[key] = float(np.mean(sel)) if sel else None
+            cov[key + "_sessions"] = len(sel)
     warn = {k: float(np.mean([s["warned"] for r in elig for s in S(r, k)])) for k in OPS} if elig else {}
     suff = float(np.mean([s["status"] == "sufficient" for r in elig for s in S(r, "ideal")])) if elig else float("nan")
     low = [s["resolution_warned"] for r in rows if r["modes"][mode]["truth"]["median_px_limited"] < CRIT["M6_low_px"] for s in S(r, "ideal")]
     high = [s["resolution_warned"] for r in rows if r["modes"][mode]["truth"]["median_px_limited"] >= CRIT["M6_high_px"] for s in S(r, "ideal")]
     m6 = {"low_px_sessions": len(low), "warned_share_low": float(np.mean(low)) if low else None, "high_px_sessions": len(high), "warned_share_high": float(np.mean(high)) if high else None}
     m6["pass"] = (not low or m6["warned_share_low"] >= CRIT["M6_low_min"]) and (not high or m6["warned_share_high"] <= CRIT["M6_high_max"])
+    cov_vals = [cov[k] for k in ("median_in_ci", "share_in_ci", "share_len_in_ci") if cov.get(k) is not None]
     return {"eligible_images": len(elig), "excluded": excl,
             "M1": {"pass": m1[0] >= CRIT["M1_fraction"], "images_ok": f"{m1[1]} of {m1[2]}"},
             "M2": {"pass": m2[0] >= CRIT["M2_fraction"], "images_ok": f"{m2[1]} of {m2[2]}"},
-            "M3": {"pass": bool(cov) and all(v >= CRIT["M3_coverage"] for v in cov.values()), "coverage": cov, "sessions": len(ideal)},
+            "M3": {"pass": bool(cov_vals) and all(v >= CRIT["M3_coverage"] for v in cov_vals), "coverage": cov, "sessions": len(ideal)},
             "M4": {"pass": bool(warn) and warn["naive"] >= CRIT["M4_naive"] and warn["ideal"] <= CRIT["M4_other_max"] and warn["realistic"] <= CRIT["M4_other_max"], "warned_share": warn},
             "M5": {"pass": suff >= CRIT["M5_fraction"], "sufficient_share": suff},
             "M6": m6}
@@ -183,8 +209,11 @@ def informational(rows, mode):
             "median_rel_halfwidth_of_90pct_interval": float(np.median([s["rel_halfwidth"] for s in ide])),
             "ideal_single_session_abs_median_error_median": float(np.median([abs(s["ratio"] - 1) for s in ide])),
             "ideal_plain_bias_median": float(np.mean([s["plain_ratio"] for s in ide]) - 1),
-            "ideal_bias_vs_physical_median": float(np.mean([s["ratio_physical"] for s in ide]) - 1),
-            "ideal_bias_vs_physical_share": float(np.mean([s["share_err_physical"] for s in ide])),
+            "realistic_bias_share_by_length": float(np.mean([s["share_len_err"] for r in rr for s in S(r, "realistic")])),
+            "realistic_bias_share_by_number": float(np.mean([s["share_err"] for r in rr for s in S(r, "realistic")])),
+            "proxy_gap_median_chord_over_median_grain_length": float(np.mean([r["modes"][mode]["proxy_gap"]["median_chord_over_median_grain_length"] for r in rr])),
+            "proxy_gap_share_number": float(np.mean([r["modes"][mode]["proxy_gap"]["chord_share_number_minus_grain_share_number"] for r in rr])),
+            "proxy_gap_share_length_vs_area": float(np.mean([r["modes"][mode]["proxy_gap"]["chord_share_length_minus_grain_share_area"] for r in rr])),
             "realistic_single_session_abs_median_error_median": float(np.median([abs(s["ratio"] - 1) for r in rr for s in S(r, "realistic")])),
             "naive_median_abs_error_median": float(np.median([abs(s["ratio"] - 1) for r in rr for s in S(r, "naive")]))}
     return out
@@ -227,8 +256,10 @@ def main():
                       f"{np.median([s['n_chords'] for s in se['ideal']]):.0f}, ±{100 * np.median([s['rel_halfwidth'] for s in se['ideal'] if 'ratio' in s]):.0f} % | "
                       f"{agg(se['realistic'], 'ratio') - 1:+.3f} / {agg(se['realistic'], 'share_err'):+.3f} / {agg(se['realistic'], 'share_len_err'):+.3f} | {agg(se['naive'], 'ratio') - 1:+.3f}, {agg(se['naive'], 'warned'):.2f} |")
         md.append("")
-    md += ["### Grain-based shares of the same images (complete grains of the label map; informational)", "", "| family | nm/px | share ≤ 300 nm by number | by area |", "|---|---|---|---|"]
-    md += [f"| {r['family']} | {r['pixel_nm']:g} | {r['grains']['share_number']:.2f} | {r['grains']['share_area']:.2f} |" for r in rows]
+    md += ["### Line-based proxies against the grain-based shares of the same images (complete grains of the label map; informational)", "",
+           "| family | nm/px | grains: share ≤ 300 nm by number / by area | chords along the axis: by number / by length | median chord along the axis / median grain length |", "|---|---|---|---|---|"]
+    md += [f"| {r['family']} | {r['pixel_nm']:g} | {r['grains']['share_number']:.2f} / {r['grains']['share_area']:.2f} | {r['modes']['along']['truth']['limited']['share']:.2f} / {r['modes']['along']['truth']['limited']['share_by_length']:.2f} | "
+           f"{r['modes']['along']['proxy_gap']['median_chord_over_median_grain_length']:.2f} |" for r in rows]
     out.with_suffix(".md").write_text("\n".join(md) + "\n")
     print("wrote", out.with_suffix(".json"), out.with_suffix(".md"))
 

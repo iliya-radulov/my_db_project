@@ -271,7 +271,7 @@ def make_record(*, image_path, image_shape, crop_rows, pixel_nm, pixel_source, p
         "settings": settings,
         "lines": lines,
         "summary": {**summarize(chords, target_nm, line_lengths_nm=lengths, pixel_nm=pixel_nm), "review": review_stats(lines)},
-        "note": ("apparent length = distance between neighbouring edges confirmed by the operator along lines parallel to the platelets"
+        "note": ("apparent intercept length = distance between neighbouring edges confirmed by the operator along lines parallel to the platelets (shorter than the platelets themselves)"
                  if mode == "along" else
                  "apparent thickness = distance between neighbouring edges confirmed by the operator along lines across the platelets")
                 + "; a projection on a surface of unknown tilt",
