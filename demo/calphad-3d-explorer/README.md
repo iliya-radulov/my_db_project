@@ -36,6 +36,8 @@ The app shows a "Qualitative demo" line under the title, and lists every estimat
 - `npm run dev` listens on localhost only (was all network interfaces).
 - Visible "Qualitative demo" label; surface toggles renamed "Liquidus (T₀)" and "Solidus (approx.)"; probe hint no longer says "CALPHAD equilibria".
 - Imported systems record where data was invented (`buildNotes`), shown in the header.
+- Fonts (IBM Plex Mono, Plus Jakarta Sans; SIL OFL) are bundled with `@fontsource`, not loaded from Google Fonts: the page makes no external requests.
+- With a computed dataset, the corner labels read "Tm ≤ X K": the value is the first grid temperature at which the pure element is fully liquid, so it is an upper bound with the temperature step as resolution (e.g. Fe 1811 K shows as 1820 K at 20 K steps).
 
 ## Computed datasets from real TDB files
 

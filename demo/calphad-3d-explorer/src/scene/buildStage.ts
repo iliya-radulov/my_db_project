@@ -289,7 +289,9 @@ export function buildTernaryStage(
     const outZ = (cz / radialLen) * 0.78;
     const label = createLabelSprite(
       el.symbol,
-      `Tm ${el.meltingPointK.toFixed(0)} K`,
+      // computed dataset: the value is the first grid temperature at which the pure element is
+      // fully liquid, so it is an upper bound with the grid step as its resolution
+      `Tm ${system.computed ? '≤ ' : ''}${el.meltingPointK.toFixed(0)} K`,
       el.color,
       0.86,
     );
