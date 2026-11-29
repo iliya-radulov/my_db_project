@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platelet thickness: operator-confirmed edges</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#ffffff; --ink:#1b2330; --muted:#5b6678; --line:#d5dae3; --accent:#1769aa; --ok:#1b8a4b; --warn:#b26a00; --cand:#8791a3; --bad:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0e1420; --panel:#151d2c; --ink:#e6eaf2; --muted:#9aa5b8; --line:#2a3550; --accent:#5aaaf0; --ok:#4cc27d; --warn:#f0a53c; --cand:#7c879c; --bad:#ff7b72; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:12px 16px; border-bottom:1px solid var(--line); background:var(--panel); }
+  h1 { margin:0 0 4px; font-size:17px; }
+  .banner { color:var(--muted); font-size:13px; max-width:1100px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel); }
+  .bar label { color:var(--muted); font-size:12px; display:flex; align-items:center; gap:5px; }
+  input[type=number], input[type=text] { width:78px; padding:3px 5px; border:1px solid var(--line); border-radius:5px; background:var(--bg); color:var(--ink); }
+  input[type=text] { width:120px; }
+  button { padding:5px 10px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--ink); cursor:pointer; font:inherit; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button.on { outline:2px solid var(--accent); }
+  .src { font-size:12px; color:var(--muted); }
+  .src.derived, .src.given { color:var(--warn); }
+  main { display:grid; grid-template-columns:minmax(300px, 1fr) 640px; gap:12px; padding:12px 16px; align-items:start; }
+  @media (max-width: 1250px) { main { grid-template-columns:1fr; } }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px; }
+  canvas { display:block; max-width:100%; }
+  #imgcanvas { cursor:crosshair; border-radius:4px; }
+  #profcanvas { cursor:pointer; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; align-items:center; }
+  h2 { margin:0 0 6px; font-size:14px; }
+  .stat { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; font-variant-numeric:tabular-nums; }
+  .stat div:nth-child(odd) { color:var(--muted); }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; }
+  .tag.prelim { background:color-mix(in srgb, var(--warn) 20%, transparent); color:var(--warn); }
+  .tag.result { background:color-mix(in srgb, var(--ok) 20%, transparent); color:var(--ok); }
+  #msg { padding:6px 16px; font-size:12px; color:var(--muted); min-height:26px; }
+  .hint { font-size:12px; color:var(--muted); }
+  #resume { display:none; padding:8px 16px; background:color-mix(in srgb, var(--warn) 14%, transparent); border-bottom:1px solid var(--line); }
+  kbd { border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Platelet thickness: operator-confirmed edges</h1>
+  <div class="banner"><b>Nothing is measured automatically.</b> The tool proposes lines across the platelets and candidate edges; <b>you</b> confirm, remove or add edges. The apparent thickness is the distance between neighbouring edges you confirmed (a projection on a fracture surface of unknown tilt).</div>
+</header>
+<div id="resume"></div>
+<div class="bar">
+  <span id="file" style="font-weight:600"></span>
+  <label>pixel size <input id="pix" type="number" step="0.01" min="0.01"> nm/px</label>
+  <span id="pixsrc" class="src"></span>
+  <label>target <input id="target" type="number" step="10" min="10" value="300"> nm</label>
+  <label>operator <input id="operator" type="text" placeholder="name"></label>
+</div>
+<div class="bar">
+  <label>lines <input id="nlines" type="number" min="4" max="60" value="16"></label>
+  <label>length <input id="linelen" type="number" min="300" step="100" value="1500"> nm</label>
+  <label>seed <input id="seed" type="number" value="1"></label>
+  <button id="gen" class="primary">Generate sampling lines</button>
+  <button id="own">Add own line (drag)</button>
+  <label>width <input id="width" type="number" min="1" max="31" value="7"> px</label>
+  <label>smoothing <input id="smooth" type="number" min="2" value="12"> nm</label>
+  <label>edge strength <input id="prom" type="number" step="0.5" min="0.5" value="2"> ×noise</label>
+  <button id="save">Save record</button>
+  <button id="csv">Export CSV</button>
+</div>
+<main>
+  <section class="panel">
+    <canvas id="imgcanvas" width="800" height="600" aria-label="image with the lines"></canvas>
+    <div class="hint" style="margin-top:6px">Blue = sampling lines (stratified random positions, perpendicular to the suggested platelet axis, so you do not choose the regions); orange = your own lines (flagged in the record); green ticks = confirmed edges. Click a line to select it.</div>
+  </section>
+  <section class="panel">
+    <h2>Line <span id="linelabel">–</span> <span id="linestate" class="hint"></span></h2>
+    <canvas id="profcanvas" width="610" height="230" aria-label="intensity profile"></canvas>
+    <div class="hint">Grey = proposed edges, green = confirmed. Click a green edge to remove it, a grey one to confirm it, elsewhere to add an edge.</div>
+    <div class="row">
+      <button id="accept"><kbd>A</kbd> accept all proposals</button>
+      <button id="clear"><kbd>C</kbd> clear</button>
+      <button id="done" class="primary"><kbd>Enter</kbd> done &amp; next</button>
+      <button id="prev"><kbd>P</kbd> previous</button>
+      <button id="next"><kbd>N</kbd> next</button>
+      <button id="del"><kbd>Del</kbd> delete line</button>
+    </div>
+    <div id="linechords" class="hint"></div>
+    <h2 style="margin-top:12px">Result <span id="status" class="tag prelim">preliminary</span></h2>
+    <div id="stats" class="stat"></div>
+    <canvas id="histcanvas" width="610" height="150" aria-label="histogram of the confirmed chords" style="margin-top:8px"></canvas>
+    <div class="hint" id="progress"></div>
+  </section>
+</main>
+<div id="msg" role="status"></div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const S = { info: null, img: new Image(), scale: 1, lines: [], sel: -1, pixelNm: null, pixelOverridden: false, prof: {}, summary: null,
+            ownMode: false, drag: null, saveTimer: null, sumTimer: null, nextId: 1 };
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+const msg = (t) => { $("msg").textContent = t; };
+const settings = () => ({ width_px: +$("width").value, smooth_nm: +$("smooth").value, prominence: +$("prom").value, target_nm: +$("target").value,
+                          n: +$("nlines").value, length_nm: +$("linelen").value, seed: +$("seed").value });
+const fmt = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v)) ? "–" : v.toFixed(d);
+
+async function init() {
+  S.info = await api("/api/info");
+  const i = S.info;
+  $("file").textContent = `${i.file} (${i.width} × ${i.height} px, databar cut at row ${i.crop_rows})`;
+  S.pixelNm = i.pixel_nm;
+  $("pix").value = i.pixel_nm ?? "";
+  $("pixsrc").textContent = i.pixel_nm ? `${i.pixel_kind}: ${i.pixel_source}` : "no pixel size in the file: enter it";
+  $("pixsrc").className = "src " + (i.pixel_kind || "");
+  $("operator").value = i.operator || "";
+  await new Promise((res) => { S.img.onload = res; S.img.src = "/api/image.png"; });
+  const cw = Math.min(S.img.width, Math.max(300, Math.min(window.innerWidth - 700, 900)));
+  S.scale = Math.min(1.5, Math.max(0.3, cw / S.img.width));
+  const c = $("imgcanvas"); c.width = Math.round(S.img.width * S.scale); c.height = Math.round(S.img.height * S.scale);
+  if (i.existing_record && i.existing_record.lines && i.existing_record.lines.length) {
+    const r = i.existing_record, d = r.lines.filter((l) => l.done).length;
+    $("resume").style.display = "block";
+    $("resume").innerHTML = `A record of this image exists (${r.lines.length} lines, ${d} done, operator "${r.operator || ""}", ${r.created_utc}). <button id="resumebtn" class="primary">Resume it</button> <button id="newbtn">Start new</button>`;
+    $("resumebtn").onclick = () => { loadRecord(r); $("resume").style.display = "none"; };
+    $("newbtn").onclick = () => { $("resume").style.display = "none"; };
+  }
+  draw(); renderAll();
+  msg(i.axis_deg === null ? "No pixel size: enter it, then generate lines." : `Suggested platelet axis ${fmt(i.axis_deg, 1)}° (structure tensor); the sampling lines run perpendicular to it.`);
+}
+
+function loadRecord(r) {
+  S.lines = r.lines.map((l) => ({ ...l }));
+  S.nextId = Math.max(0, ...S.lines.map((l) => l.id)) + 1;
+  const st = r.settings || {};
+  for (const [k, id] of [["width_px", "width"], ["smooth_nm", "smooth"], ["prominence", "prom"], ["target_nm", "target"], ["n", "nlines"], ["length_nm", "linelen"], ["seed", "seed"]]) if (st[k] !== undefined) $(id).value = st[k];
+  $("operator").value = r.operator || $("operator").value;
+  if (r.pixel && r.pixel.overridden_by_operator) { S.pixelNm = r.pixel.nm; $("pix").value = r.pixel.nm; S.pixelOverridden = true; }
+  S.sel = S.lines.length ? 0 : -1;
+  select(S.sel); updateSummary(); draw();
+}
+
+// ---------------------------------------------------------------- image canvas
+function draw() {
+  const c = $("imgcanvas"), g = c.getContext("2d");
+  g.clearRect(0, 0, c.width, c.height);
+  if (S.img.complete) g.drawImage(S.img, 0, 0, c.width, c.height);
+  const k = S.scale, px = S.pixelNm || 1;
+  S.lines.forEach((l, idx) => {
+    const sel = idx === S.sel;
+    g.lineWidth = sel ? 3 : 1.5;
+    g.strokeStyle = l.origin === "operator" ? "#ff9f1a" : "#3aa0ff";
+    g.globalAlpha = l.done ? 1 : 0.75;
+    g.beginPath(); g.moveTo(l.p0[0] * k, l.p0[1] * k); g.lineTo(l.p1[0] * k, l.p1[1] * k); g.stroke();
+    g.globalAlpha = 1;
+    const dx = l.p1[0] - l.p0[0], dy = l.p1[1] - l.p0[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    (l.confirmed_nm || []).forEach((s) => {
+      const t = s / px, x = (l.p0[0] + ux * t) * k, y = (l.p0[1] + uy * t) * k;
+      g.strokeStyle = "#35d07f"; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(x - uy * 6, y + ux * 6); g.lineTo(x + uy * 6, y - ux * 6); g.stroke();
+    });
+    g.fillStyle = sel ? "#ffffff" : "#cfe6ff"; g.font = "12px system-ui"; g.fillText(String(l.id), l.p0[0] * k + 4, l.p0[1] * k - 4);
+  });
+  if (S.drag) { g.strokeStyle = "#ff9f1a"; g.lineWidth = 2; g.beginPath(); g.moveTo(S.drag.x0, S.drag.y0); g.lineTo(S.drag.x1, S.drag.y1); g.stroke(); }
+}
+function distToSeg(px, py, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(px - (a[0] + t * dx), py - (a[1] + t * dy));
+}
+const imgPos = (e) => { const r = $("imgcanvas").getBoundingClientRect(), s = $("imgcanvas").width / r.width; return [(e.clientX - r.left) * s, (e.clientY - r.top) * s]; };
+$("imgcanvas").addEventListener("mousedown", (e) => {
+  const [x, y] = imgPos(e);
+  if (S.ownMode) { S.drag = { x0: x, y0: y, x1: x, y1: y }; return; }
+  let best = -1, bd = 8;
+  S.lines.forEach((l, i) => { const d = distToSeg(x / S.scale, y / S.scale, l.p0, l.p1) * S.scale; if (d < bd) { bd = d; best = i; } });
+  if (best >= 0) select(best);
+});
+$("imgcanvas").addEventListener("mousemove", (e) => { if (S.drag) { const [x, y] = imgPos(e); S.drag.x1 = x; S.drag.y1 = y; draw(); } });
+$("imgcanvas").addEventListener("mouseup", (e) => {
+  if (!S.drag) return;
+  const d = S.drag; S.drag = null;
+  if (Math.hypot(d.x1 - d.x0, d.y1 - d.y0) < 20) { draw(); return; }
+  S.lines.push({ id: S.nextId++, p0: [d.x0 / S.scale, d.y0 / S.scale], p1: [d.x1 / S.scale, d.y1 / S.scale], origin: "operator", confirmed_nm: [], done: false });
+  S.ownMode = false; $("own").classList.remove("on");
+  select(S.lines.length - 1); scheduleSave();
+});
+
+// ---------------------------------------------------------------- selection and profile
+async function select(i) {
+  S.sel = i; draw();
+  const l = S.lines[i];
+  if (!l) { $("linelabel").textContent = "–"; drawProfile(); renderAll(); return; }
+  if (!S.pixelNm) { msg("Enter the pixel size first."); return; }
+  if (!S.prof[l.id]) {
+    try { const p = await api("/api/profile", { p0: l.p0, p1: l.p1, pixel_nm: S.pixelNm, ...settings() }); S.prof[l.id] = p; }
+    catch (e) { msg("Profile failed: " + e.message); return; }
+  }
+  if (S.lines[S.sel] !== l || !S.prof[l.id]) return;       // the selection or the lines changed while the profile was computed
+  if (!l.candidates_nm) l.candidates_nm = S.prof[l.id].cand_nm;
+  drawProfile(); renderAll();
+}
+const PROF = { padL: 36, padR: 10, padT: 14, padB: 28 };
+function profGeom() {
+  const l = S.lines[S.sel], p = l && S.prof[l.id]; if (!p) return null;
+  const c = $("profcanvas"), sMax = p.s_nm[p.s_nm.length - 1];
+  const vmin = Math.min(...p.values), vmax = Math.max(...p.values);
+  return { l, p, c, sMax, vmin, vmax, W: c.width - PROF.padL - PROF.padR, H: c.height - PROF.padT - PROF.padB };
+}
+function drawProfile() {
+  const c = $("profcanvas"), g = c.getContext("2d");
+  g.clearRect(0, 0, c.width, c.height);
+  const G = profGeom();
+  if (!G) { g.fillStyle = "#888"; g.font = "13px system-ui"; g.fillText("Select or generate a line.", 14, 24); return; }
+  const { l, p, sMax, vmin, vmax, W, H } = G;
+  const X = (s) => PROF.padL + (s / sMax) * W, Y = (v) => PROF.padT + H - ((v - vmin) / Math.max(vmax - vmin, 1e-9)) * H;
+  g.strokeStyle = getComputedStyle(document.body).getPropertyValue("--line"); g.lineWidth = 1; g.strokeRect(PROF.padL, PROF.padT, W, H);
+  g.fillStyle = getComputedStyle(document.body).getPropertyValue("--muted"); g.font = "11px system-ui";
+  for (let s = 0; s <= sMax; s += Math.max(100, Math.round(sMax / 6 / 100) * 100)) { g.fillText(String(s), X(s) - 8, c.height - 12); }
+  g.fillText("nm along the line", PROF.padL + W - 90, c.height - 1);
+  (l.candidates_nm || []).forEach((s) => { g.strokeStyle = "#8791a3"; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(X(s), PROF.padT); g.lineTo(X(s), PROF.padT + H); g.stroke(); g.setLineDash([]); });
+  g.strokeStyle = getComputedStyle(document.body).getPropertyValue("--ink"); g.lineWidth = 1.4; g.beginPath();
+  p.s_nm.forEach((s, k) => { const x = X(s), y = Y(p.values[k]); k ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  const conf = [...(l.confirmed_nm || [])].sort((a, b) => a - b);
+  conf.forEach((s, k) => {
+    g.strokeStyle = "#35d07f"; g.lineWidth = 2.2; g.beginPath(); g.moveTo(X(s), PROF.padT); g.lineTo(X(s), PROF.padT + H); g.stroke();
+    if (k) { g.fillStyle = "#35d07f"; g.font = "11px system-ui"; g.fillText(Math.round(s - conf[k - 1]) + "", (X(s) + X(conf[k - 1])) / 2 - 10, PROF.padT + 11); }
+  });
+}
+$("profcanvas").addEventListener("click", (e) => {
+  const G = profGeom(); if (!G) return;
+  const r = G.c.getBoundingClientRect(), x = (e.clientX - r.left) * (G.c.width / r.width);
+  const s = ((x - PROF.padL) / G.W) * G.sMax;
+  if (s < 0 || s > G.sMax) return;
+  const tol = (8 / G.W) * G.sMax, l = G.l;
+  l.confirmed_nm = l.confirmed_nm || [];
+  l.review = "edited";
+  const near = (arr) => { let bi = -1, bd = tol; arr.forEach((v, i) => { const d = Math.abs(v - s); if (d < bd) { bd = d; bi = i; } }); return bi; };
+  let i = near(l.confirmed_nm);
+  if (i >= 0) l.confirmed_nm.splice(i, 1);
+  else {
+    i = near(l.candidates_nm || []);
+    if (i >= 0) l.confirmed_nm.push(l.candidates_nm[i]);
+    else {                       // a new edge, snapped to the local maximum of the profile within 1.5 tolerances
+      let bs = s, bv = -Infinity;
+      G.p.s_nm.forEach((sv, k) => { if (Math.abs(sv - s) <= tol * 1.5 && G.p.values[k] > bv) { bv = G.p.values[k]; bs = sv; } });
+      l.confirmed_nm.push(bs);
+    }
+  }
+  changed();
+});
+
+// ---------------------------------------------------------------- line actions
+const cur = () => S.lines[S.sel];
+function changed() { drawProfile(); draw(); renderAll(); updateSummary(); scheduleSave(); }
+function acceptAll() { const l = cur(); if (!l) return; l.confirmed_nm = [...(l.candidates_nm || [])]; l.review = "accepted_all"; changed(); }
+function clearEdges() { const l = cur(); if (!l) return; l.confirmed_nm = []; l.review = "edited"; changed(); }
+function doneNext() {
+  const l = cur(); if (!l) return;
+  l.done = true; changed();
+  const n = S.lines.length; for (let k = 1; k <= n; k++) { const j = (S.sel + k) % n; if (!S.lines[j].done) { select(j); return; } }
+  msg("All lines are done. Save the record (it is also saved automatically).");
+}
+function go(d) { if (!S.lines.length) return; select((S.sel + d + S.lines.length) % S.lines.length); }
+function delLine() { if (S.sel < 0) return; S.lines.splice(S.sel, 1); S.sel = Math.min(S.sel, S.lines.length - 1); select(S.sel); changed(); }
+$("accept").onclick = acceptAll; $("clear").onclick = clearEdges; $("done").onclick = doneNext;
+$("prev").onclick = () => go(-1); $("next").onclick = () => go(1); $("del").onclick = delLine;
+$("own").onclick = () => { S.ownMode = !S.ownMode; $("own").classList.toggle("on", S.ownMode); msg(S.ownMode ? "Drag across the platelets on the image to add your own line (it is flagged as operator-placed)." : ""); };
+$("gen").onclick = async () => {
+  if (!S.pixelNm) { msg("Enter the pixel size first."); return; }
+  if (S.info.axis_deg === null) { msg("No suggested platelet axis (no pixel size in the file): reload with --pixel-nm."); return; }
+  const st = settings();
+  const j = await api("/api/lines", { pixel_nm: S.pixelNm, axis_deg: S.info.axis_deg, n: st.n, length_nm: st.length_nm, seed: st.seed });
+  const own = S.lines.filter((l) => l.origin === "operator");
+  S.lines = j.lines.map((l) => ({ ...l, confirmed_nm: [], done: false })).concat(own);
+  S.lines.forEach((l, i) => { l.id = i + 1; }); S.nextId = S.lines.length + 1; S.prof = {};
+  select(0); updateSummary(); scheduleSave(); msg(`${j.lines.length} sampling lines generated (seed ${st.seed}).`);
+};
+document.addEventListener("keydown", (e) => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  const k = e.key;
+  const keys = { a: acceptAll, A: acceptAll, c: clearEdges, C: clearEdges, Enter: doneNext, n: () => go(1), N: () => go(1), ArrowRight: () => go(1),
+                 p: () => go(-1), P: () => go(-1), ArrowLeft: () => go(-1), Delete: delLine };
+  if (keys[k]) { e.preventDefault(); keys[k](); }       // preventDefault: Enter must not re-activate the button that has the focus
+});
+document.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => b.blur()));
+$("pix").addEventListener("change", () => { const v = +$("pix").value; if (v > 0) { S.pixelNm = v; S.pixelOverridden = true; S.prof = {}; S.lines.forEach((l) => { l.candidates_nm = null; }); $("pixsrc").textContent = "entered by the operator (recorded)"; $("pixsrc").className = "src given"; select(S.sel); updateSummary(); scheduleSave(); } });
+for (const id of ["width", "smooth", "prom"]) $(id).addEventListener("change", () => { S.prof = {}; S.lines.forEach((l) => { if (!l.done) l.candidates_nm = null; }); select(S.sel); });
+$("target").addEventListener("change", () => { updateSummary(); scheduleSave(); });
+$("operator").addEventListener("change", scheduleSave);
+
+// ---------------------------------------------------------------- summary, histogram, save, csv
+function slim() { return S.lines.map((l) => ({ id: l.id, p0: l.p0, p1: l.p1, confirmed_nm: l.confirmed_nm || [], done: !!l.done, review: l.review || null })); }
+function updateSummary() { clearTimeout(S.sumTimer); S.sumTimer = setTimeout(async () => { try { S.summary = await api("/api/summary", { lines: slim(), pixel_nm: S.pixelNm, target_nm: +$("target").value }); renderStats(); } catch (e) { msg(e.message); } }, 120); }
+function renderAll() {
+  const l = cur();
+  $("linelabel").textContent = l ? `${l.id} of ${S.lines.length}` : "–";
+  $("linestate").textContent = l ? `${l.origin === "operator" ? "operator-placed" : "sampling line"}${l.done ? " · done" : ""}` : "";
+  const ch = l ? [...(l.confirmed_nm || [])].sort((a, b) => a - b).map((s, k, a) => k ? Math.round(s - a[k - 1]) : null).filter((v) => v !== null) : [];
+  $("linechords").textContent = l ? `confirmed edges: ${(l.confirmed_nm || []).length} · chords (nm): ${ch.join(", ") || "–"}` : "";
+  const done = S.lines.filter((x) => x.done).length;
+  $("progress").textContent = S.lines.length ? `${done} of ${S.lines.length} lines done.` : "No lines yet: generate sampling lines.";
+  renderStats();
+}
+function renderStats() {
+  const s = S.summary, el = $("stats");
+  if (!s) { el.innerHTML = ""; return; }
+  $("status").textContent = s.status === "sufficient" ? "sufficient sample" : "preliminary"; $("status").className = "tag " + (s.status === "sufficient" ? "result" : "prelim");
+  const ci = (a, d, sc = 1) => a ? ` (90 % interval ${fmt(a[0] * sc, d)}–${fmt(a[1] * sc, d)})` : "";
+  el.innerHTML = `<div>lines used</div><div>${s.n_lines}</div><div>confirmed chords</div><div>${s.n_chords}</div>` +
+    (s.n_chords ? `<div>median</div><div>${fmt(s.median_nm)} nm${ci(s.median_ci90_nm, 0)}</div><div>mean</div><div>${fmt(s.mean_nm)} nm</div>
+     <div>D10 – D90</div><div>${fmt(s.d10_nm)} – ${fmt(s.d90_nm)} nm</div>
+     <div>share ≤ ${s.target_nm} nm</div><div>${fmt(s.share_le_target * 100)} %${ci(s.share_ci90, 0, 100)}</div>` : "") +
+    (s.estimator === "edge-corrected" ? `<div></div><div class="hint">edge-corrected: a line only holds the chords that fit inside it, so short chords are over-represented; each chord is weighted by 1/(line length − chord). Plain median: ${fmt(s.unweighted.median_nm)} nm, plain share: ${fmt(s.unweighted.share_le_target * 100)} %</div>` : "") +
+    (s.status === "preliminary" ? `<div></div><div class="hint">preliminary until ${S.info.min_lines} lines with chords and ${S.info.min_chords} chords exist</div>` : `<div></div><div class="hint">"sufficient sample" says only that enough lines and chords exist, not that the edges are right</div>`) +
+    (s.review ? `<div>lines accepted unchanged</div><div>${s.review.n_unchanged} of ${s.review.n_done}</div>` : "") +
+    (s.review && s.review.warning ? `<div></div><div style="color:var(--warn);font-weight:600">${s.review.warning}</div>` : "");
+  drawHist();
+}
+function drawHist() {
+  const c = $("histcanvas"), g = c.getContext("2d"); g.clearRect(0, 0, c.width, c.height);
+  const s = S.summary; if (!s || !s.histogram) return;
+  const cnt = s.histogram.counts, e = s.histogram.bin_edges_nm, mx = Math.max(1, ...cnt), n = cnt.length, bw = (c.width - 20) / n;
+  cnt.forEach((v, i) => {
+    const h = (v / mx) * (c.height - 40), x = 10 + i * bw, hi = e[i + 1], le = hi !== null && hi <= s.target_nm;
+    g.fillStyle = le ? "#35d07f" : "#3aa0ff"; g.fillRect(x + 2, c.height - 22 - h, bw - 4, h);
+    g.fillStyle = getComputedStyle(document.body).getPropertyValue("--muted"); g.font = "10px system-ui";
+    g.fillText(hi === null ? ">" + e[i] : String(hi), x + 2, c.height - 8); if (v) g.fillText(String(v), x + 4, c.height - 26 - h);
+  });
+}
+function record() { return { lines: S.lines.map((l) => ({ id: l.id, p0: l.p0, p1: l.p1, origin: l.origin, candidates_nm: l.candidates_nm || [], confirmed_nm: l.confirmed_nm || [], done: !!l.done, review: l.review || null })),
+  settings: settings(), operator: $("operator").value, pixel_nm: S.pixelNm, pixel_overridden: S.pixelOverridden, target_nm: +$("target").value }; }
+async function saveNow() { try { const j = await api("/api/save", record()); msg(`Saved ${j.path} (${j.summary.n_chords} chords from ${j.summary.n_lines} lines).`); } catch (e) { msg("Save failed: " + e.message); } }
+function scheduleSave() { clearTimeout(S.saveTimer); S.saveTimer = setTimeout(saveNow, 600); }
+$("save").onclick = saveNow;
+$("csv").onclick = () => {
+  const rows = ["line_id,origin,chord_index,chord_nm"];
+  S.lines.filter((l) => l.done).forEach((l) => [...(l.confirmed_nm || [])].sort((a, b) => a - b).forEach((s, k, a) => { if (k) rows.push(`${l.id},${l.origin},${k},${(s - a[k - 1]).toFixed(1)}`); }));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.join("\n") + "\n"], { type: "text/csv" })); a.download = S.info.file.replace(/\.[^.]+$/, "") + ".chords.csv"; a.click();
+};
+init().catch((e) => msg("Start failed: " + e.message));
+</script>
+</body>
+</html>

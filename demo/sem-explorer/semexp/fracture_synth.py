@@ -75,6 +75,8 @@ class FractureImage:
     truth: dict                            # chord statistics + alignment of the platelets
     chords_nm: np.ndarray                  # the true chords (all)
     table: dict
+    labels: Optional[np.ndarray] = None     # the fine label map (platelet ids), for validations that need the true edges
+    pixel_fine_nm: float = 0.0
 
 
 def render_fracture(ms: Microstructure, acq: Acquisition, topo: Topography = Topography(), target_nm: float = 300.0) -> FractureImage:
@@ -137,4 +139,4 @@ def render_fracture(ms: Microstructure, acq: Acquisition, topo: Topography = Top
         "alignment_S": ts.get("alignment_S"), "axis_direction_deg": ts.get("axis_direction_deg"),
         "angular_spread_deg": ts.get("angular_spread_deg"), "n_platelets": ts["n"], "target_nm": target_nm,
     }
-    return FractureImage(micro, {"microstructure": asdict(ms), "acquisition": asdict(acq), "topography": asdict(topo)}, truth, chords, tab)
+    return FractureImage(micro, {"microstructure": asdict(ms), "acquisition": asdict(acq), "topography": asdict(topo)}, truth, chords, tab, lab, pf)

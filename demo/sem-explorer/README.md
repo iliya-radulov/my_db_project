@@ -1,6 +1,6 @@
 # SEM Explorer (demo): grain size and alignment from SEM images, validated on synthetic images with known truth
 
-**Status (29 Nov 2026).** Step 1: synthetic images with an exact ground truth, the grain statistics, and a baseline of the **existing** grain analyzer. Step 2, round 1 (merged): a scale-aware analysis measured on a held-out grid against criteria fixed before the run; two of five criteria failed. Step 2, round 2: the analysis improved on development data and measured on a **fresh** grid against new criteria fixed before the run; **six of eight criteria passed, two failed** (see the end). Nothing here changes the main pipeline; **no real images** are in this repository.
+**Status (29 Nov 2026).** Step 1: synthetic images with an exact ground truth, the grain statistics, and a baseline of the **existing** grain analyzer. Step 2, round 1 (merged): a scale-aware analysis measured on a held-out grid against criteria fixed before the run; two of five criteria failed. Step 2, round 2: the analysis improved on development data and measured on a **fresh** grid against new criteria fixed before the run; **six of eight criteria passed, two failed** (see the end). Fracture surfaces: alignment measured, thickness not measurable automatically; for the thickness an **interactive tool** (operator-confirmed edges) was built and validated with simulated operators (all five criteria passed on a fresh set; a real operator has not been tested). Nothing here changes the main pipeline; **no real images** are in this repository.
 
 Goal of the whole work: reliable **grain size** (target for the hot-deformed magnets: below 300 nm), how many grains stay in the target range, and whether the grains are **aligned** (platelets with parallel planes), from BSE images taken at **any magnification**. The first version of the analysis must be scale-aware: its parameters in physical units, and an honest "not determined" when the grains cannot be resolved. The existing analyzer works at one magnification only; this step measures that.
 
@@ -14,13 +14,15 @@ Goal of the whole work: reliable **grain size** (target for the hot-deformed mag
 | `semexp/regions.py` | per-grain measures from a label map (second moments), shared by truth and measurement |
 | `semexp/fracture.py`, `semexp/fracture_synth.py` | **fracture surfaces**: alignment of platelets by the structure tensor, and the synthetic topographic images with truth it is validated on |
 | `semexp/metadata.py` | pixel size and acquisition data **from the image file itself** (Zeiss, Tescan, FEI-style; see below) |
+| `semexp/thickness.py`, `semexp/thickness_server.py`, `semexp/thickness_ui/` | **interactive thickness tool**: sampling lines, edge proposals, operator-confirmed edges, edge-corrected statistics, record; local server and page |
+| `tools/thickness_tool.py`, `tools/validate_thickness_tool.py` | start the tool on an image; the simulated-operator validation |
 | `semexp/baseline.py` | runs the existing analyzer on a synthetic image |
 | `legacy/` | the existing analyzer, copied unchanged (provenance and SHA-256 in `legacy/README.md`) |
 | `tools/make_case.py` | write one synthetic image (TIFF) and its truth (JSON) |
 | `tools/run_baseline.py`, `tools/diagnose_markers.py` | the baseline run and the diagnostic behind its explanation |
 | `tools/run_grid.py` | the held-out grid and the criteria of step 2 |
-| `tests/` | 41 tests (`python -m pytest tests`, about 65 s) |
-| `results/` | baseline and grid results (`grid_v1.*` round 1, `grid_v2.*` round 2), `acceptance_v1.md`, `acceptance_v2.md` and `acceptance_fracture_v1.md` (the criteria, each written before its grid was run), `dev_sweeps.txt`, two example images with their truth |
+| `tests/` | 52 tests (`python -m pytest tests`, about 75 s; the browser test needs node with playwright and is skipped without it) |
+| `results/` | baseline and grid results (`grid_v1.*` round 1, `grid_v2.*` round 2), `acceptance_v1.md`, `acceptance_v2.md` and `acceptance_fracture_v1.md`, `acceptance_thickness_tool_v1.md` and `_v2.md` (the criteria, each written before its grid was run), `dev_sweeps.txt`, two example images with their truth |
 
 ```bash
 cd demo/sem-explorer
@@ -172,6 +174,48 @@ The direction is accurate (all within 5°; the aligned families within 1.5° acr
 
 The criteria were not relaxed and the analysis was not re-tuned on this grid, which is now a development set. The measurement was applied to real images held privately; those results are not reproduced here, and there is no reference for them yet.
 
+## Platelet thickness on fracture surfaces: an interactive tool (operator-confirmed edges)
+
+Because the thickness cannot be measured automatically (see above), the decision "this is a platelet edge" is left to the operator and everything else is computed. **Nothing is measured automatically**: the tool proposes lines and candidate edges; the operator confirms, removes or adds edges; the apparent thickness is the distance between neighbouring confirmed edges along a line (a projection on a surface of unknown tilt, not a 3-D thickness).
+
+![the tool on a synthetic image](results/thickness_tool_screenshot.png)
+
+*Synthetic image, scripted session. The script accepts every proposal unchanged, which is exactly what the page warns about (bottom right).*
+
+```bash
+cd demo/sem-explorer
+python tools/thickness_tool.py IMAGE.tif [--pixel-nm 13.87] [--operator NAME]     # opens http://127.0.0.1:8765/
+```
+
+- **Pixel size** from the file (see below) or `--pixel-nm`; the page shows where it came from and records it. A databar at the bottom is cut off automatically (`--crop-rows` to override). The suggested platelet axis is the structure-tensor direction of `fracture.py`.
+- **Sampling lines** (16 of 1500 nm by default) lie on a stratified random grid **perpendicular to the platelet axis**; the operator does not choose the regions (no selection bias); the seed is stored. Own lines can be drawn and are flagged as operator-placed.
+- **Per line**: the intensity profile (averaged over a width of 7 px along the platelets) with proposed edges in grey; click a grey edge to confirm it, a green one to remove it, anywhere else to add one; keys A (accept all proposals), C (clear), Enter (done and next), P, N, Del.
+- **Result**: number of lines and chords, median, mean, D10 to D90, share at or below the target (300 nm), with a 90 % interval from a bootstrap over **lines** (the chords of one line are not independent), a histogram, CSV export. The status "sufficient sample" means at least 8 lines and 30 chords exist; it says nothing about whether the edges are right.
+- **Edge correction.** A line of finite length only holds the chords that fit inside it, so short chords are over-represented (a chord of length l is inside a randomly placed line of length L with probability proportional to L − l). Each chord is therefore weighted by 1 / (L − l) (limited for chords longer than 80 % of the line); the plain numbers are shown and stored beside the corrected ones. Found by the validation below: without it the plain median came out 3 to 7 % low and the share ≤ 300 nm up to 0.05 high on average over the fresh images.
+- **Warning**: if most finished lines were accepted unchanged (A then Enter), the page says that the numbers are then essentially the automatic proposals, which are not reliable on fracture surfaces.
+- **Record**: `IMAGE.thickness.json` next to the image, saved automatically: image SHA-256, pixel size and its source, the lines, the proposals, the confirmed edges, the operator, the settings, the tool version. A second session on the same file offers to resume (only if the hash matches). Records of real images are never to be committed here (`.gitignore`).
+- **Safety**: the server binds to 127.0.0.1 only, accepts no more than 5 MB per request, serves one image, and nothing leaves the machine.
+
+### Validation with simulated operators (what is and what is not tested)
+
+A human is not available for a validation, so a **simulated operator** stands in: *ideal* (finds every true edge), *realistic* (overlooks 10 % of the true edges, confirms 5 % of the false proposals, places added edges with 1 px error) and *naive* (accepts every proposal). The truth comes from the fine label map of the synthetic fracture images. What is tested is the part that is the tool's: the line placement, the profile, the bookkeeping, the edge-corrected statistics, the interval and the warning. **Not tested: the judgement of a real operator on a real fracture surface**, which is cleaner here than in reality, and how much it differs between people.
+
+The first criteria (`results/acceptance_thickness_tool_v1.md`) were written before any run. The development run (6 images, `results/thickness_tool_dev_v1.md`) **failed T1, T2, T3 and T5**; investigating on those images showed a real bias of line sampling (the edge correction above) and tolerances that sampling noise alone makes unachievable for one session per image (my error: no estimate of the sampling spread had been made). `results/acceptance_thickness_tool_v2.md` (bias over 30 line placements per image, interval coverage, warning, sample size; the reasons and the changes are written there, including that T5 was lowered to the tool's own promise of 30 chords) was committed **before** the fresh set (12 images: cell sizes 450, 700, 900, 1100 nm × pixel sizes 5.55, 13.87, 27 nm/px, seeds 500 to 511) was run, once. Result (`results/thickness_tool_validation_v2.{md,json}`; `python tools/validate_thickness_tool.py --set fresh --out ...`, about 2.5 min):
+
+| criterion | result |
+|---|---|
+| T1 ideal operator: \|bias of median\| ≤ 0.06 and \|bias of share\| ≤ 0.05 in ≥ 80 % of the images | pass: 12 of 12 (pooled bias +0.001 and +0.004) |
+| T2 realistic operator: ≤ 0.12 and ≤ 0.08 in ≥ 80 % of the images | pass, **at the limit: 10 of 12**; the exceptions are the two thin-platelet images at 27 nm/px, share bias −0.091 and −0.0805 (limit 0.08) |
+| T3 truth inside the 90 % interval (ideal, 360 sessions): ≥ 80 % | pass: median 85 %, share 89 % (per image 73 to 97 %) |
+| T4 warning: naive sessions all, ideal and realistic at most 5 % | pass: 100 % of the naive sessions, 0 % of the others |
+| T5 session of 16 lines "sufficient" in ≥ 90 % of the sessions | pass: 98.6 % (5 of 360 sessions below 30 chords) |
+
+What the numbers say about use:
+- **What 16 lines give.** Median chords per session and half-width of the 90 % interval of the median: 113 chords, ±9 % for 450 nm cells (median chord about 150 nm); 73, ±10 % for 700 nm; 55, ±12 % for 900 nm; 42, ±15 % for 1100 nm (median chord about 380 nm). More lines narrow it; the interval is what to read, not the status label. The interval is slightly narrow (85 % and 89 % coverage for a nominal 90 %).
+- **An operator who overlooks edges biases the result.** The realistic operator (10 % of the edges overlooked) overestimates the median by 4 % on average and **underestimates the share of platelets at or below 300 nm** by 0.03 on average, up to 0.09 on thin platelets: missed edges merge two thin chords into one thicker one. For a target of "most platelets below 300 nm" this is the direction that matters.
+- **Accepting the proposals is not an option.** The naive operator's median is off by 25 % (median over sessions), per image (mean over 30 sessions) between −56 % and +45 %; hence the warning.
+- Settings (width 7 px, smoothing 12 nm, edge strength 2×noise, 16 lines of 1500 nm) were not tuned on the fresh images. A different design would be judged by a new criteria file.
+
 ## Pixel size from the file (`semexp/metadata.py`)
 
 The scale-aware analysis needs the pixel size, and it must come from the file, not from a guess. `read_metadata(path)` returns the pixel size with its `source` and `kind` (`read` or `derived`); where nothing can be read it returns `pixel_nm = None` and says so.
@@ -188,6 +232,6 @@ The project's own parser reads the Tescan information only from a sidecar file, 
 ## Next steps (not done here)
 
 1. **References on real images** (the operator's own direction and degree of alignment for a few fracture images, a typical platelet thickness range): without them no accuracy statement about real data is possible. Real images are held privately; the noise levels of the synthetic images were calibrated against them (real noise floors 0.004 to 0.03 of full scale) and the pixel size is read from the files for the instruments seen (see above).
-2. **Platelet thickness on fracture surfaces:** not measurable automatically with the methods tried; proposed: an interactive tool in which the operator confirms the edges along a few lines across the platelets and the tool computes the distribution from the confirmed chords.
+2. **Platelet thickness on fracture surfaces:** the interactive tool exists and is validated with simulated operators. Still open: a trial with real operators on real images (do different people confirm the same edges? how many lines does a person accept to do?), and a typical thickness range of the real platelets as a plausibility reference.
 3. Round 3 of the grain analysis (only on a fresh grid, criteria first): scale the unexplained-evidence tolerance with the boundary width, a better small-grain recovery at about 12 px per grain, and a C3 that compares each measurement with its own truth. The alignment number of the fracture measurement: calibrate or redefine only once real references exist.
 4. Optional and later: Kerr/domain option, coupling to the advisor, the display in an app (alignment only as a result when determined, size marked as indicative when low confidence: done in the data layer).
