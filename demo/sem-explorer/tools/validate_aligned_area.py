@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import numpy as np  # noqa: E402
 
-from semexp.alignmap import AlignMapSettings, measure_aligned_area  # noqa: E402
+from semexp.alignmap import AlignMapSettings, measure_aligned_area, signal_to_noise  # noqa: E402
 from semexp.fracture_synth import render_fracture  # noqa: E402
 from semexp.synthetic import Acquisition, Microstructure  # noqa: E402
 
@@ -71,7 +71,7 @@ def run_one(args):
         ratio = (min(fa, 1.0 - fa) / max(fa, 1.0 - fa, 1e-9)) if mode == "rotated" else None
     m = measure_aligned_area(r.micrograph, px, AlignMapSettings())
     axis_err = None if m.axis_deg is None else float(abs(((m.axis_deg - axis_true + 90.0) % 180.0) - 90.0))
-    return {"seed": seed, "family": fam, "mode": mode, "nominal_f": f, "scatter": scatter, "orientation": ori, "pixel_nm": px, "noise": noise,
+    return {"signal_to_noise": float(signal_to_noise(r.micrograph, px)), "seed": seed, "family": fam, "mode": mode, "nominal_f": f, "scatter": scatter, "orientation": ori, "pixel_nm": px, "noise": noise,
             "truth_aligned_population": fa, "truth": truth, "truth_axis_deg": axis_true, "truth_ratio_minor_major": ratio,
             "status": m.status, "reasons": m.reasons, "measured": m.aligned_fraction, "oriented_fraction": m.oriented_fraction,
             "fractions_by_tolerance": m.fractions_by_tolerance, "axis_deg": m.axis_deg, "axis_error_deg": axis_err, "second_fraction": m.second_fraction}
@@ -91,7 +91,7 @@ def run_split(args):
     ratio = min(r_left, 1.0 - r_left) / max(r_left, 1.0 - r_left)
     m = measure_aligned_area(img, px, AlignMapSettings())
     axis_err = None if m.axis_deg is None else float(abs(((m.axis_deg - axis_true + 90.0) % 180.0) - 90.0))
-    return {"seed": seed_a, "family": fam, "mode": "split", "nominal_f": 1.0 - r_left, "scatter": 12, "orientation": ori, "pixel_nm": px, "noise": noise,
+    return {"signal_to_noise": float(signal_to_noise(img, px)), "seed": seed_a, "family": fam, "mode": "split", "nominal_f": 1.0 - r_left, "scatter": 12, "orientation": ori, "pixel_nm": px, "noise": noise,
             "truth_aligned_population": r_left, "truth": truth, "truth_axis_deg": axis_true, "truth_ratio_minor_major": ratio,
             "status": m.status, "reasons": m.reasons, "measured": m.aligned_fraction, "oriented_fraction": m.oriented_fraction,
             "fractions_by_tolerance": m.fractions_by_tolerance, "axis_deg": m.axis_deg, "axis_error_deg": axis_err, "second_fraction": m.second_fraction}

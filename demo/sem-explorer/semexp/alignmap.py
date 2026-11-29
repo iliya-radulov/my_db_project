@@ -50,6 +50,7 @@ class AlignMapSettings:
     min_oriented_fraction: float = 0.05
     border_sigmas: float = 2.0
     two_direction_ratio: float = 0.8
+    min_signal_to_noise: float = 0.0       # image-level guard (see ``signal_to_noise``); the value is set from the validation images below
 
 
 @dataclass
@@ -65,6 +66,20 @@ class AlignedAreaMeasurement:
     second_fraction: Optional[float]
     display: dict
     settings: dict = field(default_factory=dict)
+    signal_to_noise: Optional[float] = None
+
+
+def signal_to_noise(image_u8: np.ndarray, pixel_nm: float, gradient_nm: float = 12.0, scale_nm: float = 45.0) -> float:
+    """Platelet-scale texture over noise: the standard deviation of the band-pass (Gaussian of the gradient scale minus Gaussian of ``scale_nm``)
+    divided by the white-noise sigma estimated from neighbouring-pixel differences (median absolute deviation). An image whose platelet-scale
+    texture is as weak as its noise (ratio about 1 or less) gives windows whose coherence is dominated by noise: the aligned fraction cannot be read."""
+    a = image_u8.astype(np.float64)
+    d = (a[:, 1:] - a[:, :-1]).ravel()
+    noise = 1.4826 * np.median(np.abs(d - np.median(d))) / math.sqrt(2.0) + 1e-9
+    lo = max(1.0, gradient_nm / pixel_nm)
+    hi = max(2.0 * lo + 1.0, scale_nm / pixel_nm)
+    bp = ndi.gaussian_filter(a, lo) - ndi.gaussian_filter(a, hi)
+    return float(bp.std() / noise)
 
 
 def orientation_field(img: np.ndarray, pixel_nm: float, s: AlignMapSettings) -> dict:
@@ -116,6 +131,12 @@ def measure_aligned_area(image_u8: np.ndarray, pixel_nm: float, settings: AlignM
                        f"at least {s.min_px_per_platelet:g} px are needed (pixel size of at most {s.expected_thickness_nm / s.min_px_per_platelet:.0f} nm)")
         m = AlignedAreaMeasurement("not_determined", reasons, None, {}, None, None, None, None, None, display_policy("not_determined"), sd)
         return (m, None) if return_maps else m
+    snr = signal_to_noise(image_u8, pixel_nm, s.gradient_nm)
+    if snr < s.min_signal_to_noise:
+        reasons.append(f"the platelet-scale texture is only {snr:.2f} times the noise; the measure was validated on images with at least {s.min_signal_to_noise:g}: "
+                       "the local alignment cannot be read from such an image (a flat result is then 'not measurable', not 'not aligned')")
+        m = AlignedAreaMeasurement("not_determined", reasons, None, {}, None, None, None, None, None, display_policy("not_determined"), sd, snr)
+        return (m, None) if return_maps else m
     img = image_u8.astype(np.float32) / 255.0
     f = orientation_field(img, pixel_nm, s)
     th, coh = f["theta"], f["coherence"]
@@ -132,7 +153,7 @@ def measure_aligned_area(image_u8: np.ndarray, pixel_nm: float, settings: AlignM
     if oriented_fraction < s.min_oriented_fraction:
         reasons.append(f"only {100 * oriented_fraction:.1f} % of the area is oriented (coherence of at least {s.min_coherence:g}): no common direction")
         m = AlignedAreaMeasurement("determined", reasons, 0.0, {f"{t:g}": 0.0 for t in (s.tolerance_deg,) + tuple(s.extra_tolerances_deg)}, oriented_fraction, 0.0, None, None, None,
-                                   {"alignment": "result", "direction": "hidden"}, sd)
+                                   {"alignment": "result", "direction": "hidden"}, sd, snr)
         return (m, maps) if return_maps else m
     thv, wv = th[oriented], coh[oriented]
     axis = _dominant_axis(thv, wv, math.radians(s.trim_deg))
@@ -155,8 +176,8 @@ def measure_aligned_area(image_u8: np.ndarray, pixel_nm: float, settings: AlignM
         status = "low_confidence"
         reasons.append(f"a second direction ({math.degrees(second_axis):.0f} deg) covers {100 * second_fraction:.0f} % of the area, almost as much as the first "
                        f"({100 * aligned_fraction:.0f} %): which one is dominant is ambiguous")
-    maps.update({"aligned": aligned, "axis": axis})
+    maps.update({"aligned": aligned, "axis": axis, "signal_to_noise": snr})
     m = AlignedAreaMeasurement(status, reasons, aligned_fraction, fr, oriented_fraction, float(aligned.sum() / max(oriented.sum(), 1)), float(math.degrees(axis)),
                                None if second_axis is None else float(math.degrees(second_axis)), second_fraction,
-                               {"alignment": "result" if status == "determined" else "hidden", "direction": "result" if status == "determined" else "hidden"}, sd)
+                               {"alignment": "result" if status == "determined" else "hidden", "direction": "result" if status == "determined" else "hidden"}, sd, snr)
     return (m, maps) if return_maps else m
