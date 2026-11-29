@@ -1,6 +1,6 @@
 # SEM Explorer (demo): grain size and alignment from SEM images, validated on synthetic images with known truth
 
-**Status: step 1 of the plan (29 Nov 2026).** Synthetic images with an exact ground truth, the grain statistics that will be measured, and a baseline run of the **existing** grain analyzer. Nothing here changes the main pipeline; **no real images** are in this repository.
+**Status: steps 1 and 2 of the plan (29 Nov 2026).** Step 1 (merged): synthetic images with an exact ground truth, the grain statistics, and a baseline of the **existing** grain analyzer. Step 2: a scale-aware analysis, measured on a held-out synthetic grid against criteria that were fixed before the run; **two of the five criteria failed** (see below). Nothing here changes the main pipeline; **no real images** are in this repository.
 
 Goal of the whole work: reliable **grain size** (target for the hot-deformed magnets: below 300 nm), how many grains stay in the target range, and whether the grains are **aligned** (platelets with parallel planes), from BSE images taken at **any magnification**. The first version of the analysis must be scale-aware: its parameters in physical units, and an honest "not determined" when the grains cannot be resolved. The existing analyzer works at one magnification only; this step measures that.
 
@@ -10,12 +10,15 @@ Goal of the whole work: reliable **grain size** (target for the hot-deformed mag
 |---|---|
 | `semexp/synthetic.py` | generator: BSE-like micrograph of a polycrystal with a bright boundary phase, databar footer with scale bar, and the exact truth |
 | `semexp/stats.py` | grain statistics (size, share in range, shape, alignment): **the same definitions for the truth and for a measurement** |
+| `semexp/analysis.py` | **the scale-aware analysis** (step 2) |
+| `semexp/regions.py` | per-grain measures from a label map (second moments), shared by truth and measurement |
 | `semexp/baseline.py` | runs the existing analyzer on a synthetic image |
 | `legacy/` | the existing analyzer, copied unchanged (provenance and SHA-256 in `legacy/README.md`) |
 | `tools/make_case.py` | write one synthetic image (TIFF) and its truth (JSON) |
 | `tools/run_baseline.py`, `tools/diagnose_markers.py` | the baseline run and the diagnostic behind its explanation |
-| `tests/` | 20 tests (`python -m pytest tests`) |
-| `results/` | baseline table and figure, diagnostic output, two example images with their truth |
+| `tools/run_grid.py` | the held-out grid and the criteria of step 2 |
+| `tests/` | 26 tests (`python -m pytest tests`) |
+| `results/` | baseline and grid results, `acceptance_v1.md` (the criteria, written before the grid run), `dev_sweeps.txt`, two example images with their truth |
 
 ```bash
 cd demo/sem-explorer
@@ -71,6 +74,45 @@ What it shows:
 
 Limits of this baseline: one microstructure, one seed, equiaxed grains; synthetic images only. It shows that the default call is not scale-aware and by how much; it does not say how the analyzer performs on real images.
 
-## Next steps (agreed 29 Nov, not done here)
+## Step 2: the scale-aware analysis (`semexp/analysis.py`)
 
-Scale-aware analysis: parameters in physical units from the pixel size, a resolvability check ("not determined" below a number of pixels per grain or grains per frame), the watershed size and a linear-intercept size side by side with a confidence flag, shape and orientation per grain, and the statistics above; measured on the same synthetic grid against the truth, with pass/fail limits set before the run; then real images as a check (stored privately first). BSE on fracture surfaces, Kerr/domain contrast and the coupling to the advisor are later and optional.
+```python
+from semexp.analysis import analyze, analyze_file, Settings
+m = analyze(micrograph_u8, pixel_nm=11.0, settings=Settings(expected_grain_nm=300, target_nm=300))
+m.status      # "determined" | "low_confidence" | "not_determined"
+m.reasons     # why, in words (for example: "grains of 300 nm are only 3.4 px across at 88 nm/px; ... a pixel size of at most 30 nm")
+m.stats       # grain_stats: n, median/D10/D90, share <= target, aspect, alignment S, axis direction ... (numbers withheld when not determined)
+```
+
+**Every length is in nm** and converted with the pixel size (the user's expected and target grain size, the minimum grain, the beam resolution = the width of a boundary line); the only fixed pixel number is the floor of the line scale (a boundary cannot be narrower than about one pixel). The grain scale of the segmentation is the one **measured** in a first pass, not a prior. Steps (scikit-image, SciPy, OpenCV): flatten the slow shading; oriented line-filter bank (second derivative of a Gaussian across the boundary, a Gaussian along it, 12 orientations; an isotropic Sato filter with the first, less smoothed version of the pipeline over-segmented the noisy development images 1.5 to 9 times, and so did the oriented bank until the smoothing of the landscape and the line scale were enlarged in the sweep; the Sato filter was not re-run with the final parameters, so the contribution of the oriented bank is not isolated); robust z-score; seeds = h-minima of the smoothed ridge landscape; seeded watershed on it (boundaries run along the ridge crests); per grain area, axes and orientation from second moments (the same code as the truth). **Status:** `not_determined` before measuring when the expected grain is fewer than 10 pixels across (the message gives the largest usable pixel size), and after measuring when fewer than 30 grains are found or the measured grains are fewer than 10 pixels across; `low_confidence` (numbers given, flagged) when the drawn boundaries have too little evidence in the image (median ridge z-score along them below 2, or fewer than 60 % of their pixels with z ≥ 2). The mean intercept length and its anisotropy (ASTM E112 / E1382 idea, test lines at 12 angles) are reported as a second statistic of the same segmentation; **they are not an independent measurement and not part of the status** (the plan said they would be; two statistics of one segmentation do not check each other). On the clean and good platelet images of the grid its axis is within 2.5° to 6.5° of the truth (a few degrees below the axis from the second moments).
+
+Three free parameters (`h_frac` 0.25, `line_frac` 0.2, `smooth_frac` 0.1) were tuned on ten **development** images (microstructure seeds 100 to 109; `results/dev_sweeps.txt`); the status thresholds were set by judgement. Time: about 0.5 s per 768 × 512 image.
+
+### Result on the held-out grid, against criteria fixed beforehand
+
+`results/acceptance_v1.md` (committed before the grid was run) defines 80 images: 4 microstructures (equiaxed 300 nm; aligned platelets; irregular broad size distribution; 200 nm grains with the analysis still expecting 300 nm) × 5 pixel sizes (5 to 88 nm) × 4 image qualities (clean, good, typical, poor), other seeds than the development images. Full table: `results/grid_v1.md`; data and the evaluation: `results/grid_v1.json`.
+
+![held-out grid](results/grid_v1.png)
+
+| criterion | result |
+|---|---|
+| C1 accuracy of the "determined" cases (≥ 95 % meet all limits: median within 10 %, count within 15 %, share ≤ 300 nm within 0.07, alignment) | **FAIL: 11 of 14 (79 %)** |
+| C2a every case with the true grain below 8 px is refused | pass (32 of 32; the existing analyzer gave a number in 14 of them) |
+| C2b no "determined" case off by more than 25 % | pass |
+| C3 same microstructure at several pixel sizes: spread of the "determined" medians ≤ 1.10 | pass (1.01 to 1.07) |
+| C4 coverage: ≥ 80 % of the clean/good cases with the true grain ≥ 14 px are "determined" | **FAIL: 12 of 16 (75 %)** |
+| C5 median error of the "determined" cases ≤ 0.05 | pass (0.005) |
+
+Where the grains are at least 14 pixels across (32 images): the 12 "determined" cases have a median error of 0.5 % in the median diameter (largest 8 %); the 20 "low confidence" cases have a median error of 10 % (half within 10 %, 80 % within 25 %, largest 47 %); the existing analyzer gave a number in 20 of the 32 with a median error of 76 % and none within 25 %. Below 8 pixels across the new analysis refuses every case. On the typical and poor qualities nothing is "determined", the sizes are still mostly within 25 %, but **the alignment value is wrong** (platelets with a true S of 0.96 read 0.05 to 0.29): these images carry too little boundary signal for it.
+
+**What failed, and why (checked on the data, not yet fixed):**
+- *C1.* The three violations: M2 clean 5 nm (count 0.81, share 0.44 against 0.53), M3 clean 22 nm (share 0.55 against 0.62), M3 good 11 nm (count 0.85, share 0.56 against 0.63). In all 14 "determined" cases the **median diameter is within 9 %**; what is missed is the **smallest grains of a broad size distribution**: in M3 (clean, 11 nm) the truth has 43 grains below 100 nm and 58 between 100 and 150 nm, the analysis finds 0 and 17; from 150 nm up the counts agree (72 against 85, 216 against 200, 150 against 153, 79 against 72). Grains smaller than about half the mean size are merged by the smoothing of the ridge landscape (`smooth_frac` is a fraction of the mean grain). The share of grains ≤ 300 nm is therefore underestimated by up to 0.07 on a broad distribution; for narrow distributions (M1, M2, M4) the loss is negligible.
+- *C4.* The four missing cases are the "good" images at 5 nm/pixel (all four microstructures), flagged "low confidence" although their medians are within 13 %. The evidence check is too strict at fine pixel sizes: the landscape is smoothed over 6 px there, which moves the drawn boundary 1 to 2 px off the ridge crest; on M1 good at 5 nm the evidence on the drawn line is 41 %, but 90 % if the best value within ±2 px counts (at 11 nm: 75 % and 99 %). The flag raises false alarms; it does not hide errors (no "determined" case failed C2b).
+
+The criteria were **not** relaxed and the analysis was **not** re-tuned on this grid. A second round (below) would be judged on a fresh grid with new seeds.
+
+## Next steps (not done here)
+
+1. **Round 2 of the analysis**, against the same criteria on a fresh grid: place the boundaries on the ridge crests with a second marker-controlled watershed on the lightly smoothed response (fixes the displacement and the evidence flag at fine pixel sizes), and a smaller smoothing scale for the seeds in the second stage so that grains below half the mean size are kept; check the alignment value on noisy images.
+2. Calibrate the image qualities on **real images** (noise, boundary contrast), and measure real images as a check; the three instrument metadata formats (pixel size from the file).
+3. Optional and later: BSE on fracture surfaces, Kerr/domain option, coupling to the advisor.
