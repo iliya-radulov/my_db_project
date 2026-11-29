@@ -1,6 +1,6 @@
 # SEM Explorer (demo): grain size and alignment from SEM images, validated on synthetic images with known truth
 
-**Status: steps 1 and 2 of the plan (29 Nov 2026).** Step 1 (merged): synthetic images with an exact ground truth, the grain statistics, and a baseline of the **existing** grain analyzer. Step 2: a scale-aware analysis, measured on a held-out synthetic grid against criteria that were fixed before the run; **two of the five criteria failed** (see below). Nothing here changes the main pipeline; **no real images** are in this repository.
+**Status (29 Nov 2026).** Step 1: synthetic images with an exact ground truth, the grain statistics, and a baseline of the **existing** grain analyzer. Step 2, round 1 (merged): a scale-aware analysis measured on a held-out grid against criteria fixed before the run; two of five criteria failed. Step 2, round 2: the analysis improved on development data and measured on a **fresh** grid against new criteria fixed before the run; **six of eight criteria passed, two failed** (see the end). Nothing here changes the main pipeline; **no real images** are in this repository.
 
 Goal of the whole work: reliable **grain size** (target for the hot-deformed magnets: below 300 nm), how many grains stay in the target range, and whether the grains are **aligned** (platelets with parallel planes), from BSE images taken at **any magnification**. The first version of the analysis must be scale-aware: its parameters in physical units, and an honest "not determined" when the grains cannot be resolved. The existing analyzer works at one magnification only; this step measures that.
 
@@ -10,15 +10,15 @@ Goal of the whole work: reliable **grain size** (target for the hot-deformed mag
 |---|---|
 | `semexp/synthetic.py` | generator: BSE-like micrograph of a polycrystal with a bright boundary phase, databar footer with scale bar, and the exact truth |
 | `semexp/stats.py` | grain statistics (size, share in range, shape, alignment): **the same definitions for the truth and for a measurement** |
-| `semexp/analysis.py` | **the scale-aware analysis** (step 2) |
+| `semexp/analysis.py` | **the scale-aware analysis** (round 2; `analysis_r1.py` is the frozen round-1 version that reproduces `results/grid_v1.*`) |
 | `semexp/regions.py` | per-grain measures from a label map (second moments), shared by truth and measurement |
 | `semexp/baseline.py` | runs the existing analyzer on a synthetic image |
 | `legacy/` | the existing analyzer, copied unchanged (provenance and SHA-256 in `legacy/README.md`) |
 | `tools/make_case.py` | write one synthetic image (TIFF) and its truth (JSON) |
 | `tools/run_baseline.py`, `tools/diagnose_markers.py` | the baseline run and the diagnostic behind its explanation |
 | `tools/run_grid.py` | the held-out grid and the criteria of step 2 |
-| `tests/` | 26 tests (`python -m pytest tests`) |
-| `results/` | baseline and grid results, `acceptance_v1.md` (the criteria, written before the grid run), `dev_sweeps.txt`, two example images with their truth |
+| `tests/` | 30 tests (`python -m pytest tests`, about 45 s) |
+| `results/` | baseline and grid results (`grid_v1.*` round 1, `grid_v2.*` round 2), `acceptance_v1.md` and `acceptance_v2.md` (the criteria, each written before its grid was run), `dev_sweeps.txt`, two example images with their truth |
 
 ```bash
 cd demo/sem-explorer
@@ -74,7 +74,9 @@ What it shows:
 
 Limits of this baseline: one microstructure, one seed, equiaxed grains; synthetic images only. It shows that the default call is not scale-aware and by how much; it does not say how the analyzer performs on real images.
 
-## Step 2: the scale-aware analysis (`semexp/analysis.py`)
+## Step 2, round 1: the scale-aware analysis as merged in PR #58 (frozen as `semexp/analysis_r1.py`)
+
+This section and the grid-v1 result describe **round 1**; `semexp/analysis.py` has since been replaced by round 2 (below). The API is the same.
 
 ```python
 from semexp.analysis import analyze, analyze_file, Settings
@@ -111,8 +113,38 @@ Where the grains are at least 14 pixels across (32 images): the 12 "determined" 
 
 The criteria were **not** relaxed and the analysis was **not** re-tuned on this grid. A second round (below) would be judged on a fresh grid with new seeds.
 
+## Step 2, round 2: improved analysis, fresh grid, new criteria
+
+**The rules of the round.** The 80 images of grid v1 had been seen, so they became a *development* set and any tuning on them forbids calling the next result held-out. Round 2 was therefore judged on **grid v2**, a fresh grid (microstructure seed 7, acquisition seed 8, plus two microstructure families never used in development) against `results/acceptance_v2.md`, committed before grid v2 was run. `acceptance_v1.md`, `grid_v1.*` and the frozen `analysis_r1.py` (which still reproduces the recorded rows exactly: checked, 20 of 20 for one family) are not edited.
+
+**What changed** (all decided on development data: ten images of round 1 and the 48 grid-v1 images with 5, 11 and 22 nm pixels). *Fine pass:* an over-segmentation on the lightly smoothed landscape puts the boundaries on the ridge crests; fine regions of one coarse region are merged unless their shared boundary is significant (mean ridge z-score × √(length / correlation length of the filter) ≥ 7), so a coarse region is split only where the image supports a boundary. This repairs the two causes of the round-1 failures: the displaced boundaries and the lost small grains. *New status check:* at most 3 % of the strong line evidence (z ≥ 4) may lie away from every drawn boundary (missed boundaries or noise). *Display policy:* the alignment is a result **only when the status is "determined"**, and is hidden in every other case; size statistics are "indicative" (to be marked) when low confidence (`display_policy`, `displayed_stats`). Two other designs were tried and dropped on development data (hierarchical merging of an over-segmentation from scratch; it over-merged at 22 nm/px and let wrong results through as "determined").
+
+![grid v2](results/grid_v2.png)
+
+**Result on grid v2 (120 images: 6 microstructures × 5 pixel sizes × 4 image qualities):**
+
+| criterion | result |
+|---|---|
+| C1 accuracy of the "determined" cases (≥ 95 % meet all limits) | pass, **narrowly: 22 of 23 (95.7 %)** (the violation: M3 good 11 nm, share 0.56 against 0.65) |
+| C2 true grain below 8 px always refused; no "determined" case off by more than 25 % | pass (48 of 48 refused; the existing analyzer gave a number in 28 of them) |
+| C3 spread of the "determined" medians across pixel sizes ≤ 1.10 | **FAIL: M3 clean 1.113** (the other six groups 1.004–1.015) |
+| C4 coverage of the clean/good cases with ≥ 14 px per grain ≥ 80 % | **FAIL: 18 of 24 (75 %)** |
+| C5 median error of the "determined" cases ≤ 0.05 | pass (0.003) |
+| C6a alignment hidden and size not a "result" whenever the status is not "determined" | pass |
+| C6b alignment shown as a result is within the limits (≥ 95 %) | pass (7 of 7: S within 0.02 of the truth, axis within 1.3°) |
+
+Where the grains are at least 14 pixels across (48 images): the 19 "determined" cases have a median error of 0.4 % in the median diameter (largest 9 %); the 29 "low confidence" cases have a median error of 10 % (90 % within 25 %, largest 50 %); the existing analyzer gave a number in 35 of the 48, with a median error of 69 % and none within 25 %. Round 1 had a C1 result of 79 % and the same C4 coverage of 75 %. Time: about 1 s per 768 × 512 image (round 1: 0.5 s).
+
+**What the display policy did.** Of the 13 low-confidence cases with aligned platelets (true S 0.81 or 0.96), **11 would have shown a wrong alignment** (off by more than 0.15) had it been displayed; all 13 are hidden. The 7 displayed alignments are accurate.
+
+**Why C3 and C4 failed (checked on the data, not fixed):**
+- *C3.* The M3 family (broad size distribution) at 5, 11 and 22 nm/pixel gives medians of 248, 262 and 276 nm. About 4 % of the 11 % is the **true** median differing between the three frames (247, 256, 257 nm): the criterion as written compares the measured medians of different frames, so it mixes sampling with measurement error. The rest comes from the 22 nm/px image (11.7 px per grain), where the smallest grains are lost (2310 counted of 2607). A better criterion would compare each measurement with its own truth; it was not changed after the run.
+- *C4.* The six missing cases are five "good" images at 5 nm/pixel and the clean image of the thick-boundary family (M6) at 5 nm/pixel. Their medians are within 12 %; the new unexplained-evidence check (and, for M2, the evidence share) flags them. For the thick boundary (12 nm = 2.4 px) the check is a **false alarm**: the ridge detector sees both flanks of the wide boundary 1 to 2 px away from the drawn centre line (10 % "unexplained"), although the boundary evidence is strong (median z 31). The check assumes a boundary as narrow as the beam resolution.
+
+**Honest limits of round 2.** C1 passed with one violation to spare. The analysis was tuned on the development images (on which it met C1 19 of 19 and C4 0.80); grid v2 is the first time it met other images, and C3 and C4 failed. Grid v2 is now itself a development set: a round 3 would need another fresh grid. The noise levels are still guesses; real images are needed to calibrate them and to say whether any of this holds for the instrument. The thick-boundary family showed that the analysis assumes a thin boundary phase.
+
 ## Next steps (not done here)
 
-1. **Round 2 of the analysis**, against the same criteria on a fresh grid: place the boundaries on the ridge crests with a second marker-controlled watershed on the lightly smoothed response (fixes the displacement and the evidence flag at fine pixel sizes), and a smaller smoothing scale for the seeds in the second stage so that grains below half the mean size are kept; check the alignment value on noisy images.
-2. Calibrate the image qualities on **real images** (noise, boundary contrast), and measure real images as a check; the three instrument metadata formats (pixel size from the file).
-3. Optional and later: BSE on fracture surfaces, Kerr/domain option, coupling to the advisor.
+1. Real images from the database (a few, with magnification, one per instrument if possible) to calibrate the noise and contrast of the synthetic images and as a check; the three instrument metadata formats (pixel size from the file).
+2. Round 3 (only on a fresh grid, criteria first): scale the unexplained-evidence tolerance with the boundary width, a better small-grain recovery at about 12 px per grain, and a C3 that compares each measurement with its own truth.
+3. Optional and later: BSE on fracture surfaces, Kerr/domain option, coupling to the advisor. The display of the results in an app: alignment only as a result when determined (done in the data layer here), size marked as indicative when low confidence.
