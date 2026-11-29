@@ -27,3 +27,6 @@ If a criterion fails it is reported as failed and the analysis is not tuned on t
 
 ## Limits
 Synthetic images only; no check against real fracture surfaces (no references yet); the real images show curved lamellae and mixed textures that the synthetic ones do not have, so more low-confidence results than here are likely. A pass is a statement about this generator.
+
+## Addendum (29 Nov 2026, written after the first run attempt crashed and before any verdict existed)
+The first run of `tools/run_fracture_grid.py` crashed in family A4 (thick platelets) at the finest pixel sizes before it wrote any result: the frame (about 3 to 4 µm) is smaller than the platelets (about 3.4 µm long), so there is **no complete platelet** and the truth of the alignment is undefined. Before the crash the per-case lines of the families A1, A2 and A3 and part of A4's had been printed and seen. The runner now **excludes such images** (fewer than 5 complete platelets in the frame: truth undefined), lists them in the result, and evaluates the criteria on the rest. The criteria, their limits and the other data are unchanged.

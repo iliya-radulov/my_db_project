@@ -43,7 +43,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    rows = []
+    rows, excluded = [], []
     for fi, (fam, (ecd, asp, ori, sc)) in enumerate(FAMILIES.items()):
         ms = Microstructure(mean_grain_nm=ecd, aspect_ratio=asp, orientation_deg=ori, orientation_scatter_deg=sc, size_spread=0.25, jitter=0.25, seed=MICRO_SEED + fi)
         for noise in NOISE:
@@ -54,6 +54,10 @@ def main() -> None:
                 t1 = time.time()
                 m = analyze_fracture(r.micrograph, px)
                 t = r.truth
+                if t["alignment_S"] is None:   # no complete platelet in the frame: the truth of the alignment is undefined (see the addendum of the criteria file)
+                    excluded.append(f"{fam[:2]} noise {noise} {px}: fewer than 5 complete platelets in the frame")
+                    print(f"{fam[:2]} noise {noise:.2f} {px:6.2f} nm/px  EXCLUDED: truth undefined (fewer than 5 complete platelets in the frame)", flush=True)
+                    continue
                 row = {"family": fam, "pixel_nm": px, "noise": noise, "truth": {"S": t["alignment_S"], "axis_deg": t["axis_direction_deg"], "chord_median_nm": t["chord_median_nm"]},
                        "chord_px": t["chord_median_nm"] / px, "status": m.status, "reasons": m.reasons, "S": m.alignment.get("S"), "axis_deg": m.alignment.get("axis_deg"),
                        "display": m.display, "seconds": round(time.time() - t1, 2)}
@@ -101,7 +105,7 @@ def main() -> None:
         "G8": {"pass": g8 >= CRIT["G8_coverage"], "coverage": g8, "n": len(pool)},
     }
     out = Path(a.out)
-    out.with_suffix(".json").write_text(json.dumps({"criteria": CRIT, "verdict": verdict, "rows": rows}, indent=1, default=float))
+    out.with_suffix(".json").write_text(json.dumps({"criteria": CRIT, "verdict": verdict, "excluded": excluded, "rows": rows}, indent=1, default=float))
     print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk in ("pass", "fraction_ok", "spearman", "coverage", "n")} for k, v in verdict.items()}, indent=1))
     f = lambda v, d=2: "–" if v is None else f"{v:.{d}f}"
     md = ["| family | noise | nm/px | chord (px) | status | S measured | S true | axis error (°) | display |", "|---|---|---|---|---|---|---|---|---|"]
