@@ -27,6 +27,7 @@ from general_ensemble import (
     compute_spec_sha256 as _engine_spec_sha256,
 )
 from dft_sisso_predictor import format_comparison_table
+from display_flags import MAGNETIC_UNAVAILABLE_LINE
 from prototype_match import SISSO_UNAVAILABLE, PrototypeFilter
 from stability_window import format_windows, windows_from_rows
 from screen_ternary import (
@@ -348,6 +349,8 @@ def format_screening_summary(result: dict) -> str:
             )
     else:
         lines.extend(format_comparison_table(rows))
+        if result.get("cached"):      # rows read back from the database carry no magnetization value
+            lines.append(MAGNETIC_UNAVAILABLE_LINE)
         wins = windows_from_rows(rows)
         if wins:
             lines.append("")

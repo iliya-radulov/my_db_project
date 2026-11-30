@@ -37,6 +37,7 @@ from prototype_match import (
     provenance_label,
     rank_candidates,
 )
+from display_flags import MAGNETIC_FOOTNOTE, MAGNETIC_MARK, attach_magnetic_flags
 
 # Exact CODATA 2019 conversion: 1 eV/particle = 96.48533212331002 kJ/mol
 EV_PER_ATOM_TO_KJ_PER_MOL = 96.48533212331002
@@ -195,8 +196,11 @@ def sisso_report_from_entries(
     temperatures: list[float],
     include_subsystems: bool = False,
     prototype_filter: PrototypeFilter | None = None,
+    mpr=None,
 ) -> dict:
-    """Core of predict_sisso_formation_gibbs without the network call (testable offline)."""
+    """Core of predict_sisso_formation_gibbs without the network call (testable offline).
+    `mpr` (fresh runs only; None offline): the Materials Project client for the one display-only summary call of the
+    magnetic badge, see display_flags.attach_magnetic_flags. It never stops or changes a run."""
     target_comp = Composition(formula)
     elements = sorted(str(el) for el in target_comp.elements)
     base = {
@@ -217,6 +221,7 @@ def sisso_report_from_entries(
                 "note": "No Materials Project entry at the target composition or within the "
                         "prototype filter (novel composition)."}
 
+    attach_magnetic_flags(list(candidates.values()), mpr)    # display only: two optional keys, one call, never raises
     attach_sisso_energies(pd0, candidates, temperatures)
     ranked = cap_prototypes(rank_candidates(list(candidates.values())),
                             prototype_filter.max_prototypes if prototype_filter else 0)
@@ -256,13 +261,14 @@ def predict_sisso_formation_gibbs(
 
     key = _resolve_mp_api_key(api_key)
     elements = sorted(str(el) for el in Composition(formula).elements)
+    flt = (prototype_filter or PrototypeFilter()) if nearest_prototype else PrototypeFilter(max_dx=0.0, max_prototypes=0)
     with MPRester(key) as mpr:
         chemsys_entries = mpr.get_entries_in_chemsys(
             elements,
             additional_criteria={"thermo_types": ["GGA_GGA+U"]},
         )
-    flt = (prototype_filter or PrototypeFilter()) if nearest_prototype else PrototypeFilter(max_dx=0.0, max_prototypes=0)
-    return sisso_report_from_entries(formula, chemsys_entries, temperatures, include_subsystems, flt)
+        # the client stays open for the one display-only summary call of the magnetic badge
+        return sisso_report_from_entries(formula, chemsys_entries, temperatures, include_subsystems, flt, mpr=mpr)
 
 
 def _g_elems() -> dict | None:
@@ -403,6 +409,9 @@ def compare_with_calphad_ensemble(sisso_report: dict, ensemble_report: dict,
                 "verdict_at_prototype": at_proto["verdict"] if at_proto else None,
                 "competing_assemblage": t_stats["dominant_competing_assemblage"] if t_stats else None,
             })
+            if "magnetic_flag" in cand:     # display only (fresh runs); never enters a margin, class or verdict
+                rows[-1]["mag_per_atom_muB"] = cand.get("mag_per_atom_muB")
+                rows[-1]["magnetic_flag"] = cand["magnetic_flag"]
     return rows
 
 
@@ -427,7 +436,8 @@ def _display_values(r: dict) -> dict:
 def format_comparison_table(rows: list[dict]) -> list[str]:
     """Monospace table with provenance in the first column (CLI and desktop preview)."""
     vals = [_display_values(r) for r in rows]
-    labels = [provenance_label(r) + (" ‡" if v["matched"] else "") for r, v in zip(rows, vals)]
+    labels = [provenance_label(r) + (" ‡" if v["matched"] else "") + (f" {MAGNETIC_MARK}" if r.get("magnetic_flag") is True else "")
+              for r, v in zip(rows, vals)]
     w = max([len("MP entry (formula, match)")] + [len(x) for x in labels])
     with_ref = any(v["margin_ref"] is not None for v in vals)
     head = (f"{'MP entry (formula, match)':<{w}} | {'T (K)':>6} | {'ΔG_SISSO':>9} | {'ΔG* Med':>8} | "
@@ -448,6 +458,8 @@ def format_comparison_table(rows: list[dict]) -> list[str]:
     if any(v["matched"] for v in vals):
         lines.append("‡ band, margin and class refer to the prototype's own composition, not the experimental "
                      "target composition.")
+    if any(r.get("magnetic_flag") is True for r in rows):
+        lines.append(MAGNETIC_FOOTNOTE)
     matched_rows = [r for r in rows if r.get("threshold_composition")]
     if matched_rows:
         lines.append("")
