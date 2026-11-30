@@ -210,11 +210,12 @@ def test_a_missing_element_is_not_listed_but_counted(tmp_path):
 
 # ---------------------------------------------------------------------------------------------- test 5: comments, statements, case
 def test_comments_multiline_statements_and_lowercase_symbols_are_handled(tmp_path):
-    text = ("$ ELEMENT B   a comment that must not count   !\n"
-            "ELEMENT /- ELECTRON_GAS 0 0 0 !\nelement va vacuum 0 0 0 !\nELEMENT fe bcc 1 1 1 ! ELEMENT nd dhcp 1 1 1 !\n"
+    text = ("$ header comment with a bang ! PARAMETER L(LIQUID,FE,ND,B;0) 298.15 -1; 6000 N !\n"   # a "!" inside a comment ends nothing
+            "ELEMENT /- ELECTRON_GAS 0 0 0 !\nelement va vacuum 0 0 0 !\n"
+            "$ a comment line directly before a statement\nELEMENT fe bcc 1 1 1 !\n$ and another\nELEMENT nd dhcp 1 1 1 !\n"
             "ELEMENT b beta 1 1 1 $ trailing comment with ! a bang\n !\n"
-            "$ PARAMETER L(LIQUID,FE,ND,B;0) 298.15 -1; 6000 N !\n"                        # commented out: not a parameter
-            "parameter l(liquid,\n   fe : nd,\n   b ; 0)\n   298.15  -5000;  6000 N !\n"     # lower case, over three lines
+            "$ PARAMETER L(LIQUID,FE,ND,B;0) 298.15 -1; 6000 N !\n"                           # commented out: not a parameter
+            "parameter l(liquid,\n   fe : nd,\n   b ; 0)\n   298.15  -5000;  6000 N !\n"        # lower case, over three lines
             "PARAMETER G(PHASE,FE:ND;0) 298.15 1; 6000 N !\n")
     elements, n = L.parse_tdb_text(text, SYSTEM)
     assert elements == {"FE", "ND", "B"} and n == 1
