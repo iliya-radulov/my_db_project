@@ -28,6 +28,7 @@ from general_ensemble import (
 )
 from dft_sisso_predictor import format_comparison_table
 from display_flags import MAGNETIC_UNAVAILABLE_LINE
+from ternary_lookup import ternary_note_lines
 from prototype_match import SISSO_UNAVAILABLE, PrototypeFilter
 from stability_window import format_windows, windows_from_rows
 from screen_ternary import (
@@ -321,9 +322,11 @@ def format_screening_summary(result: dict) -> str:
                      "the margin is not interpreted.")
         lines.append("")
 
+    ternary_note = ternary_note_lines(result.get("system", ""))     # report only: which full ternary TDBs exist (not used)
     rows = result.get("rows", [])
     if not rows:
         lines.append("No comparison rows recorded.")
+        lines.extend(["", *ternary_note])
         return "\n".join(lines)
 
     if rows[0]["material_id"] == "NO_MP_ENTRY" and rows[0].get("verdict") == SISSO_UNAVAILABLE:
@@ -355,6 +358,7 @@ def format_screening_summary(result: dict) -> str:
         if wins:
             lines.append("")
             lines.extend(format_windows(wins))
+    lines.extend(["", *ternary_note])
     return "\n".join(lines)
 
 

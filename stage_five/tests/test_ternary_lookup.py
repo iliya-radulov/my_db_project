@@ -4,11 +4,20 @@ Synthetic TDB texts are written into pytest's temp directory; no TDB of the repo
 desktop summary (GOLDEN) were captured from the code BEFORE the lookup was added and must pass unchanged.
 Fixtures and the stand-in loader come from test_display_flags.py (they let the hook load without pymatgen).
 """
+import ast
 import copy
+import hashlib
+import os
+import subprocess
+import sys
+from pathlib import Path
 
 import pytest
 
+import ternary_lookup as L                     # pure Python: no pycalphad and no pymatgen needed (stage_five is on sys.path)
 from test_display_flags import _fixtures, _load
+
+STAGE5 = Path(__file__).resolve().parents[1]
 
 
 # ---------------------------------------------------------------------------------------------- desktop summary fixtures
@@ -140,10 +149,229 @@ GOLDEN: dict = {
 }
 # <<GOLDEN-END>>
 
+# ---------------------------------------------------------------------------------------------- synthetic TDB texts
+HEAD = "ELEMENT /-   ELECTRON_GAS   0 0 0 !\nELEMENT VA   VACUUM   0 0 0 !\n"
 
+
+def el(*symbols):
+    return "".join(f"ELEMENT {s}   BCC_A2   55.8 4489 27.3 !\n" for s in symbols)
+
+
+TERNARY = HEAD + el("FE", "ND", "B") + "PARAMETER G(ND2FE14B,FE:ND:B;0) 298.15 +1000; 6000 N !\nPARAMETER L(LIQUID,FE,ND;0) 298.15 -1000; 6000 N !\n"
+LARGER = HEAD + el("FE", "ND", "B", "CO") + "PARAMETER L(LIQUID,FE,ND,B;0) 298.15 -5000; 6000 N !\n"
+ONLY_BINARY = HEAD + el("FE", "ND", "B") + "PARAMETER L(LIQUID,FE,ND;0) 298.15 -1; 6000 N !\nPARAMETER L(LIQUID,FE,B;0) 298.15 -1; 6000 N !\n"
+MISSING_B = HEAD + el("FE", "ND") + "PARAMETER L(LIQUID,FE,ND,B;0) 298.15 -1; 6000 N !\n"          # B is not an ELEMENT of the file
+SYSTEM = ["FE", "ND", "B"]
+
+
+def write(folder, name, text):
+    path = folder / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def sha12(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+
+
+def tree(folder):
+    return {p.relative_to(folder).as_posix(): (hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None)
+            for p in sorted(folder.rglob("*"))}
+
+
+# ---------------------------------------------------------------------------------------------- tests 1 to 4
+def test_exact_ternary_with_a_ternary_parameter_is_listed_as_ternary(tmp_path):
+    f = write(tmp_path, "NdFeB.tdb", TERNARY)
+    found, counts = L.find_ternary_tdbs(SYSTEM, tmp_path)
+    assert found == [{"file": "NdFeB.tdb", "class": "ternary", "n_ternary_parameters": 1, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}]
+    assert counts == {"folder": "ok", "scanned": 1, "candidates": 1, "no_ternary_parameter": 0, "missing_element": 0, "unreadable": 0}
+
+
+def test_a_larger_database_with_a_ternary_parameter_is_listed_as_larger(tmp_path):
+    write(tmp_path, "big.tdb", LARGER)
+    found, counts = L.find_ternary_tdbs(SYSTEM, tmp_path)
+    assert [(f["file"], f["class"], f["n_ternary_parameters"]) for f in found] == [("big.tdb", "larger", 1)]
+    assert counts["candidates"] == 1
+
+
+def test_three_elements_but_only_binary_parameters_is_not_listed_but_counted(tmp_path):
+    write(tmp_path, "binaries.tdb", ONLY_BINARY)
+    found, counts = L.find_ternary_tdbs(SYSTEM, tmp_path)
+    assert found == [] and (counts["no_ternary_parameter"], counts["scanned"], counts["candidates"]) == (1, 1, 0)
+
+
+def test_a_missing_element_is_not_listed_but_counted(tmp_path):
+    write(tmp_path, "twoel.tdb", MISSING_B)                                  # a ternary PARAMETER, but B is not an element of the file
+    write(tmp_path, "fecr.tdb", HEAD + el("FE", "CR", "NI") + "PARAMETER L(LIQUID,FE,CR,NI;0) 298.15 -1; 6000 N !\n")
+    found, counts = L.find_ternary_tdbs(SYSTEM, tmp_path)
+    assert found == [] and (counts["missing_element"], counts["scanned"]) == (2, 2)
+
+
+# ---------------------------------------------------------------------------------------------- test 5: comments, statements, case
+def test_comments_multiline_statements_and_lowercase_symbols_are_handled(tmp_path):
+    text = ("$ ELEMENT B   a comment that must not count   !\n"
+            "ELEMENT /- ELECTRON_GAS 0 0 0 !\nelement va vacuum 0 0 0 !\nELEMENT fe bcc 1 1 1 ! ELEMENT nd dhcp 1 1 1 !\n"
+            "ELEMENT b beta 1 1 1 $ trailing comment with ! a bang\n !\n"
+            "$ PARAMETER L(LIQUID,FE,ND,B;0) 298.15 -1; 6000 N !\n"                        # commented out: not a parameter
+            "parameter l(liquid,\n   fe : nd,\n   b ; 0)\n   298.15  -5000;  6000 N !\n"     # lower case, over three lines
+            "PARAMETER G(PHASE,FE:ND;0) 298.15 1; 6000 N !\n")
+    elements, n = L.parse_tdb_text(text, SYSTEM)
+    assert elements == {"FE", "ND", "B"} and n == 1
+    write(tmp_path, "mixed.tdb", text)
+    found, _ = L.find_ternary_tdbs(["fe", "Nd", "b"], tmp_path)                           # the system symbols are upper-cased too
+    assert [f["file"] for f in found] == ["mixed.tdb"]
+
+
+def test_the_phase_name_is_not_a_constituent_and_order_and_sublattice_are_ignored():
+    text = HEAD + el("FE", "ND", "B") + "PARAMETER G(B,FE:ND;0) 298.15 1; 6000 N !\n"      # a phase named B with two constituents
+    assert L.parse_tdb_text(text, SYSTEM)[1] == 0
+    text2 = HEAD + el("FE", "ND", "B") + "PARAMETER G(SIGMA,B:ND:FE;2) 298.15 1; 6000 N !\nPARAMETER TC(BCC_A2,ND,FE:B;0) 1 !\n"
+    assert L.parse_tdb_text(text2, SYSTEM)[1] == 2
+
+
+# ---------------------------------------------------------------------------------------------- test 6: nothing breaks
+def test_missing_empty_unreadable_and_binary(tmp_path, monkeypatch):
+    missing = tmp_path / "nope"
+    found, counts = L.find_ternary_tdbs(SYSTEM, missing)
+    assert found == [] and counts["folder"] == "missing"
+    assert L.format_ternary_note(found, missing, counts, "B-FE-ND")[0] == (
+        f"Ternary TDB lookup: folder {missing} not found (set TERNARY_TDB_DIR). The competing side is the binary ensemble only.")
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    found, counts = L.find_ternary_tdbs(SYSTEM, empty)
+    assert found == [] and counts["scanned"] == 0
+    assert L.format_ternary_note(found, empty, counts, "B-FE-ND")[0] == (
+        f"No full ternary TDB found for B-FE-ND in {empty} (0 files scanned). The competing side is the binary ensemble only.")
+    a_file = write(tmp_path, "afile.txt", "x")
+    assert L.find_ternary_tdbs(SYSTEM, a_file)[1]["folder"] == "not_a_directory"
+    folder = tmp_path / "mix"
+    (folder / "dir.tdb").mkdir(parents=True)                                              # a folder called *.tdb is not a file
+    (folder / "binary.tdb").write_bytes(b"\x00\x01\x02ELEMENT FE !\x00")
+    write(folder, "ok.tdb", TERNARY)
+    (folder / "latin1.tdb").write_bytes(TERNARY.encode("utf-8") + "$ café ".encode("latin-1") + b"\n")      # not valid UTF-8
+    real = Path.read_bytes
+    monkeypatch.setattr(Path, "read_bytes", lambda self: (_ for _ in ()).throw(PermissionError("denied")) if self.name == "ok.tdb" else real(self))
+    found, counts = L.find_ternary_tdbs(SYSTEM, folder)
+    assert [f["file"] for f in found] == ["latin1.tdb"]
+    assert (counts["scanned"], counts["unreadable"], counts["candidates"]) == (3, 2, 1)         # binary.tdb and the OSError
+
+
+def test_the_lookup_never_raises(monkeypatch):
+    monkeypatch.setattr(L, "find_ternary_tdbs", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("boom")))
+    lines = L.ternary_note_lines("B-FE-ND")
+    assert len(lines) == 2 and lines[0].startswith("Ternary TDB lookup: not available (RuntimeError).") and lines[1] == L.CLOSING
+    assert "not a ternary" in L.ternary_note_lines("A-B")[0] and "not a ternary" in L.ternary_note_lines("")[0]
+
+
+# ---------------------------------------------------------------------------------------------- test 7
+def test_output_is_sorted_deterministic_and_nothing_is_written(tmp_path, capsys, monkeypatch):
+    for name in ("b/x.tdb", "a/y.tdb", "Z.tdb", "m.TDB"):
+        write(tmp_path, name, TERNARY)
+    write(tmp_path, "skip.txt", TERNARY)
+    cwd = tmp_path.parent / (tmp_path.name + "_cwd")
+    cwd.mkdir()
+    monkeypatch.chdir(cwd)
+    before, stage5, cwd_before = tree(tmp_path), sorted(os.listdir(STAGE5)), sorted(os.listdir(cwd))
+    first = L.find_ternary_tdbs(SYSTEM, tmp_path)
+    assert first == L.find_ternary_tdbs(SYSTEM, tmp_path)
+    assert [f["file"] for f in first[0]] == sorted(f["file"] for f in first[0]) == ["Z.tdb", "a/y.tdb", "b/x.tdb", "m.TDB"]
+    assert L.main(["--elements", "FE", "ND", "B", "--dir", str(tmp_path)]) == 0
+    out1 = capsys.readouterr().out
+    assert L.main(["--elements", "B", "ND", "FE", "--dir", str(tmp_path)]) == 0
+    assert capsys.readouterr().out == out1                                                 # order of the elements does not matter
+    assert tree(tmp_path) == before and sorted(os.listdir(STAGE5)) == stage5 and sorted(os.listdir(cwd)) == cwd_before
+
+
+def test_the_module_imports_neither_pycalphad_nor_pymatgen():
+    tree_ = ast.parse((STAGE5 / "ternary_lookup.py").read_text(encoding="utf-8"))
+    imported = {n.names[0].name.split(".")[0] for n in ast.walk(tree_) if isinstance(n, ast.Import)}
+    imported |= {n.module.split(".")[0] for n in ast.walk(tree_) if isinstance(n, ast.ImportFrom) and n.module}
+    assert not imported & {"pycalphad", "pymatgen", "mp_api", "numpy", "scipy", "psycopg2"}
+    code = f"import sys; sys.path.insert(0, {str(STAGE5)!r}); import ternary_lookup; print(sorted(m for m in sys.modules if m.split('.')[0] in ('pycalphad','pymatgen','mp_api')))"
+    out = subprocess.run([sys.executable, "-I", "-B", "-c", code], capture_output=True, text=True)
+    assert out.returncode == 0 and out.stdout.strip() == "[]", out.stderr
+
+
+# ---------------------------------------------------------------------------------------------- the note, exactly
+def test_the_note_for_found_none_and_closing_wording(tmp_path):
+    f1, f2 = write(tmp_path, "a.tdb", TERNARY), write(tmp_path, "sub/b.tdb", LARGER)
+    write(tmp_path, "c.tdb", ONLY_BINARY)
+    found, counts = L.find_ternary_tdbs(SYSTEM, tmp_path)
+    first, second = L.format_ternary_note(found, tmp_path, counts, "B-FE-ND")
+    assert first == (f"Full ternary TDB candidates for B-FE-ND in {tmp_path}: a.tdb (ternary, 1 ternary parameter, sha256 {sha12(f1)}); "
+                     f"sub/b.tdb (larger, 1 ternary parameter, sha256 {sha12(f2)}). Not used in this run: the competing side is the binary ensemble only.")
+    assert second == (L.CLOSING + " Scanned 3 .tdb files: 2 candidates, 1 with all three elements but no ternary parameter, "
+                      "0 without all three elements, 0 not readable.")
+    assert L.CLOSING == ('A "candidate" means the file mentions all three elements in at least one parameter; '
+                         "it was not loaded, not validated and not used.")
+    plural = write(tmp_path / "p", "p.tdb", HEAD + el("FE", "ND", "B") + "".join(f"PARAMETER L(LIQUID,FE,ND,B;{i}) 298.15 1; 6000 N !\n" for i in range(17)))
+    found, counts = L.find_ternary_tdbs(SYSTEM, plural.parent)
+    assert f"p.tdb (ternary, 17 ternary parameters, sha256 {sha12(plural)})" in L.format_ternary_note(found, plural.parent, counts, "B-FE-ND")[0]
+    none_dir = tmp_path / "none"
+    write(none_dir, "x.tdb", ONLY_BINARY)
+    found, counts = L.find_ternary_tdbs(SYSTEM, none_dir)
+    lines = L.format_ternary_note(found, none_dir, counts, "B-FE-ND")
+    assert lines[0] == f"No full ternary TDB found for B-FE-ND in {none_dir} (1 file scanned). The competing side is the binary ensemble only."
+    gone = tmp_path / "gone"
+    for folder_ in (tmp_path, none_dir, gone):                                                   # found, none, folder missing
+        found_, counts_ = L.find_ternary_tdbs(SYSTEM, folder_)
+        block = L.format_ternary_note(found_, folder_, counts_, "B-FE-ND")
+        assert len(block) == 2 and block[1].startswith(L.CLOSING)                              # the closing wording in every case
+
+
+# ---------------------------------------------------------------------------------------------- test 9: the folder
+def test_the_folder_argument_the_environment_variable_and_the_default(tmp_path):
+    repo = tmp_path / "repo"
+    write(repo / "data" / "tdb", "own/NdFeB.tdb", TERNARY)                                     # the author's own collection (default folder)
+    write(repo / "data" / "tdb" / "sgte_binary", "NdFeB-in-binary.tdb", TERNARY)                # the binary collection: excluded
+    other, third = tmp_path / "other", tmp_path / "third"
+    write(other, "other.tdb", TERNARY)
+    write(third, "third.tdb", LARGER)
+    default = L.ternary_note_lines("B-FE-ND", env={}, repo_root=repo)
+    assert "own/NdFeB.tdb (ternary" in default[0] and "NdFeB-in-binary" not in default[0] and "Scanned 1 .tdb file:" in default[1]
+    env = {"TERNARY_TDB_DIR": str(other)}
+    assert f"in {other}: other.tdb (ternary" in L.ternary_note_lines("B-FE-ND", env=env, repo_root=repo)[0]
+    assert f"in {third}: third.tdb (larger" in L.ternary_note_lines("B-FE-ND", dir_arg=str(third), env=env, repo_root=repo)[0]   # --dir wins
+    # the binary folder is only excluded in the default scan, and SGTE_BINARY_DIR moves the exclusion
+    moved = {"SGTE_BINARY_DIR": str(repo / "data" / "tdb" / "own")}
+    note = L.ternary_note_lines("B-FE-ND", env=moved, repo_root=repo)
+    assert "own/NdFeB.tdb" not in note[0] and "sgte_binary/NdFeB-in-binary.tdb (ternary" in note[0]
+    assert L.resolve_folder(None, {}, repo) == (repo / "data" / "tdb", repo / "data" / "tdb" / "sgte_binary")
+    assert L.resolve_folder(str(other), env, repo) == (other, None) and L.resolve_folder(None, env, repo) == (other, None)
+
+
+def test_the_cli_reads_the_environment_and_prints_the_note(tmp_path, capsys, monkeypatch):
+    write(tmp_path, "t.tdb", TERNARY)
+    monkeypatch.setenv("TERNARY_TDB_DIR", str(tmp_path))
+    assert L.main(["--elements", "FE", "ND", "B"]) == 0
+    out = capsys.readouterr().out.splitlines()
+    assert out[0].startswith(f"Full ternary TDB candidates for B-FE-ND in {tmp_path}: t.tdb (ternary, 1 ternary parameter, sha256 ")
+    monkeypatch.setenv("TERNARY_TDB_DIR", str(tmp_path / "gone"))
+    assert L.main(["--elements", "FE", "ND", "B"]) == 0 and "not found (set TERNARY_TDB_DIR)" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------------------------------------- test 8: the desktop summary
 @pytest.mark.parametrize("name", ["fresh", "cached", "fresh_mixed", "gate_failed", "no_rows", "sisso_unavailable", "no_dft_entry"])
-def test_the_desktop_summary_is_unchanged(name):
+@pytest.mark.parametrize("situation", ["found", "none", "missing"])
+def test_the_summary_is_the_old_text_plus_exactly_the_block(name, situation, tmp_path, monkeypatch):
+    folder = tmp_path / "tdb"
+    if situation == "found":
+        f = write(folder, "NdFeB.tdb", TERNARY)
+        write(folder, "other.tdb", ONLY_BINARY)
+        block = [f"Full ternary TDB candidates for B-FE-ND in {folder}: NdFeB.tdb (ternary, 1 ternary parameter, sha256 {sha12(f)}). "
+                 "Not used in this run: the competing side is the binary ensemble only.",
+                 L.CLOSING + " Scanned 2 .tdb files: 1 candidate, 1 with all three elements but no ternary parameter, 0 without all three elements, 0 not readable."]
+    elif situation == "none":
+        write(folder, "x.tdb", ONLY_BINARY)
+        block = [f"No full ternary TDB found for B-FE-ND in {folder} (1 file scanned). The competing side is the binary ensemble only.",
+                 L.CLOSING + " Scanned 1 .tdb file: 0 candidates, 1 with all three elements but no ternary parameter, 0 without all three elements, 0 not readable."]
+    else:
+        block = [f"Ternary TDB lookup: folder {folder} not found (set TERNARY_TDB_DIR). The competing side is the binary ensemble only.", L.CLOSING]
+    monkeypatch.setenv("TERNARY_TDB_DIR", str(folder))
     result = summary_cases()[name]
     before = copy.deepcopy(result)
-    assert summary(result) == GOLDEN[name]
-    assert result == before
+    out = summary(result)
+    assert out == GOLDEN[name] + [""] + block                      # the old text, byte for byte, then one blank line and the block
+    assert result == before                                        # no row, no number touched
+    assert sum(line == block[0] for line in out) == 1             # exactly one block, also in the early-return branches
