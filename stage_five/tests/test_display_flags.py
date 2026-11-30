@@ -10,7 +10,6 @@ import copy
 import hashlib
 import importlib
 import json
-import math
 import sys
 import types
 from pathlib import Path
@@ -339,71 +338,226 @@ def test_rule_numbers():
     assert f.mag_per_atom(None, 68) is None and f.mag_per_atom(1.0, 0) is None
 
 
-# ------------------------------------------------------------------------------------------ net moment from a structure
-class _Structure:
-    def __init__(self, magmom, n=None, key="magmom"):
-        n = len(magmom) if (n is None and magmom is not None) else n
-        self.site_properties = {} if magmom is None else {key: list(magmom)}
-        self._n = n
+# ------------------------------------------------------------------------------------------ test 7: the one summary call (mocked)
+class _Summary:
+    def __init__(self, docs=None, error=None):
+        self.docs, self.error, self.calls = docs, error, []
 
-    def __len__(self):
-        return self._n
-
-
-def test_net_moment_is_the_sum_of_the_site_magmoms_and_nsites_is_the_number_of_sites():
-    f = flags()
-    mm = [3.0] * 14 + [-0.5] * 2
-    assert f.net_magnetization(_Structure(mm)) == (pytest.approx(41.0), 16)      # 14 x 3.0 + 2 x (-0.5)
-    fields = f.candidate_fields(SimpleNamespace(structure=_Structure([2.0] * 8 + [0.0] * 4)))
-    assert fields == {"mag_per_atom_muB": 1.3333, "magnetic_flag": True}
-    assert f.candidate_fields(SimpleNamespace(structure=_Structure([0.01] * 20)))["magnetic_flag"] is False
+    def search(self, material_ids=None, fields=None):
+        self.calls.append({"material_ids": material_ids, "fields": fields})
+        if self.error is not None:
+            raise self.error
+        return self.docs
 
 
-@pytest.mark.parametrize("structure", [
-    _Structure(None), _Structure([1.0, 2.0], key="other"), _Structure([1.0, None, 2.0]),
-    _Structure([[0, 0, 1.0], [0, 0, 1.0]]), _Structure([1.0, 2.0], n=3), _Structure([1.0, "x"]), None,
+def _mpr(docs=None, error=None):
+    summary = _Summary(docs, error)
+    return SimpleNamespace(materials=SimpleNamespace(summary=summary)), summary
+
+
+class _MPID:                                    # the real client returns an id object, not a plain str
+    def __init__(self, text):
+        self.text = text
+
+    def __str__(self):
+        return self.text
+
+
+# modelled on the author's source check (B-Fe-Nd): mp-5182 1.84, Fe 2.80, Nd5(FeB3)2 0.168 flagged; Fe2B7 0.05 not
+SUMMARY = {"mp-5182": (125.2173787, 68), "mp-1271198": (2.804, 1), "mp-8793": (4.368, 26), "mp-1194531": (0.45, 9)}
+IDS = ["mp-5182-GGA", "mp-1271198-GGA", "mp-8793-GGA+U", "mp-1194531-GGA"]      # entry ids carry a functional suffix
+
+
+def _docs(skip=(), **overrides):
+    out = []
+    for mid, (total, n) in SUMMARY.items():
+        if mid in skip:
+            continue
+        total, n = overrides.get(mid, (total, n))
+        out.append(SimpleNamespace(material_id=_MPID(mid), total_magnetization=total, nsites=n))
+    return out
+
+
+def _cands(ids=IDS):
+    return [{"material_id": i, "formula": "x", "dGf_sisso_kJ_mol_atom": {"800.0": -1.0}} for i in ids]
+
+
+def test_values_are_attached_to_the_right_candidates_by_material_id_in_one_call():
+    mpr, summary = _mpr(list(reversed(_docs())))                    # the order of the answer does not matter
+    cands = _cands()
+    before = copy.deepcopy(cands)
+    flags().attach_magnetic_flags(cands, mpr)
+    assert summary.calls == [{"material_ids": ["mp-5182", "mp-1271198", "mp-8793", "mp-1194531"],
+                              "fields": ["material_id", "total_magnetization", "nsites"]}]      # ONE call
+    assert {c["material_id"]: (c["magnetic_flag"], c["mag_per_atom_muB"]) for c in cands} == {
+        "mp-5182-GGA": (True, 1.8414), "mp-1271198-GGA": (True, 2.804), "mp-8793-GGA+U": (True, 0.168),
+        "mp-1194531-GGA": (False, 0.05)}
+    for c, b in zip(cands, before):
+        assert {k: v for k, v in c.items() if k not in NEW_KEYS} == b                 # nothing else touched
+
+
+def test_plain_dict_documents_and_two_entries_of_one_material():
+    docs = [{"material_id": "mp-5182", "total_magnetization": 125.2173787, "nsites": 68}]
+    mpr, summary = _mpr(docs)
+    cands = _cands(["mp-5182-GGA", "mp-5182-GGA+U", "mp-5182"])
+    flags().attach_magnetic_flags(cands, mpr)
+    assert summary.calls[0]["material_ids"] == ["mp-5182"]                            # asked for once
+    assert all(c["magnetic_flag"] is True and c["mag_per_atom_muB"] == 1.8414 for c in cands)
+
+
+@pytest.mark.parametrize("mpr", [
+    _mpr(error=RuntimeError("503 from the API"))[0], _mpr(error=ValueError("bad id"))[0],
+    _mpr(error=ConnectionError("down"))[0], _mpr(None)[0], _mpr(5)[0], SimpleNamespace(), None,
 ])
-def test_no_usable_magmom_stores_nothing(structure):
-    f = flags()
-    assert f.net_magnetization(structure) is None
-    assert f.candidate_fields(SimpleNamespace(structure=structure)) == {}
-    assert f.candidate_fields(SimpleNamespace()) == {}               # an entry without a structure at all
+def test_a_failed_call_gives_no_keys_and_raises_nothing(mpr):
+    cands = _cands()
+    before = copy.deepcopy(cands)
+    flags().attach_magnetic_flags(cands, mpr)
+    assert cands == before
 
 
-class _Comp:
-    is_element = False
-
-    def __init__(self, formula, fractions):
-        self.reduced_formula, self._fr = formula, fractions
-        self.reduced_composition = ("reduced", formula)
-        self.fractional_composition = SimpleNamespace(get_el_amt_dict=lambda: dict(fractions))
-
-
-def _entry(structure_or_missing="missing"):
-    e = SimpleNamespace(composition=_Comp("Nd2Fe14B", {"Nd": 0.117647, "Fe": 0.823529, "B": 0.058824}), entry_id="mp-5182-GGA")
-    if structure_or_missing != "missing":
-        e.structure = structure_or_missing
-    return e
+@pytest.mark.parametrize("error", [RuntimeError("503"), ValueError("x"), ConnectionError("down"), KeyError("y")])
+def test_the_fetch_itself_never_raises_and_returns_nothing_on_failure(error):
+    mpr, summary = _mpr(error=error)
+    assert flags().magnetization_fields(mpr, IDS) == {} and len(summary.calls) == 1
+    assert flags().magnetization_fields(_mpr(_docs())[0], IDS) == {
+        "mp-5182-GGA": {"mag_per_atom_muB": 1.8414, "magnetic_flag": True},
+        "mp-1271198-GGA": {"mag_per_atom_muB": 2.804, "magnetic_flag": True},
+        "mp-8793-GGA+U": {"mag_per_atom_muB": 0.168, "magnetic_flag": True},
+        "mp-1194531-GGA": {"mag_per_atom_muB": 0.05, "magnetic_flag": False}}
 
 
-def _build(entry):
-    target = SimpleNamespace(elements=[1, 2, 3], reduced_composition=("reduced", "Nd2Fe14B"))
-    pd0 = SimpleNamespace(get_e_above_hull=lambda e, allow_negative=True: 0.0)
-    return _load("dft_sisso_predictor").build_candidates([entry], target, pd0, None)["mp-5182-GGA"]
+def test_failed_call_is_not_retried_and_no_call_without_a_client():
+    mpr, summary = _mpr(error=RuntimeError("503"))
+    flags().attach_magnetic_flags(_cands(), mpr)
+    assert len(summary.calls) == 1                                                    # no retry
+    mpr2, summary2 = _mpr(_docs())
+    flags().attach_magnetic_flags(_cands(["NO_MP_ENTRY", "", None]), mpr2)           # nothing to ask for: no call
+    assert summary2.calls == []
 
 
-def test_build_candidates_adds_the_two_optional_keys_only_when_magmom_exists():
-    plain = _build(_entry())                                        # no structure: the keys as before the badge
-    assert not any(k in plain for k in NEW_KEYS)
-    assert list(plain) == ["material_id", "formula", "prototype_formula", "match_type", "delta_x", "delta_x_euclid",
-                           "anchor_delta", "matches_target_composition", "composition_fractions",
-                           "e_above_hull_0K_eV_atom", "dGf_sisso_kJ_mol_atom"]
-    assert _build(_entry(_Structure(None))) == plain                # structure without magmom: identical
-    magnetic = _build(_entry(_Structure([125.217 / 68] * 68)))
-    assert magnetic["magnetic_flag"] is True and magnetic["mag_per_atom_muB"] == pytest.approx(1.8414, abs=1e-4)
-    assert {k: v for k, v in magnetic.items() if k not in NEW_KEYS} == plain       # nothing else changed
-    quiet = _build(_entry(_Structure([0.0] * 68)))
-    assert quiet["magnetic_flag"] is False and quiet["mag_per_atom_muB"] == 0.0
+def test_a_missing_id_gives_no_keys_to_that_candidate_only():
+    mpr, _ = _mpr(_docs(skip=("mp-1271198",)))
+    cands = _cands()
+    flags().attach_magnetic_flags(cands, mpr)
+    assert [("magnetic_flag" in c) for c in cands] == [True, False, True, True]
+
+
+@pytest.mark.parametrize("bad", [(None, 68), (125.2, None), (None, None), (125.2, 0), (125.2, -1), (float("nan"), 68),
+                                 ("125.2", 68), (125.2, "68")])
+def test_a_none_or_unusable_field_gives_no_keys(bad):
+    mpr, _ = _mpr(_docs(**{"mp-5182": bad}))
+    cands = _cands()
+    flags().attach_magnetic_flags(cands, mpr)
+    assert "magnetic_flag" not in cands[0] and "mag_per_atom_muB" not in cands[0]
+    assert all(c["magnetic_flag"] in (True, False) for c in cands[1:])               # the others are unaffected
+
+
+def test_a_missing_field_or_a_document_without_an_id_gives_no_keys():
+    docs = [SimpleNamespace(material_id="mp-5182", total_magnetization=125.2),                        # no nsites
+            {"material_id": "mp-1271198", "nsites": 1},                                               # no total
+            SimpleNamespace(material_id=None, total_magnetization=1.0, nsites=1),                     # no id
+            {"material_id": "mp-1194531", "total_magnetization": 0.45, "nsites": 9}]
+    mpr, _ = _mpr(docs)
+    cands = _cands()
+    flags().attach_magnetic_flags(cands, mpr)
+    assert [("magnetic_flag" in c) for c in cands] == [False, False, False, True]
+
+
+@pytest.mark.parametrize("entry_id, base", [
+    ("mp-5182-GGA", "mp-5182"), ("mp-5182-GGA+U", "mp-5182"), ("mp-5182", "mp-5182"), ("mvc-123-GGA", "mvc-123"),
+    ("NO_MP_ENTRY", None), ("", None), (None, None), ("mp-", None), ("mp-12x", None),
+])
+def test_entry_id_to_summary_id(entry_id, base):
+    assert flags().mp_base_id(entry_id) == base
+
+
+@pytest.mark.parametrize("name", ["display_flags", "dft_sisso_predictor", "desktop_screening_hook"])
+def test_the_site_moments_are_never_read(name):
+    src = Path(_load(name).__file__).read_text(encoding="utf-8")
+    assert "site_properties" not in src and "magmom" not in src.lower()
+
+
+def test_display_flags_imports_nothing_from_mp_or_pymatgen():
+    src = Path(flags().__file__).read_text(encoding="utf-8")
+    assert not any(w in src for w in ("import pymatgen", "from pymatgen", "mp_api", "import requests"))
+
+
+# ------------------------------------------------------------------------------------------ the run itself is unchanged
+class _FakeComposition:
+    def __init__(self, formula):
+        self.reduced_formula, self.elements = formula, ["Nd", "Fe", "B"]
+
+
+def _report(monkeypatch, mpr):
+    """sisso_report_from_entries with the heavy pymatgen parts replaced; only the candidate dicts are real."""
+    pred = _load("dft_sisso_predictor")
+    built = {"mp-5182-GGA": _candidate(material_id="mp-5182-GGA"),
+             "mp-1271198-GGA": _candidate(material_id="mp-1271198-GGA", formula="Fe")}
+    monkeypatch.setattr(pred, "Composition", _FakeComposition)
+    monkeypatch.setattr(pred, "PhaseDiagram", lambda entries: object())
+    monkeypatch.setattr(pred, "build_candidates", lambda *a, **k: copy.deepcopy(built))
+    monkeypatch.setattr(pred, "attach_sisso_energies", lambda pd0, candidates, temperatures: None)
+    monkeypatch.setattr(pred, "rank_candidates", lambda cands: list(cands))
+    monkeypatch.setattr(pred, "cap_prototypes", lambda ranked, n: ranked)
+    monkeypatch.setattr(pred, "_spacegroup", lambda entry: "Fm-3c")
+    entries = [SimpleNamespace(entry_id=i) for i in built]
+    return pred.sisso_report_from_entries("Nd2Fe14B", entries, [800.0], False, None, mpr=mpr)
+
+
+def test_a_working_call_adds_only_the_two_keys_to_the_report(monkeypatch):
+    plain = _report(monkeypatch, None)
+    mpr, summary = _mpr(_docs())
+    with_flags = _report(monkeypatch, mpr)
+    assert len(summary.calls) == 1 and not any(k in c for c in plain["candidates"] for k in NEW_KEYS)
+    assert [c["magnetic_flag"] for c in with_flags["candidates"]] == [True, True]
+    stripped = copy.deepcopy(with_flags)
+    for c in stripped["candidates"]:
+        for k in NEW_KEYS:
+            del c[k]
+    assert stripped == plain                                         # every other key, number and the match type
+
+
+@pytest.mark.parametrize("error", [RuntimeError("503"), ValueError("x"), ConnectionError("down")])
+def test_a_failing_call_leaves_the_report_exactly_as_it_is_without_the_call(monkeypatch, error):
+    assert _report(monkeypatch, _mpr(error=error)[0]) == _report(monkeypatch, None)
+
+
+def test_the_open_client_is_passed_on_by_predict_sisso_formation_gibbs(monkeypatch):
+    pred = _load("dft_sisso_predictor")
+    seen = {}
+
+    class FakeMPRester:
+        def __init__(self, key):
+            seen["key"], self.closed = key, False
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            self.closed = True
+            return False
+
+        def get_entries_in_chemsys(self, elements, additional_criteria=None):
+            seen["call"] = (elements, additional_criteria)
+            return ["entry"]
+
+    client = types.ModuleType("mp_api.client")
+    client.MPRester = FakeMPRester
+    monkeypatch.setitem(sys.modules, "mp_api", types.ModuleType("mp_api"))
+    monkeypatch.setitem(sys.modules, "mp_api.client", client)
+    monkeypatch.setattr(pred, "Composition", _FakeComposition)
+    monkeypatch.setattr(pred, "_resolve_mp_api_key", lambda key=None: "KEY")
+
+    def fake_report(formula, entries, temperatures, include_subsystems, flt, mpr=None):
+        seen["mpr_is_open_client"] = isinstance(mpr, FakeMPRester) and not mpr.closed
+        seen["entries"] = entries
+        return {"report": True}
+
+    monkeypatch.setattr(pred, "sisso_report_from_entries", fake_report)
+    assert pred.predict_sisso_formation_gibbs("Nd2Fe14B", [800.0]) == {"report": True}
+    assert seen["mpr_is_open_client"] is True and seen["entries"] == ["entry"] and seen["key"] == "KEY"
+    assert seen["call"] == (["B", "Fe", "Nd"], {"thermo_types": ["GGA_GGA+U"]})
 
 
 # ------------------------------------------------------------------------------------------ test 5: nothing else changes

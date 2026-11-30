@@ -5,15 +5,22 @@ Display-only flags for Stage 5 rows (Step A, item 1: magnetic badge).
 Nothing here enters an energy, band, margin, class or verdict, and nothing here is a result: the flag is a
 note that SISSO may read differently for a magnetic Materials Project entry (hypothesis, not validated;
 the finding is post-hoc, 2 magnetic vs 7 non-magnetic compounds of the 27 Nov calibration). Pure Python:
-no Materials Project call, no pymatgen import (a structure is read by duck typing).
+this module imports nothing from Materials Project or pymatgen; the caller passes in the `mpr` object.
 
 Rule:  m = abs(total_magnetization) / nsites  (muB per atom);  flag if m > MAG_THRESHOLD_MUB (strictly).
 Missing, non-numeric, non-finite or non-positive input gives NO FLAG, which never means "non-magnetic".
 A net moment of zero (an ideal antiferromagnet) is therefore not flagged (known limitation, kept on purpose).
+
+Data source (revised 30 Nov, option b): the Materials Project summary endpoint, fields total_magnetization and
+nsites, ONE call per fresh run for the candidate ids. The per-site moments of the structure are NOT used (they
+missed a magnetic Fe entry in the acceptance check). A failed call (any exception, a missing id, a missing
+field) leaves the candidate without the two keys; it never stops or changes a run and is not retried.
 """
 from __future__ import annotations
 
 import math
+import re
+from collections.abc import Mapping
 from numbers import Real
 
 MAG_THRESHOLD_MUB = 0.1     # engineering default for the display, not a finding; a value above it is flagged
@@ -26,6 +33,7 @@ MAGNETIC_FOOTNOTE = (
 )
 # rows read back from the database carry no magnetization value
 MAGNETIC_UNAVAILABLE_LINE = "magnetic flag: not available for this run (use Force recompute)."
+SUMMARY_FIELDS = ("material_id", "total_magnetization", "nsites")
 
 
 def _finite(x):
@@ -50,33 +58,61 @@ def magnetic_flag(total_magnetization, nsites) -> bool:
     return m is not None and m > MAG_THRESHOLD_MUB
 
 
-def net_magnetization(structure):
-    """(sum of the site 'magmom' values in muB, number of sites) read from a structure's site_properties,
-    or None if the structure has no usable 'magmom' (absent, a None entry, a vector, a length mismatch)."""
-    try:
-        magmom = structure.site_properties.get("magmom")
-        nsites = len(structure)
-        if magmom is None or len(magmom) != nsites:
-            return None
-        total = 0.0
-        for value in magmom:
-            x = _finite(value)
-            if x is None:
-                return None
-            total += x
-        return total, nsites
-    except Exception:
-        return None
-
-
-def candidate_fields(entry) -> dict:
-    """The two optional candidate keys for a fresh run: {'mag_per_atom_muB', 'magnetic_flag'}, or {} when the
-    entry carries no usable magmom (then nothing is stored and nothing is claimed)."""
-    got = net_magnetization(getattr(entry, "structure", None))
-    if got is None:
-        return {}
-    total, nsites = got
-    m = mag_per_atom(total, nsites)
+def candidate_fields(total_magnetization, nsites) -> dict:
+    """The two optional candidate keys {'mag_per_atom_muB', 'magnetic_flag'} from fetched numbers, or {} when the
+    numbers are unusable (then nothing is stored and nothing is claimed). The flag uses the unrounded value."""
+    m = mag_per_atom(total_magnetization, nsites)
     if m is None:
         return {}
-    return {"mag_per_atom_muB": round(m, 4), "magnetic_flag": magnetic_flag(total, nsites)}
+    return {"mag_per_atom_muB": round(m, 4), "magnetic_flag": m > MAG_THRESHOLD_MUB}
+
+
+def mp_base_id(entry_id):
+    """'mp-5182-GGA' / 'mp-5182-GGA+U' / 'mp-5182' -> 'mp-5182' (entry ids may carry a functional suffix, the summary
+    endpoint knows the plain material id); None if the id has no such form."""
+    found = re.match(r"^([A-Za-z]+-\d+)(?:-|$)", str(entry_id)) if entry_id is not None else None
+    return found.group(1) if found else None
+
+
+def _field(doc, name):
+    return doc.get(name) if isinstance(doc, Mapping) else getattr(doc, name, None)
+
+
+def magnetization_fields(mpr, candidate_ids) -> dict:
+    """{candidate id: {'mag_per_atom_muB', 'magnetic_flag'}} for the candidates with usable data, from ONE call
+    mpr.materials.summary.search(material_ids=[...], fields=[...]). `mpr` is the caller's Materials Project client
+    (None: no call). Never raises and never retries: any exception, a missing id or a missing or None field leaves
+    the candidate (or all of them) out."""
+    if mpr is None:
+        return {}
+    base_of = {}
+    for cid in candidate_ids:
+        base = mp_base_id(cid)
+        if base is not None:
+            base_of[str(cid)] = base
+    ids = list(dict.fromkeys(base_of.values()))
+    if not ids:
+        return {}
+    try:
+        by_base = {}
+        for doc in mpr.materials.summary.search(material_ids=ids, fields=list(SUMMARY_FIELDS)):
+            base = mp_base_id(_field(doc, "material_id"))
+            fields = candidate_fields(_field(doc, "total_magnetization"), _field(doc, "nsites"))
+            if base is not None and fields:
+                by_base.setdefault(base, fields)
+    except Exception:
+        return {}
+    return {cid: dict(by_base[base]) for cid, base in base_of.items() if base in by_base}
+
+
+def attach_magnetic_flags(candidates, mpr) -> None:
+    """Add the two optional keys to the candidate dicts that have data (one summary call, see magnetization_fields).
+    Never raises, so it can never stop or change a run; candidates without data stay exactly as they were."""
+    try:
+        got = magnetization_fields(mpr, [c.get("material_id") for c in candidates])
+        for cand in candidates:
+            fields = got.get(str(cand.get("material_id")))
+            if fields:
+                cand.update(fields)
+    except Exception:
+        return
