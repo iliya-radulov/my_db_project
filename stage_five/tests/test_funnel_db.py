@@ -33,6 +33,7 @@ psycopg2 = pytest.importorskip("psycopg2", reason="database tests skipped: psyco
 
 from test_funnel_freeze import FRACTIONS, row_for, track_b      # noqa: E402  (the same hand-built Track B outputs)
 
+SCRATCH_NAME = SCHEMA.strip('"').lower()                 # the scratch schema; a constant, because the connection object takes no new attributes
 FORBIDDEN_SCHEMAS = {"alloy_lab", "public", "information_schema"}
 CHECK, NOT_NULL, FK, RESTRICT, BAD_JSON = "23514", "23502", "23503", "23001", "22P02"
 FK_TRUNCATE = "0A000"            # PostgreSQL refuses a plain TRUNCATE of a referenced table itself, before any trigger is reached
@@ -49,7 +50,7 @@ def _migration_text(schema):
 
 @pytest.fixture(scope="module")
 def conn():
-    name = SCHEMA.strip('"').lower()
+    name = SCRATCH_NAME
     if name in FORBIDDEN_SCHEMAS or name.startswith("pg_") or not re.fullmatch(r"[a-z][a-z0-9_]{0,40}", name):
         pytest.fail(f"refusing to run: FUNNEL_SCRATCH_SCHEMA={SCHEMA!r} is not a valid scratch schema name "
                     "(never alloy_lab, public or a system schema)", pytrace=False)
@@ -62,7 +63,6 @@ def conn():
                         "transaction and roll it back, so give a name that is not in use", pytrace=False)
         cur.execute(f"CREATE SCHEMA {name}")
         cur.execute(_migration_text(name))
-        connection.name = name
         yield connection
     finally:
         connection.rollback()                            # nothing is ever committed
@@ -124,25 +124,25 @@ def insert_outcome(cur, prediction_id, *, tc=None, ds=None, field=None, composit
 
 
 # ---------------------------------------------------------------------------------------------- the scratch schema itself
-def test_the_tests_run_in_the_scratch_schema_and_never_in_the_real_one(conn, cur):
-    assert one(cur, "SHOW search_path")[0].strip('"').lower() == conn.name != "alloy_lab"
+def test_the_tests_run_in_the_scratch_schema_and_never_in_the_real_one(cur):
+    assert one(cur, "SHOW search_path")[0].strip('"').lower() == SCRATCH_NAME != "alloy_lab"
     assert one(cur, "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace "
-                    "WHERE n.nspname = %s AND c.relname IN ('funnel_predictions', 'funnel_outcomes')", (conn.name,))[0] == 2
+                    "WHERE n.nspname = %s AND c.relname IN ('funnel_predictions', 'funnel_outcomes')", (SCRATCH_NAME,))[0] == 2
 
 
-def test_applying_the_file_a_second_time_changes_nothing_and_keeps_the_rows_and_triggers(conn, cur):
+def test_applying_the_file_a_second_time_changes_nothing_and_keeps_the_rows_and_triggers(cur):
     objects = ("SELECT 'c', conname FROM pg_constraint c JOIN pg_namespace n ON n.oid = c.connamespace WHERE n.nspname = %s "
                "UNION ALL SELECT 't', tgname FROM pg_trigger t JOIN pg_class c ON c.oid = t.tgrelid JOIN pg_namespace n ON "
                "n.oid = c.relnamespace WHERE n.nspname = %s AND NOT tgisinternal "
                "UNION ALL SELECT 'r', c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = %s "
                "UNION ALL SELECT 'f', proname FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = %s "
                "ORDER BY 1, 2")
-    args = (conn.name,) * 4
+    args = (SCRATCH_NAME,) * 4
     before = rows(cur, objects, args)
     assert len([r for r in before if r[0] == "t"]) == 4 and len([r for r in before if r[0] == "c"]) >= 11
     pid = insert(cur, row_for())
-    cur.execute(_migration_text(conn.name))
-    cur.execute(_migration_text(conn.name))
+    cur.execute(_migration_text(SCRATCH_NAME))
+    cur.execute(_migration_text(SCRATCH_NAME))
     assert rows(cur, objects, args) == before
     assert one(cur, "SELECT count(*) FROM funnel_predictions WHERE id = %s", (pid,))[0] == 1
     refused(cur, "UPDATE funnel_predictions SET notes = 'x'", state=RESTRICT)                   # the triggers were recreated
@@ -211,7 +211,7 @@ def test_there_is_no_unique_constraint_so_an_identical_rerun_is_stored_again(cur
     assert one(cur, "SELECT count(*) FROM pg_index i JOIN pg_class c ON c.oid = i.indrelid JOIN pg_namespace n ON n.oid = c.relnamespace "
                     "WHERE n.nspname = current_schema() AND c.relname = 'funnel_predictions' AND i.indisunique AND NOT i.indisprimary")[0] == 0
     assert one(cur, "SELECT count(*) FROM pg_indexes WHERE schemaname = current_schema() AND tablename = 'funnel_predictions' "
-                    "AND indexdef LIKE '%(payload_sha256)'")[0] == 1                                   # the plain index exists
+                    "AND position('(payload_sha256)' in indexdef) > 0")[0] == 1                                   # the plain index exists
 
 
 def test_the_insert_statement_of_funnel_freeze_is_the_one_used_here_and_works(cur):
