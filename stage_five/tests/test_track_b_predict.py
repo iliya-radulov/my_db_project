@@ -116,12 +116,17 @@ def test_duplicates_collapse_to_the_mean_vector_and_shuffling_gives_identical_cu
 
 
 def test_plain_summation_would_not_be_order_independent():
-    """The data of the shuffle test do depend on the summation order (so that test can fail for a plain sum)."""
+    """The data of the shuffle test do depend on the summation order (so that test can fail for a plain sum). Plain = one addition
+    after the other; the built-in sum() of Python floats is compensated since Python 3.12 and is not used as the example."""
+    import functools
+    import operator
     table = _domain_table()
     members = [tf(table.loc[n, COLS]) for n in range(10, 17)]
     column = [m["Fe"] for m in members]
-    orders = {sum(np.random.RandomState(s).permutation(column)) for s in range(40)}
-    assert len(orders) > 1 and len({math.fsum(np.random.RandomState(s).permutation(column)) for s in range(40)}) == 1
+    assert all(type(v) is float for v in column)
+    plain = {functools.reduce(operator.add, [column[i] for i in np.random.RandomState(s).permutation(len(column))]) for s in range(40)}
+    exact = {math.fsum(column[i] for i in np.random.RandomState(s).permutation(len(column))) for s in range(40)}
+    assert len(plain) > 1 and len(exact) == 1
 
 
 # ---------------------------------------------------------------------------------------------- test 2: half-L1, nearest neighbour
@@ -148,6 +153,28 @@ def test_half_l1_and_the_nearest_neighbour_are_the_hand_values_with_an_interstit
     disjoint = pd.DataFrame([_composition({"Fe": 100}), _composition({"La": 100}), _composition({"Ni": 100})],
                             index=pd.Index([1, 2, 3], name="ID"))
     assert list(T.build_domain(disjoint).nn_distances) == [1.0, 1.0, 1.0]            # 1 = disjoint, never above
+
+
+def test_the_query_distance_is_half_l1_to_the_nearest_unique_composition_by_hand(ctx):
+    toy = T.Context(ctx.tables, T.build_domain(_toy()), None)                        # the toy domain: Fe100.0, Fe50.0-La50.0, ...+H10.0
+    far = T.predict(toy, {"Er": 100})["domain"]                                      # disjoint from all three: distance 1
+    assert far["distance"] == 1.0 and far["status"] == T.OUT_OF_DOMAIN
+    half = T.predict(toy, {"Fe": 50, "Er": 50})["domain"]                            # 0.5 from Fe100.0 and from Fe50.0-La50.0 (a tie: the first key)
+    assert half["distance"] == pytest.approx(0.5, abs=1e-15) and half["nearest"]["formula"] == "Fe100.0" and half["nearest"]["nims_ids"] == [1, 4]
+    inner = T.predict(toy, {"Fe": 50, "La": 50, "H": 5})["domain"]                   # between the two La compositions; H as a true fraction
+    q = (50 / 105, 50 / 105, 5 / 105)
+    d_b = 0.5 * (abs(q[0] - 0.5) + abs(q[1] - 0.5) + q[2])
+    d_c = 0.5 * (abs(q[0] - 50 / 110) + abs(q[1] - 50 / 110) + abs(q[2] - 10 / 110))
+    assert d_c < d_b and inner["nearest"]["formula"] == "Fe50.0-La50.0+H10.0" and inner["distance"] == pytest.approx(d_c, abs=1e-15)
+
+
+def test_the_reported_distance_is_the_smallest_half_l1_distance_on_the_synthetic_domain(ctx):
+    for query in (QUERY, {"La": 7.1, "Fe": 70.0, "Si": 11.5, "Ni": 11.4}, {"Fe": 60, "Co": 40}, {"La": 1, "Fe": 11.4, "Si": 1.6, "H": 0.5}):
+        x, _ = T.query_to_true_fractions(query)
+        q = [x[c] for c in COLS]
+        distances = [T.half_l1(q, v) for v in ctx.domain.vectors]
+        out = T.predict(_with_cutoffs(ctx, 0.0, 0.0), query)["domain"]               # cutoffs 0: no fit is needed to get the distance
+        assert out["distance"] == min(distances) and out["nearest"]["formula"] == ctx.domain.keys[int(np.argmin(distances))]
 
 
 def test_the_cutoffs_are_numpy_linear_percentiles_of_the_nearest_neighbour_distances():
