@@ -184,8 +184,10 @@ def tree(folder):
 def test_exact_ternary_with_a_ternary_parameter_is_listed_as_ternary(tmp_path):
     f = write(tmp_path, "NdFeB.tdb", TERNARY)
     found, counts = L.find_ternary_tdbs(SYSTEM, tmp_path)
-    assert found == [{"file": "NdFeB.tdb", "class": "ternary", "n_ternary_parameters": 1, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}]
-    assert counts == {"folder": "ok", "scanned": 1, "candidates": 1, "no_ternary_parameter": 0, "missing_element": 0, "unreadable": 0}
+    assert found == [{"file": "NdFeB.tdb", "class": "ternary", "n_ternary_parameters": 1, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
+                      "identical_copies": 0, "paths": ["NdFeB.tdb"]}]
+    assert counts == {"folder": "ok", "scanned": 1, "candidates": 1, "distinct_candidates": 1, "no_ternary_parameter": 0,
+                      "missing_element": 0, "unreadable": 0}
 
 
 def test_a_larger_database_with_a_ternary_parameter_is_listed_as_larger(tmp_path):
@@ -268,7 +270,7 @@ def test_the_lookup_never_raises(monkeypatch):
 # ---------------------------------------------------------------------------------------------- test 7
 def test_output_is_sorted_deterministic_and_nothing_is_written(tmp_path, capsys, monkeypatch):
     for name in ("b/x.tdb", "a/y.tdb", "Z.tdb", "m.TDB"):
-        write(tmp_path, name, TERNARY)
+        write(tmp_path, name, TERNARY + f"$ a different file: {name}\n")                 # identical content would be one entry
     write(tmp_path, "skip.txt", TERNARY)
     cwd = tmp_path.parent / (tmp_path.name + "_cwd")
     cwd.mkdir()
@@ -302,8 +304,8 @@ def test_the_note_for_found_none_and_closing_wording(tmp_path):
     first, second = L.format_ternary_note(found, tmp_path, counts, "B-FE-ND")
     assert first == (f"Full ternary TDB candidates for B-FE-ND in {tmp_path}: a.tdb (ternary, 1 ternary parameter, sha256 {sha12(f1)}); "
                      f"sub/b.tdb (larger, 1 ternary parameter, sha256 {sha12(f2)}). Not used in this run: the competing side is the binary ensemble only.")
-    assert second == (L.CLOSING + " Scanned 3 .tdb files: 2 candidates, 1 with all three elements but no ternary parameter, "
-                      "0 without all three elements, 0 not readable.")
+    assert second == (L.CLOSING + " Scanned 3 .tdb files: 2 candidate paths (2 distinct files), 1 with all three elements but no ternary "
+                      "parameter, 0 without all three elements, 0 not readable.")
     assert L.CLOSING == ('A "candidate" means the file mentions all three elements in at least one parameter; '
                          "it was not loaded, not validated and not used.")
     plural = write(tmp_path / "p", "p.tdb", HEAD + el("FE", "ND", "B") + "".join(f"PARAMETER L(LIQUID,FE,ND,B;{i}) 298.15 1; 6000 N !\n" for i in range(17)))
@@ -354,7 +356,7 @@ def test_the_cli_reads_the_environment_and_prints_the_note(tmp_path, capsys, mon
 
 # ---------------------------------------------------------------------------------------------- test 8: the desktop summary
 @pytest.mark.parametrize("name", ["fresh", "cached", "fresh_mixed", "gate_failed", "no_rows", "sisso_unavailable", "no_dft_entry"])
-@pytest.mark.parametrize("situation", ["found", "none", "missing"])
+@pytest.mark.parametrize("situation", ["found", "copies", "none", "missing"])
 def test_the_summary_is_the_old_text_plus_exactly_the_block(name, situation, tmp_path, monkeypatch):
     folder = tmp_path / "tdb"
     if situation == "found":
@@ -362,11 +364,23 @@ def test_the_summary_is_the_old_text_plus_exactly_the_block(name, situation, tmp
         write(folder, "other.tdb", ONLY_BINARY)
         block = [f"Full ternary TDB candidates for B-FE-ND in {folder}: NdFeB.tdb (ternary, 1 ternary parameter, sha256 {sha12(f)}). "
                  "Not used in this run: the competing side is the binary ensemble only.",
-                 L.CLOSING + " Scanned 2 .tdb files: 1 candidate, 1 with all three elements but no ternary parameter, 0 without all three elements, 0 not readable."]
+                 L.CLOSING + " Scanned 2 .tdb files: 1 candidate path (1 distinct file), 1 with all three elements but no ternary parameter, "
+                 "0 without all three elements, 0 not readable."]
+    elif situation == "copies":
+        c1 = write(folder, "a/NdFeB.tdb", TERNARY)
+        write(folder, "b/NdFeB.tdb", TERNARY)
+        write(folder, "c/NdFeB_copy.TDB", TERNARY)
+        c2 = write(folder, "d/other.tdb", LARGER)
+        block = [f"Full ternary TDB candidates for B-FE-ND in {folder}: a/NdFeB.tdb (ternary, 1 ternary parameter, sha256 {sha12(c1)}) "
+                 f"(+2 identical copies); d/other.tdb (larger, 1 ternary parameter, sha256 {sha12(c2)}). "
+                 "Not used in this run: the competing side is the binary ensemble only.",
+                 L.CLOSING + " Scanned 4 .tdb files: 4 candidate paths (2 distinct files), 0 with all three elements but no ternary parameter, "
+                 "0 without all three elements, 0 not readable."]
     elif situation == "none":
         write(folder, "x.tdb", ONLY_BINARY)
         block = [f"No full ternary TDB found for B-FE-ND in {folder} (1 file scanned). The competing side is the binary ensemble only.",
-                 L.CLOSING + " Scanned 1 .tdb file: 0 candidates, 1 with all three elements but no ternary parameter, 0 without all three elements, 0 not readable."]
+                 L.CLOSING + " Scanned 1 .tdb file: 0 candidate paths (0 distinct files), 1 with all three elements but no ternary parameter, "
+                 "0 without all three elements, 0 not readable."]
     else:
         block = [f"Ternary TDB lookup: folder {folder} not found (set TERNARY_TDB_DIR). The competing side is the binary ensemble only.", L.CLOSING]
     monkeypatch.setenv("TERNARY_TDB_DIR", str(folder))
@@ -423,3 +437,66 @@ def test_the_nims_pattern_is_found_as_a_larger_database(tmp_path):
     assert L.parse_tdb_text(abbreviated_elements, SYSTEM)[0] == {"AL", "B", "CO", "CU", "FE", "GA", "ND", "PR"}
     only_full = NIMS_LIKE.replace("PAR ", "PARX ")                                              # without the rule: no parameter is read
     assert L.parse_tdb_text(only_full, SYSTEM)[1] == 0
+
+
+# ---------------------------------------------------------------------------------------------- follow-up: identical copies are one entry
+def test_identical_copies_are_one_entry_with_the_first_sorted_path(tmp_path):
+    for name in ("b/copy_of_it.tdb", "a/original.tdb", "Z/third.TDB"):                       # same bytes, three folders, three names
+        write(tmp_path, name, TERNARY)
+    found, counts = L.find_ternary_tdbs(SYSTEM, tmp_path)
+    assert len(found) == 1
+    e = found[0]
+    assert (e["file"], e["class"], e["n_ternary_parameters"], e["identical_copies"]) == ("Z/third.TDB", "ternary", 1, 2)   # 'Z' sorts first
+    assert e["paths"] == ["Z/third.TDB", "a/original.tdb", "b/copy_of_it.tdb"]
+    assert (counts["candidates"], counts["distinct_candidates"], counts["scanned"]) == (3, 1, 3)
+    first, second = L.format_ternary_note(found, tmp_path, counts, "B-FE-ND")
+    assert f"Z/third.TDB (ternary, 1 ternary parameter, sha256 {e['sha256'][:12]}) (+2 identical copies). Not used in this run:" in first
+    assert "3 candidate paths (1 distinct file)" in second and first.count("sha256") == 1
+
+
+def test_one_identical_copy_is_singular_and_no_copy_adds_no_words(tmp_path):
+    write(tmp_path, "a.tdb", TERNARY)
+    write(tmp_path, "b.tdb", TERNARY)
+    write(tmp_path, "c.tdb", LARGER)
+    found, counts = L.find_ternary_tdbs(SYSTEM, tmp_path)
+    first, second = L.format_ternary_note(found, tmp_path, counts, "B-FE-ND")
+    assert "a.tdb (ternary, 1 ternary parameter, sha256 " in first and "(+1 identical copy)" in first and "(+1 identical copies)" not in first
+    assert first.count("identical cop") == 1                                                  # c.tdb has no copy and no such words
+    assert "3 candidate paths (2 distinct files)" in second
+    one = tmp_path / "one"
+    write(one, "x.tdb", TERNARY)
+    found_one, counts_one = L.find_ternary_tdbs(SYSTEM, one)
+    assert "1 candidate path (1 distinct file)" in L.format_ternary_note(found_one, one, counts_one, "B-FE-ND")[1]
+
+
+def test_different_files_are_not_grouped_even_with_the_same_name(tmp_path):
+    write(tmp_path, "a/NdFeB.tdb", TERNARY)
+    write(tmp_path, "b/NdFeB.tdb", TERNARY + "$ one more comment line\n")                     # same name, one byte more
+    write(tmp_path, "c/NdFeB.tdb", TERNARY.replace("+1000", "+1001"))                         # same name, another number
+    found, counts = L.find_ternary_tdbs(SYSTEM, tmp_path)
+    assert [(e["file"], e["identical_copies"]) for e in found] == [("a/NdFeB.tdb", 0), ("b/NdFeB.tdb", 0), ("c/NdFeB.tdb", 0)]
+    assert len({e["sha256"] for e in found}) == 3 and (counts["candidates"], counts["distinct_candidates"]) == (3, 3)
+    assert "identical" not in L.format_ternary_note(found, tmp_path, counts, "B-FE-ND")[0]
+
+
+def test_grouping_is_by_content_not_by_name(tmp_path):
+    write(tmp_path, "x/same_name.tdb", TERNARY)
+    write(tmp_path, "y/same_name.tdb", LARGER)                                                 # same name, different content
+    write(tmp_path, "z/other_name.tdb", TERNARY)                                               # other name, same content as x/
+    found, _ = L.find_ternary_tdbs(SYSTEM, tmp_path)
+    assert [(e["file"], e["class"], e["paths"]) for e in found] == [
+        ("x/same_name.tdb", "ternary", ["x/same_name.tdb", "z/other_name.tdb"]), ("y/same_name.tdb", "larger", ["y/same_name.tdb"])]
+
+
+def test_the_nims_pattern_in_eight_folders_is_one_larger_entry_with_seven_copies(tmp_path):
+    for i in range(8):
+        write(tmp_path, f"collection_{i}/Nd-mag-STAM_en.TDB", NIMS_LIKE)
+    write(tmp_path, "other/unrelated.tdb", HEAD + el("CR", "FE", "NI") + "PAR L(LIQUID,CR,FE,NI;0) 300 1; 6000 N!\n")
+    found, counts = L.find_ternary_tdbs(SYSTEM, tmp_path)
+    assert [(e["file"], e["class"], e["n_ternary_parameters"], e["identical_copies"]) for e in found] == [
+        ("collection_0/Nd-mag-STAM_en.TDB", "larger", 2, 7)]
+    assert (counts["scanned"], counts["candidates"], counts["distinct_candidates"], counts["missing_element"]) == (9, 8, 1, 1)
+    first, second = L.format_ternary_note(found, tmp_path, counts, "B-FE-ND")
+    assert "collection_0/Nd-mag-STAM_en.TDB (larger, 2 ternary parameters, sha256 " in first and "(+7 identical copies)" in first
+    assert first.count("Nd-mag-STAM_en.TDB") == 1                                              # listed once, not eight times
+    assert "8 candidate paths (1 distinct file)" in second

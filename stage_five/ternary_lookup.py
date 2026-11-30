@@ -18,7 +18,9 @@ Rules (a text heuristic):
   constituents (the tokens inside the parentheses up to ";", split on "," and ":", the phase name skipped, order and sublattice
   ignored); class "ternary" if the element set is exactly the three, "larger" if it has more elements;
 * files with the three elements but no ternary parameter, files that miss an element and unreadable files (OS error, a NUL byte)
-  are not listed, only counted. No file name is used for the decision.
+  are not listed, only counted. No file name is used for the decision;
+* candidates with the same SHA-256 are ONE entry (the same file often sits in several folders): the first path in sorted order,
+  then "(+N identical copies)". The counts give both numbers, candidate paths and distinct files.
 
 Folder: --dir, else $TERNARY_TDB_DIR, else data/tdb under the repository root, EXCLUDING the binary collection folder
 ($SGTE_BINARY_DIR, default data/tdb/sgte_binary). A folder that does not exist gives a note saying so; nothing here raises.
@@ -98,10 +100,13 @@ def _read_text(path: Path):
 # ------------------------------------------------------------------------------------------ the scan
 def find_ternary_tdbs(elements, folder, exclude=None):
     """(found, counts) for the *.tdb files under `folder` (recursive, sorted). `exclude`: a folder not to scan.
-    found: [{file, class, n_ternary_parameters, sha256}]; counts: {folder, scanned, candidates, no_ternary_parameter,
-    missing_element, unreadable} with folder one of "ok", "missing", "not_a_directory". Never raises."""
+    found: one entry per DISTINCT candidate file (same SHA-256 = same entry): {file (first path in sorted order), class,
+    n_ternary_parameters, sha256, identical_copies (further paths with the same content), paths (all of them)};
+    counts: {folder, scanned, candidates (paths), distinct_candidates, no_ternary_parameter, missing_element, unreadable}
+    with folder one of "ok", "missing", "not_a_directory". Never raises."""
     system = {str(e).strip().upper() for e in elements}
-    counts = {"folder": "ok", "scanned": 0, "candidates": 0, "no_ternary_parameter": 0, "missing_element": 0, "unreadable": 0}
+    counts = {"folder": "ok", "scanned": 0, "candidates": 0, "distinct_candidates": 0, "no_ternary_parameter": 0,
+              "missing_element": 0, "unreadable": 0}
     found: list[dict] = []
     try:
         root = Path(folder)
@@ -136,8 +141,15 @@ def find_ternary_tdbs(elements, folder, exclude=None):
             counts["no_ternary_parameter"] += 1
         else:
             counts["candidates"] += 1
-            found.append({"file": path.relative_to(root).as_posix(), "class": "ternary" if element_set == system else "larger",
-                          "n_ternary_parameters": n_ternary, "sha256": hashlib.sha256(raw).hexdigest()})
+            digest, relative = hashlib.sha256(raw).hexdigest(), path.relative_to(root).as_posix()
+            entry = next((e for e in found if e["sha256"] == digest), None)           # same content = same entry, whatever the name
+            if entry is None:
+                found.append({"file": relative, "class": "ternary" if element_set == system else "larger",
+                              "n_ternary_parameters": n_ternary, "sha256": digest, "identical_copies": 0, "paths": [relative]})
+            else:
+                entry["paths"].append(relative)
+                entry["identical_copies"] += 1
+    counts["distinct_candidates"] = len(found)
     return found, counts
 
 
@@ -152,12 +164,15 @@ def format_ternary_note(found, folder, counts, system="") -> list[str]:
     n = counts["scanned"]
     if found:
         items = "; ".join(f"{f['file']} ({f['class']}, {f['n_ternary_parameters']} ternary parameter"
-                          f"{'' if f['n_ternary_parameters'] == 1 else 's'}, sha256 {f['sha256'][:12]})" for f in found)
+                          f"{'' if f['n_ternary_parameters'] == 1 else 's'}, sha256 {f['sha256'][:12]})"
+                          + (f" (+{f['identical_copies']} identical cop{'y' if f['identical_copies'] == 1 else 'ies'})"
+                             if f.get("identical_copies") else "") for f in found)
         first = f"Full ternary TDB candidates for {label} in {folder}: {items}. Not used in this run: the competing side is the binary ensemble only."
     else:
         first = f"No full ternary TDB found for {label} in {folder} ({n} file{'' if n == 1 else 's'} scanned). {BINARY_ONLY}"
-    c = counts["candidates"]
-    detail = (f" Scanned {n} .tdb file{'' if n == 1 else 's'}: {c} candidate{'' if c == 1 else 's'}, "
+    c, d = counts["candidates"], counts.get("distinct_candidates", counts["candidates"])
+    detail = (f" Scanned {n} .tdb file{'' if n == 1 else 's'}: {c} candidate path{'' if c == 1 else 's'} "
+              f"({d} distinct file{'' if d == 1 else 's'}), "
               f"{counts['no_ternary_parameter']} with all three elements but no ternary parameter, "
               f"{counts['missing_element']} without all three elements, {counts['unreadable']} not readable.")
     return [first, CLOSING + detail]
