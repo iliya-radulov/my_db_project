@@ -433,6 +433,14 @@ def _display_values(r: dict) -> dict:
             "verdict": r["verdict"], "matched": False}
 
 
+# printed only under a table that shows Margin(ref), directly after the Margin(ref) footnote (Step A, item 4; text only)
+MARGIN_REF_CAVEAT = (
+    "Margin(ref) removes the elemental reference offsets (for instance Fe about -1.9 kJ at 800 K), not a "
+    "compound-specific offset: in the 27 Nov calibration (nine compounds, against CALPHAD) the SISSO error was "
+    "mainly an offset, already present at 800 K (CoSi -10.9 kJ)."
+)
+
+
 def format_comparison_table(rows: list[dict]) -> list[str]:
     """Monospace table with provenance in the first column (CLI and desktop preview)."""
     vals = [_display_values(r) for r in rows]
@@ -474,6 +482,7 @@ def format_comparison_table(rows: list[dict]) -> list[str]:
     if with_ref:
         lines.append("Margin(ref): SISSO put on the SER axis of the CALPHAD side (approximate); the class uses the "
                      "CALPHAD band and the plain margin only.")
+        lines.append(MARGIN_REF_CAVEAT)
     if any(r["verdict"] == "ensemble_unreliable" for r in rows):
         lines.append("ensemble_unreliable: the binary ensemble failed its gates; the band, if shown, must not be interpreted.")
     return lines
