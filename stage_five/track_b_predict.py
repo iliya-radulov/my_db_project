@@ -10,8 +10,9 @@ Track B predictions plus an applicability check, with provenance. No database, n
     python stage_five/track_b_predict.py heldout-check --data PATH
 
 * Training set (D6): the NIMS table built by `build_table` minus the two held-out papers (`DEFAULT_TEST_DOIS`), formed
-  exactly as `stage_four/mce_nims/evaluate.py` forms its held-out step (substring match on the lower-cased paper DOI,
-  `use_restored=False`, rows without annealing data kept as missing). Refit on every use (D2): RidgeCV pipeline for Tc
+  exactly as `stage_four/mce_nims/evaluate.py` forms its held-out step (substring match on the lower-cased paper DOI, rows
+  without annealing data kept as missing). The Tc table is the documented one: transition temperatures restored from the
+  lowest-field peak (`evaluate.py --target T_tr --restore-T-tr`, README); the |dS| table is not restored (`RESTORE_T_TR`). Refit on every use (D2): RidgeCV pipeline for Tc
   (primary), HistGradientBoostingRegressor(random_state=0) for |dS| (primary); the mean and the other model are returned
   as baselines. The models come from `evaluate.models`, the fitting from `evaluate.fit_predict`: imported, not copied.
 * Domain check (D3), rule frozen in stage_five/track_b_domain_rule_v1.md (its sha256 is part of every output): half-L1
@@ -61,6 +62,10 @@ METALS = list(METAL_ELEMENTS)                       # 24 columns, at.% summing t
 INTER = list(INTERSTITIALS.values())                # H, C, N, B: at.% per 100 metal (the build_table convention)
 COMPOSITION_COLUMNS = METALS + INTER
 TARGETS = ("T_tr", "dS")
+# The tables of the documented results (stage_four/mce_nims/README.md): Tc with the transition temperatures restored from the lowest-field
+# peak (`evaluate.py --target T_tr --restore-T-tr`), |dS| not restored. build_table applies the option to T_tr only. This is the one place
+# for the flags: prepare, heldout_check and the provenance all read it.
+RESTORE_T_TR = {"T_tr": True, "dS": False}
 UNITS = {"T_tr": "K", "dS": "J/kg K"}
 IN_FAMILY, BORDERLINE, OUT_OF_DOMAIN, NOT_RUN = "in_family", "borderline_domain", "out_of_domain", "not_run"
 EXTRAPOLATION_RISK = "extrapolation risk"
@@ -197,6 +202,11 @@ class Context:
     data_sha256: str | None
 
 
+def _table(df: pd.DataFrame, target: str):
+    """(table, features, n_missing_anneal) of a target, with the restore flag of RESTORE_T_TR."""
+    return build_table(df, target, RESTORE_T_TR[target])
+
+
 def _sha256(path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -215,7 +225,7 @@ def prepare(df: pd.DataFrame, data_path=None) -> Context:
     """Build the training tables and the domain from a load_nims table. Nothing is fitted here."""
     tables, ids = {}, set()
     for target in TARGETS:
-        table, features, _ = build_table(df, target, False)               # evaluate.py defaults: not restored, missing annealing kept
+        table, features, _ = _table(df, target)                           # Tc restored, |dS| not; missing annealing kept (as in training)
         is_test = _test_mask(table)
         tables[target] = (table, features, is_test)
         ids |= set(table.loc[~is_test, "nims_id"])
@@ -227,7 +237,7 @@ def provenance(ctx: Context) -> dict:
     return {"rule_version": RULE_VERSION, "rule_file_sha256": _sha256(RULE_FILE), "script_sha256": _sha256(__file__),
             "nims_file_sha256": ctx.data_sha256, "excluded_papers": list(DEFAULT_TEST_DOIS),
             "python": platform.python_version(), "numpy": np.__version__, "pandas": pd.__version__,
-            "scikit_learn": sklearn.__version__,
+            "scikit_learn": sklearn.__version__, "restore_T_tr": dict(RESTORE_T_TR),
             "training_rows_with_empty_interstitial_taken_as_0_for_the_domain": ctx.domain.n_missing_interstitial}
 
 
@@ -305,7 +315,7 @@ def heldout_check(df: pd.DataFrame) -> dict:
     """Predict the held-out rows exactly as evaluate.py does (same models, same seeds): per-point values and MAE per model."""
     result = {}
     for target in TARGETS:
-        table, features, _ = build_table(df, target, False)
+        table, features, _ = _table(df, target)
         is_test = _test_mask(table)
         X, y = table[features].to_numpy(float), table["y"].to_numpy(float)
         tr, te = np.where(~is_test)[0], np.where(is_test)[0]

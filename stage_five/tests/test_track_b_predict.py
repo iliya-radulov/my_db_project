@@ -22,7 +22,9 @@ import track_b_predict as T                       # noqa: E402  (stage_five is o
 evaluate = importlib.import_module("evaluate")    # stage_four/mce_nims, put on sys.path by track_b_predict
 METALS, INTER, COLS = T.METALS, T.INTER, T.COMPOSITION_COLUMNS
 TEST_DOIS = list(T.DEFAULT_TEST_DOIS)
-RULE_SHA256 = "67b681db02eff1e47a3b5070c43f65485e483294734bbc00560d4708141864a8"       # the frozen rule text of the scope
+RULE_SHA256 = "4bf7f2ff1bf7d4a20b047788eca187cfdc1fe9d49f7abc59242f009acc7f5630"       # the frozen rule text of the scope + the sentence of the follow-up
+RESTORE_SENTENCE = ("The Tc table is the documented one, transition temperatures restored from the lowest-field peak "
+                    "(evaluate.py --restore-T-tr); the |dS| table is not restored.")
 
 
 # ---------------------------------------------------------------------------------------------- a synthetic load_nims table
@@ -272,7 +274,7 @@ def test_predictions_equal_evaluate_fit_predict_on_the_same_table(df, ctx):
     x, _ = T.query_to_true_fractions(QUERY)
     conv = T.true_to_training_convention(x)
     for target, key, extra in (("T_tr", "Tc", {}), ("dS", "dS", {"field_T": 2.0})):
-        table, features, _ = evaluate.build_table(df, target, False)
+        table, features, _ = evaluate.build_table(df, target, target == "T_tr")          # the documented tables: Tc restored, |dS| not
         is_test = table["paper"].map(lambda p: any(d in p for d in TEST_DOIS)).to_numpy()
         X, y = table[features].to_numpy(float), table["y"].to_numpy(float)
         values = {**conv, "anneal_time_h": 168.0, "anneal_temp_K": 1273.0, **extra}
@@ -348,7 +350,8 @@ def test_two_calls_give_identical_output_without_timestamps_and_with_the_provena
     assert not {k.lower() for k in _keys(first)} & {"timestamp", "created", "generated", "date", "datetime", "time_utc", "retrieved_at"}
     prov = first["provenance"]
     assert {"rule_version", "rule_file_sha256", "script_sha256", "nims_file_sha256", "excluded_papers", "python", "numpy", "pandas",
-            "scikit_learn"} <= set(prov)
+            "scikit_learn", "restore_T_tr"} <= set(prov)
+    assert prov["restore_T_tr"] == {"T_tr": True, "dS": False}
     assert prov["rule_version"] == "track_b_domain_rule_v1" and prov["excluded_papers"] == TEST_DOIS and prov["nims_file_sha256"] is None
     assert prov["rule_file_sha256"] == hashlib.sha256(T.RULE_FILE.read_bytes()).hexdigest() == RULE_SHA256
     assert prov["script_sha256"] == hashlib.sha256(open(T.__file__, "rb").read()).hexdigest()
@@ -363,6 +366,9 @@ def test_the_rule_file_is_the_frozen_text():
     assert hashlib.sha256(T.RULE_FILE.read_bytes()).hexdigest() == RULE_SHA256 and text.endswith("\n") and text.count("\n") == 8
     assert text.startswith("Track B domain rule v1 (30 Nov 2026; distance and scale settled 30 Nov 18:40).")
     assert "half-L1, d = 0.5 * sum_k |a_k - b_k|" in text and "numpy linear percentile" in text and "Written before any distance was computed." in text
+    item2 = text.split("\n")[2]
+    assert item2.startswith("2 Training rows: collapsed by composition_key") and item2.endswith("without the two held-out papers. " + RESTORE_SENTENCE)
+    assert text.count(RESTORE_SENTENCE) == 1
 
 
 def test_the_domain_block_names_the_nearest_nims_sample(df, ctx):
@@ -425,7 +431,7 @@ def test_the_cutoffs_file_is_identical_on_every_run(df, tmp_path, monkeypatch, c
 def test_heldout_check_equals_what_evaluate_computes_and_prints_no_distances(df, tmp_path, monkeypatch, capsys):
     result = T.heldout_check(df)
     for target in ("T_tr", "dS"):
-        table, features, _ = evaluate.build_table(df, target, False)
+        table, features, _ = evaluate.build_table(df, target, target == "T_tr")          # as `evaluate.py --target T_tr --restore-T-tr` / `--target dS`
         is_test = table["paper"].map(lambda p: any(d in p for d in TEST_DOIS)).to_numpy()
         X, y = table[features].to_numpy(float), table["y"].to_numpy(float)
         tr, te = np.where(~is_test)[0], np.where(is_test)[0]
@@ -463,7 +469,7 @@ def test_the_hydride_example_of_the_dataset_documentation():
 
 
 def test_a_true_fraction_query_becomes_exactly_the_build_table_convention(df):
-    table, features, _ = evaluate.build_table(df, "T_tr", False)
+    table, features, _ = evaluate.build_table(df, "T_tr", True)
     checked = 0
     for nims_id in (1, 6, 12, 20, 33):                                                  # includes rows with H 3.57
         built = table[table["nims_id"] == nims_id]
@@ -485,3 +491,59 @@ def test_the_conversion_is_one_function_per_direction():
     src = inspect.getsource(T)
     assert src.count("def training_to_true_fractions") == 1 and src.count("def true_to_training_convention") == 1
     assert src.count("100.0 *") == 1                                                    # the factor 100 appears in one place only
+
+
+# ---------------------------------------------------------------------------------------------- follow-up: the restored Tc table
+def _restore_only_sample():
+    """T_tr missing, a lowest-field peak temperature present, no |dS| value: it can reach the training data only through the restored Tc table."""
+    comp = _composition({"La": 7.1, "Fe": 40.0, "Si": 11.5, "Ni": 41.4})
+    return {"doi": "10.9999/restore", "composition_details": "restore only", "family": "Si+Ni", "anneal_time_h": 24.0, "anneal_temp_K": 1273.0,
+            "T_tr_K": float("nan"), "H_S_T": [1.0], "dS_max": [], "T_at_dS_max_K": [215.0], "dS_fwhm_K": [],
+            "H_ad_T": [], "dT_ad_max_K": [], "T_at_dT_ad_max_K": [], **comp}
+
+
+@pytest.fixture(scope="module")
+def df_plus(df):
+    return pd.concat([df, pd.DataFrame([_restore_only_sample()], index=pd.Index([100], name="ID"))])
+
+
+def test_the_flags_are_one_constant_and_the_provenance_records_them(ctx):
+    assert T.RESTORE_T_TR == {"T_tr": True, "dS": False}
+    assert T.predict(ctx, QUERY, field_T=2.0)["provenance"]["restore_T_tr"] == {"T_tr": True, "dS": False}
+    assert T.cutoffs_report(ctx)["provenance"]["restore_T_tr"] == {"T_tr": True, "dS": False}
+    import inspect
+    src = inspect.getsource(T)
+    assert src.count("RESTORE_T_TR[") == 1 and src.count("build_table(") == 1               # one place builds the tables, for prepare and heldout_check
+
+
+def test_the_tc_table_is_the_restored_one_and_the_ds_table_is_not(df, ctx):
+    restored, _, _ = evaluate.build_table(df, "T_tr", True)
+    plain, _, _ = evaluate.build_table(df, "T_tr", False)
+    assert len(restored) > len(plain) and ctx.tables["T_tr"][0].equals(restored) and not ctx.tables["T_tr"][0].equals(plain)
+    row = ctx.tables["T_tr"][0].set_index("nims_id").loc[1]                                      # sample 1 has no reported T_tr
+    assert math.isnan(df.loc[1, "T_tr_K"]) and row["y"] == df.loc[1, "T_at_dS_max_K"][0]          # restored from the lowest-field (1 T) peak
+    assert 1 not in set(plain["nims_id"])
+    assert ctx.tables["dS"][0].equals(evaluate.build_table(df, "dS", False)[0])                  # |dS| unaffected (build_table ignores the option for dS)
+    assert evaluate.build_table(df, "dS", True)[0].equals(evaluate.build_table(df, "dS", False)[0])
+
+
+def test_a_sample_with_a_missing_tr_but_a_peak_temperature_is_in_the_tc_table_and_so_in_the_domain(df, ctx, df_plus):
+    plus = T.prepare(df_plus)
+    tc, ds = plus.tables["T_tr"][0], plus.tables["dS"][0]
+    assert 100 in set(tc["nims_id"]) and tc.set_index("nims_id").loc[100, "y"] == 215.0           # in the Tc table, y from the peak temperature
+    assert 100 not in set(ds["nims_id"])                                                          # and not in the |dS| table
+    assert ds.equals(ctx.tables["dS"][0])                                                         # |dS| unaffected by the extra sample
+    assert plus.domain.n_rows == ctx.domain.n_rows + 1 and any(100 in ids for ids in plus.domain.nims_ids)   # so it is in the domain
+    plain_tc = evaluate.build_table(df_plus, "T_tr", False)[0]
+    ids_without_restore = set(plain_tc.loc[~plain_tc["paper"].map(lambda p: any(d in p for d in TEST_DOIS)), "nims_id"]) | set(ds["nims_id"])
+    assert 100 not in ids_without_restore                                                         # without the restore it would be nowhere
+    assert plus.domain.keys != ctx.domain.keys                                                    # the domain really changed
+    assert plus.tables["T_tr"][0].shape[0] == ctx.tables["T_tr"][0].shape[0] + 1
+
+
+def test_the_restored_sample_changes_the_tc_fit_but_not_the_ds_fit(ctx, df_plus):
+    plus = T.prepare(df_plus)
+    base = T.predict(ctx, QUERY, field_T=2.0)["predictions"]
+    more = T.predict(plus, QUERY, field_T=2.0)["predictions"]
+    assert more["Tc"]["primary"]["value"] != base["Tc"]["primary"]["value"]
+    assert more["dS"] == base["dS"]
