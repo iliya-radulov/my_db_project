@@ -303,6 +303,12 @@ def test_a_self_contradicting_track_b_output_raises_and_nothing_is_guessed(statu
                        track_b=_mutated(status, edit))
 
 
+def test_a_ds_prediction_without_its_field_or_the_reverse_is_refused_by_the_pairing_rule_itself():
+    for edit in (lambda o: o["predictions"]["dS"].update(field_T=None), lambda o: o["predictions"]["dS"].update(primary=None)):
+        with pytest.raises(ValueError, match="without a field_T, or a field_T without a prediction"):
+            F.columns_from_track_b(_mutated("in_family", edit))
+
+
 def test_the_mapping_does_not_change_its_input():
     out = track_b("in_family")
     before = copy.deepcopy(out)
