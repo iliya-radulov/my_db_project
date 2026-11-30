@@ -154,3 +154,15 @@ any SISSO temperature correction (the calibration of 27 Nov 2026 did not support
   J mol⁻¹ atom⁻¹ K⁻¹, SD 6.7; correction not adopted) is recorded under decision 2 and in "Calibration study", the
   frozen study files are listed, and the planned items are updated. No label, class rule, gate, merge-order rule,
   prototype filter, unit, engine rules version or stored value changed.
+* 1.1 addendum (2026-11-30): additive display and tooling changes (Step A, PRs #73 to #76, merge commits 64d72dc,
+  f665737, 6bbe4da, 83a4372); no new contract version. (a) Magnetic badge: `†` after the row label and one footnote
+  when abs(MP total_magnetization) / nsites > 0.1 µB/atom (an engineering default, not a finding; display only,
+  not in the ledger; cached runs print "not available"). The same symbol also marks an indicative margin in the
+  methods table (see Display rules); each footnote says which meaning applies. (b) One caveat line under the
+  `Margin(ref)` footnote (text only). (c) Two diagnostic tools, not wired into the engine and not results:
+  `pure_element_bound.py` (no equilibrium above the pure-element mixture; necessary, not sufficient; tolerance
+  0.05 kJ/mol-atom = `BOUND_TOL_KJ`) and `ternary_lookup.py` (lists TDB files that mention all three elements in a
+  parameter; they are not loaded, not validated and not used, the competing side stays the binary ensemble).
+  No label, class rule, gate, merge-order rule, prototype filter, unit, engine rules version, stored value or
+  frozen file changed. Not done: liquid-fraction dimming (no liquid fraction is stored; the same gap blocks the
+  f_L <= 0.50 rule of Contract v2.1 Phase 2).
