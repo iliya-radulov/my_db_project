@@ -213,13 +213,35 @@ FROZEN_GOLDEN: list = [
 ]
 # <<GOLDEN-END>>
 
+# Step A, item 4: a table that shows Margin(ref) gets exactly ONE more line, directly after the Margin(ref) footnote.
+# The goldens above stay exactly as captured; for the three tables that carry Margin(ref) (exact_ref, mixed and the
+# frozen LaFe9Si4 export) the expected text is built from the old golden plus that line, so the test itself shows that
+# nothing else differs. The other goldens (no Margin(ref)) are compared as they are.
+MARGIN_REF_CAVEAT_LINE = (
+    "Margin(ref) removes the elemental reference offsets (for instance Fe about -1.9 kJ at 800 K), not a "
+    "compound-specific offset: in the 27 Nov calibration (nine compounds, against CALPHAD) the SISSO error was "
+    "mainly an offset, already present at 800 K (CoSi -10.9 kJ)."
+)
+WITH_MARGIN_REF = ("exact_ref", "mixed")
+
+
+def with_caveat(old_golden):
+    lines = list(old_golden)
+    at = [i for i, line in enumerate(lines) if line.startswith("Margin(ref):")]
+    assert len(at) == 1
+    return lines[:at[0] + 1] + [MARGIN_REF_CAVEAT_LINE] + lines[at[0] + 1:]
+
+
+def expected(name):
+    return with_caveat(GOLDEN[name]) if name in WITH_MARGIN_REF else GOLDEN[name]
+
 
 # ------------------------------------------------------------------------------------------ tests 1 and 4
 @pytest.mark.parametrize("name", ["exact_ref", "exact_noref", "proto", "mixed", "unreliable"])
 def test_rows_without_new_keys_give_the_golden_table(name):
     rows = _fixtures()[name]
     assert all("magnetic_flag" not in r and "mag_per_atom_muB" not in r for r in rows)
-    assert table(rows) == GOLDEN[name]
+    assert table(rows) == expected(name)
 
 
 def test_frozen_lafe9si4_export_table_is_unchanged():
@@ -227,7 +249,7 @@ def test_frozen_lafe9si4_export_table_is_unchanged():
     rows = frozen_rows()
     assert all("magnetic_flag" not in r for r in rows)
     out = table(rows)
-    assert out == FROZEN_GOLDEN
+    assert out == with_caveat(FROZEN_GOLDEN)
     assert not any("†" in line for line in out)
 
 
@@ -297,7 +319,7 @@ def test_unflagged_table_has_neither_mark_nor_footnote_even_with_the_keys_presen
     for r in rows:
         r.update(mag_per_atom_muB=0.02, magnetic_flag=False)       # data present, below the threshold: no mark
     out = table(rows)
-    assert out == GOLDEN[name]                                      # not even a byte differs
+    assert out == expected(name)                                    # not even a byte differs
     assert not any("†" in line or "magnetic:" in line for line in out)
 
 
