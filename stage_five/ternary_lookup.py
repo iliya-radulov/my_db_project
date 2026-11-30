@@ -10,6 +10,9 @@ pycalphad, no pymatgen, no network. A file it lists is NOT loaded, NOT validated
 
 Rules (a text heuristic):
 * statements end at "!", comments run from "$" to the end of the line and are removed, symbols are compared in upper case;
+* the first word of a statement counts as ELEMENT or PARAMETER if it is a prefix of that keyword of at least three letters,
+  case-insensitive (ELE, ELEM, ... ; PAR, PARA, ...; real files such as the NIMS Nd-Fe-B database write PAR). No other keyword
+  is read, and PA, P, PARX, ELEMENTS do not count;
 * element set of a file = the symbols of its ELEMENT statements without VA and /-;
 * candidate = the element set contains all three system elements AND at least one PARAMETER statement lists all three among its
   constituents (the tokens inside the parentheses up to ";", split on "," and ":", the phase name skipped, order and sublattice
@@ -20,7 +23,8 @@ Rules (a text heuristic):
 Folder: --dir, else $TERNARY_TDB_DIR, else data/tdb under the repository root, EXCLUDING the binary collection folder
 ($SGTE_BINARY_DIR, default data/tdb/sgte_binary). A folder that does not exist gives a note saying so; nothing here raises.
 Limits: a candidate is not a validated assessment; the target phase (for example Nd2Fe14B) is not looked for in the file, the
-file is not loaded in pycalphad and its licence is not checked; abbreviated TDB keywords are not recognised.
+file is not loaded in pycalphad and its licence is not checked; keywords other than ELEMENT and PARAMETER (abbreviated or
+not) are neither recognised nor used.
 """
 from __future__ import annotations
 
@@ -38,7 +42,8 @@ BINARY_ONLY = "The competing side is the binary ensemble only."
 CLOSING = ('A "candidate" means the file mentions all three elements in at least one parameter; '
            "it was not loaded, not validated and not used.")
 _COMMENT = re.compile(r"\$[^\n]*")
-_PARAMETER = re.compile(r"\s*PARAMETER\s+[^\s(]+\s*\(([^)]*)\)", re.IGNORECASE)
+MIN_KEYWORD_LETTERS = 3
+_PARAMETER_REST = re.compile(r"\s*[^\s(]+\s*\(([^)]*)\)")        # what follows the keyword: TYPE(constituents;order)
 
 
 # ------------------------------------------------------------------------------------------ parsing
@@ -46,24 +51,32 @@ def system_label(elements) -> str:
     return "-".join(sorted(str(e).strip().upper() for e in elements))
 
 
+def is_keyword(word: str, full: str) -> bool:
+    """True if `word` is `full` or a prefix of it of at least MIN_KEYWORD_LETTERS letters (case-insensitive)."""
+    word = word.upper()
+    return len(word) >= MIN_KEYWORD_LETTERS and full.startswith(word)
+
+
 def parse_tdb_text(text: str, system) -> tuple[set, int]:
-    """(element set without VA and /-, number of PARAMETER statements that list all three system elements)."""
+    """(element set without VA and /-, number of PARAMETER statements that list all three system elements).
+    ELEMENT and PARAMETER are read in full or abbreviated to at least three letters; no other keyword is read."""
     wanted = {str(e).strip().upper() for e in system}
     elements: set[str] = set()
     n_ternary = 0
     for statement in _COMMENT.sub("", text).split("!"):
-        head = statement.lstrip()[:9].upper()
-        if head.startswith("ELEMENT"):
-            tokens = statement.split()
-            if len(tokens) > 1 and tokens[0].upper() == "ELEMENT":
-                symbol = tokens[1].upper()
-                if symbol not in ("VA", "/-"):
-                    elements.add(symbol)
-        elif head == "PARAMETER":
-            found = _PARAMETER.match(statement)
+        parts = statement.split(None, 1)
+        if len(parts) < 2:
+            continue
+        word, rest = parts
+        if is_keyword(word, "ELEMENT"):
+            symbol = rest.split()[0].upper()
+            if symbol not in ("VA", "/-"):
+                elements.add(symbol)
+        elif is_keyword(word, "PARAMETER"):
+            found = _PARAMETER_REST.match(rest)
             if found:
-                parts = re.split(r"[,:]", found.group(1).split(";")[0])
-                if wanted <= {p.strip().upper() for p in parts[1:]}:      # parts[0] is the phase name
+                constituents = re.split(r"[,:]", found.group(1).split(";")[0])
+                if wanted <= {c.strip().upper() for c in constituents[1:]}:      # constituents[0] is the phase name
                     n_ternary += 1
     return elements, n_ternary
 

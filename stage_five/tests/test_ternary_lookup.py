@@ -376,3 +376,50 @@ def test_the_summary_is_the_old_text_plus_exactly_the_block(name, situation, tmp
     assert out == GOLDEN[name] + [""] + block                      # the old text, byte for byte, then one blank line and the block
     assert result == before                                        # no row, no number touched
     assert sum(line == block[0] for line in out) == 1             # exactly one block, also in the early-return branches
+
+
+# ---------------------------------------------------------------------------------------------- follow-up: abbreviated keywords
+@pytest.mark.parametrize("word", ["ELE", "ELEM", "ELEME", "ELEMEN", "ELEMENT", "ele", "Elem"])
+def test_element_is_read_when_abbreviated_to_three_letters_or_more(word):
+    elements, _ = L.parse_tdb_text(f"{word} FE BCC_A2 55.8 4489 27.3 !\n{word} nd DHCP 144 0 0 !", SYSTEM)
+    assert elements == {"FE", "ND"}
+
+
+@pytest.mark.parametrize("word", ["PAR", "PARA", "PARAM", "PARAME", "PARAMET", "PARAMETE", "PARAMETER", "par", "Para"])
+def test_parameter_is_read_when_abbreviated_to_three_letters_or_more(word):
+    assert L.parse_tdb_text(f"{word} L(LIQUID,FE,ND,B;0) 298.15 -1; 6000 N !", SYSTEM)[1] == 1
+
+
+@pytest.mark.parametrize("word", ["EL", "E", "ELEMENTS", "ELEX", "ELEMENTX", "XELEMENT", "ELE_", "PA", "P", "PARX", "PARAMETERS",
+                                  "PARAMETERX", "XPAR", "PAR_G", "PHA", "FUN", "CON", "TYPE_DEFINITION", "PHASE"])
+def test_other_words_and_too_short_forms_are_not_read(word):
+    elements, n = L.parse_tdb_text(f"{word} FE BCC_A2 1 1 1 !\n{word} L(LIQUID,FE,ND,B;0) 298.15 -1; 6000 N !", SYSTEM)
+    assert elements == set() and n == 0
+
+
+def test_the_minimum_is_three_letters_and_the_keywords_are_only_these_two():
+    assert L.MIN_KEYWORD_LETTERS == 3
+    assert [w for w in ("E", "EL", "ELE") if L.is_keyword(w, "ELEMENT")] == ["ELE"]
+    assert [w for w in ("P", "PA", "PAR") if L.is_keyword(w, "PARAMETER")] == ["PAR"]
+    assert not L.is_keyword("PAR", "ELEMENT") and not L.is_keyword("ELE", "PARAMETER") and not L.is_keyword("ELEMENTS", "ELEMENT")
+
+
+# a synthetic miniature of the NIMS pattern: eight elements, parameters written as PAR (no real file is copied)
+NIMS_LIKE = (HEAD + el("AL", "B", "CO", "CU", "FE", "GA", "ND", "PR")
+             + "PAR G(BCC_A2,B,FE,ND:VA;0)   300  +0;  6000 N!\n"
+             + "PAR TC(ND2FE14B,B:FE:ND:ND;0)  300 +586.15;  6000 N!\n"
+             + "PAR G(BCC_A2,FE,ND:VA;0)   300  +1000;  6000 N!\n"
+             + "PAR G(LIQUID,B,FE;0)   300  -500;  6000 N!\n")
+
+
+def test_the_nims_pattern_is_found_as_a_larger_database(tmp_path):
+    f = write(tmp_path, "nims_like.TDB", NIMS_LIKE)
+    assert L.parse_tdb_text(NIMS_LIKE, SYSTEM) == ({"AL", "B", "CO", "CU", "FE", "GA", "ND", "PR"}, 2)
+    found, counts = L.find_ternary_tdbs(SYSTEM, tmp_path)
+    assert [(x["file"], x["class"], x["n_ternary_parameters"], x["sha256"]) for x in found] == [
+        ("nims_like.TDB", "larger", 2, hashlib.sha256(f.read_bytes()).hexdigest())]
+    assert counts["candidates"] == 1 and counts["no_ternary_parameter"] == 0 and counts["missing_element"] == 0
+    abbreviated_elements = NIMS_LIKE.replace("ELEMENT ", "ELE ")                                # both keywords abbreviated
+    assert L.parse_tdb_text(abbreviated_elements, SYSTEM)[0] == {"AL", "B", "CO", "CU", "FE", "GA", "ND", "PR"}
+    only_full = NIMS_LIKE.replace("PAR ", "PARX ")                                              # without the rule: no parameter is read
+    assert L.parse_tdb_text(only_full, SYSTEM)[1] == 0
