@@ -230,3 +230,309 @@ def test_frozen_lafe9si4_export_table_is_unchanged():
     out = table(rows)
     assert out == FROZEN_GOLDEN
     assert not any("†" in line for line in out)
+
+
+# ------------------------------------------------------------------------------------------ helpers
+NEW_KEYS = ("mag_per_atom_muB", "magnetic_flag")
+FOOTNOTE = ("† magnetic: SISSO may read differently (hypothesis, not validated). Flag = Materials Project total "
+            "magnetization per atom > 0.1 µB (display default, not a finding). In the 27 Nov calibration the two "
+            "magnetic compounds had slopes of about +10 to +12 J/mol-atom/K, the seven non-magnetic ones averaged "
+            "-1.2 (post-hoc, 2 vs 7); no correction is applied.")
+UNAVAILABLE = "magnetic flag: not available for this run (use Force recompute)."
+
+
+def flags():
+    return _load("display_flags")
+
+
+def _candidate(**extra):
+    cand = {"material_id": "mp-5182-GGA", "formula": "Nd2Fe14B", "match_type": "exact_match",
+            "prototype_formula": "Nd2Fe14B", "delta_x": 0.0, "delta_x_euclid": 0.0, "matches_target_composition": True,
+            "composition_fractions": {"Nd": 0.117647, "Fe": 0.823529, "B": 0.058824},
+            "e_above_hull_0K_eV_atom": 0.0, "dGf_sisso_kJ_mol_atom": {"800.0": -3.0052, "1600.0": 8.905},
+            "spacegroup": "P4_2/mnm"}
+    cand.update(extra)
+    return cand
+
+
+def _reports(**cand_extra):
+    sisso = {"formula": "Nd2Fe14B", "candidates": [_candidate(**cand_extra)]}
+    dist = {"800.0": {"median_kJ": -8.7987, "p05_kJ": -9.2635, "p95_kJ": -8.3263, "q25_kJ": -8.9, "q75_kJ": -8.7,
+                      "eta2_by_edge": {}, "n": 52, "dominant_competing_assemblage": "FE17ND2+ND2B5+NDB4_D1E"},
+            "1600.0": {"median_kJ": -9.0227, "p05_kJ": -9.8626, "p95_kJ": -8.1018, "q25_kJ": -9.3, "q75_kJ": -8.8,
+                       "eta2_by_edge": {}, "n": 52, "dominant_competing_assemblage": "LIQUID"}}
+    ensemble = {"system": "B-FE-ND", "target_composition": {"FE": 0.823529, "ND": 0.117647, "B": 0.058824},
+                "spec_sha256": "x" * 64, "pycalphad_version": "0.11.2", "audit_log": [],
+                "gates": {"gate_passed": True, "G1_survival": {"survived": 52, "total": 84, "min_required": 21, "pass": True}},
+                "threshold_distribution": dist}
+    return sisso, ensemble
+
+
+def _compare(**cand_extra):
+    sisso, ensemble = _reports(**cand_extra)
+    return sisso, ensemble, _load("dft_sisso_predictor").compare_with_calphad_ensemble(sisso, ensemble)
+
+
+# ------------------------------------------------------------------------------------------ test 2: mark and footnote
+def test_flagged_row_shows_mark_and_one_footnote():
+    rows = _fixtures()["exact_noref"]
+    rows[0].update(mag_per_atom_muB=1.8414, magnetic_flag=True)
+    out = table(rows)
+    assert out[2].split(" | ")[0] == "mp-5182-GGA (Nd2Fe14B, exact_match) †"
+    assert "†" not in out[3]                                # the other row has no mark
+    assert out.count(FOOTNOTE) == 1 and out[-1] == FOOTNOTE
+    assert sum("†" in line for line in out) == 2            # the flagged row and the footnote, nothing else
+
+
+def test_footnote_follows_the_other_row_notes_and_marks_a_matched_row_after_the_double_dagger():
+    rows = _fixtures()["mixed"]
+    rows[1].update(mag_per_atom_muB=0.9, magnetic_flag=True)
+    out = table(rows)
+    assert out[3].split(" | ")[0].endswith("‡ †")
+    assert out.index(FOOTNOTE) > next(i for i, l in enumerate(out) if l.startswith("‡ band"))
+
+
+@pytest.mark.parametrize("name", ["exact_ref", "exact_noref", "proto", "mixed", "unreliable"])
+def test_unflagged_table_has_neither_mark_nor_footnote_even_with_the_keys_present(name):
+    rows = _fixtures()[name]
+    for r in rows:
+        r.update(mag_per_atom_muB=0.02, magnetic_flag=False)       # data present, below the threshold: no mark
+    out = table(rows)
+    assert out == GOLDEN[name]                                      # not even a byte differs
+    assert not any("†" in line or "magnetic:" in line for line in out)
+
+
+@pytest.mark.parametrize("value", [None, 1, "True", 0])
+def test_only_a_real_true_marks_a_row(value):
+    rows = _fixtures()["exact_noref"]
+    rows[0]["magnetic_flag"] = value
+    assert table(rows) == GOLDEN["exact_noref"]
+
+
+# ------------------------------------------------------------------------------------------ test 3: rule edges
+@pytest.mark.parametrize("total, nsites, expected", [
+    (1.0, 10, False),                    # 0.1 exactly: not flagged (strict)
+    (0.1, 1, False),
+    (0.1000001, 1, True),                # just above
+    (1.0000001, 10, True),
+    (-1.0000001, 10, True),              # abs
+    (-1.0, 10, False),                   # abs, exactly 0.1
+    (125.217, 68, True),                 # mp-5182 from the probe: 1.84 muB/atom
+    (0.0, 68, False),                    # zero net moment (ideal antiferromagnet): not flagged, by design
+    (None, 68, False), (125.217, None, False),
+    (125.217, 0, False), (125.217, -68, False), (125.217, 0.0, False),
+    (float("nan"), 68, False), (125.217, float("nan"), False),
+    (float("inf"), 68, False), (125.217, float("inf"), False),
+    ("125.217", 68, False), (125.217, "68", False), ([1.0, 2.0], 68, False), (True, 1, False),
+    (numpy.float64(125.217), numpy.int64(68), True),
+])
+def test_rule_edges(total, nsites, expected):
+    assert flags().magnetic_flag(total, nsites) is expected
+
+
+def test_rule_numbers():
+    f = flags()
+    assert 1.0 / 10 == 0.1                                           # the premise of the 'exactly 0.1' case
+    assert f.MAG_THRESHOLD_MUB == 0.1
+    assert f.mag_per_atom(125.217, 68) == pytest.approx(1.8414, abs=1e-4)
+    assert f.mag_per_atom(-3.4, 68) == pytest.approx(0.05)
+    assert f.mag_per_atom(None, 68) is None and f.mag_per_atom(1.0, 0) is None
+
+
+# ------------------------------------------------------------------------------------------ net moment from a structure
+class _Structure:
+    def __init__(self, magmom, n=None, key="magmom"):
+        n = len(magmom) if (n is None and magmom is not None) else n
+        self.site_properties = {} if magmom is None else {key: list(magmom)}
+        self._n = n
+
+    def __len__(self):
+        return self._n
+
+
+def test_net_moment_is_the_sum_of_the_site_magmoms_and_nsites_is_the_number_of_sites():
+    f = flags()
+    mm = [3.0] * 14 + [-0.5] * 2
+    assert f.net_magnetization(_Structure(mm)) == (pytest.approx(41.0), 16)      # 14 x 3.0 + 2 x (-0.5)
+    fields = f.candidate_fields(SimpleNamespace(structure=_Structure([2.0] * 8 + [0.0] * 4)))
+    assert fields == {"mag_per_atom_muB": 1.3333, "magnetic_flag": True}
+    assert f.candidate_fields(SimpleNamespace(structure=_Structure([0.01] * 20)))["magnetic_flag"] is False
+
+
+@pytest.mark.parametrize("structure", [
+    _Structure(None), _Structure([1.0, 2.0], key="other"), _Structure([1.0, None, 2.0]),
+    _Structure([[0, 0, 1.0], [0, 0, 1.0]]), _Structure([1.0, 2.0], n=3), _Structure([1.0, "x"]), None,
+])
+def test_no_usable_magmom_stores_nothing(structure):
+    f = flags()
+    assert f.net_magnetization(structure) is None
+    assert f.candidate_fields(SimpleNamespace(structure=structure)) == {}
+    assert f.candidate_fields(SimpleNamespace()) == {}               # an entry without a structure at all
+
+
+class _Comp:
+    is_element = False
+
+    def __init__(self, formula, fractions):
+        self.reduced_formula, self._fr = formula, fractions
+        self.reduced_composition = ("reduced", formula)
+        self.fractional_composition = SimpleNamespace(get_el_amt_dict=lambda: dict(fractions))
+
+
+def _entry(structure_or_missing="missing"):
+    e = SimpleNamespace(composition=_Comp("Nd2Fe14B", {"Nd": 0.117647, "Fe": 0.823529, "B": 0.058824}), entry_id="mp-5182-GGA")
+    if structure_or_missing != "missing":
+        e.structure = structure_or_missing
+    return e
+
+
+def _build(entry):
+    target = SimpleNamespace(elements=[1, 2, 3], reduced_composition=("reduced", "Nd2Fe14B"))
+    pd0 = SimpleNamespace(get_e_above_hull=lambda e, allow_negative=True: 0.0)
+    return _load("dft_sisso_predictor").build_candidates([entry], target, pd0, None)["mp-5182-GGA"]
+
+
+def test_build_candidates_adds_the_two_optional_keys_only_when_magmom_exists():
+    plain = _build(_entry())                                        # no structure: the keys as before the badge
+    assert not any(k in plain for k in NEW_KEYS)
+    assert list(plain) == ["material_id", "formula", "prototype_formula", "match_type", "delta_x", "delta_x_euclid",
+                           "anchor_delta", "matches_target_composition", "composition_fractions",
+                           "e_above_hull_0K_eV_atom", "dGf_sisso_kJ_mol_atom"]
+    assert _build(_entry(_Structure(None))) == plain                # structure without magmom: identical
+    magnetic = _build(_entry(_Structure([125.217 / 68] * 68)))
+    assert magnetic["magnetic_flag"] is True and magnetic["mag_per_atom_muB"] == pytest.approx(1.8414, abs=1e-4)
+    assert {k: v for k, v in magnetic.items() if k not in NEW_KEYS} == plain       # nothing else changed
+    quiet = _build(_entry(_Structure([0.0] * 68)))
+    assert quiet["magnetic_flag"] is False and quiet["mag_per_atom_muB"] == 0.0
+
+
+# ------------------------------------------------------------------------------------------ test 5: nothing else changes
+def test_a_flagged_row_equals_the_unflagged_copy_in_every_other_field():
+    _, _, plain = _compare()
+    _, _, flagged = _compare(mag_per_atom_muB=1.8414, magnetic_flag=True)
+    assert len(plain) == len(flagged) == 2
+    for p, f in zip(plain, flagged):
+        assert not any(k in p for k in NEW_KEYS)
+        assert f["magnetic_flag"] is True and f["mag_per_atom_muB"] == 1.8414
+        assert {k: v for k, v in f.items() if k not in NEW_KEYS} == p          # every field, numbers and verdict
+        for k in ("dGf_sisso_kJ", "threshold_median_kJ", "threshold_p05_kJ", "threshold_p95_kJ", "stability_margin_kJ",
+                  "verdict", "comparable", "verdict_at_prototype"):
+            assert f[k] == p[k]
+    assert [r["verdict"] for r in flagged] == ["metastable_above_band"] * 2
+
+
+def test_the_table_of_a_flagged_run_differs_from_the_plain_one_only_by_the_mark_and_the_footnote():
+    _, _, plain = _compare()
+    _, _, flagged = _compare(mag_per_atom_muB=1.8414, magnetic_flag=True)
+    a, b = table(plain), table(flagged)
+    assert b[-1] == FOOTNOTE and len(b) == len(a) + 1
+    def strip(line):                                                       # the mark widens the first column by two characters
+        line = " ".join(line.replace("†", "").split())
+        return "-" if set(line) == {"-"} else line
+    assert [strip(x) for x in b[:-1]] == [strip(x) for x in a]
+
+
+def test_a_cached_style_row_without_the_keys_gives_the_plain_table():
+    _, _, plain = _compare()
+    assert table(plain) == table([dict(r) for r in plain])
+    assert not any("†" in line for line in table(plain))
+
+
+# ------------------------------------------------------------------------------------------ test 6: the DB insert
+class _Cur:
+    def __init__(self, columns, log):
+        self.columns, self.log, self._last = columns, log, None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def execute(self, sql, params=None):
+        self.log.append((sql, params))
+        self._last = (sql, params)
+
+    def fetchall(self):
+        return [(c,) for c in self.columns[self._last[1][0]]]
+
+    def fetchone(self):
+        return (7,)
+
+
+class _Conn:
+    def __init__(self, columns):
+        self.log, self.columns = [], columns
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def cursor(self):
+        return _Cur(self.columns, self.log)
+
+    def close(self):
+        pass
+
+
+RUN_COLS = ["id", "sample_id", "formula", "system_name", "target_composition", "n_total_combos", "n_survivors",
+            "gate_passed", "gate_summary", "audit_summary", "spec_sha256", "pycalphad_version", "prototype_filter"]
+CMP_COLS = ["run_id", "temperature_k", "threshold_median_kj", "threshold_q25_kj", "threshold_q75_kj",
+            "threshold_p05_kj", "threshold_p95_kj", "eta2_by_edge", "competing_assemblage", "mp_id", "candidate_formula",
+            "e_above_hull_0k_ev", "dgf_sisso_kj", "stability_margin_kj", "verdict", "match_type", "prototype_formula",
+            "delta_x", "comparable", "ref_correction_kj", "dgf_sisso_ser_kj", "margin_ser_kj", "threshold_composition",
+            "verdict_at_prototype", "notes"]
+
+
+def _save(monkeypatch, rows, sisso, ensemble, extra_columns=()):
+    st = _load("screen_ternary")
+    conn = _Conn({"calphad_ensemble_runs": RUN_COLS, "calphad_dft_comparison": CMP_COLS + list(extra_columns)})
+    monkeypatch.setattr(st, "_connect_db", lambda: conn)
+    st.save_screening_to_db("Nd2Fe14B", ensemble, sisso, rows, None, None)
+    return [c for c in conn.log if "INSERT" in c[0]]
+
+
+@pytest.mark.parametrize("extra_columns", [(), ("mag_per_atom_muB", "magnetic_flag", "mag_per_atom_mub")])
+def test_db_insert_ignores_the_new_keys(monkeypatch, extra_columns):
+    sisso_p, ensemble, plain = _compare()
+    sisso_f, _, flagged = _compare(mag_per_atom_muB=1.8414, magnetic_flag=True)
+    assert all(r["magnetic_flag"] is True for r in flagged)
+    inserts_plain = _save(monkeypatch, plain, sisso_p, ensemble, extra_columns)
+    inserts_flag = _save(monkeypatch, flagged, sisso_f, ensemble, extra_columns)
+    assert len(inserts_flag) == len(inserts_plain) == 3                     # the run and two comparison rows
+    assert inserts_flag == inserts_plain                                    # same SQL, same parameters
+    assert not any("mag" in sql.lower() for sql, _ in inserts_flag)
+
+
+def test_insert_helper_drops_keys_that_are_not_columns():
+    st = _load("screen_ternary")
+    log = []
+    cur = SimpleNamespace(execute=lambda sql, vals: log.append((sql, vals)), fetchone=lambda: (1,))
+    st._insert(cur, "calphad_dft_comparison", {"run_id": 1, "dgf_sisso_kj": -3.0, "mag_per_atom_muB": 1.84,
+                                               "magnetic_flag": True}, {"run_id", "dgf_sisso_kj"})
+    assert log == [("INSERT INTO calphad_dft_comparison (run_id, dgf_sisso_kj) VALUES (%s, %s);", [1, -3.0])]
+
+
+# ------------------------------------------------------------------------------------------ the summary line (cached runs only)
+def _summary(rows, cached):
+    hook = _load("desktop_screening_hook")
+    result = {"cached": cached, "run_id": 5, "formula": "Nd2Fe14B", "system": "B-FE-ND", "gate_passed": True,
+              "n_survivors": 52, "n_total": 84, "prototype_filter_known": False, "rows": rows}
+    return hook.format_screening_summary(result).splitlines()
+
+
+def test_cached_summary_says_the_flag_is_not_available_and_a_fresh_one_does_not():
+    _, _, rows = _compare()
+    cached, fresh = _summary(rows, True), _summary(rows, False)
+    assert cached.count(UNAVAILABLE) == 1 and UNAVAILABLE not in fresh
+    assert not any("†" in line for line in cached + fresh)
+    assert [l for l in cached if l != UNAVAILABLE][1:] == fresh[1:]         # only the tag line and this line differ
+    assert cached.index(UNAVAILABLE) == len(table(rows)) + next(i for i, l in enumerate(cached) if l.startswith("MP entry"))
+
+
+def test_fresh_summary_of_a_flagged_run_shows_the_mark_and_the_footnote_and_no_unavailable_line():
+    _, _, rows = _compare(mag_per_atom_muB=1.8414, magnetic_flag=True)
+    fresh = _summary(rows, False)
+    assert FOOTNOTE in fresh and UNAVAILABLE not in fresh and any(l.startswith("mp-5182-GGA") and "†" in l for l in fresh)

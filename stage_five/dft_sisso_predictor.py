@@ -37,6 +37,7 @@ from prototype_match import (
     provenance_label,
     rank_candidates,
 )
+from display_flags import MAGNETIC_FOOTNOTE, MAGNETIC_MARK, candidate_fields as _magnetic_fields
 
 # Exact CODATA 2019 conversion: 1 eV/particle = 96.48533212331002 kJ/mol
 EV_PER_ATOM_TO_KJ_PER_MOL = 96.48533212331002
@@ -164,6 +165,8 @@ def build_candidates(
             "e_above_hull_0K_eV_atom": round(e_hull_0k, 5) if e_hull_0k is not None else None,
             "dGf_sisso_kJ_mol_atom": {},
         }
+        # display-only magnetic badge (fresh runs): two optional keys, nothing stored if the entry has no magmom
+        candidates[eid].update(_magnetic_fields(entry))
     return candidates
 
 
@@ -403,6 +406,9 @@ def compare_with_calphad_ensemble(sisso_report: dict, ensemble_report: dict,
                 "verdict_at_prototype": at_proto["verdict"] if at_proto else None,
                 "competing_assemblage": t_stats["dominant_competing_assemblage"] if t_stats else None,
             })
+            if "magnetic_flag" in cand:     # display only (fresh runs); never enters a margin, class or verdict
+                rows[-1]["mag_per_atom_muB"] = cand.get("mag_per_atom_muB")
+                rows[-1]["magnetic_flag"] = cand["magnetic_flag"]
     return rows
 
 
@@ -427,7 +433,8 @@ def _display_values(r: dict) -> dict:
 def format_comparison_table(rows: list[dict]) -> list[str]:
     """Monospace table with provenance in the first column (CLI and desktop preview)."""
     vals = [_display_values(r) for r in rows]
-    labels = [provenance_label(r) + (" ‡" if v["matched"] else "") for r, v in zip(rows, vals)]
+    labels = [provenance_label(r) + (" ‡" if v["matched"] else "") + (f" {MAGNETIC_MARK}" if r.get("magnetic_flag") is True else "")
+              for r, v in zip(rows, vals)]
     w = max([len("MP entry (formula, match)")] + [len(x) for x in labels])
     with_ref = any(v["margin_ref"] is not None for v in vals)
     head = (f"{'MP entry (formula, match)':<{w}} | {'T (K)':>6} | {'ΔG_SISSO':>9} | {'ΔG* Med':>8} | "
@@ -448,6 +455,8 @@ def format_comparison_table(rows: list[dict]) -> list[str]:
     if any(v["matched"] for v in vals):
         lines.append("‡ band, margin and class refer to the prototype's own composition, not the experimental "
                      "target composition.")
+    if any(r.get("magnetic_flag") is True for r in rows):
+        lines.append(MAGNETIC_FOOTNOTE)
     matched_rows = [r for r in rows if r.get("threshold_composition")]
     if matched_rows:
         lines.append("")
