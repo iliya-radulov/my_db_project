@@ -166,3 +166,22 @@ any SISSO temperature correction (the calibration of 27 Nov 2026 did not support
   No label, class rule, gate, merge-order rule, prototype filter, unit, engine rules version, stored value or
   frozen file changed. Not done: liquid-fraction dimming (no liquid fraction is stored; the same gap blocks the
   f_L <= 0.50 rule of Contract v2.1 Phase 2).
+* 1.1 addendum (2026-12-01): funnel ledger and Track B gates (Step B, PRs #78 to #81, merge commits e29be24,
+  219a559, fad98f9, 0e74ffc); no new contract version. (a) Track B prediction (`track_b_predict.py`): Tc (ridge) and
+  |dS| (gradient boosting) refitted on every call from Snapshot v2 (NIMS, minus the two held-out papers), with the
+  snapshot hash and library versions in every output; a frozen domain rule v1 (half-L1 distance to the nearest
+  training composition; cutoffs P95 = 0.0207 and P99 = 0.0403 from 1038 training samples, 643 unique compositions;
+  engineering defaults, not findings): in_family, borderline_domain ("extrapolation risk"), out_of_domain and
+  not_run give no number. (b) Migration 013 (`funnel_predictions`, `funnel_outcomes`, `v_funnel_outcomes`,
+  `v_funnel_pending`; applied to alloy_lab on 2026-12-01 after a dump): immutable rows (UPDATE, DELETE and TRUNCATE
+  refused), `contract_version` free text, non-blank; payload hash = sha256 of the canonical JSON text, computed in
+  Python (`funnel_freeze.py`), no timestamp inside; the database recomputes it from the stored text (never from JSONB) and a CHECK refuses a
+  mismatch; no verdict list in SQL. (c) Gate routing
+  v1 (`funnel_routing.py`): Gate 3 runs on the parent ternary after removing elements below 0.03 (total removed
+  below 0.05), otherwise not applicable with a reason; Gate 4 always receives the full composition; the Gate 2
+  tier is recorded and never blocks. `funnel_run.py`: dry run by default, `--commit` needs the typed hash; Gate 3 is
+  read from the Stage 5 cache only (never computed). `gate1_verdict` and `gate3_verdict` stay empty: no Gate 1
+  vocabulary exists, and the v2.1 labels need liquid fractions that are not stored. (d) Ledger rows 2 to 4 are
+  retrospective demonstration rows, not a validation (ids 2 and 3 have measured outcomes). No label, class rule,
+  engine gate, merge-order rule, prototype filter, unit, engine rules version, stored Stage 5 value or frozen file
+  changed.
