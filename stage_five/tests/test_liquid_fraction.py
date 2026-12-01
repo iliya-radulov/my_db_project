@@ -830,3 +830,332 @@ def test_the_fallback_equals_the_engines_solve_with_fallback_on_one_shared_fake_
     assert tuple(sorted(n for n, f in zip(mine["names"], mine["amounts"]) if n and f > 1e-4)) == phase_set == ("A", "B")
     assert calls == engine_calls == [full, ("B", "C", "D"), ("A", "C", "D"), ("A", "B", "D"), ("A", "B", "C")]    # the same calls in the same order
     assert mine["n_fallback_candidates_ok"] == 3
+
+
+# ---------------------------------------------------------------------------------------------- Step C2c: composition override and the stored-band check
+ELS = ["FE", "SI", "LA"]
+BAND_VALUES = [-35.826952, -34.413102, -38.596131, -38.018985, -31.992554, -30.317384, -36.865758, -33.076774, -31.236108, -31.053933,
+               -39.149558, -39.609452, -38.301696, -31.218575, -39.016532, -35.788924]       # 16 combinations; rounding first changes the p05 by 1e-4
+PROTO = {"FE": 9, "SI": 4, "LA": 1}
+
+
+def stored_band(values, composition=None, n=None, material="mp-1-GGA", T=800.0):
+    """A stored `threshold_composition` block built independently of the module: round each value to 4 decimals FIRST, then numpy."""
+    r = np.round(np.asarray(values, dtype=float), 4)
+    block = {"composition": composition or {"FE": 0.642857, "SI": 0.285714, "LA": 0.071429}, "median_kJ": round(float(np.median(r)), 4),
+             "p05_kJ": round(float(np.percentile(r, 5)), 4), "p95_kJ": round(float(np.percentile(r, 95)), 4), "n": n or len(values), "n_in": 16}
+    return {"material_id": material, "T_K": T, "match_type": "nearest_prototype", "threshold_composition": block}
+
+
+class OverrideEng(FakeEng):
+    """Fake engine for override runs: thresholds are handed out one per solved point in call order; x_map of every call is recorded."""
+    min_x_floor = 1e-6
+
+    def __init__(self, thresholds, **kw):
+        super().__init__(**kw)
+        self.thresholds, self.x_maps, self.i = list(thresholds), [], 0
+
+    def solve(self, db, elements, x_map, T, phases):
+        self.x_maps.append(dict(x_map))
+        return super().solve(db, elements, x_map, T, phases)
+
+    def threshold_kJ(self, db, elements, x_map, T, g):
+        v = self.thresholds[self.i]
+        self.i += 1
+        return v
+
+
+def many_report(n=16, temps=("800.0",)):
+    combos = [{"combo_id": f"c{k}", "files": [f"a{k}.tdb", "b.tdb", "c.tdb"], "merge_priority": [f"a{k}.tdb", "b.tdb", "c.tdb"], "survived": True,
+               "thresholds_kJ": {t: -9.0 for t in temps}, "suppressed_phases": [], "suppress_absent": []} for k in range(n)]
+    return {"system": "FE-SI-LA", "elements_priority_order": ELS, "target_composition": {"FE": 0.821, "SI": 0.108, "LA": 0.071},
+            "pycalphad_version": "0.11.2", "engine_rules_version": "stage5-engine/test", "spec_sha256": "s" * 64, "tdb_collection_sha256": "t" * 64,
+            "combinations": combos}
+
+
+@pytest.fixture()
+def many_tdb(tmp_path):
+    folder = tmp_path / "many_tdb"
+    folder.mkdir()
+    for name in ["b.tdb", "c.tdb"] + [f"a{k}.tdb" for k in range(16)]:
+        (folder / name).write_text("$ fake\n")
+    return folder
+
+
+def override_payload(many_tdb, values=BAND_VALUES, screen_rows=None, composition=PROTO, report=None, **kw):
+    band = None if screen_rows is None else {"screen": {"comparison": screen_rows}, "name": "screen.json", "sha256": "d" * 64, "material_id": "mp-1-GGA"}
+    eng = OverrideEng(values * 1 if len(values) else [])
+    return L.evaluate_report(report or many_report(), many_tdb, report_name="r.json", report_sha256="r" * 64, eng=eng, composition=composition,
+                             band_check=band, **kw), eng
+
+
+# ---- parsing and normalisation
+def test_stoichiometry_and_fractions_give_the_same_normalised_composition():
+    eng = OverrideEng([])
+    a = L.normalize_composition(L.parse_composition_args(["FE=9", "SI=4", "LA=1"], ELS), ELS, eng)
+    b = L.normalize_composition(L.parse_composition_args(["FE=0.642857142857", "SI=0.285714285714", "LA=0.071428571429"], ELS), ELS, eng)
+    assert a == pytest.approx({"FE": 9 / 14, "SI": 4 / 14, "LA": 1 / 14}, abs=1e-15) and a == pytest.approx(b, abs=1e-9)
+    assert sum(a.values()) == pytest.approx(1.0, abs=1e-15)
+
+
+def test_a_zero_is_floored_at_min_x_floor_and_the_rest_renormalised():
+    eng = OverrideEng([])
+    out = L.normalize_composition({"FE": 1.0, "SI": 0.0, "LA": 1.0}, ELS, eng)
+    assert out["SI"] == pytest.approx(1e-6 / (2 + 1e-6), abs=1e-18) and sum(out.values()) == pytest.approx(1.0, abs=1e-15)
+    assert L.normalize_composition({"FE": 1, "SI": 1, "LA": 1e-9}, ELS, eng)["LA"] == pytest.approx(1e-6 / (2 + 1e-6))      # a value below the floor too
+
+
+def test_names_are_case_insensitive_and_order_does_not_matter():
+    assert L.parse_composition_args(["la=1", "Fe=9", "SI=4"], ELS) == {"LA": 1.0, "FE": 9.0, "SI": 4.0}
+
+
+@pytest.mark.parametrize("tokens, why", [(["FE=9", "SI=4"], "missing element"), (["FE=9", "SI=4", "LA=1", "B=2"], "not an element"),
+                                         (["FE=9", "SI=4", "LA=1", "FE=2"], "twice"), (["FE=-1", "SI=4", "LA=1"], "negative"),
+                                         (["FE=abc", "SI=4", "LA=1"], "not a number"), (["FE=nan", "SI=4", "LA=1"], "finite"),
+                                         (["FE=inf", "SI=4", "LA=1"], "finite"), (["FE", "SI=4", "LA=1"], "EL=VALUE"),
+                                         (["=3", "SI=4", "LA=1"], "EL=VALUE"), (["FE=0", "SI=0", "LA=0"], "positive"), ([], "missing")])
+def test_a_wrong_composition_argument_is_an_error_with_a_reason(tokens, why):
+    with pytest.raises(ValueError, match=why):
+        L.parse_composition_args(tokens, ELS)
+
+
+def test_the_normalisation_equals_the_engines_rethreshold_at_composition_arithmetic(monkeypatch, tmp_path):
+    pytest.importorskip("pycalphad")
+    import general_ensemble as G
+    eng = L._engine()
+    assert eng.min_x_floor is G.MIN_X_FLOOR and G.MIN_X_FLOOR == 1e-6
+    seen = []
+    monkeypatch.setattr(G, "audit_binary_candidates", lambda elements, root: ({}, []))
+    monkeypatch.setattr(G, "_init_worker", lambda refs, elements, x_map, temps, suppress, tmpdir: seen.append(dict(x_map)))
+    report = {"elements_priority_order": ELS, "threshold_distribution": {"800.0": {}}, "combinations": []}
+    for values in ({"FE": 9, "SI": 4, "LA": 1}, {"FE": 1.0, "SI": 0.0, "LA": 1.0}, {"FE": 0.5, "SI": 1e-9, "LA": 0.25}, {"FE": 3, "LA": 1}):
+        seen.clear()
+        G.rethreshold_at_composition(report, values, tdb_dir=tmp_path)
+        full = {e: values.get(e, 0.0) for e in ELS}
+        mine = L.normalize_composition(full, ELS, eng)
+        assert seen[0].keys() == mine.keys() and all(seen[0][k] == mine[k] for k in mine)          # identical, not only close
+
+
+# ---- the override payload
+def test_the_override_keys_exist_only_in_override_mode_and_the_drift_fields_are_null(many_tdb):
+    p, eng = override_payload(many_tdb)
+    assert p["composition_mode"] == "override" and p["drift_check"] == "not_applicable_composition_override"
+    assert p["drift_ok"] is None and p["max_abs_drift_kJ"] is None
+    assert p["evaluation_composition"] == {"FE": 0.642857143, "SI": 0.285714286, "LA": 0.071428571}                # nine decimals
+    assert p["report_target_composition"] == {"FE": 0.821, "SI": 0.108, "LA": 0.071} and p["target_composition"] == p["report_target_composition"]
+    point = p["combinations"][0]["temperatures"]["800.0"]
+    assert point["threshold_stored_kJ"] is None and point["drift_kJ"] is None and point["threshold_recomputed_kJ"] == BAND_VALUES[0]
+    assert "no_stored_threshold" not in point["flags"] and "threshold_mismatch" not in point["flags"]
+    assert all(m == pytest.approx({"FE": 9 / 14, "SI": 4 / 14, "LA": 1 / 14}) for m in eng.x_maps)      # the override replaces the target in the calls
+    assert "band_check" not in p and "band_check_ok" not in p and "tool_version" in p and p["tool_version"] == "1.1"
+    assert L.verify_record(L.make_record(p))
+
+
+def test_a_default_run_has_none_of_the_override_keys(tdb_dir):
+    p = payload_of(tdb=tdb_dir)
+    assert not {"composition_mode", "evaluation_composition", "report_target_composition", "drift_check", "band_check", "band_check_ok"} & set(p)
+    assert p["drift_ok"] is True and isinstance(p["max_abs_drift_kJ"], float)
+    point = p["combinations"][0]["temperatures"]["800.0"]
+    assert point["threshold_stored_kJ"] == -9.0929 and point["drift_kJ"] == 0.0
+
+
+def test_the_override_without_the_flag_for_a_band_check_has_no_band_keys_and_exit_code_is_not_one(many_tdb):
+    p, _ = override_payload(many_tdb)
+    assert L.exit_code(p) == 0 and "band_check_ok" not in p                              # drift_ok null is not "not ok"
+
+
+def test_the_band_check_needs_a_composition_override(many_tdb):
+    with pytest.raises(ValueError, match="override"):
+        L.evaluate_report(many_report(), many_tdb, eng=OverrideEng([]), composition=None,
+                          band_check={"screen": {"comparison": []}, "name": "s", "sha256": "x", "material_id": "m"})
+
+
+# ---- the band check
+def test_a_band_equal_to_the_stored_block_is_ok(many_tdb):
+    p, _ = override_payload(many_tdb, screen_rows=[stored_band(BAND_VALUES)])
+    bc = p["band_check"]
+    assert p["band_check_ok"] is True and bc["material_id"] == "mp-1-GGA" and bc["screen_file"] == "screen.json" and bc["screen_sha256"] == "d" * 64
+    t = bc["temperatures"]["800.0"]
+    assert t["ok"] is True and t["n_stored"] == 16 and t["n_used"] == 16 and t["composition_ok"] is True and t["band_ok"] is True
+    assert set(t["stored"]) == set(t["recomputed"]) == set(t["difference"]) == {"median_kJ", "p05_kJ", "p95_kJ"}
+    assert L.exit_code(p) == 0
+
+
+def test_the_per_combination_values_are_rounded_to_four_decimals_before_the_percentile(many_tdb):
+    p, _ = override_payload(many_tdb, screen_rows=[stored_band(BAND_VALUES)])
+    t = p["band_check"]["temperatures"]["800.0"]
+    assert t["recomputed"]["p05_kJ"] == -39.2646 and t["difference"]["p05_kJ"] == 0.0         # without the rounding it would be -39.2645
+    naive = round(float(np.percentile(np.asarray(BAND_VALUES), 5)), 4)
+    assert naive == -39.2645 and t["recomputed"]["p05_kJ"] != naive
+
+
+@pytest.mark.parametrize("key, shift", [("median_kJ", 0.01), ("p05_kJ", -0.01), ("p95_kJ", 0.01)])
+def test_a_stored_value_0_01_off_fails_and_exits_1(many_tdb, key, shift):
+    row = stored_band(BAND_VALUES)
+    row["threshold_composition"][key] += shift
+    p, _ = override_payload(many_tdb, screen_rows=[row])
+    t = p["band_check"]["temperatures"]["800.0"]
+    assert p["band_check_ok"] is False and t["ok"] is False and t["band_ok"] is False and abs(t["difference"][key]) == pytest.approx(0.01)
+    assert L.exit_code(p) == 1
+
+
+def test_a_difference_inside_the_tolerance_is_ok():
+    row = stored_band(BAND_VALUES)
+    row["threshold_composition"]["median_kJ"] += 0.0009
+    entries = [{"_thr4": {"800.0": round(v, 4)}} for v in BAND_VALUES]
+    ok = L.compute_band_check(entries, ["800.0"], {"comparison": [row]}, "mp-1-GGA", {"FE": 0.642857, "SI": 0.285714, "LA": 0.071429})
+    assert ok["band_check_ok"] is True
+    row["threshold_composition"]["median_kJ"] += 0.0003                                       # 0.0012 in total
+    assert L.compute_band_check(entries, ["800.0"], {"comparison": [row]}, "mp-1-GGA", {"FE": 0.642857, "SI": 0.285714, "LA": 0.071429})["band_check_ok"] is False
+
+
+def test_a_wrong_n_fails(many_tdb):
+    p, _ = override_payload(many_tdb, screen_rows=[stored_band(BAND_VALUES, n=17)])
+    t = p["band_check"]["temperatures"]["800.0"]
+    assert p["band_check_ok"] is False and t["ok"] is False and t["band_ok"] is True and t["n_stored"] == 17 and t["n_used"] == 16
+
+
+def test_fewer_combinations_evaluated_than_stored_fails():
+    entries = [{"_thr4": {"800.0": round(v, 4)}} for v in BAND_VALUES[:15]]
+    out = L.compute_band_check(entries, ["800.0"], {"comparison": [stored_band(BAND_VALUES[:15], n=16)]}, "mp-1-GGA", {"FE": 0.642857, "SI": 0.285714, "LA": 0.071429})
+    assert out["band_check_ok"] is False and out["band_check"]["temperatures"]["800.0"]["n_used"] == 15
+
+
+def test_a_wrong_stored_composition_fails_and_one_inside_1e_6_passes(many_tdb):
+    wrong = stored_band(BAND_VALUES, composition={"FE": 0.821, "SI": 0.108, "LA": 0.071})
+    p, _ = override_payload(many_tdb, screen_rows=[wrong])
+    t = p["band_check"]["temperatures"]["800.0"]
+    assert p["band_check_ok"] is False and t["composition_ok"] is False and t["band_ok"] is True
+    near = stored_band(BAND_VALUES, composition={"FE": 0.6428575, "SI": 0.2857135, "LA": 0.0714285})        # within 1e-6 of the evaluation composition
+    assert override_payload(many_tdb, screen_rows=[near])[0]["band_check_ok"] is True
+    elements = stored_band(BAND_VALUES, composition={"FE": 0.642857, "SI": 0.285714, "B": 0.071429})
+    assert override_payload(many_tdb, screen_rows=[elements])[0]["band_check_ok"] is False
+
+
+def test_a_temperature_missing_from_the_screen_file_fails_and_so_does_one_missing_from_the_recomputation(many_tdb):
+    report = many_report(temps=("800.0", "1000.0"))
+    values = [v for v in BAND_VALUES for _ in (0, 1)]                                          # thresholds are handed out per solved point: T1, T2 of combo 0, then combo 1 ...
+    p, _ = override_payload(many_tdb, values=values, screen_rows=[stored_band(BAND_VALUES, T=800.0)], report=report)
+    t = p["band_check"]["temperatures"]
+    assert p["band_check_ok"] is False and t["800.0"]["ok"] is True and t["1000.0"]["ok"] is False and "missing from the screen file" in t["1000.0"]["reason"]
+    p, _ = override_payload(many_tdb, screen_rows=[stored_band(BAND_VALUES, T=800.0), stored_band(BAND_VALUES, T=1000.0)])
+    assert p["band_check_ok"] is False and "not recomputed" in p["band_check"]["temperatures"]["1000.0"]["reason"]
+
+
+def test_other_materials_and_missing_blocks_do_not_count(many_tdb):
+    other = stored_band(BAND_VALUES, material="mp-2-GGA")
+    p, _ = override_payload(many_tdb, screen_rows=[other])
+    assert p["band_check_ok"] is False and "missing from the screen file" in p["band_check"]["temperatures"]["800.0"]["reason"]
+    empty = {"material_id": "mp-1-GGA", "T_K": 800.0, "threshold_composition": None}
+    p, _ = override_payload(many_tdb, screen_rows=[empty])
+    assert p["band_check_ok"] is False and "no stored threshold_composition" in p["band_check"]["temperatures"]["800.0"]["reason"]
+
+
+def test_a_failed_point_lowers_n_used_and_the_check_fails_honestly(many_tdb):
+    report = many_report()
+    eng = OverrideEng(BAND_VALUES[:15], fail_at=[])
+    calls = {"n": 0}
+    orig = eng.solve
+
+    def solve(db, elements, x_map, T, phases):
+        calls["n"] += 1
+        if calls["n"] == 16:
+            raise RuntimeError("boom")
+        return orig(db, elements, x_map, T, phases)
+    eng.solve = solve
+    p = L.evaluate_report(report, many_tdb, eng=eng, composition=PROTO, band_check={"screen": {"comparison": [stored_band(BAND_VALUES)]}, "name": "s",
+                                                                                   "sha256": "x", "material_id": "mp-1-GGA"})
+    assert p["band_check_ok"] is False and p["band_check"]["temperatures"]["800.0"]["n_used"] == 15
+    assert L.exit_code(p) == 1                                                            # 1 beats 3 (an incomplete run)
+
+
+# ---- the command line
+def write_json(tmp_path, name, data):
+    path = tmp_path / name
+    path.write_text(json.dumps(data), encoding="utf-8")
+    return path
+
+
+def cli(tmp_path, many_tdb, extra, eng=None, report=None):
+    report_path = write_json(tmp_path, "rep.json", report or many_report())
+    return L.main([str(report_path), "--tdb-dir", str(many_tdb), *extra], eng=eng or OverrideEng(BAND_VALUES))
+
+
+def test_the_cli_override_runs_prints_the_composition_and_writes_a_valid_record(tmp_path, many_tdb, capsys):
+    target = tmp_path / "rec.json"
+    code = cli(tmp_path, many_tdb, ["--composition", "FE=9", "SI=4", "LA=1", "--out", str(target)])
+    out = capsys.readouterr().out
+    record = json.loads(target.read_text(encoding="utf-8"))
+    assert code == 0 and "composition override: FE 0.642857" in out and "drift check not applicable" in out
+    assert record["payload"]["composition_mode"] == "override" and L.verify_record(record)
+
+
+def test_the_cli_band_check_ok_and_failing_exit_codes_and_the_printed_lines(tmp_path, many_tdb, capsys):
+    good = write_json(tmp_path, "good.json", {"comparison": [stored_band(BAND_VALUES)]})
+    bad_row = stored_band(BAND_VALUES)
+    bad_row["threshold_composition"]["median_kJ"] += 0.5
+    bad = write_json(tmp_path, "bad.json", {"comparison": [bad_row]})
+    args = ["--composition", "FE=9", "SI=4", "LA=1", "--material-id", "mp-1-GGA"]
+    assert cli(tmp_path, many_tdb, [*args, "--check-band", str(good)]) == 0
+    assert "band_check_ok=True" in capsys.readouterr().out
+    assert cli(tmp_path, many_tdb, [*args, "--check-band", str(bad)]) == 1
+    out = capsys.readouterr().out
+    assert "band_check_ok=False" in out and "not ok at 800.0" in out
+    target = tmp_path / "rec.json"
+    cli(tmp_path, many_tdb, [*args, "--check-band", str(good), "--out", str(target)])
+    record = json.loads(target.read_text(encoding="utf-8"))
+    assert record["payload"]["band_check"]["screen_sha256"] == hashlib.sha256(good.read_bytes()).hexdigest() and L.verify_record(record)
+
+
+def test_the_cli_prints_the_number_of_combinations_with_a_fallback_point_in_override_mode(tmp_path, many_tdb, capsys):
+    class Fb(OverrideEng):
+        def solve(self, db, elements, x_map, T, phases):
+            if len(phases) == 3:
+                raise ValueError("direct failure")
+            return super().solve(db, elements, x_map, T, phases)
+    code = cli(tmp_path, many_tdb, ["--composition", "FE=9", "SI=4", "LA=1", "--allow-fallback"], eng=Fb(BAND_VALUES))
+    assert code == 0 and "combinations with at least one fallback point: 16" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("extra", [["--check-band", "x.json", "--material-id", "m"],                        # band check without a composition
+                                   ["--composition", "FE=9", "SI=4", "LA=1", "--check-band", "x.json"],      # one of the two missing
+                                   ["--composition", "FE=9", "SI=4", "LA=1", "--material-id", "m"],
+                                   ["--composition", "FE=9", "SI=4"],                                        # a missing element
+                                   ["--composition", "FE=9", "SI=4", "LA=-1"], ["--composition", "FE=9", "SI=4", "LA=x"],
+                                   ["--composition", "FE=9", "SI=4", "LA=1", "B=2"], ["--composition"]])
+def test_the_cli_usage_errors_exit_2(tmp_path, many_tdb, extra):
+    with pytest.raises(SystemExit) as stop:
+        cli(tmp_path, many_tdb, extra)
+    assert stop.value.code == 2
+
+
+def test_an_unreadable_screen_file_exits_4(tmp_path, many_tdb):
+    args = ["--composition", "FE=9", "SI=4", "LA=1", "--material-id", "m"]
+    assert cli(tmp_path, many_tdb, [*args, "--check-band", str(tmp_path / "missing.json")]) == 4
+    (tmp_path / "broken.json").write_text("{nope", encoding="utf-8")
+    assert cli(tmp_path, many_tdb, [*args, "--check-band", str(tmp_path / "broken.json")]) == 4
+    write_json(tmp_path, "nokey.json", {"windows": []})
+    assert cli(tmp_path, many_tdb, [*args, "--check-band", str(tmp_path / "nokey.json")]) == 4
+
+
+def test_the_default_cli_run_is_unchanged_by_the_new_options(tmp_path, tdb_dir, capsys):
+    report = write_json(tmp_path, "r.json", small_report())
+    target = tmp_path / "d.json"
+    assert L.main([str(report), "--tdb-dir", str(tdb_dir), "--out", str(target)], eng=FakeEng()) == 0
+    keys = set(json.loads(target.read_text(encoding="utf-8"))["payload"])
+    assert not {"composition_mode", "evaluation_composition", "report_target_composition", "drift_check", "band_check", "band_check_ok",
+                "dropped_phases", "combos_with_fallback"} & keys
+
+
+# ---- against the real frozen screen file (layout only; no TDB needed)
+def test_the_frozen_screen_file_has_the_stored_band_layout_the_check_reads():
+    screen = json.loads((STAGE5 / "results" / "screen_Fe-La-Si_La7.1Fe82.1Si10.8_sitegroup_FE-SI.json").read_text(encoding="utf-8"))
+    rows = [r for r in screen["comparison"] if r["material_id"] == "mp-662529-GGA"]
+    assert sorted(r["T_K"] for r in rows) == [800.0, 1000.0, 1100.0, 1200.0, 1300.0, 1375.0, 1450.0, 1600.0]
+    first = next(r for r in rows if r["T_K"] == 800.0)["threshold_composition"]
+    assert (first["p05_kJ"], first["median_kJ"], first["p95_kJ"], first["n"]) == (-35.0577, -33.1337, -31.2098, 16)
+    assert first["composition"] == {"FE": 0.642857, "SI": 0.285714, "LA": 0.071429}
+    report = json.loads(LAFESI_REPORT.read_text(encoding="utf-8"))
+    values = L.parse_composition_args(["FE=9", "SI=4", "LA=1"], report["elements_priority_order"])
+    ev = L.normalize_composition(values, report["elements_priority_order"], OverrideEng([]))
+    assert all(abs(ev[k] - first["composition"][k]) <= L.COMPOSITION_TOL for k in ev)           # the acceptance composition matches the stored one
