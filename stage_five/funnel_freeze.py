@@ -112,13 +112,18 @@ def payload_sha256(canonical: str) -> str:
 # ------------------------------------------------------------------------------------------------ the payload
 def build_payload(contract_version, composition, track_b, *, anneal_time_h=None, anneal_temp_K=None, field_T=None,
                   gate1_verdict=None, gate2_tier=None, gate3_mode=None, gate3_verdict=None, gate3_calphad_run_id=None,
-                  gate3_routing=None) -> dict:
-    """The one dict that is canonicalised and hashed (no timestamp). ``gate3_routing`` (the dict of ``funnel_routing.route_gate3``)
-    is added as ``gates["gate3_routing"]`` only when given; without it the payload is exactly what it was before B3a."""
+                  gate3_routing=None, gate3_result=None, gate3_routing_rule_sha256=None) -> dict:
+    """The one dict that is canonicalised and hashed (no timestamp). ``gate3_routing`` (the dict of ``funnel_routing.route_gate3``),
+    ``gate3_result`` (the facts of the Gate 3 step) and ``gate3_routing_rule_sha256`` are added to ``gates`` only when given; without
+    them the payload is exactly what it was before B3a."""
     gates = {"gate1_verdict": gate1_verdict, "gate2_tier": gate2_tier, "gate3_mode": gate3_mode,
              "gate3_verdict": gate3_verdict, "gate3_calphad_run_id": gate3_calphad_run_id}
     if gate3_routing is not None:
         gates["gate3_routing"] = gate3_routing
+    if gate3_result is not None:
+        gates["gate3_result"] = gate3_result
+    if gate3_routing_rule_sha256 is not None:
+        gates["gate3_routing_rule_sha256"] = gate3_routing_rule_sha256
     return {
         "contract_version": contract_version,
         "query": {"composition": composition, "anneal_time_h": anneal_time_h, "anneal_temp_K": anneal_temp_K, "field_T": field_T},
@@ -281,9 +286,15 @@ def composition_to_fractions(composition, status: str, converter=None) -> dict:
 def assemble_row(*, contract_version, formula_input, composition_at_frac, composition, track_b, is_retrospective=False,
                  ledger_entry_id=None, system_key=None, gate1_verdict=None, gate2_tier=None, gate3_mode=None, gate3_verdict=None,
                  gate3_calphad_run_id=None, anneal_time_h=None, anneal_temp_K=None, field_T=None, notes=None,
-                 gate3_routing=None) -> dict:
+                 gate3_routing=None, gate3_result=None, gate3_routing_rule_sha256=None) -> dict:
     """The 20 insertable columns from explicit true fractions (no scikit-learn needed). ``freeze_record`` calls this.
-    With ``gate3_routing`` the payload carries it and ``gate3_mode`` is taken from it (see ``resolve_gate3_mode``)."""
+    With ``gate3_routing`` the payload carries it and ``gate3_mode`` is taken from it (see ``resolve_gate3_mode``).
+    ``gate3_result`` (a dict) is stored as ``payload["gates"]["gate3_result"]`` and ``gate3_routing_rule_sha256`` (a string) as
+    ``payload["gates"]["gate3_routing_rule_sha256"]``; neither changes any column."""
+    if gate3_result is not None and not isinstance(gate3_result, Mapping):
+        raise ValueError("gate3_result must be a dict")
+    if gate3_routing_rule_sha256 is not None and not isinstance(gate3_routing_rule_sha256, str):
+        raise ValueError("gate3_routing_rule_sha256 must be a string")
     gate3_mode = resolve_gate3_mode(gate3_mode, gate3_routing)
     if not isinstance(contract_version, str) or not contract_version.strip():
         raise ValueError("contract_version is required and must be a non-blank string")
@@ -300,7 +311,8 @@ def assemble_row(*, contract_version, formula_input, composition_at_frac, compos
     cols = columns_from_track_b(track_b)
     payload = build_payload(contract_version, composition, track_b, anneal_time_h=anneal_time_h, anneal_temp_K=anneal_temp_K,
                             field_T=field_T, gate1_verdict=gate1_verdict, gate2_tier=gate2_tier, gate3_mode=gate3_mode,
-                            gate3_verdict=gate3_verdict, gate3_calphad_run_id=gate3_calphad_run_id, gate3_routing=gate3_routing)
+                            gate3_verdict=gate3_verdict, gate3_calphad_run_id=gate3_calphad_run_id, gate3_routing=gate3_routing,
+                            gate3_result=gate3_result, gate3_routing_rule_sha256=gate3_routing_rule_sha256)
     canonical = canonicalize(payload)
     row = {
         "contract_version": contract_version, "is_retrospective": is_retrospective, "ledger_entry_id": ledger_entry_id,
@@ -316,7 +328,7 @@ def assemble_row(*, contract_version, formula_input, composition_at_frac, compos
 def freeze_record(contract_version, formula_input, composition, track_b, *, is_retrospective=False, ledger_entry_id=None,
                   system_key=None, gate1_verdict=None, gate2_tier=None, gate3_mode=None, gate3_verdict=None,
                   gate3_calphad_run_id=None, anneal_time_h=None, anneal_temp_K=None, field_T=None, notes=None,
-                  gate3_routing=None) -> dict:
+                  gate3_routing=None, gate3_result=None, gate3_routing_rule_sha256=None) -> dict:
     """The row of ``funnel_predictions`` for one Track B prediction (without id and created_at, which the database sets).
 
     ``contract_version`` is required (no default). ``composition`` is the query as given to ``track_b_predict.predict`` and ``track_b``
@@ -326,6 +338,7 @@ def freeze_record(contract_version, formula_input, composition, track_b, *, is_r
     ``gate3_routing`` (optional) is the dict of ``funnel_routing.route_gate3``: it is stored in the payload as
     ``payload["gates"]["gate3_routing"]`` and ``gate3_mode`` is taken from it. Gate 4 is NOT routed: ``composition_at_frac`` and the
     Track B output always belong to the FULL ``composition`` as given (dopants and interstitials intact), never to the parent ternary.
+    ``gate3_result`` and ``gate3_routing_rule_sha256`` (optional) are stored in ``payload["gates"]`` and change nothing else.
     """
     cols = columns_from_track_b(track_b)
     fractions = composition_to_fractions(composition, cols["gate4_domain_status"])
@@ -333,7 +346,8 @@ def freeze_record(contract_version, formula_input, composition, track_b, *, is_r
                         composition=composition, track_b=track_b, is_retrospective=is_retrospective, ledger_entry_id=ledger_entry_id,
                         system_key=system_key, gate1_verdict=gate1_verdict, gate2_tier=gate2_tier, gate3_mode=gate3_mode,
                         gate3_verdict=gate3_verdict, gate3_calphad_run_id=gate3_calphad_run_id, anneal_time_h=anneal_time_h,
-                        anneal_temp_K=anneal_temp_K, field_T=field_T, notes=notes, gate3_routing=gate3_routing)
+                        anneal_temp_K=anneal_temp_K, field_T=field_T, notes=notes, gate3_routing=gate3_routing, gate3_result=gate3_result,
+                        gate3_routing_rule_sha256=gate3_routing_rule_sha256)
 
 
 # ------------------------------------------------------------------------------------------------ the checks of the table, in Python
