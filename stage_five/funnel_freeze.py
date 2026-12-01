@@ -111,15 +111,45 @@ def payload_sha256(canonical: str) -> str:
 
 # ------------------------------------------------------------------------------------------------ the payload
 def build_payload(contract_version, composition, track_b, *, anneal_time_h=None, anneal_temp_K=None, field_T=None,
-                  gate1_verdict=None, gate2_tier=None, gate3_mode=None, gate3_verdict=None, gate3_calphad_run_id=None) -> dict:
-    """The one dict that is canonicalised and hashed (no timestamp)."""
+                  gate1_verdict=None, gate2_tier=None, gate3_mode=None, gate3_verdict=None, gate3_calphad_run_id=None,
+                  gate3_routing=None) -> dict:
+    """The one dict that is canonicalised and hashed (no timestamp). ``gate3_routing`` (the dict of ``funnel_routing.route_gate3``)
+    is added as ``gates["gate3_routing"]`` only when given; without it the payload is exactly what it was before B3a."""
+    gates = {"gate1_verdict": gate1_verdict, "gate2_tier": gate2_tier, "gate3_mode": gate3_mode,
+             "gate3_verdict": gate3_verdict, "gate3_calphad_run_id": gate3_calphad_run_id}
+    if gate3_routing is not None:
+        gates["gate3_routing"] = gate3_routing
     return {
         "contract_version": contract_version,
         "query": {"composition": composition, "anneal_time_h": anneal_time_h, "anneal_temp_K": anneal_temp_K, "field_T": field_T},
-        "gates": {"gate1_verdict": gate1_verdict, "gate2_tier": gate2_tier, "gate3_mode": gate3_mode,
-                  "gate3_verdict": gate3_verdict, "gate3_calphad_run_id": gate3_calphad_run_id},
+        "gates": gates,
         "track_b": track_b,
     }
+
+
+def _routing_modes():
+    try:
+        import funnel_routing                                     # stage_five on sys.path (standard library only)
+    except ModuleNotFoundError as err:
+        if err.name != "funnel_routing":
+            raise
+        from stage_five import funnel_routing
+    return funnel_routing.MODES
+
+
+def resolve_gate3_mode(gate3_mode, gate3_routing):
+    """The ``gate3_mode`` of a row. Without routing it is the argument as given. With routing it is ``gate3_routing["gate3_mode"]``,
+    which must be one of the three routing modes (validated here, not in SQL); a different ``gate3_mode`` argument raises ValueError."""
+    if gate3_routing is None:
+        return gate3_mode
+    if not isinstance(gate3_routing, Mapping):
+        raise ValueError("gate3_routing must be the dict returned by funnel_routing.route_gate3")
+    mode = gate3_routing.get("gate3_mode")
+    if mode not in _routing_modes():
+        raise ValueError(f"gate3_routing has an invalid gate3_mode {mode!r}; expected one of {_routing_modes()}")
+    if gate3_mode is not None and gate3_mode != mode:
+        raise ValueError(f"gate3_mode {gate3_mode!r} contradicts gate3_routing[\"gate3_mode\"] = {mode!r}")
+    return mode
 
 
 # ------------------------------------------------------------------------------------------------ the columns of the Track B output
@@ -250,8 +280,11 @@ def composition_to_fractions(composition, status: str, converter=None) -> dict:
 # ------------------------------------------------------------------------------------------------ the row
 def assemble_row(*, contract_version, formula_input, composition_at_frac, composition, track_b, is_retrospective=False,
                  ledger_entry_id=None, system_key=None, gate1_verdict=None, gate2_tier=None, gate3_mode=None, gate3_verdict=None,
-                 gate3_calphad_run_id=None, anneal_time_h=None, anneal_temp_K=None, field_T=None, notes=None) -> dict:
-    """The 20 insertable columns from explicit true fractions (no scikit-learn needed). ``freeze_record`` calls this."""
+                 gate3_calphad_run_id=None, anneal_time_h=None, anneal_temp_K=None, field_T=None, notes=None,
+                 gate3_routing=None) -> dict:
+    """The 20 insertable columns from explicit true fractions (no scikit-learn needed). ``freeze_record`` calls this.
+    With ``gate3_routing`` the payload carries it and ``gate3_mode`` is taken from it (see ``resolve_gate3_mode``)."""
+    gate3_mode = resolve_gate3_mode(gate3_mode, gate3_routing)
     if not isinstance(contract_version, str) or not contract_version.strip():
         raise ValueError("contract_version is required and must be a non-blank string")
     if not isinstance(formula_input, str) or not formula_input.strip():
@@ -267,7 +300,7 @@ def assemble_row(*, contract_version, formula_input, composition_at_frac, compos
     cols = columns_from_track_b(track_b)
     payload = build_payload(contract_version, composition, track_b, anneal_time_h=anneal_time_h, anneal_temp_K=anneal_temp_K,
                             field_T=field_T, gate1_verdict=gate1_verdict, gate2_tier=gate2_tier, gate3_mode=gate3_mode,
-                            gate3_verdict=gate3_verdict, gate3_calphad_run_id=gate3_calphad_run_id)
+                            gate3_verdict=gate3_verdict, gate3_calphad_run_id=gate3_calphad_run_id, gate3_routing=gate3_routing)
     canonical = canonicalize(payload)
     row = {
         "contract_version": contract_version, "is_retrospective": is_retrospective, "ledger_entry_id": ledger_entry_id,
@@ -282,12 +315,17 @@ def assemble_row(*, contract_version, formula_input, composition_at_frac, compos
 
 def freeze_record(contract_version, formula_input, composition, track_b, *, is_retrospective=False, ledger_entry_id=None,
                   system_key=None, gate1_verdict=None, gate2_tier=None, gate3_mode=None, gate3_verdict=None,
-                  gate3_calphad_run_id=None, anneal_time_h=None, anneal_temp_K=None, field_T=None, notes=None) -> dict:
+                  gate3_calphad_run_id=None, anneal_time_h=None, anneal_temp_K=None, field_T=None, notes=None,
+                  gate3_routing=None) -> dict:
     """The row of ``funnel_predictions`` for one Track B prediction (without id and created_at, which the database sets).
 
     ``contract_version`` is required (no default). ``composition`` is the query as given to ``track_b_predict.predict`` and ``track_b``
     is the full dict that call returned. ``anneal_time_h``, ``anneal_temp_K`` and ``field_T`` are the query values as given (pass None
     for a missing one; NaN is refused). Raises ``ValueError`` if anything is inconsistent.
+
+    ``gate3_routing`` (optional) is the dict of ``funnel_routing.route_gate3``: it is stored in the payload as
+    ``payload["gates"]["gate3_routing"]`` and ``gate3_mode`` is taken from it. Gate 4 is NOT routed: ``composition_at_frac`` and the
+    Track B output always belong to the FULL ``composition`` as given (dopants and interstitials intact), never to the parent ternary.
     """
     cols = columns_from_track_b(track_b)
     fractions = composition_to_fractions(composition, cols["gate4_domain_status"])
@@ -295,7 +333,7 @@ def freeze_record(contract_version, formula_input, composition, track_b, *, is_r
                         composition=composition, track_b=track_b, is_retrospective=is_retrospective, ledger_entry_id=ledger_entry_id,
                         system_key=system_key, gate1_verdict=gate1_verdict, gate2_tier=gate2_tier, gate3_mode=gate3_mode,
                         gate3_verdict=gate3_verdict, gate3_calphad_run_id=gate3_calphad_run_id, anneal_time_h=anneal_time_h,
-                        anneal_temp_K=anneal_temp_K, field_T=field_T, notes=notes)
+                        anneal_temp_K=anneal_temp_K, field_T=field_T, notes=notes, gate3_routing=gate3_routing)
 
 
 # ------------------------------------------------------------------------------------------------ the checks of the table, in Python
