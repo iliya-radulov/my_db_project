@@ -1,0 +1,426 @@
+#!/usr/bin/env python3
+"""stage_five/liquid_fraction.py
+
+Liquid-fraction record (Step C2). A diagnostic tool, not a result and not a verdict.
+
+No frozen report stores liquid fractions: the `assemblages` field of every survivor lists phase NAMES only. Contract v2.1 Phase 2 needs
+f_L (rule f_L <= 0.50) and the display could dim liquid-dominated temperatures. This tool recomputes the equilibrium of every
+SURVIVING combination of a frozen ensemble report at the report's target composition and temperatures, reads the phase amounts, and
+writes the liquid fraction as a hashed JSON record.
+
+    python stage_five/liquid_fraction.py REPORT.json --tdb-dir DIR [--workers N] [--limit N] [--combo ID ...] --out PATH
+
+Per combination (survived == true): every file of `files` is found by exact name under --tdb-dir (recursive; missing or ambiguous: the
+combination is `not_evaluated` with that reason, never skipped); the files are merged in the stored `merge_priority` order exactly as the
+engine does it (`merge_databases`, written to a temporary TDB and read back); at each temperature of the report's `thresholds_kJ` keys
+`pycalphad.equilibrium` is called as in the engine's `_eq_point` / `_threshold_block` (components `elements + [VA]` filtered by the
+database, all phases of the merged database sorted minus the suppressed ones, P = 101325, N = 1, `calc_opts={"pdens": 500}`) and WITHOUT the
+leave-one-phase-out fallback: a failed call or a non-finite G is `failed_direct` with `f_liquid = null`, never 0.0. Phases and amounts are
+read from `eq.Phase` and `eq.NP` as flat arrays (never `.sel(Phase=...)`, which fails silently). The threshold
+(G_eq - sum x_i GHSER_i) / 1000 is recomputed with the engine's `ser_function` and `g_ser_at` and compared with the stored one
+(tolerance DRIFT_TOL_KJ); a larger difference marks that point `threshold_mismatch` and `drift_ok` becomes false (the fraction is still
+recorded).
+
+The record is `{"payload": {...}, "payload_sha256": ..., "meta": {...}}`; the hash is the sha256 of the canonical JSON TEXT of `payload`
+(`funnel_freeze.canonicalize`, imported); no timestamp, host or path is inside `payload`. A record written with --limit or --combo carries
+`"partial": true`. `tdb_collection_check` is always "not_checked": the engine computes `tdb_collection_sha256` inline in
+`run_binary_ensemble`, there is no function to import and none is copied here.
+
+Exit codes: 0 all evaluated and drift ok; 1 drift not ok (also when something is not evaluated: a mismatch is never hidden by
+incompleteness); 3 some temperature or combination not evaluated; 2 usage error; 4 the report or the TDB directory unreadable.
+
+`compare_with_published_ndfeb(payload)` compares a record of the 78 Nd-Fe-B survivors with the published numbers. A mismatch is a
+FINDING, reported as such; nothing is tuned to hide it.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import socket
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+for _p in (REPO_ROOT, REPO_ROOT / "stage_five"):         # explicit, so that it also runs under `python -I`
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+from funnel_freeze import canonicalize, payload_sha256     # the canonicalizer of the funnel record, imported not copied
+
+TOOL = "liquid_fraction"
+TOOL_VERSION = "1.0"
+DRIFT_TOL_KJ = 0.001                       # stored thresholds have 4 decimals (rounding error 5e-5)
+LIQUID_NAMES = ("LIQUID",)
+NP_TOL = 1e-4                              # |sum NP - 1| above this: the amounts are not a normalised equilibrium
+NEGATIVE_NP = -1e-8
+MIN_LISTED = 1e-4                          # phases below this fraction are not listed
+GT_SMALL = 0.005                           # the A4 definition of "has liquid"
+DECIMALS = 6
+
+# Published Nd-Fe-B values over the 78 survivors (stage_five/results/ensemble_B-Fe-Nd_Nd2Fe14B.json): the medians of the liquid fraction
+# per temperature with their ranges, and the number of combinations with f_liquid > 0.005 at 1300 K. Sources: the protocol paper
+# table of the Contract and the A4 note of 16 Nov 2026. The test file pins the same numbers independently. 1100 K and 1200 K were
+# never published. Three published decimals: the tolerance of the comparison is PUBLISHED_TOL.
+PUBLISHED_NDFEB = {
+    "800.0": {"median": 0.0},
+    "1000.0": {"median": 0.0, "min": 0.0, "max": 0.074},
+    "1300.0": {"median": 0.183, "min": 0.0, "max": 0.346, "n_liquid_gt_0_005": 74, "n_evaluated": 78},
+    "1375.0": {"median": 0.454, "min": 0.411, "max": 0.481},
+    "1450.0": {"median": 0.672, "min": 0.505, "max": 0.736},
+    "1600.0": {"median": 1.0, "min": 0.774, "max": 1.0},
+}
+PUBLISHED_NOT_PUBLISHED = ("1100.0", "1200.0")
+PUBLISHED_TOL = 0.0015
+
+
+# ------------------------------------------------------------------------------------------------ the pure helper
+def liquid_fraction(phase_names, np_values, liquid_names=LIQUID_NAMES, tol=NP_TOL) -> dict:
+    """The liquid fraction of one equilibrium from its flat phase names and amounts.
+
+    Keys: ``f_liquid`` (float or None), ``np_sum``, ``flags`` (sorted list), ``phases`` (name -> summed fraction, only above 1e-4, rounded
+    to 6 decimals, empty names never listed). A vertex with an EMPTY name is padding and ignored whatever its amount is; a named vertex with a
+    non-finite amount gives ``nan_np_on_named_vertex`` and None; amounts not summing to 1 within ``tol`` give ``np_sum_not_one`` and None; an
+    amount below -1e-8 gives ``negative_np`` and None. ``f_liquid`` is the SUM over all named vertices whose name (case-insensitive, exact) is in
+    ``liquid_names`` (two liquid vertices of a miscibility gap are added); no liquid vertex gives exactly 0.0. The value is not clipped; if
+    it is a hair outside [0, 1] after rounding to 6 decimals the flag ``clipped_rounding`` says that the record's printed field is clipped.
+    """
+    names = np.asarray(phase_names).reshape(-1)
+    amounts = np.asarray(np_values, dtype=float).reshape(-1)
+    if names.shape != amounts.shape:
+        raise ValueError(f"phase names and amounts differ in length: {names.shape[0]} and {amounts.shape[0]}")
+    liquids = {str(n).upper() for n in liquid_names}
+    flags, named, summed = set(), [], {}
+    for name, amount in zip(names, amounts):
+        name = str(name)
+        if not name.strip():                       # padding vertex: ignored, whatever its NP is
+            continue
+        named.append((name, float(amount)))
+        if not math.isfinite(float(amount)):
+            flags.add("nan_np_on_named_vertex")
+    finite = [(n, a) for n, a in named if math.isfinite(a)]
+    np_sum = math.fsum(a for _, a in finite)
+    if abs(np_sum - 1.0) > tol:
+        flags.add("np_sum_not_one")
+    if any(a < NEGATIVE_NP for _, a in finite):
+        flags.add("negative_np")
+    for name, amount in finite:
+        summed[name] = summed.get(name, 0.0) + amount
+    phases = {n: round(a, DECIMALS) for n, a in sorted(summed.items()) if a > MIN_LISTED}
+    blocked = flags & {"nan_np_on_named_vertex", "np_sum_not_one", "negative_np"}
+    f_liquid = None
+    if not blocked:
+        f_liquid = math.fsum(a for n, a in finite if n.upper() in liquids)
+        if not 0.0 <= round(f_liquid, DECIMALS) <= 1.0:
+            flags.add("clipped_rounding")
+    return {"f_liquid": f_liquid, "np_sum": np_sum, "flags": sorted(flags), "phases": phases}
+
+
+def printed_fraction(f_liquid):
+    """The value written to the record: rounded to 6 decimals and, if a hair outside [0, 1], clipped (the helper has flagged it)."""
+    if f_liquid is None:
+        return None
+    return min(1.0, max(0.0, round(float(f_liquid), DECIMALS)))
+
+
+# ------------------------------------------------------------------------------------------------ the engine (imported lazily)
+_ENGINE = None
+
+
+def _engine():
+    """The engine's own objects, imported on first use (pycalphad is needed only to compute, not to read a record).
+    ``ser_function``, ``g_ser_at`` and ``merge_databases`` are the engine's objects, not copies (a test checks identity)."""
+    global _ENGINE
+    if _ENGINE is not None:
+        return _ENGINE
+    import pycalphad
+    from pycalphad import Database, equilibrium, variables as v
+    import general_ensemble as G                           # stage_five; adds stage_three to sys.path
+    from tdb_merge import merge_databases                  # the repository's merge (stage_three)
+
+    def build_db(paths):
+        """Merge in the given (stored merge_priority) order, write to a temporary TDB, read back: as `_evaluate_combo` does."""
+        with tempfile.TemporaryDirectory(prefix="liquid_fraction_") as tmp:
+            tmp_tdb = Path(tmp) / "merged.tdb"
+            merged = merge_databases(list(paths), report=lambda msg: None)
+            merged.to_file(str(tmp_tdb), fmt="tdb", if_exists="overwrite", if_incompatible="ignore")
+            return Database(str(tmp_tdb))
+
+    def phases_of(db, suppress):
+        suppress = {s.upper() for s in suppress}
+        return [ph for ph in sorted(db.phases.keys()) if ph.upper() not in suppress]
+
+    def solve(db, elements, x_map, T, phases):
+        """The engine's direct call (no fallback): (G in J/mol-atom, flat phase names, flat amounts); raises if it fails."""
+        comps = [e for e in elements + ["VA"] if e in db.elements]
+        cond = {v.X(el): x_map[el] for el in elements[:-1]}      # the first two elements of a ternary, as in `_threshold_block`
+        cond.update({v.T: float(T), v.P: 101325, v.N: 1})
+        eq = equilibrium(db, comps, phases, cond, calc_opts={"pdens": 500})
+        g = float(eq.GM.values.squeeze())
+        return g, np.asarray(eq.Phase.values).reshape(-1), np.asarray(eq.NP.values, dtype=float).reshape(-1)
+
+    def threshold_kJ(db, elements, x_map, T, g):
+        ser_names = {el: G.ser_function(db, el) for el in elements}
+        return (g - G.g_ser_at(db, ser_names, T, x_map)) / 1000.0
+
+    _ENGINE = SimpleNamespace(
+        pycalphad_version=pycalphad.__version__, engine_rules_version=G.ENGINE_RULES_VERSION,
+        ser_function=G.ser_function, g_ser_at=G.g_ser_at, merge_databases=merge_databases, canonicalize=canonicalize,
+        build_db=build_db, phases_of=phases_of, solve=solve, threshold_kJ=threshold_kJ)
+    return _ENGINE
+
+
+# ------------------------------------------------------------------------------------------------ one combination
+def index_tdb_files(tdb_dir) -> dict:
+    """File name -> sorted list of paths, recursive under ``tdb_dir`` (exact names; a name found twice is ambiguous)."""
+    index = {}
+    for path in sorted(Path(tdb_dir).rglob("*")):
+        if path.is_file():
+            index.setdefault(path.name, []).append(path)
+    return index
+
+
+def _r6(x):
+    return None if x is None else round(float(x), DECIMALS)
+
+
+def evaluate_combo(combo: dict, ctx: dict, eng) -> dict:
+    """One surviving combination: the per-temperature entries of the record (see the module docstring)."""
+    entry = {"combo_id": combo["combo_id"], "files": list(combo.get("merge_priority") or combo["files"]), "temperatures": {},
+             "flags": [], "liquid_name_unexpected": []}
+    temps = ctx["temperatures"]
+
+    def not_evaluated(reason):
+        entry["status"], entry["reason"] = "not_evaluated", reason
+        entry["temperatures"] = {t: {"f_liquid": None, "status": "not_evaluated", "reason": reason, "threshold_recomputed_kJ": None,
+                                     "threshold_stored_kJ": (combo.get("thresholds_kJ") or {}).get(t), "drift_kJ": None, "phases": {},
+                                     "np_sum": None, "flags": []} for t in temps}
+        return entry
+
+    paths = []
+    for name in entry["files"]:
+        found = ctx["tdb_index"].get(name, [])
+        if not found:
+            return not_evaluated(f"missing TDB file: {name}")
+        if len(found) > 1:
+            return not_evaluated(f"ambiguous TDB file: {name} found {len(found)} times")
+        paths.append(found[0])
+    try:
+        db = eng.build_db(paths)
+    except Exception as err:
+        return not_evaluated(f"merge failed: {type(err).__name__}: {str(err)[:150]}")
+    phases = eng.phases_of(db, ctx["suppress"])
+    liq_like = sorted(ph for ph in db.phases if "LIQ" in ph.upper())
+    unexpected = [ph for ph in liq_like if ph.upper() not in {n.upper() for n in ctx["liquid_names"]}]
+    entry["liquid_name_unexpected"] = unexpected
+    if unexpected:
+        entry["flags"].append("liquid_name_unexpected")
+    entry["status"] = "evaluated"
+    for t in temps:
+        T = float(t)
+        stored = (combo.get("thresholds_kJ") or {}).get(t)
+        point = {"f_liquid": None, "status": "ok", "threshold_recomputed_kJ": None, "threshold_stored_kJ": stored, "drift_kJ": None,
+                 "phases": {}, "np_sum": None, "flags": []}
+        try:
+            g, names, amounts = eng.solve(db, ctx["elements"], ctx["x_map"], T, phases)
+            if not math.isfinite(g):
+                raise ValueError("G is not finite")
+        except Exception as err:                       # no fallback: an honest null with a status, never 0.0
+            point.update(status="failed_direct", reason=f"{type(err).__name__}: {str(err)[:150]}")
+            entry["temperatures"][t] = point
+            continue
+        res = liquid_fraction(names, amounts, ctx["liquid_names"])
+        point.update(f_liquid=printed_fraction(res["f_liquid"]), np_sum=_r6(res["np_sum"]), phases=res["phases"], flags=list(res["flags"]))
+        thr = eng.threshold_kJ(db, ctx["elements"], ctx["x_map"], T, g)
+        point["threshold_recomputed_kJ"] = _r6(thr)
+        if stored is not None:
+            point["drift_kJ"] = _r6(thr - float(stored))
+            if abs(thr - float(stored)) > DRIFT_TOL_KJ:
+                point["flags"] = sorted(set(point["flags"]) | {"threshold_mismatch"})
+        else:
+            point["flags"] = sorted(set(point["flags"]) | {"no_stored_threshold"})
+        entry["temperatures"][t] = point
+    return entry
+
+
+def _pool_worker(args):
+    combo, ctx = args
+    return evaluate_combo(combo, ctx, _engine())
+
+
+# ------------------------------------------------------------------------------------------------ the record
+def summarize(entries: list, temps: list) -> dict:
+    """Per temperature over the combinations with ``f_liquid`` not null (a null is never counted as 0). The median is
+    ``numpy.median``, the call of the engine's ``summarize_thresholds``."""
+    out = {}
+    for t in temps:
+        vals = [e["temperatures"][t]["f_liquid"] for e in entries if e["temperatures"][t]["f_liquid"] is not None]
+        n_null = len(entries) - len(vals)
+        block = {"n_evaluated": len(vals), "n_null": n_null, "median": None, "min": None, "max": None,
+                 "n_liquid_gt_0": sum(x > 0 for x in vals), "n_liquid_gt_0_005": sum(x > GT_SMALL for x in vals)}
+        if vals:
+            arr = np.asarray(vals, dtype=float)
+            block.update(median=_r6(np.median(arr)), min=_r6(arr.min()), max=_r6(arr.max()))
+        out[t] = block
+    return out
+
+
+def build_payload(report: dict, report_name: str, report_sha256: str, entries: list, temps: list, *, running_pycalphad, running_engine=None,
+                  partial=False, liquid_names=LIQUID_NAMES) -> dict:
+    """The payload that is canonicalised and hashed (plain types only; no timestamp, host or path)."""
+    drifts = [abs(p["drift_kJ"]) for e in entries for p in e["temperatures"].values() if p.get("drift_kJ") is not None]
+    drift_ok = not any("threshold_mismatch" in p["flags"] for e in entries for p in e["temperatures"].values())
+    payload = {
+        "tool": TOOL, "tool_version": TOOL_VERSION,
+        "report_file": report_name, "report_sha256": report_sha256,
+        "spec_sha256": report.get("spec_sha256"), "tdb_collection_sha256": report.get("tdb_collection_sha256"),
+        "tdb_collection_check": "not_checked",
+        "pycalphad_version": {"running": running_pycalphad, "report": report.get("pycalphad_version"),
+                              "differs": running_pycalphad != report.get("pycalphad_version")},
+        "engine_rules_version": report.get("engine_rules_version"),
+        "target_composition": report.get("target_composition"),
+        "temperatures": [float(t) for t in temps],
+        "liquid_names": list(liquid_names), "drift_tol_kJ": DRIFT_TOL_KJ,
+        "drift_ok": drift_ok, "max_abs_drift_kJ": _r6(max(drifts)) if drifts else None,
+        "combinations": [{"combo_id": e["combo_id"], "files": e["files"], "status": e.get("status"),
+                          **({"reason": e["reason"]} if e.get("reason") else {}),
+                          "flags": sorted(e["flags"]), "liquid_name_unexpected": sorted(e["liquid_name_unexpected"]),
+                          "temperatures": e["temperatures"]} for e in entries],
+        "summary": summarize(entries, temps),
+        "combos_with_liquid_name_unexpected": [e["combo_id"] for e in entries if e["liquid_name_unexpected"]],
+    }
+    if partial:
+        payload["partial"] = True
+    return payload
+
+
+def make_record(payload: dict, *, host=None, generated_utc=None) -> dict:
+    """``{"payload", "payload_sha256", "meta"}``: the hash is over the canonical JSON text of the payload only."""
+    return {"payload": payload, "payload_sha256": payload_sha256(canonicalize(payload)),
+            "meta": {"generated_utc": generated_utc or datetime.now(timezone.utc).isoformat(), "host": host or socket.gethostname()}}
+
+
+def verify_record(record: dict) -> bool:
+    return payload_sha256(canonicalize(record["payload"])) == record["payload_sha256"]
+
+
+def evaluate_report(report: dict, tdb_dir, *, report_name="report.json", report_sha256="", workers=1, limit=None, combos=None, eng=None) -> dict:
+    """The payload for the survivors of ``report`` (see the module docstring)."""
+    survivors = [c for c in report["combinations"] if c.get("survived")]
+    partial = False
+    if combos:
+        wanted = set(combos)
+        survivors = [c for c in survivors if c["combo_id"] in wanted]
+        partial = True
+    if limit is not None:
+        survivors = survivors[:int(limit)]
+        partial = True
+    temps = sorted({t for c in survivors or report["combinations"] for t in (c.get("thresholds_kJ") or {})}, key=float)
+    elements = [str(e).upper() for e in report["elements_priority_order"]]
+    ctx = {"elements": elements, "x_map": {k.upper(): float(x) for k, x in report["target_composition"].items()}, "temperatures": temps,
+           "suppress": sorted({s.upper() for c in survivors for s in (c.get("suppressed_phases") or []) + (c.get("suppress_absent") or [])}),
+           "liquid_names": list(LIQUID_NAMES), "tdb_index": index_tdb_files(tdb_dir)}
+    eng = eng or _engine()
+    if workers and workers > 1 and len(survivors) > 1 and eng is _ENGINE:
+        from multiprocessing import Pool
+        with Pool(processes=workers) as pool:
+            entries = pool.map(_pool_worker, [(c, ctx) for c in survivors])
+    else:
+        entries = [evaluate_combo(c, ctx, eng) for c in survivors]
+    return build_payload(report, report_name, report_sha256, entries, temps, running_pycalphad=getattr(eng, "pycalphad_version", None), partial=partial)
+
+
+# ------------------------------------------------------------------------------------------------ the published Nd-Fe-B check
+def compare_with_published_ndfeb(record_payload: dict) -> dict:
+    """Compare a record of the 78 Nd-Fe-B survivors with ``PUBLISHED_NDFEB`` (absolute tolerance ``PUBLISHED_TOL``, three published decimals).
+    Per temperature: ``match`` / ``mismatch`` (with every compared number) / ``new_not_compared`` (1100 K and 1200 K, never published) /
+    ``missing`` (the record has no such temperature). ``all_match`` is True only if every published temperature matches. A mismatch is a
+    finding, reported as it is."""
+    summary = record_payload.get("summary", {})
+    out = {"temperatures": {}, "tolerance": PUBLISHED_TOL}
+    for t, wanted in PUBLISHED_NDFEB.items():
+        got = summary.get(t)
+        if got is None:
+            out["temperatures"][t] = {"status": "missing"}
+            continue
+        rows = {}
+        for key, pub in wanted.items():
+            value = got.get(key)
+            if value is None:
+                rows[key] = {"published": pub, "record": None, "ok": False}
+            else:
+                rows[key] = {"published": pub, "record": value, "difference": round(float(value) - float(pub), 6),
+                             "ok": abs(float(value) - float(pub)) <= PUBLISHED_TOL}
+        out["temperatures"][t] = {"status": "match" if all(r["ok"] for r in rows.values()) else "mismatch", "compared": rows}
+    for t in PUBLISHED_NOT_PUBLISHED:
+        out["temperatures"][t] = {"status": "new_not_compared", "record": summary.get(t)}
+    out["all_match"] = all(v["status"] == "match" for t, v in out["temperatures"].items() if t in PUBLISHED_NDFEB)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ command line
+def format_summary(payload: dict) -> list:
+    lines = [f"{TOOL} {TOOL_VERSION}: {len(payload['combinations'])} combination(s), drift_ok={payload['drift_ok']}, "
+             f"max |drift| = {payload['max_abs_drift_kJ']} kJ (tolerance {DRIFT_TOL_KJ})" + (", PARTIAL" if payload.get("partial") else ""),
+             f"{'T (K)':>7} | {'n':>4} | {'null':>4} | {'median':>8} | {'min':>8} | {'max':>8} | {'f>0':>4} | {'f>0.005':>7}"]
+    for t, s in payload["summary"].items():
+        fmt = lambda x: "-" if x is None else f"{x:.6f}"                    # noqa: E731
+        lines.append(f"{float(t):>7.0f} | {s['n_evaluated']:>4} | {s['n_null']:>4} | {fmt(s['median']):>8} | {fmt(s['min']):>8} | "
+                     f"{fmt(s['max']):>8} | {s['n_liquid_gt_0']:>4} | {s['n_liquid_gt_0_005']:>7}")
+    if payload["combos_with_liquid_name_unexpected"]:
+        lines.append("combinations with an unexpected liquid-like phase name: " + ", ".join(payload["combos_with_liquid_name_unexpected"]))
+    return lines
+
+
+def exit_code(payload: dict) -> int:
+    not_evaluated = any(c["status"] == "not_evaluated" or p["status"] != "ok" for c in payload["combinations"] for p in c["temperatures"].values())
+    if not payload["drift_ok"]:
+        return 1
+    return 3 if not_evaluated else 0
+
+
+def main(argv=None, eng=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("report", type=Path, help="a frozen ensemble report (JSON)")
+    ap.add_argument("--tdb-dir", type=Path, default=None, help="folder with the TDB files (default: environment SGTE_BINARY_DIR)")
+    ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--limit", type=int, default=None, help="only the first N survivors (the record is marked partial)")
+    ap.add_argument("--combo", action="append", default=None, metavar="ID", help="only this combination id (repeatable; the record is marked partial)")
+    ap.add_argument("--out", type=Path, default=None, help="write the record here; without it only the summary is printed")
+    args = ap.parse_args(argv)
+    tdb_dir = args.tdb_dir or (Path(os.environ["SGTE_BINARY_DIR"]) if os.environ.get("SGTE_BINARY_DIR") else None)
+    if tdb_dir is None:
+        ap.error("--tdb-dir or the environment variable SGTE_BINARY_DIR is required")
+    if args.workers < 1 or (args.limit is not None and args.limit < 1):
+        ap.error("--workers and --limit must be at least 1")
+    try:
+        raw = args.report.read_bytes()
+        report = json.loads(raw)
+        if not Path(tdb_dir).is_dir():
+            raise FileNotFoundError(f"TDB directory not found: {tdb_dir}")
+        for key in ("combinations", "target_composition", "elements_priority_order"):
+            if key not in report:
+                raise KeyError(f"the report has no {key!r}")
+    except (OSError, ValueError, KeyError) as err:
+        print(f"cannot read the report or the TDB directory: {type(err).__name__}: {err}", file=sys.stderr)
+        return 4
+    payload = evaluate_report(report, tdb_dir, report_name=args.report.name, report_sha256=hashlib.sha256(raw).hexdigest(),
+                              workers=args.workers, limit=args.limit, combos=args.combo, eng=eng)
+    for line in format_summary(payload):
+        print(line)
+    if args.out:
+        record = make_record(payload)
+        args.out.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"record written: {args.out} (payload sha256 {record['payload_sha256']})")
+    return exit_code(payload)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
