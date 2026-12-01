@@ -149,6 +149,12 @@ def test_nd_fe_b_is_an_exact_ternary_because_b_is_5_88_at_percent():
     assert out["removed_dopants"] == {} and out["total_dopant_at_frac"] == 0.0
 
 
+def test_the_exact_ternary_parent_also_sums_to_one_when_the_rounded_fractions_do_not():
+    out = route(A=1, B=1, C=1)                                  # 0.333333333 three times would sum to 0.999999999
+    assert out["gate3_mode"] == "exact_ternary"
+    assert math.fsum(out["parent_ternary_composition"].values()) == pytest.approx(1.0, abs=1e-15)
+
+
 def test_la_fe_si_with_hydrogen():
     base = {"La": 7.1, "Fe": 80.0, "Si": 11.5}
     h36 = route(**base, H=3.6)                                                # H is 3.6 at.%: a fourth host
