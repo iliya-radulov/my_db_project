@@ -190,3 +190,22 @@ any SISSO temperature correction (the calibration of 27 Nov 2026 did not support
   only. The stored table `results/methods_table_800K.md` and `.tsv` keep the old mark (they are listed in
   `SHA256SUMS` and are not regenerated); no label, class rule, engine gate, merge-order rule, prototype filter,
   unit, engine rules version, stored value or frozen file changed.
+* 1.1 addendum (2026-12-01, liquid fractions): Step C2, PRs #84 to #86 (merge commits 700bb05, b24ebf6, 3b2bda1); no
+  new contract version. (a) `liquid_fraction.py` (a diagnostic, not wired into the engine, not a verdict): recomputes the
+  equilibrium of every surviving combination of a frozen ensemble report at the report's target composition and
+  temperatures, reads the liquid fraction from the phase amounts (sum over the liquid vertices), compares the recomputed
+  threshold with the stored one (drift tolerance 0.001 kJ/mol-atom) and writes a hashed JSON record (sha256 of the
+  canonical payload; timestamp and host outside the hash). (b) Records in `stage_five/records/`: Nd-Fe-B, 78 survivors
+  (payload sha256 6b7d0367...39a7), and La-Fe-Si, 16 survivors (payload sha256 c59a74c8...1c40). Nd-Fe-B: all 624 points
+  evaluated directly, largest drift 6.5e-5 kJ/mol-atom; medians and ranges reproduce the published values to rounding
+  (median 0.183 at 1300 K, 0.454 at 1375 K, 0.672 at 1450 K, 1.0 at 1600 K; liquid in 74 of 78 at 1300 K); 1100 K and
+  1200 K were never published and are new (medians 0 and 0.022). (c) La-Fe-Si: for the 8 of 16 survivors that use
+  FeSi-12Ohn or FeSi-17Cui, pycalphad 0.11.2 refuses a direct call (four-sublattice phase BCC_4SL against A2_BCC); the
+  engine's leave-one-phase-out fallback drops BCC_4SL for them. The recomputation with that fallback reproduces the stored
+  thresholds (largest drift 5e-5 kJ/mol-atom), so the stored thresholds of these 8 combinations, and their fractions in
+  the record, belong to an equilibrium without BCC_4SL; the frozen report does not record this (64 points, labelled
+  `fallback` in the record). The tool's fallback is off by default. (d) Limits: fractions are at the target compositions
+  of the frozen reports only (not at a prototype's own composition); the collection hash is not re-checked. Not done:
+  the f_L <= 0.50 rule of Contract v2.1 Phase 2 and liquid-fraction dimming of the display. No label, class rule,
+  engine gate, merge-order rule, prototype filter, unit, engine rules version, stored Stage 5 value or frozen file
+  changed.
