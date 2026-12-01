@@ -209,3 +209,22 @@ any SISSO temperature correction (the calibration of 27 Nov 2026 did not support
   the f_L <= 0.50 rule of Contract v2.1 Phase 2 and liquid-fraction dimming of the display. No label, class rule,
   engine gate, merge-order rule, prototype filter, unit, engine rules version, stored Stage 5 value or frozen file
   changed.
+* 1.1 addendum (2026-12-01, composition override and Phase 1b): Steps C2c and C3, PRs #88 to #90 (merge commits
+  11d1718, 272bb59, 7eea0c1); no new contract version. (a) `liquid_fraction.py` gained two options, both off by default:
+  `--composition` (the survivors of a frozen ensemble are re-evaluated at another composition, as the engine does for a
+  prototype) and `--check-band` (the recomputed p05, median and p95 are compared with the stored `threshold_composition`
+  band of a material, tolerance 0.001 kJ/mol-atom, plus the number of combinations and the composition). (b) Record
+  `stage_five/records/liquid_fraction_Fe-La-Si_LaFe9Si4_mp-662529_at_prototype.json` (payload sha256 07a6625f...7d76): the
+  16 La-Fe-Si survivors at the LaFe9Si4 composition; the stored band is reproduced at all eight temperatures (n = 16); 8
+  of 16 combinations used the leave-one-phase-out fallback (BCC_4SL dropped); the liquid fraction median is 0 up to
+  1450 K and 0.908 at 1600 K. (c) Phase 1b (`stage_five/contract_v2/phase1b/`: addendum, replay script, report, tests; it
+  is not the campaign, not a new contract version, and the frozen Phase 1 files are unchanged): the Phase 1 C3 replay
+  repeated once with stored liquid fractions instead of assumed ones. The same code path reproduces every Phase 1 number
+  under the assumed fractions. LaFe9Si4, raw g (primary): the mask becomes 800 to 1450 K (1600 K is liquid), the slope
+  +5.063 instead of +7.569, d_band at 800 K -2.6240, verdict, confidence and flags unchanged, the section 7 expectation
+  matches. With the SER-corrected g (labelled sensitivity) 1375 K becomes `stable_outside_band` (d_band -0.2545), so the
+  section 7 expectation would not match under that axis. Nd2Fe14B (frozen 78-survivor report only): mask 800 to 1375 K
+  (all 78 combinations at or below 0.50 there, all above at 1450 K), slope +9.1900 against the limit 8.0,
+  `dft_unreliable` by `slope_drift_anomaly`, as in Phase 1. The fractions of the 8 fallback combinations refer to an
+  equilibrium without BCC_4SL (provenance note in the report; no new flag). No label, class rule, engine gate,
+  merge-order rule, prototype filter, unit, engine rules version, stored Stage 5 value or frozen file changed.
