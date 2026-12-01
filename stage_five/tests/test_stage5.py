@@ -279,7 +279,7 @@ def test_methods_table_uses_the_matched_rows_of_a_bundle():
                          "G2_lineage_coverage": {"pass": True, "surviving_lineages_per_edge": {"a": ["x"], "b": ["y"]}}})
     rows = cmp(sis, ens, matched=_matched())
     md, table = M.build_table([("demo", ens, sis, rows)], 800.0)
-    assert "-0.40†‡" in table[0]["Margin kJ/mol-atom"] + ""  or "†‡" in table[0]["Margin kJ/mol-atom"]
+    assert "-0.40§‡" in table[0]["Margin kJ/mol-atom"] + ""  or "§‡" in table[0]["Margin kJ/mol-atom"]
     assert "at prototype: borderline_within_band" in table[0]["Verdict"] and "Euclid 0.178" in md
     # without rows the old three-tuple form still works
     md2, _ = M.build_table([("demo", ens, None)], 800.0)

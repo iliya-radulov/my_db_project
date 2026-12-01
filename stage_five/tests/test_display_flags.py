@@ -65,8 +65,31 @@ def _load(name: str):
     return mod
 
 
-def table(rows):
+FOOTER_STARTS = ("nearest_prototype rows:", "‡ band", "† magnetic:")      # the three printed footers that are wrapped at 100 characters
+
+
+def reflow(lines):
+    """The printed footers are wrapped (continuation lines indented by two spaces); join each back into one element, so that the
+    goldens and the checks below compare the re-flowed text, character for character the old unwrapped footer."""
+    out, footer = [], False
+    for line in lines:
+        if line.startswith(FOOTER_STARTS):
+            footer = True
+            out.append(line)
+        elif footer and line.startswith("  ") and line.strip():
+            out[-1] += " " + line.strip()
+        else:
+            footer = False
+            out.append(line)
+    return out
+
+
+def raw_table(rows):
     return _load("dft_sisso_predictor").format_comparison_table(rows)
+
+
+def table(rows):
+    return reflow(raw_table(rows))
 
 
 # ------------------------------------------------------------------------------------------ fixtures (no new keys)
@@ -696,7 +719,7 @@ def _summary(rows, cached):
     hook = _load("desktop_screening_hook")
     result = {"cached": cached, "run_id": 5, "formula": "Nd2Fe14B", "system": "B-FE-ND", "gate_passed": True,
               "n_survivors": 52, "n_total": 84, "prototype_filter_known": False, "rows": rows}
-    return hook.format_screening_summary(result).splitlines()
+    return reflow(hook.format_screening_summary(result).splitlines())
 
 
 def test_cached_summary_says_the_flag_is_not_available_and_a_fresh_one_does_not():
@@ -712,3 +735,114 @@ def test_fresh_summary_of_a_flagged_run_shows_the_mark_and_the_footnote_and_no_u
     _, _, rows = _compare(mag_per_atom_muB=1.8414, magnetic_flag=True)
     fresh = _summary(rows, False)
     assert FOOTNOTE in fresh and UNAVAILABLE not in fresh and any(l.startswith("mp-5182-GGA") and "†" in l for l in fresh)
+
+
+# ------------------------------------------------------------------------------------------ Step C1: § for the methods table, wrapped footers
+MAGNETIC_FOOTNOTE_SHA256 = "dae3cd297cc6fbe484a1b06b2ff5b6c56fbe5fd6e68d56e088b732666c9311bd"      # the frozen text of the constant
+
+
+def _ensemble_for_methods_table():
+    _, ensemble = _reports()
+    ensemble = copy.deepcopy(ensemble)
+    ensemble["gates"]["G2_lineage_coverage"] = {"pass": True, "surviving_lineages_per_edge": {"a": ["x"], "b": ["y"]}}
+    return ensemble
+
+
+def _methods_table(rows):
+    sisso, _ = _reports()
+    return _load("methods_table").build_table([("demo", _ensemble_for_methods_table(), sisso, rows)], 800.0)
+
+
+def test_a_methods_table_row_with_a_nearest_prototype_shows_the_section_sign_and_never_the_dagger():
+    md, rows = _methods_table(_fixtures()["proto"])
+    margin = rows[0]["Margin kJ/mol-atom"]
+    assert margin.endswith("§") and "†" not in margin and "‡" not in margin
+    assert "†" not in md and "§" in md
+    notes = [l for l in md.splitlines() if l.startswith("- §")]
+    assert len(notes) == 1 and notes[0].startswith("- § nearest_prototype: the DFT entry is at a different composition (Δx in the entry label); ")
+    assert notes[0].endswith("energy and margin are indicative, not a stability verdict.") and len(notes[0]) == 150
+    assert any(l.startswith("- ‡ margin and class at the prototype's own composition") for l in md.splitlines())
+
+
+def test_a_methods_table_row_with_a_matched_check_shows_section_sign_then_double_dagger():
+    md, rows = _methods_table([copy.deepcopy(_fixtures()["mixed"][1])])
+    assert rows[0]["Margin kJ/mol-atom"].endswith("§‡") and "†" not in rows[0]["Margin kJ/mol-atom"] and "†" not in md
+
+
+def test_the_two_methods_table_notes_are_two_separate_bullets_and_absent_without_a_prototype_row():
+    md, _ = _methods_table(_fixtures()["proto"])
+    lines = md.splitlines()
+    i = next(k for k, l in enumerate(lines) if l.startswith("- § nearest_prototype"))
+    assert lines[i + 1].startswith("- ‡ margin and class at the prototype's own composition (composition-matched check), not at the target.")
+    assert "‡" not in lines[i] and "§" not in lines[i + 1] and len(lines[i + 1]) <= 110
+    plain_md, plain_rows = _methods_table(_fixtures()["exact_noref"])
+    assert "§" not in plain_md and "†" not in plain_md and "- ‡" not in plain_md and not plain_rows[0]["Margin kJ/mol-atom"].endswith(("§", "†"))
+
+
+def test_a_comparison_table_magnetic_row_still_shows_the_dagger_and_no_section_sign_appears_there():
+    rows = copy.deepcopy(_fixtures()["mixed"])
+    rows[1].update(mag_per_atom_muB=0.9, magnetic_flag=True)
+    out = raw_table(rows)
+    assert out[3].split(" | ")[0].endswith("‡ †")
+    assert sum("†" in line for line in out) == 2 and not any("§" in line for line in out)       # the flagged row and the footnote
+    assert not any("§" in line for line in raw_table(_fixtures()["proto"]))
+
+
+def test_no_wrapped_footer_line_is_longer_than_100_characters_and_continuations_are_indented_by_two_spaces():
+    rows = copy.deepcopy(_fixtures()["mixed"])
+    rows[1].update(mag_per_atom_muB=0.9, magnetic_flag=True)
+    out = raw_table(rows)
+    start = next(i for i, l in enumerate(out) if l.startswith("nearest_prototype rows:"))
+    end = next(i for i, l in enumerate(out) if i > start and not (l.startswith(FOOTER_STARTS) or l.startswith("  ")))
+    footer_lines = out[start:end]
+    assert len(footer_lines) == 8 and all(len(l) <= 100 for l in footer_lines)
+    assert sum(not l.startswith("  ") for l in footer_lines) == 3 and all(l.startswith("  ") and not l.startswith("   ") for l in footer_lines if l.startswith("  "))
+    table_rows = out[:start]
+    assert table_rows == reflow(out)[:start]                                  # the table rows and the header are never wrapped
+    assert any(len(l) > 100 for l in table_rows)                              # (and some of them are longer than 100)
+
+
+def test_wrapping_loses_nothing_the_reflowed_text_equals_the_old_unwrapped_footers():
+    rows = copy.deepcopy(_fixtures()["mixed"])
+    rows[1].update(mag_per_atom_muB=0.9, magnetic_flag=True)
+    out = reflow(raw_table(rows))
+    assert FOOTNOTE in out and out.count(FOOTNOTE) == 1
+    assert 'nearest_prototype rows: different composition from the target; energy and margin are for orientation only, not a stability verdict.' in out
+    assert "‡ band, margin and class refer to the prototype's own composition, not the experimental target composition." in out
+
+
+def test_the_magnetic_footnote_is_wrapped_at_print_time_only_the_constant_is_the_frozen_text():
+    flags = _load("display_flags")
+    assert hashlib.sha256(flags.MAGNETIC_FOOTNOTE.encode("utf-8")).hexdigest() == MAGNETIC_FOOTNOTE_SHA256
+    assert flags.MAGNETIC_FOOTNOTE == FOOTNOTE and "\n" not in flags.MAGNETIC_FOOTNOTE and len(flags.MAGNETIC_FOOTNOTE) == 350
+    rows = copy.deepcopy(_fixtures()["exact_noref"])
+    rows[0].update(mag_per_atom_muB=1.8, magnetic_flag=True)
+    out = raw_table(rows)
+    assert out[-4:] == [
+        "† magnetic: SISSO may read differently (hypothesis, not validated). Flag = Materials Project total",
+        "  magnetization per atom > 0.1 µB (display default, not a finding). In the 27 Nov calibration the",
+        "  two magnetic compounds had slopes of about +10 to +12 J/mol-atom/K, the seven non-magnetic ones",
+        "  averaged -1.2 (post-hoc, 2 vs 7); no correction is applied."]
+    assert flags.MAGNETIC_MARK == "†"
+
+
+def test_wrapping_never_splits_a_word_or_a_hyphenated_unit_such_as_mol_atom():
+    wrap = _load("dft_sisso_predictor")._wrap_footer
+    lines = wrap("x" * 93 + " mol-atom more words")                           # the boundary falls inside "mol-atom"
+    assert lines == ["x" * 93, "  mol-atom more words"]
+    assert wrap("short footer") == ["short footer"] and wrap("a " * 80)[0] == ("a " * 50).rstrip()
+    assert all(len(l) <= 100 for l in wrap("word " * 60)) and all(l.startswith("  ") for l in wrap("word " * 60)[1:])
+
+
+def test_the_not_available_line_is_not_wrapped_and_the_hook_is_untouched():
+    assert len(UNAVAILABLE) < 100 and _load("display_flags").MAGNETIC_UNAVAILABLE_LINE == UNAVAILABLE
+    _, _, rows = _compare()
+    summary = hook_lines(rows)
+    assert summary.count(UNAVAILABLE) == 1
+
+
+def hook_lines(rows):
+    hook = _load("desktop_screening_hook")
+    result = {"cached": True, "run_id": 5, "formula": "Nd2Fe14B", "system": "B-FE-ND", "gate_passed": True,
+              "n_survivors": 52, "n_total": 84, "prototype_filter_known": False, "rows": rows}
+    return hook.format_screening_summary(result).splitlines()

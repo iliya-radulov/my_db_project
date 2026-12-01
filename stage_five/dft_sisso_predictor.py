@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import textwrap
 from pathlib import Path
 
 import numpy as np
@@ -441,6 +442,15 @@ MARGIN_REF_CAVEAT = (
 )
 
 
+FOOTER_WIDTH = 100
+
+
+def _wrap_footer(text: str) -> list[str]:
+    """A printed footer wrapped at FOOTER_WIDTH characters, continuation lines indented by two spaces. Display only: the text
+    itself (for example MAGNETIC_FOOTNOTE) is not edited, and table rows are never wrapped."""
+    return textwrap.wrap(text, width=FOOTER_WIDTH, subsequent_indent="  ", break_long_words=False, break_on_hyphens=False)
+
+
 def format_comparison_table(rows: list[dict]) -> list[str]:
     """Monospace table with provenance in the first column (CLI and desktop preview)."""
     vals = [_display_values(r) for r in rows]
@@ -461,13 +471,13 @@ def format_comparison_table(rows: list[dict]) -> list[str]:
             + f" {v['verdict']}"
         )
     if any(r.get("match_type") == NEAREST_PROTOTYPE for r in rows):
-        lines.append("nearest_prototype rows: different composition from the target; energy and margin are "
-                     "for orientation only, not a stability verdict.")
+        lines.extend(_wrap_footer("nearest_prototype rows: different composition from the target; energy and margin are "
+                                  "for orientation only, not a stability verdict."))
     if any(v["matched"] for v in vals):
-        lines.append("‡ band, margin and class refer to the prototype's own composition, not the experimental "
-                     "target composition.")
+        lines.extend(_wrap_footer("‡ band, margin and class refer to the prototype's own composition, not the experimental "
+                                  "target composition."))
     if any(r.get("magnetic_flag") is True for r in rows):
-        lines.append(MAGNETIC_FOOTNOTE)
+        lines.extend(_wrap_footer(MAGNETIC_FOOTNOTE))
     matched_rows = [r for r in rows if r.get("threshold_composition")]
     if matched_rows:
         lines.append("")

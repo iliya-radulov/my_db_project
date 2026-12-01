@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 
 import ternary_lookup as L                     # pure Python: no pycalphad and no pymatgen needed (stage_five is on sys.path)
-from test_display_flags import _fixtures, _load
+from test_display_flags import _fixtures, _load, reflow
 
 STAGE5 = Path(__file__).resolve().parents[1]
 
@@ -40,7 +40,7 @@ def summary_cases():
 
 
 def summary(result):
-    return _load("desktop_screening_hook").format_screening_summary(result).split("\n")
+    return reflow(_load("desktop_screening_hook").format_screening_summary(result).split("\n"))     # the footers are wrapped at 100: compare re-flowed
 
 
 # <<GOLDEN-BEGIN>>
