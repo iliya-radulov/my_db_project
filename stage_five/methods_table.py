@@ -90,10 +90,10 @@ def system_row(label: str, ensemble: dict, sisso: dict | None = None, T: float =
     else:
         top = rows_T[0]
         extra = f" (+{len(rows_T) - 1} more)" if len(rows_T) > 1 else ""
-        mark = "†" if not top["comparable"] else ""
+        mark = "§" if not top["comparable"] else ""
         shown = _display_values(top)            # a prototype with a matched check is shown against its own band
         if shown["matched"]:
-            mark = "†‡"
+            mark = "§‡"
         row.update({
             "SISSO entry (provenance)": provenance_label(top) + (f", {top['spacegroup']}" if top.get("spacegroup") else "") + extra,
             "ΔG_f^SISSO(T) kJ/mol-atom": f"{top['dGf_sisso_kJ']:+.2f}",
@@ -137,10 +137,10 @@ def build_table(systems: list[tuple], T: float = 800.0) -> tuple[str, list[dict]
         if excluded or always:
             notes.append(f"- {lbl or e.get('system', '')}: audit-excluded files: {', '.join(excluded) or 'none'}; "
                          f"files that fail the edge check in every combination: {', '.join(always) or 'none'}")
-    if any("†" in r["Margin kJ/mol-atom"] for r in rows):
-        notes.append("- † nearest_prototype: the DFT entry is at a different composition (Δx in the entry label); "
-                     "energy and margin are indicative, not a stability verdict. ‡ margin and class at the "
-                     "prototype's own composition (composition-matched check), not at the target.")
+    if any("§" in r["Margin kJ/mol-atom"] for r in rows):
+        notes.append("- § nearest_prototype: the DFT entry is at a different composition (Δx in the entry label); "
+                     "energy and margin are indicative, not a stability verdict.")
+        notes.append("- ‡ margin and class at the prototype's own composition (composition-matched check), not at the target.")
     return "\n".join(md + notes) + "\n", rows
 
 

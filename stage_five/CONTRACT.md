@@ -83,7 +83,7 @@ structure type at that composition, not the target.
   distance says how far the Fe:Si split is from the target (LaFe9Si4 is 0.252 from La7.1Fe82.1Si10.8).
 * `‡` marks a nearest-prototype row whose median, band, margin and class are those of the prototype's own
   composition; a footnote says so. Without the matched check the target-composition values are shown with the
-  note "for orientation only". In the methods table `†` marks an indicative margin.
+  note "for orientation only". In the methods table `§` marks an indicative margin (`†` is used only for the magnetic badge).
 * `Margin(ref)` is the approximate reference-axis value; it never decides a class.
 * Stored values are not changed by display rules: `threshold_*` hold the band at the target composition;
   the matched band, margin, composition and the Euclidean distance are in `threshold_composition` (JSONB).
@@ -185,3 +185,8 @@ any SISSO temperature correction (the calibration of 27 Nov 2026 did not support
   retrospective demonstration rows, not a validation (ids 2 and 3 have measured outcomes). No label, class rule,
   engine gate, merge-order rule, prototype filter, unit, engine rules version, stored Stage 5 value or frozen file
   changed.
+* 1.1 addendum (2026-12-01, display): the methods-table indicative-margin mark changed from `†` to `§`, so `†` now
+  means only the magnetic badge; printed footers of the comparison table are wrapped at 100 characters. Display
+  only. The stored table `results/methods_table_800K.md` and `.tsv` keep the old mark (they are listed in
+  `SHA256SUMS` and are not regenerated); no label, class rule, engine gate, merge-order rule, prototype filter,
+  unit, engine rules version, stored value or frozen file changed.

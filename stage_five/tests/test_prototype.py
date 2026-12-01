@@ -188,7 +188,7 @@ def test_methods_table_three_systems():
     assert len(rows) == 3 and "78/84 (93 %)" in md and "FE-ND > B-FE > B-ND" in md
     assert rows[0]["SISSO entry (provenance)"].startswith("not run")           # never guessed
     assert "nearest_prototype Δx=" in rows[2]["SISSO entry (provenance)"]
-    assert rows[2]["Margin kJ/mol-atom"].endswith("†") and "prototype_indicative_only" == rows[2]["Verdict"]
+    assert rows[2]["Margin kJ/mol-atom"].endswith("§") and "prototype_indicative_only" == rows[2]["Verdict"]
     assert "indicative, not a stability verdict" in md and "preregistered=False" in md
     e = _ensemble("Fe-La-Si")
     e["failure_summary"] = {"by_stage": {"edge_check": 4}, "by_file": {"FeSi-91Lac-LB.tdb": {"failed": 4, "total": 4},
