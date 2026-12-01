@@ -628,3 +628,205 @@ def test_the_tool_runs_end_to_end_on_a_tiny_report_with_the_real_engine(tmp_path
     assert point["status"] == "ok" and point["f_liquid"] == 0.0 and point["np_sum"] == pytest.approx(1.0)
     assert point["threshold_recomputed_kJ"] is not None and "threshold_mismatch" in point["flags"] and p["drift_ok"] is False   # stored 0.0 is not the real value
     assert L.verify_record(L.make_record(p))
+
+
+# ---------------------------------------------------------------------------------------------- Step C2b: the labelled fallback (off by default)
+from types import SimpleNamespace                              # noqa: E402
+
+
+class ScriptedEng(FakeEng):
+    """``script(phases)`` -> (G, names, amounts) or raises; records every phase list it is called with."""
+
+    def __init__(self, script, **kw):
+        super().__init__(**kw)
+        self.script, self.calls, self.thr_g = script, [], []
+
+    def solve(self, db, elements, x_map, T, phases):
+        self.calls.append((T, tuple(phases)))
+        return self.script(tuple(phases), T)
+
+    def threshold_kJ(self, db, elements, x_map, T, g):
+        self.thr_g.append(g)
+        return STORED[str(T)]
+
+
+FULL = ("BCC_A2", "FE17ND2", "LIQUID")                       # the sorted phase list of FakeDB(("LIQUID", "BCC_A2", "FE17ND2"))
+
+
+def fb_script(failing=(FULL,), g_by_drop=None, liquid_by_drop=None):
+    """Fails for the phase lists in ``failing``; otherwise G = g_by_drop[the dropped phase] and the liquid amount liquid_by_drop[dropped]."""
+    g_by_drop = g_by_drop or {"BCC_A2": -5000.0, "FE17ND2": -7000.0, "LIQUID": -3000.0}
+    liquid_by_drop = liquid_by_drop or {"BCC_A2": 0.3, "FE17ND2": 0.4, "LIQUID": 0.0}
+
+    def script(phases, T):
+        if phases in failing:
+            raise ValueError("Order (BCC_4SL) and disordered (A2_BCC) model must have the same interstitial to sublattice ratios")
+        dropped = next(p for p in FULL if p not in phases)
+        liq = liquid_by_drop[dropped]
+        return g_by_drop[dropped], np.array(["LIQUID", "OTHER", ""]), np.array([liq, 1.0 - liq, np.nan])
+    return script
+
+
+def one_point(tdb_dir, eng, allow=True, T="800.0"):
+    p = payload_of(small_report(1), tdb_dir, eng, allow_fallback=allow)
+    return p, p["combinations"][0]["temperatures"][T]
+
+
+def test_the_lowest_g_wins_and_the_fraction_comes_from_that_equilibrium(tdb_dir):
+    eng = ScriptedEng(fb_script())
+    p, pt = one_point(tdb_dir, eng)
+    assert pt["status"] == "fallback" and pt["dropped_phase"] == "FE17ND2" and pt["n_fallback_candidates_ok"] == 3
+    assert pt["f_liquid"] == pytest.approx(0.4)                                          # the winner's liquid amount, not another candidate's
+    assert "fallback_used" in pt["flags"] and pt["phases"] == {"LIQUID": 0.4, "OTHER": 0.6}
+    assert eng.thr_g.count(-7000.0) >= 1 and set(eng.thr_g) == {-7000.0}                # the threshold is recomputed from the WINNING G
+
+
+def test_a_tie_goes_to_the_first_phase_in_sorted_order(tdb_dir):
+    eng = ScriptedEng(fb_script(g_by_drop={"BCC_A2": -5000.0, "FE17ND2": -7000.0, "LIQUID": -7000.0}))
+    _, pt = one_point(tdb_dir, eng)
+    assert pt["dropped_phase"] == "FE17ND2"                                              # FE17ND2 comes before LIQUID
+    eng = ScriptedEng(fb_script(g_by_drop={"BCC_A2": -7000.0, "FE17ND2": -7000.0, "LIQUID": -7000.0}))
+    assert one_point(tdb_dir, eng)[1]["dropped_phase"] == "BCC_A2"
+
+
+def test_the_candidates_are_the_sorted_list_minus_one_phase_each_in_sorted_order(tdb_dir):
+    eng = ScriptedEng(fb_script(), phase_names=("LIQUID", "FE17ND2", "BCC_A2"))
+    one_point(tdb_dir, eng)
+    first = [c for c in eng.calls if c[0] == 800.0]
+    assert first == [(800.0, FULL), (800.0, ("FE17ND2", "LIQUID")), (800.0, ("BCC_A2", "LIQUID")), (800.0, ("BCC_A2", "FE17ND2"))]
+
+
+def test_when_every_candidate_fails_too_the_point_stays_failed_direct_with_reason_fallback_failed_and_a_null(tdb_dir):
+    def always_fail(phases, T):
+        raise RuntimeError("no")
+    eng = ScriptedEng(always_fail)
+    p, pt = one_point(tdb_dir, eng)
+    assert pt["status"] == "failed_direct" and pt["reason"] == "fallback_failed" and pt["f_liquid"] is None and pt["f_liquid"] != 0.0
+    assert "dropped_phase" not in pt and len(eng.calls) == 2 * 4                         # per temperature: one direct call and three candidates
+    assert p["summary"]["800.0"]["n_evaluated"] == 0 and p["summary"]["800.0"]["n_fallback"] == 0
+
+
+def test_a_direct_success_never_triggers_the_fallback_even_when_it_is_allowed(tdb_dir):
+    eng = ScriptedEng(lambda phases, T: (-9000.0, np.array(["LIQUID", "BCC_A2"]), np.array([0.2, 0.8])))
+    p, pt = one_point(tdb_dir, eng, allow=True)
+    assert pt["status"] == "ok" and "dropped_phase" not in pt and "fallback_used" not in pt["flags"]
+    assert len(eng.calls) == 2 and p["dropped_phases"] == {} and p["combos_with_fallback"] == []
+
+
+def test_a_nonfinite_direct_g_triggers_the_fallback_and_a_nonfinite_candidate_is_skipped(tdb_dir):
+    def script(phases, T):
+        dropped = [p for p in FULL if p not in phases]
+        if not dropped:
+            return float("nan"), np.array(["LIQUID"]), np.array([1.0])
+        g = {"BCC_A2": float("inf"), "FE17ND2": -4000.0, "LIQUID": -2000.0}[dropped[0]]
+        return g, np.array(["LIQUID", "X"]), np.array([0.1, 0.9])
+    _, pt = one_point(tdb_dir, ScriptedEng(script))
+    assert pt["status"] == "fallback" and pt["dropped_phase"] == "FE17ND2" and pt["n_fallback_candidates_ok"] == 2
+
+
+def test_without_the_flag_a_failed_point_is_failed_direct_with_the_direct_error_and_no_second_call(tdb_dir):
+    eng = ScriptedEng(fb_script())
+    p, pt = one_point(tdb_dir, eng, allow=False)
+    assert pt["status"] == "failed_direct" and pt["f_liquid"] is None and "BCC_4SL" in pt["reason"] and pt["reason"].startswith("ValueError: Order")
+    assert len(eng.calls) == 2 and "dropped_phase" not in pt                              # one direct call per temperature, nothing else
+    assert p["allow_fallback"] is False and "dropped_phases" not in p and "combos_with_fallback" not in p
+    assert all("n_fallback" not in s for s in p["summary"].values())
+
+
+def test_the_flag_defaults_to_off_everywhere():
+    import inspect
+    assert inspect.signature(L.evaluate_report).parameters["allow_fallback"].default is False
+    assert inspect.signature(L.solve_point).parameters["allow_fallback"].default is False
+
+
+def test_the_point_entry_of_a_fallback_carries_status_dropped_phase_flag_and_the_drift_is_checked_on_the_fallback_g(tdb_dir):
+    class Drift(ScriptedEng):
+        def threshold_kJ(self, db, elements, x_map, T, g):
+            self.thr_g.append(g)
+            return STORED[str(T)] + (0.0011 if g == -7000.0 else 0.0)
+    p, pt = one_point(tdb_dir, Drift(fb_script()))
+    assert "threshold_mismatch" in pt["flags"] and "fallback_used" in pt["flags"] and p["drift_ok"] is False and pt["drift_kJ"] == pytest.approx(0.0011)
+
+
+def test_summary_n_fallback_dropped_phases_and_combos_with_fallback(tdb_dir):
+    def script(phases, T):
+        if T == 800.0 and phases == FULL:
+            raise ValueError("x")
+        if phases == FULL:
+            return -9000.0, np.array(["LIQUID", "BCC_A2"]), np.array([0.2, 0.8])
+        dropped = next(q for q in FULL if q not in phases)
+        return {"BCC_A2": -1.0, "FE17ND2": -2.0, "LIQUID": -3.0}[dropped], np.array(["LIQUID", "X"]), np.array([0.5, 0.5])
+    p = payload_of(small_report(3), tdb_dir, ScriptedEng(script), allow_fallback=True)
+    assert p["summary"]["800.0"]["n_fallback"] == 3 and p["summary"]["1600.0"]["n_fallback"] == 0
+    assert p["dropped_phases"] == {"LIQUID": 3} and p["combos_with_fallback"] == ["c0", "c1", "c2"]
+    assert p["summary"]["800.0"]["n_evaluated"] == 3                                      # a fallback point counts as evaluated
+    assert L.exit_code(p) == 0                                                            # drift ok, nothing not evaluated
+
+
+def test_allow_fallback_is_in_the_payload_and_changes_the_hash_and_the_version_is_1_1(tdb_dir):
+    off = L.make_record(payload_of(tdb=tdb_dir), host="h", generated_utc="u")
+    on = L.make_record(payload_of(tdb=tdb_dir, allow_fallback=True), host="h", generated_utc="u")
+    assert off["payload"]["allow_fallback"] is False and on["payload"]["allow_fallback"] is True
+    assert off["payload_sha256"] != on["payload_sha256"] and L.TOOL_VERSION == "1.1" and off["payload"]["tool_version"] == "1.1"
+    assert L.verify_record(on) and L.verify_record(off)
+
+
+def test_default_off_results_are_those_of_pr_84_on_a_clean_run(tdb_dir):
+    p = payload_of(tdb=tdb_dir)
+    point = p["combinations"][0]["temperatures"]["800.0"]
+    assert set(point) == {"f_liquid", "status", "threshold_recomputed_kJ", "threshold_stored_kJ", "drift_kJ", "phases", "np_sum", "flags"}
+    assert set(p["summary"]["800.0"]) == {"n_evaluated", "n_null", "median", "min", "max", "n_liquid_gt_0", "n_liquid_gt_0_005"}
+    on = payload_of(tdb=tdb_dir, allow_fallback=True)
+    assert on["combinations"] == p["combinations"]                                       # no failure: the flag changes no point
+
+
+def test_the_cli_flag_the_summary_line_and_the_exit_codes(tmp_path, tdb_dir, capsys):
+    report = write_report(tmp_path)
+    folder = tdb_dir
+    args = [str(report), "--tdb-dir", str(folder)]
+    assert L.main(args, eng=ScriptedEng(fb_script())) == 3 and "fallback used" not in capsys.readouterr().out
+    target = tmp_path / "rec.json"
+    code = L.main([*args, "--allow-fallback", "--out", str(target)], eng=ScriptedEng(fb_script()))
+    out = capsys.readouterr().out
+    record = json.loads(target.read_text(encoding="utf-8"))
+    assert code == 0 and "fallback used at 6 point(s)" in out and "FE17ND2 (6)" in out and "only if drift_ok" in out
+    assert record["payload"]["allow_fallback"] is True and L.verify_record(record)
+
+    class Drift(ScriptedEng):
+        def threshold_kJ(self, db, elements, x_map, T, g):
+            return STORED[str(T)] + 0.01
+    assert L.main([*args, "--allow-fallback"], eng=Drift(fb_script())) == 1               # drift not ok is still 1
+
+
+def test_the_fallback_equals_the_engines_solve_with_fallback_on_one_shared_fake_equilibrium(monkeypatch):
+    pytest.importorskip("pycalphad")
+    import pycalphad
+    import general_ensemble as G
+    full = ("A", "B", "C", "D")
+    calls = []
+
+    def fake_equilibrium(db, comps, phases, cond, calc_opts=None):
+        calls.append(tuple(phases))
+        if tuple(phases) == full or tuple(phases) == ("A", "C", "D"):                   # fails for the full list and when B is dropped
+            raise ValueError("fake failure")
+        dropped = next(p for p in full if p not in phases)
+        g = {"A": -3000.0, "C": -5000.0, "D": -5000.0}[dropped]                         # C and D tie: the first in sorted order must win
+        names = list(phases) + [""] * (4 - len(phases))
+        nps = [0.6, 0.4] + [0.0] * (len(phases) - 2) + [np.nan] * (4 - len(phases))
+        shape = (1, 1, 1, 1, 4)
+        return SimpleNamespace(GM=SimpleNamespace(values=np.array(g).reshape(1, 1, 1, 1)),
+                               Phase=SimpleNamespace(values=np.array(names).reshape(shape)), NP=SimpleNamespace(values=np.array(nps).reshape(shape)))
+    monkeypatch.setattr(G, "equilibrium", fake_equilibrium)
+    monkeypatch.setattr(pycalphad, "equilibrium", fake_equilibrium)
+    db = SimpleNamespace(phases={p: 1 for p in full}, elements={"FE", "NI", "VA"})
+    from pycalphad import variables as v
+    cond = {v.X("FE"): 0.5, v.T: 800.0, v.P: 101325, v.N: 1}
+    phase_set, g_engine, status = G.solve_with_fallback(db, ["FE", "NI", "VA"], cond, phases=list(full))
+    engine_calls = list(calls)
+    calls.clear()
+    mine = L.solve_point(L._engine(), db, ["FE", "NI"], {"FE": 0.5, "NI": 0.5}, 800.0, list(full), allow_fallback=True)
+    assert status == "fallback" and mine["status"] == "fallback"
+    assert mine["g"] == g_engine == -5000.0 and mine["dropped_phase"] == "C"
+    assert tuple(sorted(n for n, f in zip(mine["names"], mine["amounts"]) if n and f > 1e-4)) == phase_set == ("A", "B")
+    assert calls == engine_calls == [full, ("B", "C", "D"), ("A", "C", "D"), ("A", "B", "D"), ("A", "B", "C")]    # the same calls in the same order
+    assert mine["n_fallback_candidates_ok"] == 3

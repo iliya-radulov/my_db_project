@@ -26,6 +26,13 @@ The record is `{"payload": {...}, "payload_sha256": ..., "meta": {...}}`; the ha
 `"partial": true`. `tdb_collection_check` is always "not_checked": the engine computes `tdb_collection_sha256` inline in
 `run_binary_ensemble`, there is no function to import and none is copied here.
 
+The leave-one-phase-out fallback of the engine is OFF by default (`--allow-fallback` switches it on). With it, a point whose direct call fails
+is retried as the engine's `solve_with_fallback` does (every phase of the sorted list dropped in turn, lowest finite G wins, the first in
+sorted order on a tie); the fraction then comes from that winning equilibrium, the threshold is recomputed from its G, and the point is
+labelled `status: "fallback"` with the `dropped_phase`. A fraction with status `fallback` belongs to an equilibrium in which one phase was
+removed, so it is NOT a statement about the full database. The engine's function returns only the phase set and G, not the amounts, so
+its logic is repeated here (the engine is not changed; a test compares the two on a shared fake equilibrium).
+
 Exit codes: 0 all evaluated and drift ok; 1 drift not ok (also when something is not evaluated: a mismatch is never hidden by
 incompleteness); 3 some temperature or combination not evaluated; 2 usage error; 4 the report or the TDB directory unreadable.
 
@@ -56,7 +63,7 @@ for _p in (REPO_ROOT, REPO_ROOT / "stage_five"):         # explicit, so that it 
 from funnel_freeze import canonicalize, payload_sha256     # the canonicalizer of the funnel record, imported not copied
 
 TOOL = "liquid_fraction"
-TOOL_VERSION = "1.0"
+TOOL_VERSION = "1.1"
 DRIFT_TOL_KJ = 0.001                       # stored thresholds have 4 decimals (rounding error 5e-5)
 LIQUID_NAMES = ("LIQUID",)
 NP_TOL = 1e-4                              # |sum NP - 1| above this: the amounts are not a normalised equilibrium
@@ -141,7 +148,7 @@ def _engine():
     if _ENGINE is not None:
         return _ENGINE
     import pycalphad
-    from pycalphad import Database, equilibrium, variables as v
+    from pycalphad import Database, variables as v
     import general_ensemble as G                           # stage_five; adds stage_three to sys.path
     from tdb_merge import merge_databases                  # the repository's merge (stage_three)
 
@@ -162,7 +169,7 @@ def _engine():
         comps = [e for e in elements + ["VA"] if e in db.elements]
         cond = {v.X(el): x_map[el] for el in elements[:-1]}      # the first two elements of a ternary, as in `_threshold_block`
         cond.update({v.T: float(T), v.P: 101325, v.N: 1})
-        eq = equilibrium(db, comps, phases, cond, calc_opts={"pdens": 500})
+        eq = pycalphad.equilibrium(db, comps, phases, cond, calc_opts={"pdens": 500})      # looked up at call time (a test can patch it)
         g = float(eq.GM.values.squeeze())
         return g, np.asarray(eq.Phase.values).reshape(-1), np.asarray(eq.NP.values, dtype=float).reshape(-1)
 
@@ -175,6 +182,38 @@ def _engine():
         ser_function=G.ser_function, g_ser_at=G.g_ser_at, merge_databases=merge_databases, canonicalize=canonicalize,
         build_db=build_db, phases_of=phases_of, solve=solve, threshold_kJ=threshold_kJ)
     return _ENGINE
+
+
+# ------------------------------------------------------------------------------------------------ one point
+def solve_point(eng, db, elements, x_map, T, phases, allow_fallback=False) -> dict:
+    """One equilibrium. Direct first (exactly one call). If it raises or G is not finite (the engine's `_eq_point` criterion) and
+    ``allow_fallback`` is true, every phase of the sorted list is dropped in turn as in the engine's `solve_with_fallback`: among the calls
+    that succeed (finite G) the LOWEST G wins, strict ``<`` so the first in sorted order wins a tie. Returns a dict: ``status`` (``ok`` /
+    ``fallback`` / ``failed_direct``), and for a success ``g``, ``names``, ``amounts`` (the arrays of the winning call), for a fallback also
+    ``dropped_phase`` and ``n_fallback_candidates_ok``; for a failure ``reason`` (``fallback_failed`` if every candidate failed too)."""
+    try:
+        g, names, amounts = eng.solve(db, elements, x_map, T, phases)
+        if not math.isfinite(g):
+            raise ValueError("G is not finite")
+        return {"status": "ok", "g": g, "names": names, "amounts": amounts}
+    except Exception as err:
+        direct_error = f"{type(err).__name__}: {str(err)[:150]}"
+    if not allow_fallback:
+        return {"status": "failed_direct", "reason": direct_error}
+    best, n_ok = None, 0
+    for drop in sorted(phases):
+        try:
+            g, names, amounts = eng.solve(db, elements, x_map, T, [p for p in sorted(phases) if p != drop])
+            if not math.isfinite(g):
+                continue
+        except Exception:
+            continue
+        n_ok += 1
+        if best is None or g < best["g"]:
+            best = {"g": g, "names": names, "amounts": amounts, "dropped_phase": drop}
+    if best is None:
+        return {"status": "failed_direct", "reason": "fallback_failed", "direct_error": direct_error}
+    return {"status": "fallback", "n_fallback_candidates_ok": n_ok, **best}
 
 
 # ------------------------------------------------------------------------------------------------ one combination
@@ -228,17 +267,18 @@ def evaluate_combo(combo: dict, ctx: dict, eng) -> dict:
         stored = (combo.get("thresholds_kJ") or {}).get(t)
         point = {"f_liquid": None, "status": "ok", "threshold_recomputed_kJ": None, "threshold_stored_kJ": stored, "drift_kJ": None,
                  "phases": {}, "np_sum": None, "flags": []}
-        try:
-            g, names, amounts = eng.solve(db, ctx["elements"], ctx["x_map"], T, phases)
-            if not math.isfinite(g):
-                raise ValueError("G is not finite")
-        except Exception as err:                       # no fallback: an honest null with a status, never 0.0
-            point.update(status="failed_direct", reason=f"{type(err).__name__}: {str(err)[:150]}")
+        sol = solve_point(eng, db, ctx["elements"], ctx["x_map"], T, phases, ctx.get("allow_fallback", False))
+        if sol["status"] == "failed_direct":           # an honest null with a status, never 0.0
+            point.update(status="failed_direct", reason=sol["reason"])
             entry["temperatures"][t] = point
             continue
-        res = liquid_fraction(names, amounts, ctx["liquid_names"])
+        g = sol["g"]
+        res = liquid_fraction(sol["names"], sol["amounts"], ctx["liquid_names"])
         point.update(f_liquid=printed_fraction(res["f_liquid"]), np_sum=_r6(res["np_sum"]), phases=res["phases"], flags=list(res["flags"]))
-        thr = eng.threshold_kJ(db, ctx["elements"], ctx["x_map"], T, g)
+        if sol["status"] == "fallback":                # labelled: the fraction belongs to an equilibrium with one phase removed
+            point.update(status="fallback", dropped_phase=sol["dropped_phase"], n_fallback_candidates_ok=sol["n_fallback_candidates_ok"])
+            point["flags"] = sorted(set(point["flags"]) | {"fallback_used"})
+        thr = eng.threshold_kJ(db, ctx["elements"], ctx["x_map"], T, g)         # from the G of the equilibrium the fraction comes from
         point["threshold_recomputed_kJ"] = _r6(thr)
         if stored is not None:
             point["drift_kJ"] = _r6(thr - float(stored))
@@ -256,7 +296,7 @@ def _pool_worker(args):
 
 
 # ------------------------------------------------------------------------------------------------ the record
-def summarize(entries: list, temps: list) -> dict:
+def summarize(entries: list, temps: list, with_fallback: bool = False) -> dict:
     """Per temperature over the combinations with ``f_liquid`` not null (a null is never counted as 0). The median is
     ``numpy.median``, the call of the engine's ``summarize_thresholds``."""
     out = {}
@@ -268,17 +308,19 @@ def summarize(entries: list, temps: list) -> dict:
         if vals:
             arr = np.asarray(vals, dtype=float)
             block.update(median=_r6(np.median(arr)), min=_r6(arr.min()), max=_r6(arr.max()))
+        if with_fallback:
+            block["n_fallback"] = sum(e["temperatures"][t].get("status") == "fallback" for e in entries)
         out[t] = block
     return out
 
 
 def build_payload(report: dict, report_name: str, report_sha256: str, entries: list, temps: list, *, running_pycalphad, running_engine=None,
-                  partial=False, liquid_names=LIQUID_NAMES) -> dict:
+                  partial=False, liquid_names=LIQUID_NAMES, allow_fallback=False) -> dict:
     """The payload that is canonicalised and hashed (plain types only; no timestamp, host or path)."""
     drifts = [abs(p["drift_kJ"]) for e in entries for p in e["temperatures"].values() if p.get("drift_kJ") is not None]
     drift_ok = not any("threshold_mismatch" in p["flags"] for e in entries for p in e["temperatures"].values())
     payload = {
-        "tool": TOOL, "tool_version": TOOL_VERSION,
+        "tool": TOOL, "tool_version": TOOL_VERSION, "allow_fallback": bool(allow_fallback),
         "report_file": report_name, "report_sha256": report_sha256,
         "spec_sha256": report.get("spec_sha256"), "tdb_collection_sha256": report.get("tdb_collection_sha256"),
         "tdb_collection_check": "not_checked",
@@ -293,9 +335,16 @@ def build_payload(report: dict, report_name: str, report_sha256: str, entries: l
                           **({"reason": e["reason"]} if e.get("reason") else {}),
                           "flags": sorted(e["flags"]), "liquid_name_unexpected": sorted(e["liquid_name_unexpected"]),
                           "temperatures": e["temperatures"]} for e in entries],
-        "summary": summarize(entries, temps),
+        "summary": summarize(entries, temps, with_fallback=allow_fallback),
         "combos_with_liquid_name_unexpected": [e["combo_id"] for e in entries if e["liquid_name_unexpected"]],
     }
+    if allow_fallback:
+        points = [p for e in entries for p in e["temperatures"].values() if p.get("status") == "fallback"]
+        dropped = {}
+        for p in points:
+            dropped[p["dropped_phase"]] = dropped.get(p["dropped_phase"], 0) + 1
+        payload["dropped_phases"] = dict(sorted(dropped.items()))
+        payload["combos_with_fallback"] = [e["combo_id"] for e in entries if any(p.get("status") == "fallback" for p in e["temperatures"].values())]
     if partial:
         payload["partial"] = True
     return payload
@@ -311,7 +360,8 @@ def verify_record(record: dict) -> bool:
     return payload_sha256(canonicalize(record["payload"])) == record["payload_sha256"]
 
 
-def evaluate_report(report: dict, tdb_dir, *, report_name="report.json", report_sha256="", workers=1, limit=None, combos=None, eng=None) -> dict:
+def evaluate_report(report: dict, tdb_dir, *, report_name="report.json", report_sha256="", workers=1, limit=None, combos=None, eng=None,
+                    allow_fallback=False) -> dict:
     """The payload for the survivors of ``report`` (see the module docstring)."""
     survivors = [c for c in report["combinations"] if c.get("survived")]
     partial = False
@@ -326,7 +376,7 @@ def evaluate_report(report: dict, tdb_dir, *, report_name="report.json", report_
     elements = [str(e).upper() for e in report["elements_priority_order"]]
     ctx = {"elements": elements, "x_map": {k.upper(): float(x) for k, x in report["target_composition"].items()}, "temperatures": temps,
            "suppress": sorted({s.upper() for c in survivors for s in (c.get("suppressed_phases") or []) + (c.get("suppress_absent") or [])}),
-           "liquid_names": list(LIQUID_NAMES), "tdb_index": index_tdb_files(tdb_dir)}
+           "liquid_names": list(LIQUID_NAMES), "tdb_index": index_tdb_files(tdb_dir), "allow_fallback": bool(allow_fallback)}
     eng = eng or _engine()
     if workers and workers > 1 and len(survivors) > 1 and eng is _ENGINE:
         from multiprocessing import Pool
@@ -334,7 +384,8 @@ def evaluate_report(report: dict, tdb_dir, *, report_name="report.json", report_
             entries = pool.map(_pool_worker, [(c, ctx) for c in survivors])
     else:
         entries = [evaluate_combo(c, ctx, eng) for c in survivors]
-    return build_payload(report, report_name, report_sha256, entries, temps, running_pycalphad=getattr(eng, "pycalphad_version", None), partial=partial)
+    return build_payload(report, report_name, report_sha256, entries, temps, running_pycalphad=getattr(eng, "pycalphad_version", None), partial=partial,
+                         allow_fallback=allow_fallback)
 
 
 # ------------------------------------------------------------------------------------------------ the published Nd-Fe-B check
@@ -374,13 +425,20 @@ def format_summary(payload: dict) -> list:
         fmt = lambda x: "-" if x is None else f"{x:.6f}"                    # noqa: E731
         lines.append(f"{float(t):>7.0f} | {s['n_evaluated']:>4} | {s['n_null']:>4} | {fmt(s['median']):>8} | {fmt(s['min']):>8} | "
                      f"{fmt(s['max']):>8} | {s['n_liquid_gt_0']:>4} | {s['n_liquid_gt_0_005']:>7}")
+    if payload.get("allow_fallback"):
+        n = sum(s.get("n_fallback", 0) for s in payload["summary"].values())
+        if n:
+            dropped = ", ".join(f"{k} ({v})" for k, v in payload["dropped_phases"].items())
+            lines.append(f"fallback used at {n} point(s), dropped phase(s): {dropped}; the stored thresholds of these combinations come from "
+                         "the same fallback only if drift_ok")
     if payload["combos_with_liquid_name_unexpected"]:
         lines.append("combinations with an unexpected liquid-like phase name: " + ", ".join(payload["combos_with_liquid_name_unexpected"]))
     return lines
 
 
 def exit_code(payload: dict) -> int:
-    not_evaluated = any(c["status"] == "not_evaluated" or p["status"] != "ok" for c in payload["combinations"] for p in c["temperatures"].values())
+    not_evaluated = any(c["status"] == "not_evaluated" or p["status"] not in ("ok", "fallback")      # a labelled fallback point counts as evaluated
+                        for c in payload["combinations"] for p in c["temperatures"].values())
     if not payload["drift_ok"]:
         return 1
     return 3 if not_evaluated else 0
@@ -393,6 +451,7 @@ def main(argv=None, eng=None) -> int:
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--limit", type=int, default=None, help="only the first N survivors (the record is marked partial)")
     ap.add_argument("--combo", action="append", default=None, metavar="ID", help="only this combination id (repeatable; the record is marked partial)")
+    ap.add_argument("--allow-fallback", action="store_true", help="retry a failed point as the engine does (leave-one-phase-out); labelled, off by default")
     ap.add_argument("--out", type=Path, default=None, help="write the record here; without it only the summary is printed")
     args = ap.parse_args(argv)
     tdb_dir = args.tdb_dir or (Path(os.environ["SGTE_BINARY_DIR"]) if os.environ.get("SGTE_BINARY_DIR") else None)
@@ -412,7 +471,7 @@ def main(argv=None, eng=None) -> int:
         print(f"cannot read the report or the TDB directory: {type(err).__name__}: {err}", file=sys.stderr)
         return 4
     payload = evaluate_report(report, tdb_dir, report_name=args.report.name, report_sha256=hashlib.sha256(raw).hexdigest(),
-                              workers=args.workers, limit=args.limit, combos=args.combo, eng=eng)
+                              workers=args.workers, limit=args.limit, combos=args.combo, eng=eng, allow_fallback=args.allow_fallback)
     for line in format_summary(payload):
         print(line)
     if args.out:
