@@ -53,14 +53,24 @@ class FakeGate3:
         self.ctf.append(dict(comp))
         return ctf(comp)
 
-    def compute_spec_sha256(self, formula):
-        return "key:" + formula
+    def compute_spec_sha256(self, formula):             # like the engine: normalised fractions rounded to 12 decimals, largest first
+        amounts = parse(formula)
+        total = sum(amounts.values())
+        items = sorted(((el.upper(), round(a / total, 12)) for el, a in amounts.items()), key=lambda kv: (-kv[1], kv[0]))
+        return hashlib.sha256(json.dumps(items).encode()).hexdigest()
 
     def fetch_cached_screening(self, formula):
         self.fetched.append(formula)
         if self.fail:
             raise self.fail
         return self.cache.get(formula)
+
+
+def host_formula(composition):
+    """The formula the command must look up for a doped ternary: the ORIGINAL amounts of the three hosts (text or mapping)."""
+    composition = parse(composition) if isinstance(composition, str) else dict(composition)
+    route = R.route_gate3(composition)
+    return ctf({el: composition[el] for el in route["parent_ternary_composition"]})
 
 
 def cached_run(formula, run_id=41):
@@ -320,8 +330,8 @@ def test_an_exact_ternary_looks_up_the_stage5_formula_of_the_typed_text():
     assert row["gate3_mode"] == "exact_ternary" and row["gate3_calphad_run_id"] == 41
     result = json.loads(row["payload_canonical"])["gates"]["gate3_result"]
     assert result["source"] == "cache" and result["run_id"] == 41 and result["formula"] == EXACT
-    assert (result["gate_passed"], result["n_total"], result["n_survivors"], result["created_at"]) == (True, 84, 78, "2026-11-30 10:00:00+00")
-    assert result["spec_sha256"] == "key:" + EXACT
+    assert (result["gate_passed"], result["n_total"], result["n_survivors"]) == (True, 84, 78)
+    assert result["spec_sha256"] == gate3.compute_spec_sha256(EXACT) and "created_at" not in result
 
 
 def test_a_json_composition_uses_the_resolved_formula_not_typed_text():
@@ -332,11 +342,50 @@ def test_a_json_composition_uses_the_resolved_formula_not_typed_text():
 
 def test_a_doped_ternary_looks_up_the_formula_of_the_parent_ternary():
     route = R.route_gate3(parse(DOPED))
-    parent_formula = ctf(route["parent_ternary_composition"])
+    parent_formula = host_formula(DOPED)
+    assert parent_formula == "Fe80La7.1Si11.5"                                  # the parent's element order, the ORIGINAL amounts
     gate3 = FakeGate3(cache={parent_formula: cached_run(parent_formula, 52)})
     row, _ = row_of(["--composition", DOPED, *BASE], gate3=gate3)
-    assert gate3.ctf == [route["parent_ternary_composition"]] and gate3.fetched == [parent_formula] and gate3.s5 == []
+    assert gate3.ctf == [{"La": 7.1, "Fe": 80.0, "Si": 11.5}] and gate3.fetched == [parent_formula] and gate3.s5 == []
+    assert set(gate3.ctf[0]) == set(route["parent_ternary_composition"])
     assert "Cr" not in parent_formula and row["gate3_calphad_run_id"] == 52 and row["gate3_mode"] == "parent_ternary_doped"
+
+
+def _spec_key(composition_text, *extra):
+    gate3 = FakeGate3()
+    row, _ = row_of(["--composition", composition_text, *BASE, *extra], gate3=gate3)
+    return json.loads(row["payload_canonical"])["gates"]["gate3_result"]["spec_sha256"], gate3.fetched[0]
+
+
+def test_a_doped_ternary_and_its_plain_host_ternary_give_the_same_cache_key():
+    doped_key, doped_formula = _spec_key("La1Fe12Si3Cr0.3")                      # hosts 1 : 12 : 3 and a 1.8 at.% dopant (fractions do not terminate)
+    plain_key, _ = _spec_key("La1Fe12Si3")                                       # the plain ternary of the same host amounts
+    scaled_key, _ = _spec_key("La10Fe120Si30")                                   # the same relative amounts, another spelling
+    assert doped_formula == "Fe12La1Si3"
+    assert doped_key == plain_key == scaled_key
+    other_key, _ = _spec_key("La1Fe12Si3.1")
+    assert other_key != doped_key                                                # the key does depend on the host amounts
+
+
+def test_the_rounded_parent_would_have_given_another_key():
+    route = R.route_gate3(parse("La1Fe12Si3Cr0.3"))
+    rounded_formula = ctf(route["parent_ternary_composition"])                   # what B3b first used: 9-decimal-rounded, renormalised
+    assert FakeGate3().compute_spec_sha256(rounded_formula) != FakeGate3().compute_spec_sha256("La1Fe12Si3")
+
+
+def test_host_amounts_are_the_typed_amounts_with_stripped_names_and_zero_amounts_ignored():
+    composition = {" La": 7.1, "Fe": 80, "Si": 11.5, "Cr": 1.4, "Ni": 0}
+    route = R.route_gate3(composition)
+    assert FR.host_amounts(composition, route["parent_ternary_composition"]) == {"Fe": 80.0, "La": 7.1, "Si": 11.5}
+
+
+def test_no_timestamp_of_the_cached_run_is_stored_anywhere_in_the_payload():
+    gate3 = FakeGate3(cache={EXACT: cached_run(EXACT)})
+    assert gate3.cache[EXACT]["created_at"]                                      # the cache does return one
+    row, _ = row_of(["--composition", EXACT, *BASE], gate3=gate3)
+    payload = json.loads(row["payload_canonical"])
+    assert "created_at" not in row["payload_canonical"] and "2026-11-30" not in row["payload_canonical"]
+    assert set(payload["gates"]["gate3_result"]) == {"source", "run_id", "formula", "gate_passed", "n_total", "n_survivors", "rows", "spec_sha256"}
 
 
 def test_the_cached_rows_are_reduced_to_the_five_listed_keys():
@@ -354,9 +403,10 @@ def test_a_cache_miss_is_recorded_as_not_evaluated_with_the_formula_to_run_not_a
     gate3 = FakeGate3()
     code, out, err, _ = run(["--composition", EXACT, *BASE], gate3=gate3)
     assert code == 0 and err == "" and gate3.fetched == [EXACT]
-    row, _ = row_of(["--composition", EXACT, *BASE], gate3=FakeGate3())
+    gate3 = FakeGate3()
+    row, _ = row_of(["--composition", EXACT, *BASE], gate3=gate3)
     result = json.loads(row["payload_canonical"])["gates"]["gate3_result"]
-    assert result == {"source": "not_evaluated", "reason": "no cached run", "formula": EXACT, "spec_sha256": "key:" + EXACT}
+    assert result == {"source": "not_evaluated", "reason": "no cached run", "formula": EXACT, "spec_sha256": gate3.compute_spec_sha256(EXACT)}
     assert row["gate3_calphad_run_id"] is None and row["gate3_verdict"] is None and row["gate3_mode"] == "exact_ternary"
 
 
@@ -416,8 +466,8 @@ def test_a_missing_rule_file_stops_the_command(monkeypatch, tmp_path):
 
 
 def test_the_payload_has_no_freeze_time_and_identical_runs_give_identical_hashes():
-    a, _ = row_of(["--composition", DOPED, *BASE, "--field-T", "2"], gate3=FakeGate3(cache={ctf(R.route_gate3(parse(DOPED))["parent_ternary_composition"]): cached_run("p")}))
-    b, _ = row_of(["--composition", DOPED, *BASE, "--field-T", "2"], gate3=FakeGate3(cache={ctf(R.route_gate3(parse(DOPED))["parent_ternary_composition"]): cached_run("p")}))
+    a, _ = row_of(["--composition", DOPED, *BASE, "--field-T", "2"], gate3=FakeGate3(cache={host_formula(DOPED): cached_run("p")}))
+    b, _ = row_of(["--composition", DOPED, *BASE, "--field-T", "2"], gate3=FakeGate3(cache={host_formula(DOPED): cached_run("p")}))
     assert a["payload_sha256"] == b["payload_sha256"] and a["payload_canonical"] == b["payload_canonical"]
     assert "created_at" not in a and "id" not in a
 
@@ -628,7 +678,7 @@ def test_a_dry_run_with_the_real_track_b_on_synthetic_data_and_a_fake_cache(monk
     composition = json.dumps(QUERY)                                   # La, Fe, Si and 1.4 Cr: a doped ternary
     route = R.route_gate3(QUERY)
     assert route["gate3_mode"] == "parent_ternary_doped"
-    parent_formula = ctf(route["parent_ternary_composition"])
+    parent_formula = host_formula(QUERY)
     gate3 = FakeGate3(cache={parent_formula: cached_run(parent_formula, 9)})
     code, out, err, _ = run(["--composition", composition, *BASE, "--field-T", "2"], tb=real_track_b, gate3=gate3)
     assert code == 0 and err == "" and "DRY RUN: nothing written" in out

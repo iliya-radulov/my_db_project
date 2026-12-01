@@ -12,7 +12,7 @@ import pytest
 import funnel_freeze as F
 import funnel_run as FR
 from test_funnel_db import SCRATCH_NAME, conn, cur, one, refused, RESTRICT                       # noqa: F401  (fixtures; the module skip applies here too)
-from test_funnel_run import BASE, DOPED, EXACT, FakeGate3, FakeTrackB, cached_run, ctf, parse, row_of
+from test_funnel_run import BASE, DOPED, EXACT, FakeGate3, FakeTrackB, cached_run, host_formula, parse, row_of
 
 
 class ScratchTransaction:
@@ -104,7 +104,7 @@ def test_a_refused_argument_writes_nothing_and_a_cache_miss_is_stored_as_a_fact(
 
 
 def test_a_cached_run_id_and_the_rule_hash_are_stored(cur):
-    parent = ctf(FR.R.route_gate3(parse(DOPED))["parent_ternary_composition"])
+    parent = host_formula(DOPED)
     out, err = io.StringIO(), io.StringIO()
     gate3 = FakeGate3(cache={parent: cached_run(parent, 77)})
     row, _ = row_of(["--composition", DOPED, *BASE], gate3=gate3)

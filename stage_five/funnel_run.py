@@ -157,6 +157,18 @@ def default_connect():
 
 
 # ------------------------------------------------------------------------------------------------ 4. Gate 3 (read only)
+def host_amounts(composition, parent):
+    """The ORIGINAL amounts (as typed, names stripped like the routing does) of the elements of the parent ternary. The Stage 5 formula
+    of a doped ternary is built from these, not from the 9-decimal-rounded parent fractions, so the cache key equals the one of a
+    desktop run typed with the same host amounts."""
+    amounts = {}
+    for element, value in composition.items():
+        name = element.strip()
+        if name in parent:                                         # a host always has a positive amount
+            amounts[name] = amounts.get(name, 0.0) + float(value)
+    return {name: amounts[name] for name in parent}
+
+
 def gate3_step(route, composition, typed_text, backend):
     """``(gate3_result, run_id)``. Only an applicable routing mode reads the cache; a miss is a recorded fact, not an error."""
     if route["gate3_mode"] not in APPLICABLE:
@@ -164,7 +176,7 @@ def gate3_step(route, composition, typed_text, backend):
     if route["gate3_mode"] == R.MODE_EXACT:
         formula = backend.stage5_formula(typed_text, composition)
     else:
-        formula = backend.composition_to_formula(route["parent_ternary_composition"])
+        formula = backend.composition_to_formula(host_amounts(composition, route["parent_ternary_composition"]))
     key = backend.compute_spec_sha256(formula)
     try:
         cached = backend.fetch_cached_screening(formula)
@@ -174,7 +186,7 @@ def gate3_step(route, composition, typed_text, backend):
         return {"source": "not_evaluated", "reason": "no cached run", "formula": formula, "spec_sha256": key}, None
     rows = [{k: row.get(k) for k in ROW_KEYS} for row in cached.get("rows") or []]
     result = {"source": "cache", "run_id": cached["run_id"], "formula": cached.get("formula", formula), "gate_passed": cached.get("gate_passed"),
-              "n_total": cached.get("n_total"), "n_survivors": cached.get("n_survivors"), "created_at": cached.get("created_at"),
+              "n_total": cached.get("n_total"), "n_survivors": cached.get("n_survivors"),
               "rows": rows, "spec_sha256": key}
     return result, cached["run_id"]
 
