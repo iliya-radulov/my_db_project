@@ -273,6 +273,15 @@ def test_no_routing_can_be_passed_in_from_outside():
         assert FR.main(["--composition", EXACT, *BASE, option, "x"], track_b_fn=FakeTrackB(), gate3=FakeGate3()) == 2
 
 
+def test_a_routing_smuggled_into_the_arguments_is_ignored():
+    fake = R.route_gate3({"A": 30, "B": 30, "C": 40})                     # an exact ternary, whatever the typed composition is
+    args = vars(FR.build_parser().parse_args(["--composition", "La50Fe50", *BASE]))
+    for key in ("route", "routing", "gate3_routing", "gate3_mode"):
+        row, info = FR.build_row({**args, key: fake if key != "gate3_mode" else "exact_ternary"}, track_b_fn=FakeTrackB(), gate3=FakeGate3(),
+                                 parse_formula=parse)
+        assert info["route"] == R.route_gate3(parse("La50Fe50")) and row["gate3_mode"] == "not_applicable"
+
+
 def test_the_same_mapping_goes_to_routing_track_b_and_freeze(stub_converter):
     tb = FakeTrackB()
     row, _ = row_of(["--composition", DOPED, *BASE], tb=tb)
