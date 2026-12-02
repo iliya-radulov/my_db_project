@@ -1,0 +1,15 @@
+{
+ "alt_manifest_sensitivity": null,
+ "candidate": "C8",
+ "environment": {
+  "label": "desktop (primary, environment of record)",
+  "mp_api": "0.46.5",
+  "numpy": "2.5.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "pycalphad": "0.11.2",
+  "python": "3.13.18",
+  "scipy": "1.18.1"
+ },
+ "note": "no MP audit: stopped at G_CAL or no points; the frozen module decides",
+ "primary_manifest": null
+}

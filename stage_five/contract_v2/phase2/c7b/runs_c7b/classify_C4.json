@@ -1,0 +1,829 @@
+{
+ "audit_alt": {
+  "absent": [
+   {
+    "k": 9,
+    "n": 10,
+    "n_candidates": 0,
+    "pair": "AL-FE",
+    "present": false,
+    "window": [
+     0.252424,
+     0.315453
+    ],
+    "x_center": 0.2857142857142857,
+    "x_hi": 0.29545323927066974,
+    "x_lo": 0.27242402309208136
+   },
+   {
+    "k": 6,
+    "n": 10,
+    "n_candidates": 0,
+    "pair": "AL-FE",
+    "present": false,
+    "window": [
+     0.313333,
+     0.353335
+    ],
+    "x_center": 0.3333333333333333,
+    "x_hi": 0.3333353357691469,
+    "x_lo": 0.3333333333333333
+   }
+  ],
+  "ev_to_kj": 96.48533212331002,
+  "matched": [
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1202900-GGA",
+      "x": 0.235294
+     },
+     {
+      "e_hull_eV_atom": 0.1727,
+      "material_id": "mp-984873-GGA",
+      "x": 0.25
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1202900-GGA",
+    "formula": "Al13Fe4",
+    "k": 10,
+    "n": 10,
+    "n_candidates": 2,
+    "pair": "AL-FE",
+    "present": true,
+    "window": [
+     0.215005,
+     0.268693
+    ],
+    "x": 0.235294,
+    "x_center": 0.23501746655313804,
+    "x_hi": 0.24869324078561003,
+    "x_lo": 0.23500547358607
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1104165-GGA",
+      "x": 0.076923
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1104165-GGA",
+    "formula": "MnAl12",
+    "k": 6,
+    "n": 8,
+    "n_candidates": 1,
+    "pair": "AL-MN",
+    "present": true,
+    "window": [
+     0.056923,
+     0.096923
+    ],
+    "x": 0.076923,
+    "x_center": 0.07692307692307693,
+    "x_hi": 0.07692307692307693,
+    "x_lo": 0.07692307692307693
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.01386,
+      "material_id": "mp-30526-GGA",
+      "x": 0.173913
+     }
+    ],
+    "e_hull_eV_atom": 0.01386,
+    "entry_id": "mp-30526-GGA",
+    "formula": "Mn4Al19",
+    "k": 5,
+    "n": 8,
+    "n_candidates": 1,
+    "pair": "AL-MN",
+    "present": true,
+    "window": [
+     0.16838,
+     0.22
+    ],
+    "x": 0.173913,
+    "x_center": 0.2,
+    "x_hi": 0.20000000000064092,
+    "x_lo": 0.18837999999999996
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-2856-GGA",
+      "x": 0.266667
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-2856-GGA",
+    "formula": "Mn4Al11",
+    "k": 5,
+    "n": 8,
+    "n_candidates": 1,
+    "pair": "AL-MN",
+    "present": true,
+    "window": [
+     0.246667,
+     0.286667
+    ],
+    "x": 0.266667,
+    "x_center": 0.26666666666666666,
+    "x_hi": 0.26666666666666666,
+    "x_lo": 0.26666666666666666
+   }
+  ],
+  "max_binary_hull_err_kj": 1.337286703229077,
+  "missing_equilibrium_binaries": [
+   "AL-FE@x=0.286",
+   "AL-FE@x=0.333"
+  ],
+  "n_compounds": 6,
+  "not_audited": [],
+  "system": "Al-Fe-Mn"
+ },
+ "audit_note": null,
+ "audit_primary": {
+  "absent": [
+   {
+    "k": 9,
+    "n": 10,
+    "n_candidates": 0,
+    "pair": "AL-FE",
+    "present": false,
+    "window": [
+     0.252424,
+     0.315453
+    ],
+    "x_center": 0.2857142857142857,
+    "x_hi": 0.2954532392706697,
+    "x_lo": 0.2724240230920752
+   },
+   {
+    "k": 6,
+    "n": 10,
+    "n_candidates": 0,
+    "pair": "AL-FE",
+    "present": false,
+    "window": [
+     0.313333,
+     0.353335
+    ],
+    "x_center": 0.3333333333333333,
+    "x_hi": 0.3333353357691469,
+    "x_lo": 0.3333333333333333
+   }
+  ],
+  "ev_to_kj": 96.48533212331002,
+  "matched": [
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1202900-GGA",
+      "x": 0.235294
+     },
+     {
+      "e_hull_eV_atom": 0.1727,
+      "material_id": "mp-984873-GGA",
+      "x": 0.25
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1202900-GGA",
+    "formula": "Al13Fe4",
+    "k": 10,
+    "n": 10,
+    "n_candidates": 2,
+    "pair": "AL-FE",
+    "present": true,
+    "window": [
+     0.215005,
+     0.268693
+    ],
+    "x": 0.235294,
+    "x_center": 0.23501746655313802,
+    "x_hi": 0.2486932407856091,
+    "x_lo": 0.23500547358607
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1104165-GGA",
+      "x": 0.076923
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1104165-GGA",
+    "formula": "MnAl12",
+    "k": 6,
+    "n": 8,
+    "n_candidates": 1,
+    "pair": "AL-MN",
+    "present": true,
+    "window": [
+     0.056923,
+     0.096923
+    ],
+    "x": 0.076923,
+    "x_center": 0.07692307692307693,
+    "x_hi": 0.07692307692307693,
+    "x_lo": 0.07692307692307693
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.01386,
+      "material_id": "mp-30526-GGA",
+      "x": 0.173913
+     }
+    ],
+    "e_hull_eV_atom": 0.01386,
+    "entry_id": "mp-30526-GGA",
+    "formula": "Mn4Al19",
+    "k": 5,
+    "n": 8,
+    "n_candidates": 1,
+    "pair": "AL-MN",
+    "present": true,
+    "window": [
+     0.16838,
+     0.22
+    ],
+    "x": 0.173913,
+    "x_center": 0.2,
+    "x_hi": 0.20000000000064094,
+    "x_lo": 0.18837999999999996
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-2856-GGA",
+      "x": 0.266667
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-2856-GGA",
+    "formula": "Mn4Al11",
+    "k": 5,
+    "n": 8,
+    "n_candidates": 1,
+    "pair": "AL-MN",
+    "present": true,
+    "window": [
+     0.246667,
+     0.286667
+    ],
+    "x": 0.266667,
+    "x_center": 0.26666666666666666,
+    "x_hi": 0.26666666666666666,
+    "x_lo": 0.26666666666666666
+   }
+  ],
+  "max_binary_hull_err_kj": 1.337286703229077,
+  "missing_equilibrium_binaries": [
+   "AL-FE@x=0.286",
+   "AL-FE@x=0.333"
+  ],
+  "n_compounds": 6,
+  "not_audited": [],
+  "system": "Al-Fe-Mn"
+ },
+ "candidate": "C4",
+ "environment": {
+  "label": "desktop (primary, environment of record)",
+  "mp_api": "0.46.5",
+  "numpy": "2.5.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "pycalphad": "0.11.2",
+  "python": "3.13.18",
+  "scipy": "1.18.1"
+ },
+ "experimental_status_context_only": "reported_not_in_diagrams",
+ "formula": "Fe2MnAl",
+ "input_hashes": {
+  "candidate_json": "a37cf448ee39b8726bccc1d2811f4219720e70f193f6a4c9fb8a6305e17f29a2",
+  "candidate_md": "4fe0e291fa0670eaf5cba03b872fc5175ac5aee5c37b717fc8149085f820c9bc",
+  "frozen_module": "8c8dc9e028fab645f1d588e072e9ec08f6e8afd47e8de60aaa67f59b884c2bae",
+  "manifests": {
+   "alt": "BINARY_MANIFEST_20261202.json",
+   "alt_sha256": "c48ba453b6945638242f367252d886e2404c53b96fd625f2329e60da73ea6c4c",
+   "primary": "BINARY_MANIFEST_DESKTOP_20261202.json",
+   "primary_sha256": "2cf07a9dc66978936c1175563eaae3a359f7fc1267284419c19fd0ba5c417a62"
+  }
+ },
+ "inputs": {
+  "delta_x": 0.0,
+  "engine_gates": {
+   "G1_survival": {
+    "min_required": 149,
+    "pass": true,
+    "survived": 252,
+    "total": 594
+   },
+   "G2_lineage_coverage": {
+    "min_required": 2,
+    "pass": true,
+    "surviving_lineages_per_edge": {
+     "AL-FE": [
+      "Ila23",
+      "Jac09",
+      "Mie15",
+      "Mur21",
+      "Ran19",
+      "Sei93",
+      "Sun09",
+      "Zha07",
+      "Zhe17",
+      "Zie18"
+     ],
+     "AL-MN": [
+      "Cui17",
+      "Dju12",
+      "Du07",
+      "Jan92",
+      "Jan98",
+      "Liu99",
+      "Mie19",
+      "Zhe18"
+     ],
+     "FE-MN": [
+      "Hua87",
+      "Hua89",
+      "Jac23",
+      "Wit04"
+     ]
+    }
+   },
+   "gate_passed": true,
+   "parameters": {
+    "min_lineages_per_edge": 2,
+    "min_survival_frac": 0.25,
+    "preregistered": false
+   }
+  },
+  "g1": true,
+  "g2": true,
+  "note": null,
+  "outcome": "complete",
+  "scope": "target",
+  "ser_note": null,
+  "source": "runs/C4"
+ },
+ "mp_id": "mp-31185",
+ "mp_release": "2026.09.28",
+ "primary": {
+  "gate_inputs": {
+   "g1_survival_pass": true,
+   "g2_lineage_pass": true,
+   "g_comp": "not built",
+   "max_binary_hull_err_kj": 1.337286703229077,
+   "missing_equilibrium_binaries": [
+    "AL-FE@x=0.286",
+    "AL-FE@x=0.333"
+   ],
+   "polymorph_spread_kj": null,
+   "scope": "target"
+  },
+  "mask_K": [
+   800.0,
+   1000.0,
+   1100.0,
+   1200.0,
+   1300.0,
+   1375.0,
+   1450.0,
+   1600.0
+  ],
+  "ols_slope_J_per_K": 20.665269958158998,
+  "per_temperature": [
+   {
+    "T_K": 800.0,
+    "confidence": "low_indicative",
+    "d_band": 6.2859,
+    "f_L": 0.0,
+    "g": -15.5447,
+    "in_solid_mask": true,
+    "p05": -22.373,
+    "p50": -22.1095,
+    "p95": -21.8306,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1000.0,
+    "confidence": "low_indicative",
+    "d_band": 8.7653,
+    "f_L": 0.0,
+    "g": -13.9774,
+    "in_solid_mask": true,
+    "p05": -23.0363,
+    "p50": -22.8407,
+    "p95": -22.7427,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1100.0,
+    "confidence": "low_indicative",
+    "d_band": 10.498899999999999,
+    "f_L": 0.0,
+    "g": -12.6281,
+    "in_solid_mask": true,
+    "p05": -23.3727,
+    "p50": -23.2325,
+    "p95": -23.127,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1200.0,
+    "confidence": "low_indicative",
+    "d_band": 12.5177,
+    "f_L": 0.0,
+    "g": -10.9447,
+    "in_solid_mask": true,
+    "p05": -23.7559,
+    "p50": -23.6364,
+    "p95": -23.4624,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1300.0,
+    "confidence": "low_indicative",
+    "d_band": 14.705099999999998,
+    "f_L": 0.0,
+    "g": -9.0942,
+    "in_solid_mask": true,
+    "p05": -24.1805,
+    "p50": -24.0404,
+    "p95": -23.7993,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1375.0,
+    "confidence": "low_indicative",
+    "d_band": 16.4923,
+    "f_L": 0.0,
+    "g": -7.5604,
+    "in_solid_mask": true,
+    "p05": -24.5353,
+    "p50": -24.3042,
+    "p95": -24.0527,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1450.0,
+    "confidence": "low_indicative",
+    "d_band": 18.3855,
+    "f_L": 0.0,
+    "g": -5.9212,
+    "in_solid_mask": true,
+    "p05": -24.8923,
+    "p50": -24.5794,
+    "p95": -24.3067,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1600.0,
+    "confidence": "low_indicative",
+    "d_band": 22.6141,
+    "f_L": 0.0,
+    "g": -2.2044,
+    "in_solid_mask": true,
+    "p05": -25.6097,
+    "p50": -25.1189,
+    "p95": -24.8185,
+    "verdict": "unstable_outside_window"
+   }
+  ],
+  "result": {
+   "best_T_K": 800.0,
+   "best_d_band_kj": 6.286,
+   "blocking_flags": [
+    "dft_hull_fidelity_fail",
+    "slope_drift_anomaly"
+   ],
+   "confidence": "blocked",
+   "contract_version": "2.1-draft",
+   "flags": [
+    "dft_hull_fidelity_fail",
+    "hull_fidelity_missing_phase",
+    "offset_unchecked",
+    "slope_drift_anomaly"
+   ],
+   "param_table_sha256": "30b590ba100109678ad3012836607b83d937aedf52b7a6fb6c9fe150c6ec0a7c",
+   "shadow": {
+    "confidence": "low_indicative",
+    "note": "diagnostic only; not a result",
+    "verdict": "unstable_outside_window",
+    "verdict_at_eval_comp": "unstable_outside_window"
+   },
+   "target_verdict": "dft_unreliable",
+   "verdict_at_eval_comp": "dft_unreliable"
+  }
+ },
+ "provenance_sha256": "5fbece41c10bf5c9f5b9e5e333e9c3b131c32b739e41c703f58ba6d7669f52d3",
+ "role": "new",
+ "sensitivity_alt_manifest": {
+  "gate_inputs": {
+   "g1_survival_pass": true,
+   "g2_lineage_pass": true,
+   "g_comp": "not built",
+   "max_binary_hull_err_kj": 1.337286703229077,
+   "missing_equilibrium_binaries": [
+    "AL-FE@x=0.286",
+    "AL-FE@x=0.333"
+   ],
+   "polymorph_spread_kj": null,
+   "scope": "target"
+  },
+  "mask_K": [
+   800.0,
+   1000.0,
+   1100.0,
+   1200.0,
+   1300.0,
+   1375.0,
+   1450.0,
+   1600.0
+  ],
+  "ols_slope_J_per_K": 20.665269958158998,
+  "per_temperature": [
+   {
+    "T_K": 800.0,
+    "confidence": "low_indicative",
+    "d_band": 6.2859,
+    "f_L": 0.0,
+    "g": -15.5447,
+    "in_solid_mask": true,
+    "p05": -22.373,
+    "p50": -22.1095,
+    "p95": -21.8306,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1000.0,
+    "confidence": "low_indicative",
+    "d_band": 8.7653,
+    "f_L": 0.0,
+    "g": -13.9774,
+    "in_solid_mask": true,
+    "p05": -23.0363,
+    "p50": -22.8407,
+    "p95": -22.7427,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1100.0,
+    "confidence": "low_indicative",
+    "d_band": 10.498899999999999,
+    "f_L": 0.0,
+    "g": -12.6281,
+    "in_solid_mask": true,
+    "p05": -23.3727,
+    "p50": -23.2325,
+    "p95": -23.127,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1200.0,
+    "confidence": "low_indicative",
+    "d_band": 12.5177,
+    "f_L": 0.0,
+    "g": -10.9447,
+    "in_solid_mask": true,
+    "p05": -23.7559,
+    "p50": -23.6364,
+    "p95": -23.4624,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1300.0,
+    "confidence": "low_indicative",
+    "d_band": 14.705099999999998,
+    "f_L": 0.0,
+    "g": -9.0942,
+    "in_solid_mask": true,
+    "p05": -24.1805,
+    "p50": -24.0404,
+    "p95": -23.7993,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1375.0,
+    "confidence": "low_indicative",
+    "d_band": 16.4923,
+    "f_L": 0.0,
+    "g": -7.5604,
+    "in_solid_mask": true,
+    "p05": -24.5353,
+    "p50": -24.3042,
+    "p95": -24.0527,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1450.0,
+    "confidence": "low_indicative",
+    "d_band": 18.3855,
+    "f_L": 0.0,
+    "g": -5.9212,
+    "in_solid_mask": true,
+    "p05": -24.8923,
+    "p50": -24.5794,
+    "p95": -24.3067,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1600.0,
+    "confidence": "low_indicative",
+    "d_band": 22.6141,
+    "f_L": 0.0,
+    "g": -2.2044,
+    "in_solid_mask": true,
+    "p05": -25.6097,
+    "p50": -25.1189,
+    "p95": -24.8185,
+    "verdict": "unstable_outside_window"
+   }
+  ],
+  "result": {
+   "best_T_K": 800.0,
+   "best_d_band_kj": 6.286,
+   "blocking_flags": [
+    "dft_hull_fidelity_fail",
+    "slope_drift_anomaly"
+   ],
+   "confidence": "blocked",
+   "contract_version": "2.1-draft",
+   "flags": [
+    "dft_hull_fidelity_fail",
+    "hull_fidelity_missing_phase",
+    "offset_unchecked",
+    "slope_drift_anomaly"
+   ],
+   "param_table_sha256": "30b590ba100109678ad3012836607b83d937aedf52b7a6fb6c9fe150c6ec0a7c",
+   "shadow": {
+    "confidence": "low_indicative",
+    "note": "diagnostic only; not a result",
+    "verdict": "unstable_outside_window",
+    "verdict_at_eval_comp": "unstable_outside_window"
+   },
+   "target_verdict": "dft_unreliable",
+   "verdict_at_eval_comp": "dft_unreliable"
+  }
+ },
+ "sensitivity_ser": {
+  "gate_inputs": {
+   "g1_survival_pass": true,
+   "g2_lineage_pass": true,
+   "g_comp": "not built",
+   "max_binary_hull_err_kj": 1.337286703229077,
+   "missing_equilibrium_binaries": [
+    "AL-FE@x=0.286",
+    "AL-FE@x=0.333"
+   ],
+   "polymorph_spread_kj": null,
+   "scope": "target"
+  },
+  "mask_K": [
+   800.0,
+   1000.0,
+   1100.0,
+   1200.0,
+   1300.0,
+   1375.0,
+   1450.0,
+   1600.0
+  ],
+  "ols_slope_J_per_K": 18.571865439330548,
+  "per_temperature": [
+   {
+    "T_K": 800.0,
+    "confidence": "low_indicative",
+    "d_band": 5.363299999999999,
+    "f_L": 0.0,
+    "g": -16.4673,
+    "in_solid_mask": true,
+    "p05": -22.373,
+    "p50": -22.1095,
+    "p95": -21.8306,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1000.0,
+    "confidence": "low_indicative",
+    "d_band": 8.222199999999999,
+    "f_L": 0.0,
+    "g": -14.5205,
+    "in_solid_mask": true,
+    "p05": -23.0363,
+    "p50": -22.8407,
+    "p95": -22.7427,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1100.0,
+    "confidence": "low_indicative",
+    "d_band": 9.8204,
+    "f_L": 0.0,
+    "g": -13.3066,
+    "in_solid_mask": true,
+    "p05": -23.3727,
+    "p50": -23.2325,
+    "p95": -23.127,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1200.0,
+    "confidence": "low_indicative",
+    "d_band": 11.540399999999998,
+    "f_L": 0.0,
+    "g": -11.922,
+    "in_solid_mask": true,
+    "p05": -23.7559,
+    "p50": -23.6364,
+    "p95": -23.4624,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1300.0,
+    "confidence": "low_indicative",
+    "d_band": 13.435999999999998,
+    "f_L": 0.0,
+    "g": -10.3633,
+    "in_solid_mask": true,
+    "p05": -24.1805,
+    "p50": -24.0404,
+    "p95": -23.7993,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1375.0,
+    "confidence": "low_indicative",
+    "d_band": 14.9738,
+    "f_L": 0.0,
+    "g": -9.0789,
+    "in_solid_mask": true,
+    "p05": -24.5353,
+    "p50": -24.3042,
+    "p95": -24.0527,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1450.0,
+    "confidence": "low_indicative",
+    "d_band": 16.6112,
+    "f_L": 0.0,
+    "g": -7.6955,
+    "in_solid_mask": true,
+    "p05": -24.8923,
+    "p50": -24.5794,
+    "p95": -24.3067,
+    "verdict": "unstable_outside_window"
+   },
+   {
+    "T_K": 1600.0,
+    "confidence": "low_indicative",
+    "d_band": 20.187,
+    "f_L": 0.0,
+    "g": -4.6315,
+    "in_solid_mask": true,
+    "p05": -25.6097,
+    "p50": -25.1189,
+    "p95": -24.8185,
+    "verdict": "unstable_outside_window"
+   }
+  ],
+  "result": {
+   "best_T_K": 800.0,
+   "best_d_band_kj": 5.363,
+   "blocking_flags": [
+    "dft_hull_fidelity_fail",
+    "slope_drift_anomaly"
+   ],
+   "confidence": "blocked",
+   "contract_version": "2.1-draft",
+   "flags": [
+    "dft_hull_fidelity_fail",
+    "hull_fidelity_missing_phase",
+    "offset_unchecked",
+    "slope_drift_anomaly"
+   ],
+   "param_table_sha256": "30b590ba100109678ad3012836607b83d937aedf52b7a6fb6c9fe150c6ec0a7c",
+   "shadow": {
+    "confidence": "low_indicative",
+    "note": "diagnostic only; not a result",
+    "verdict": "unstable_outside_window",
+    "verdict_at_eval_comp": "unstable_outside_window"
+   },
+   "target_verdict": "dft_unreliable",
+   "verdict_at_eval_comp": "dft_unreliable"
+  }
+ },
+ "system": "Al-Fe-Mn"
+}

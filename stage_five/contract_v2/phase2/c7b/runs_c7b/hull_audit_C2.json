@@ -1,0 +1,439 @@
+{
+ "alt_manifest_sensitivity": {
+  "absent": [
+   {
+    "k": 3,
+    "n": 3,
+    "n_candidates": 0,
+    "pair": "FE-ND",
+    "present": false,
+    "window": [
+     0.207273,
+     0.247273
+    ],
+    "x_center": 0.2272727272727273,
+    "x_hi": 0.2272727272727273,
+    "x_lo": 0.2272727272727273
+   }
+  ],
+  "ev_to_kj": 96.48533212331002,
+  "matched": [
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.00585,
+      "material_id": "mp-1007881-GGA",
+      "x": 0.5
+     },
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1080525-GGA",
+      "x": 0.5
+     },
+     {
+      "e_hull_eV_atom": 0.34832,
+      "material_id": "mp-1189845-GGA",
+      "x": 0.5
+     },
+     {
+      "e_hull_eV_atom": 0.00798,
+      "material_id": "mp-20787-GGA",
+      "x": 0.5
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1080525-GGA",
+    "formula": "FeB",
+    "k": 7,
+    "n": 7,
+    "n_candidates": 4,
+    "pair": "B-FE",
+    "present": true,
+    "window": [
+     0.48,
+     0.52
+    ],
+    "x": 0.5,
+    "x_center": 0.5,
+    "x_hi": 0.5000000006534443,
+    "x_lo": 0.49999999999942746
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1915-GGA",
+      "x": 0.666667
+     },
+     {
+      "e_hull_eV_atom": 0.3736,
+      "material_id": "mp-568748-GGA",
+      "x": 0.666667
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1915-GGA",
+    "formula": "Fe2B",
+    "k": 7,
+    "n": 7,
+    "n_candidates": 2,
+    "pair": "B-FE",
+    "present": true,
+    "window": [
+     0.646667,
+     0.686667
+    ],
+    "x": 0.666667,
+    "x_center": 0.6666666666666666,
+    "x_hi": 0.666667,
+    "x_lo": 0.6666666666666666
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1929-GGA",
+      "x": 0.142857
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1929-GGA",
+    "formula": "NdB6",
+    "k": 4,
+    "n": 4,
+    "n_candidates": 1,
+    "pair": "B-ND",
+    "present": true,
+    "window": [
+     0.122854,
+     0.162857
+    ],
+    "x": 0.142857,
+    "x_center": 0.14285714285714285,
+    "x_hi": 0.14285714285714285,
+    "x_lo": 0.14285436553043038
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.79199,
+      "material_id": "mp-1097873-GGA",
+      "x": 0.2
+     },
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1632-GGA",
+      "x": 0.2
+     },
+     {
+      "e_hull_eV_atom": 1.12282,
+      "material_id": "mp-995182-GGA",
+      "x": 0.2
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1632-GGA",
+    "formula": "NdB4",
+    "k": 4,
+    "n": 4,
+    "n_candidates": 3,
+    "pair": "B-ND",
+    "present": true,
+    "window": [
+     0.18,
+     0.22
+    ],
+    "x": 0.2,
+    "x_center": 0.2,
+    "x_hi": 0.2,
+    "x_lo": 0.2
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-567415-GGA",
+      "x": 0.285714
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-567415-GGA",
+    "formula": "Nd2B5",
+    "k": 4,
+    "n": 4,
+    "n_candidates": 1,
+    "pair": "B-ND",
+    "present": true,
+    "window": [
+     0.265714,
+     0.305714
+    ],
+    "x": 0.285714,
+    "x_center": 0.2857142857142857,
+    "x_hi": 0.2857142857142857,
+    "x_lo": 0.2857142857142857
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.04307,
+      "material_id": "mp-13494-GGA",
+      "x": 0.09375
+     },
+     {
+      "e_hull_eV_atom": 0.32301,
+      "material_id": "mp-1510-GGA",
+      "x": 0.105263
+     }
+    ],
+    "e_hull_eV_atom": 0.04307,
+    "entry_id": "mp-13494-GGA",
+    "formula": "Nd3Fe29",
+    "k": 3,
+    "n": 3,
+    "n_candidates": 2,
+    "pair": "FE-ND",
+    "present": true,
+    "window": [
+     0.085263,
+     0.125263
+    ],
+    "x": 0.09375,
+    "x_center": 0.10526315789473684,
+    "x_hi": 0.10526315789473684,
+    "x_lo": 0.10526315789473684
+   }
+  ],
+  "max_binary_hull_err_kj": 4.155623254550962,
+  "missing_equilibrium_binaries": [
+   "FE-ND@x=0.227"
+  ],
+  "n_compounds": 7,
+  "not_audited": [],
+  "system": "B-Fe-Nd"
+ },
+ "candidate": "C2",
+ "environment": {
+  "label": "desktop (primary, environment of record)",
+  "mp_api": "0.46.5",
+  "numpy": "2.5.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "pycalphad": "0.11.2",
+  "python": "3.13.18",
+  "scipy": "1.18.1"
+ },
+ "note": null,
+ "primary_manifest": {
+  "absent": [
+   {
+    "k": 3,
+    "n": 3,
+    "n_candidates": 0,
+    "pair": "FE-ND",
+    "present": false,
+    "window": [
+     0.207273,
+     0.247273
+    ],
+    "x_center": 0.2272727272727273,
+    "x_hi": 0.2272727272727273,
+    "x_lo": 0.2272727272727273
+   }
+  ],
+  "ev_to_kj": 96.48533212331002,
+  "matched": [
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.00585,
+      "material_id": "mp-1007881-GGA",
+      "x": 0.5
+     },
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1080525-GGA",
+      "x": 0.5
+     },
+     {
+      "e_hull_eV_atom": 0.34832,
+      "material_id": "mp-1189845-GGA",
+      "x": 0.5
+     },
+     {
+      "e_hull_eV_atom": 0.00798,
+      "material_id": "mp-20787-GGA",
+      "x": 0.5
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1080525-GGA",
+    "formula": "FeB",
+    "k": 7,
+    "n": 7,
+    "n_candidates": 4,
+    "pair": "B-FE",
+    "present": true,
+    "window": [
+     0.48,
+     0.52
+    ],
+    "x": 0.5,
+    "x_center": 0.5,
+    "x_hi": 0.5000000006534443,
+    "x_lo": 0.49999999999942746
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1915-GGA",
+      "x": 0.666667
+     },
+     {
+      "e_hull_eV_atom": 0.3736,
+      "material_id": "mp-568748-GGA",
+      "x": 0.666667
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1915-GGA",
+    "formula": "Fe2B",
+    "k": 7,
+    "n": 7,
+    "n_candidates": 2,
+    "pair": "B-FE",
+    "present": true,
+    "window": [
+     0.646667,
+     0.686667
+    ],
+    "x": 0.666667,
+    "x_center": 0.6666666666666666,
+    "x_hi": 0.666667,
+    "x_lo": 0.6666666666666666
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1929-GGA",
+      "x": 0.142857
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1929-GGA",
+    "formula": "NdB6",
+    "k": 4,
+    "n": 4,
+    "n_candidates": 1,
+    "pair": "B-ND",
+    "present": true,
+    "window": [
+     0.122854,
+     0.162857
+    ],
+    "x": 0.142857,
+    "x_center": 0.14285714285714285,
+    "x_hi": 0.14285714285714285,
+    "x_lo": 0.14285436553043038
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.79199,
+      "material_id": "mp-1097873-GGA",
+      "x": 0.2
+     },
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1632-GGA",
+      "x": 0.2
+     },
+     {
+      "e_hull_eV_atom": 1.12282,
+      "material_id": "mp-995182-GGA",
+      "x": 0.2
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1632-GGA",
+    "formula": "NdB4",
+    "k": 4,
+    "n": 4,
+    "n_candidates": 3,
+    "pair": "B-ND",
+    "present": true,
+    "window": [
+     0.18,
+     0.22
+    ],
+    "x": 0.2,
+    "x_center": 0.2,
+    "x_hi": 0.2,
+    "x_lo": 0.2
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-567415-GGA",
+      "x": 0.285714
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-567415-GGA",
+    "formula": "Nd2B5",
+    "k": 4,
+    "n": 4,
+    "n_candidates": 1,
+    "pair": "B-ND",
+    "present": true,
+    "window": [
+     0.265714,
+     0.305714
+    ],
+    "x": 0.285714,
+    "x_center": 0.2857142857142857,
+    "x_hi": 0.2857142857142857,
+    "x_lo": 0.2857142857142857
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.04307,
+      "material_id": "mp-13494-GGA",
+      "x": 0.09375
+     },
+     {
+      "e_hull_eV_atom": 0.32301,
+      "material_id": "mp-1510-GGA",
+      "x": 0.105263
+     }
+    ],
+    "e_hull_eV_atom": 0.04307,
+    "entry_id": "mp-13494-GGA",
+    "formula": "Nd3Fe29",
+    "k": 3,
+    "n": 3,
+    "n_candidates": 2,
+    "pair": "FE-ND",
+    "present": true,
+    "window": [
+     0.085263,
+     0.125263
+    ],
+    "x": 0.09375,
+    "x_center": 0.10526315789473684,
+    "x_hi": 0.10526315789473684,
+    "x_lo": 0.10526315789473684
+   }
+  ],
+  "max_binary_hull_err_kj": 4.155623254550962,
+  "missing_equilibrium_binaries": [
+   "FE-ND@x=0.227"
+  ],
+  "n_compounds": 7,
+  "not_audited": [],
+  "system": "B-Fe-Nd"
+ }
+}

@@ -1,0 +1,318 @@
+{
+ "audit_alt": null,
+ "audit_note": "no MP audit: stopped at G_CAL or no points; the frozen module decides",
+ "audit_primary": null,
+ "candidate": "C3",
+ "environment": {
+  "label": "desktop (primary, environment of record)",
+  "mp_api": "0.46.5",
+  "numpy": "2.5.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "pycalphad": "0.11.2",
+  "python": "3.13.18",
+  "scipy": "1.18.1"
+ },
+ "experimental_status_context_only": "established_equilibrium",
+ "formula": "MnNi2Sn",
+ "input_hashes": {
+  "candidate_json": "a37cf448ee39b8726bccc1d2811f4219720e70f193f6a4c9fb8a6305e17f29a2",
+  "candidate_md": "4fe0e291fa0670eaf5cba03b872fc5175ac5aee5c37b717fc8149085f820c9bc",
+  "frozen_module": "8c8dc9e028fab645f1d588e072e9ec08f6e8afd47e8de60aaa67f59b884c2bae",
+  "manifests": {
+   "alt": "BINARY_MANIFEST_20261202.json",
+   "alt_sha256": "c48ba453b6945638242f367252d886e2404c53b96fd625f2329e60da73ea6c4c",
+   "primary": "BINARY_MANIFEST_DESKTOP_20261202.json",
+   "primary_sha256": "2cf07a9dc66978936c1175563eaae3a359f7fc1267284419c19fd0ba5c417a62"
+  }
+ },
+ "inputs": {
+  "delta_x": 0.0,
+  "engine_gates": {
+   "G1_survival": {
+    "min_required": 39,
+    "pass": false,
+    "survived": 24,
+    "total": 154
+   },
+   "G2_lineage_coverage": {
+    "min_required": 2,
+    "pass": true,
+    "surviving_lineages_per_edge": {
+     "MN-NI": [
+      "Liu08",
+      "Mie01",
+      "Wal19"
+     ],
+     "MN-SN": [
+      "Liu04",
+      "Mie01"
+     ],
+     "NI-SN": [
+      "Gho99",
+      "Liu05",
+      "Mie03"
+     ]
+    }
+   },
+   "gate_passed": false,
+   "parameters": {
+    "min_lineages_per_edge": 2,
+    "min_survival_frac": 0.25,
+    "preregistered": false
+   }
+  },
+  "g1": false,
+  "g2": true,
+  "note": null,
+  "outcome": "complete",
+  "scope": "target",
+  "ser_note": null,
+  "source": "runs/C3"
+ },
+ "mp_id": "mp-20440",
+ "mp_release": "2026.09.28",
+ "primary": {
+  "gate_inputs": {
+   "g1_survival_pass": false,
+   "g2_lineage_pass": true,
+   "g_comp": "not built",
+   "max_binary_hull_err_kj": null,
+   "missing_equilibrium_binaries": [],
+   "polymorph_spread_kj": null,
+   "scope": "target"
+  },
+  "mask_K": [
+   800.0,
+   1000.0
+  ],
+  "ols_slope_J_per_K": 11.700500000000007,
+  "per_temperature": [
+   {
+    "T_K": 800.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.0,
+    "g": -14.581,
+    "in_solid_mask": true,
+    "p05": -23.932,
+    "p50": -21.8175,
+    "p95": -21.5841,
+    "verdict": null
+   },
+   {
+    "T_K": 1000.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.0,
+    "g": -13.129,
+    "in_solid_mask": true,
+    "p05": -24.4081,
+    "p50": -22.7056,
+    "p95": -22.5431,
+    "verdict": null
+   },
+   {
+    "T_K": 1100.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.724212,
+    "g": -12.1326,
+    "in_solid_mask": false,
+    "p05": -24.9424,
+    "p50": -23.3338,
+    "p95": -23.2048,
+    "verdict": null
+   },
+   {
+    "T_K": 1200.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.886795,
+    "g": -10.9797,
+    "in_solid_mask": false,
+    "p05": -26.0595,
+    "p50": -24.6472,
+    "p95": -24.5302,
+    "verdict": null
+   },
+   {
+    "T_K": 1300.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 1.0,
+    "g": -9.6677,
+    "in_solid_mask": false,
+    "p05": -27.4874,
+    "p50": -26.3285,
+    "p95": -26.1876,
+    "verdict": null
+   },
+   {
+    "T_K": 1375.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 1.0,
+    "g": -8.5431,
+    "in_solid_mask": false,
+    "p05": -28.6003,
+    "p50": -27.6489,
+    "p95": -27.4981,
+    "verdict": null
+   },
+   {
+    "T_K": 1450.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 1.0,
+    "g": -7.3161,
+    "in_solid_mask": false,
+    "p05": -29.7421,
+    "p50": -28.9982,
+    "p95": -28.8374,
+    "verdict": null
+   },
+   {
+    "T_K": 1600.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 1.0,
+    "g": -4.4326,
+    "in_solid_mask": false,
+    "p05": -32.1111,
+    "p50": -31.7821,
+    "p95": -31.6014,
+    "verdict": null
+   }
+  ],
+  "result": {
+   "confidence": "blocked",
+   "contract_version": "2.1-draft",
+   "param_table_sha256": "30b590ba100109678ad3012836607b83d937aedf52b7a6fb6c9fe150c6ec0a7c",
+   "target_verdict": "ensemble_unreliable"
+  }
+ },
+ "provenance_sha256": "e61f9bdb8724b0de14bdf4484d54c9b469b8e871b8a6a02cc11fd208ff83f585",
+ "role": "g_cal_anchor",
+ "sensitivity_alt_manifest": null,
+ "sensitivity_ser": {
+  "gate_inputs": {
+   "g1_survival_pass": false,
+   "g2_lineage_pass": true,
+   "g_comp": "not built",
+   "max_binary_hull_err_kj": null,
+   "missing_equilibrium_binaries": [],
+   "polymorph_spread_kj": null,
+   "scope": "target"
+  },
+  "mask_K": [
+   800.0,
+   1000.0
+  ],
+  "ols_slope_J_per_K": 8.288500000000012,
+  "per_temperature": [
+   {
+    "T_K": 800.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.0,
+    "g": -15.5846,
+    "in_solid_mask": true,
+    "p05": -23.932,
+    "p50": -21.8175,
+    "p95": -21.5841,
+    "verdict": null
+   },
+   {
+    "T_K": 1000.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.0,
+    "g": -14.815,
+    "in_solid_mask": true,
+    "p05": -24.4081,
+    "p50": -22.7056,
+    "p95": -22.5431,
+    "verdict": null
+   },
+   {
+    "T_K": 1100.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.724212,
+    "g": -14.2126,
+    "in_solid_mask": false,
+    "p05": -24.9424,
+    "p50": -23.3338,
+    "p95": -23.2048,
+    "verdict": null
+   },
+   {
+    "T_K": 1200.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.886795,
+    "g": -13.4516,
+    "in_solid_mask": false,
+    "p05": -26.0595,
+    "p50": -24.6472,
+    "p95": -24.5302,
+    "verdict": null
+   },
+   {
+    "T_K": 1300.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 1.0,
+    "g": -12.5269,
+    "in_solid_mask": false,
+    "p05": -27.4874,
+    "p50": -26.3285,
+    "p95": -26.1876,
+    "verdict": null
+   },
+   {
+    "T_K": 1375.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 1.0,
+    "g": -11.7243,
+    "in_solid_mask": false,
+    "p05": -28.6003,
+    "p50": -27.6489,
+    "p95": -27.4981,
+    "verdict": null
+   },
+   {
+    "T_K": 1450.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 1.0,
+    "g": -10.8276,
+    "in_solid_mask": false,
+    "p05": -29.7421,
+    "p50": -28.9982,
+    "p95": -28.8374,
+    "verdict": null
+   },
+   {
+    "T_K": 1600.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 1.0,
+    "g": -8.7514,
+    "in_solid_mask": false,
+    "p05": -32.1111,
+    "p50": -31.7821,
+    "p95": -31.6014,
+    "verdict": null
+   }
+  ],
+  "result": {
+   "confidence": "blocked",
+   "contract_version": "2.1-draft",
+   "param_table_sha256": "30b590ba100109678ad3012836607b83d937aedf52b7a6fb6c9fe150c6ec0a7c",
+   "target_verdict": "ensemble_unreliable"
+  }
+ },
+ "system": "Mn-Ni-Sn"
+}
