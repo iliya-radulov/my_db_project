@@ -87,6 +87,8 @@ structure type at that composition, not the target.
 * `Margin(ref)` is the approximate reference-axis value; it never decides a class.
 * Stored values are not changed by display rules: `threshold_*` hold the band at the target composition;
   the matched band, margin, composition and the Euclidean distance are in `threshold_composition` (JSONB).
+* The display adds a liquid-fraction note read from a stored, hash-verified record (`stage_five/records/`); without a matching
+  record it says so; it never computes a fraction and never changes a class.
 
 ## Stability window (`stability_window.py`)
 Per exact-match candidate on the temperature grid: temperature of the most negative margin; runs where
@@ -228,3 +230,6 @@ any SISSO temperature correction (the calibration of 27 Nov 2026 did not support
   `dft_unreliable` by `slope_drift_anomaly`, as in Phase 1. The fractions of the 8 fallback combinations refer to an
   equilibrium without BCC_4SL (provenance note in the report; no new flag). No label, class rule, engine gate,
   merge-order rule, prototype filter, unit, engine rules version, stored Stage 5 value or frozen file changed.
+* 1.1 addendum (2026-12-02, display): liquid-fraction note in the screening output (`liquid_display.py`), read from the hashed
+  records of Step C2; display only; no label, class rule, engine gate, merge-order rule, prototype filter, unit, engine rules
+  version, stored Stage 5 value or frozen file changed.

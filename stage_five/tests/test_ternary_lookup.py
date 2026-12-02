@@ -387,6 +387,13 @@ def test_the_summary_is_the_old_text_plus_exactly_the_block(name, situation, tmp
     result = summary_cases()[name]
     before = copy.deepcopy(result)
     out = summary(result)
+    # Step C4 added a liquid-fraction note after the windows (a blank line and the note; these stand-in results carry no spec hash, so the
+    # note is the single line "note unavailable"). Everything else is still the old text, byte for byte, then one blank line and the block.
+    note = ["", "Liquid fraction: note unavailable"]
+    at = [i for i in range(len(out) - 1) if out[i:i + 2] == note]
+    assert len(at) == (1 if name in ("fresh", "cached", "fresh_mixed", "gate_failed") else 0)
+    if at:
+        out = out[:at[0]] + out[at[0] + 2:]
     assert out == GOLDEN[name] + [""] + block                      # the old text, byte for byte, then one blank line and the block
     assert result == before                                        # no row, no number touched
     assert sum(line == block[0] for line in out) == 1             # exactly one block, also in the early-return branches
