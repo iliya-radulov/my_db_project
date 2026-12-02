@@ -1,0 +1,403 @@
+{
+ "file": "PHASE2_CANDIDATES_20261202",
+ "date": "2026-12-02",
+ "contract_tag": "contract-v2.1-phase1",
+ "contract_commit": "4c7ef77",
+ "phase1b_tag": "contract-v2.1-phase1b",
+ "phase1b_commit": "e0b5428",
+ "repo_master_at_draft": "f785f45",
+ "mp_release": "2026.09.28",
+ "mp_client": "mp_api 0.46.4",
+ "thermo_types": [
+  "GGA_GGA+U"
+ ],
+ "pins": {
+  "INVENTORY_20261202.md": "889245524f20e26de9ee2f50097f8b7738df775e2271d15778533c4314f07df6",
+  "INVENTORY_20261202.json": "9d299e154426bccb62901bb28e17b75dcb202082cc82c91aa39dac60c52945c9",
+  "BINARY_MANIFEST_20261202.md": "2e7e12403a8234490ed46b98be18b954caa83ef23367f8c20ad4016950dab1d1",
+  "BINARY_MANIFEST_20261202.json": "c48ba453b6945638242f367252d886e2404c53b96fd625f2329e60da73ea6c4c"
+ },
+ "candidates": [
+  {
+   "id": "C1",
+   "system": "Fe-La-Si",
+   "formula": "LaFe9Si4",
+   "mp_id": "mp-662529",
+   "sg": "I4/mcm",
+   "atoms": 28,
+   "e_hull": 0.0189,
+   "role": "phase1b_anchor",
+   "comp": {
+    "LA": 0.07142857142857142,
+    "FE": 0.6428571428571429,
+    "SI": 0.2857142857142857
+   },
+   "status": "not_assigned_here",
+   "status_source": "none cited in this file; Phase 1b benchmark (contract section 7); source not read in this session: unverified",
+   "notes": [
+    "Composition is the prototype composition (La 1/14, Fe 9/14, Si 4/14), not the stored target La7.1Fe82.1Si10.8.",
+    "Stored Stage 5 report for Fe-La-Si exists at the TARGET composition (spec_sha256 f69a41ac...e15e669, 20 combinations, 16 survivors); it is a different specification and is not reused unless the runner finds an identical spec_sha256.",
+    "8 of 16 stored combinations use the leave-one-phase-out fallback (BCC_4SL dropped); FeSi-12Ohn and FeSi-17Cui fail in pycalphad 0.11.2."
+   ],
+   "route": "equilibrium_anneal",
+   "temperature_grid_K": [
+    800,
+    1000,
+    1100,
+    1200,
+    1300,
+    1375,
+    1450,
+    1600
+   ],
+   "temperature_polymorph_notes": "none recorded",
+   "elements_priority_order": [
+    "FE",
+    "SI",
+    "LA"
+   ],
+   "stoichiometry": {
+    "LA": 1,
+    "FE": 9,
+    "SI": 4
+   },
+   "comp_mode": "from_stoichiometry"
+  },
+  {
+   "id": "C2",
+   "system": "B-Fe-Nd",
+   "formula": "Nd2Fe14B",
+   "mp_id": "mp-5182",
+   "sg": "P4_2/mnm",
+   "atoms": 68,
+   "e_hull": 0.00112,
+   "role": "phase1b_anchor",
+   "comp": {
+    "ND": 0.11764705882352941,
+    "FE": 0.8235294117647058,
+    "B": 0.058823529411764705
+   },
+   "status": "established_equilibrium",
+   "status_source": "stated by the author; no literature source cited in this file (not read in this session)",
+   "notes": [
+    "Not rerun. spec_sha256 recomputed with the engine function from 14:2:1 in the stored order FE, ND, B gives ebba5bea..., not 316cc2db...: the stored hash comes from the fractions of the original run, which the report shows only rounded to 6 decimals and which differ from exact 14:2:1 at the fifth decimal. The frozen 78-survivor report is therefore reused by file hash (as in Phase 1b).",
+    "Reused stored frozen report (spec_sha256 316cc2db...f8733, 84 combinations, 78 survivors, file_sha256 b338d088...dabf).",
+    "Phase 1b result (frozen record): slope +9.1900 > 8.0, dft_unreliable by slope_drift_anomaly."
+   ],
+   "route": "equilibrium_anneal",
+   "temperature_grid_K": [
+    800,
+    1000,
+    1100,
+    1200,
+    1300,
+    1375,
+    1450,
+    1600
+   ],
+   "temperature_polymorph_notes": "none recorded",
+   "elements_priority_order": [
+    "FE",
+    "ND",
+    "B"
+   ],
+   "stoichiometry": {
+    "ND": 2,
+    "FE": 14,
+    "B": 1
+   },
+   "comp_mode": "stored_report_reused_not_rerun",
+   "stored_report": {
+    "file": "stage_five/results/ensemble_B-Fe-Nd_Nd2Fe14B.json",
+    "file_sha256": "b338d08881a9a829e4ae594a77f1f4ec4bc60ec8704b7bc92914cb3dded2dabf",
+    "spec_sha256": "316cc2dbc8609c3d5fc0b3cde5d66d7523a77486f8d070540f6f7bfcc73f8733",
+    "target_composition_as_stored": {
+     "B": 0.058806,
+     "FE": 0.823582,
+     "ND": 0.117612
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "system": "Mn-Ni-Sn",
+   "formula": "MnNi2Sn",
+   "mp_id": "mp-20440",
+   "sg": "Fm-3m",
+   "atoms": 4,
+   "e_hull": 0.01119,
+   "role": "g_cal_anchor",
+   "comp": {
+    "NI": 0.5,
+    "MN": 0.25,
+    "SN": 0.25
+   },
+   "status": "established_equilibrium",
+   "status_source": "Wachtel, Henninger, Predel, J. Magn. Magn. Mater. 38 (1983) 305-315, doi:10.1016/0304-8853(83)90372-4 (pages 305-310 read; Fig. 3 read from a figure)",
+   "notes": [
+    "Heusler phase forms from the melt as B2, melting congruently at 25 at.% Sn (about 1420 K, figure read, +-20 K); B2<->L2_1 ordering estimated by the authors at about 980-1000 K (dashed line, 'estimated').",
+    "Expectation, not a result: G_CAL stop (Pilot v1, ledger L006: 24 of 154 combinations, one Ni-Sn lineage; the v2.1 rule differs: G1 >= 25 %).",
+    "No stored Stage 5 report exists for Mn-Ni-Sn in stage_five/results: the ensemble must be run.",
+    "Krenke 2005 and Schlagel 2008 were not read: unverified, not cited."
+   ],
+   "route": "equilibrium_anneal",
+   "temperature_grid_K": [
+    800,
+    1000,
+    1100,
+    1200,
+    1300,
+    1375,
+    1450,
+    1600
+   ],
+   "temperature_polymorph_notes": "800 K: L2_1; 1000 K: borderline B2/L2_1; 1100-1375 K: B2 (H-phase); 1450 and 1600 K: above the congruent melting point.",
+   "elements_priority_order": [
+    "NI",
+    "MN",
+    "SN"
+   ],
+   "stoichiometry": {
+    "NI": 2,
+    "MN": 1,
+    "SN": 1
+   },
+   "comp_mode": "from_stoichiometry"
+  },
+  {
+   "id": "C4",
+   "system": "Al-Fe-Mn",
+   "formula": "Fe2MnAl",
+   "mp_id": "mp-31185",
+   "sg": "Fm-3m",
+   "atoms": 4,
+   "e_hull": 0.0,
+   "role": "new",
+   "comp": {
+    "FE": 0.5,
+    "MN": 0.25,
+    "AL": 0.25
+   },
+   "status": "reported_not_in_diagrams",
+   "status_source": "Yin, Hasier, Nash, J. Mater. Sci. 51 (2016) 50-70, doi:10.1007/s10853-015-9389-y: reported experimentally, absent from the experimental ternary diagrams 1473-298 K; Jiraskova et al., Materials 12 (2019) 710, doi:10.3390/ma12050710 (room-temperature L2_1 by XRD, a = 0.584 nm, paramagnetic at room temperature; no high-temperature data)",
+   "notes": [
+    "Stored Al-Fe-Mn report is at Al16Fe5Mn5 (spec_sha256 a414f295...4aac): different composition, not reused.",
+    "Al-Mn edge: three files (AlMn-18Zhe, AlMn-18Zhe-mod, AlMn-12Dju), i.e. two of the eight lineages (Zhe18, Dju12), fail to evaluate (BCC_4SL interstitial-ratio error); see section 5."
+   ],
+   "route": "equilibrium_anneal",
+   "temperature_grid_K": [
+    800,
+    1000,
+    1100,
+    1200,
+    1300,
+    1375,
+    1450,
+    1600
+   ],
+   "temperature_polymorph_notes": "none recorded",
+   "elements_priority_order": [
+    "FE",
+    "AL",
+    "MN"
+   ],
+   "stoichiometry": {
+    "FE": 2,
+    "MN": 1,
+    "AL": 1
+   },
+   "comp_mode": "from_stoichiometry"
+  },
+  {
+   "id": "C5",
+   "system": "Mn-Ni-Si",
+   "formula": "MnNiSi",
+   "mp_id": "mp-20949",
+   "sg": "Pnma",
+   "atoms": 12,
+   "e_hull": 0.0,
+   "role": "new",
+   "comp": {
+    "MN": 0.3333333333333333,
+    "NI": 0.3333333333333333,
+    "SI": 0.3333333333333333
+   },
+   "status": "established_equilibrium",
+   "status_source": "Johnson, Inorg. Chem. 14 (1975) 1117-1120 (Table II, Fig. 1 read)",
+   "notes": [
+    "Pnma (Co2P-type) is the low-temperature phase; first-order, reversible transition to hexagonal Ni2In-type on heating with large hysteresis.",
+    "Annotation only; no rule change."
+   ],
+   "route": "equilibrium_anneal",
+   "temperature_grid_K": [
+    800,
+    1000,
+    1100,
+    1200,
+    1300,
+    1375,
+    1450,
+    1600
+   ],
+   "temperature_polymorph_notes": "Co2P->Ni2In transition on heating at 1206 K (Table II; Fig. 1 label 1218 K); melting 1368 K (Fig. 1 label 1095 C). So 1300 K is hexagonal; 1375 K and above lie above the quoted melting point.",
+   "elements_priority_order": [
+    "MN",
+    "NI",
+    "SI"
+   ],
+   "stoichiometry": {
+    "MN": 1,
+    "NI": 1,
+    "SI": 1
+   },
+   "comp_mode": "from_stoichiometry"
+  },
+  {
+   "id": "C6",
+   "system": "Fe-P-Si",
+   "formula": "FeSi4P4",
+   "mp_id": "mp-9198",
+   "sg": "P1",
+   "atoms": 9,
+   "e_hull": 0.0,
+   "role": "new",
+   "comp": {
+    "FE": 0.1111111111111111,
+    "SI": 0.4444444444444444,
+    "P": 0.4444444444444444
+   },
+   "status": "established_equilibrium",
+   "status_source": "You, Zhang, Cui, Jiang, Jung, Materials 2023, 16, 4099, doi:10.3390/ma16114099 (only ternary compound of Si-Fe-P, triclinic P1; melts at 1483 K per Vogel and Giessen 1959, quoted there)",
+   "notes": [
+    "Condensed-phase calculation cannot represent P vapour (SiP dissociation pressure about 1 atm near 1400 K); results at high T do not describe an open atmosphere.",
+    "The published liquid is an MQM model (FactSage) that pycalphad cannot read; the TDB ensemble is independent of it."
+   ],
+   "route": "equilibrium_anneal",
+   "temperature_grid_K": [
+    800,
+    1000,
+    1100,
+    1200,
+    1300,
+    1375,
+    1450,
+    1600
+   ],
+   "temperature_polymorph_notes": "1450 K below the quoted melting point of 1483 K; 1600 K above.",
+   "elements_priority_order": [
+    "P",
+    "SI",
+    "FE"
+   ],
+   "stoichiometry": {
+    "FE": 1,
+    "SI": 4,
+    "P": 4
+   },
+   "comp_mode": "from_stoichiometry"
+  },
+  {
+   "id": "C7",
+   "system": "Fe-Mn-P",
+   "formula": "MnFeP",
+   "mp_id": "mp-1101988",
+   "sg": "Pnma",
+   "atoms": 12,
+   "e_hull": 0.0,
+   "role": "new",
+   "comp": {
+    "MN": 0.3333333333333333,
+    "FE": 0.3333333333333333,
+    "P": 0.3333333333333333
+   },
+   "status": "established_equilibrium",
+   "status_source": "Chenevier, Soubeyroux, Bacmann, Fruchart, Fruchart, Solid State Commun. 64 (1987) 57-61, doi:10.1016/0038-1098(87)90519-9 (read)",
+   "notes": [
+    "Metal-site disorder 1.5 % (300 K), 16.8 % (1363 K), 26 % (1473 K): the ordered DFT structure is the idealised end member."
+   ],
+   "route": "equilibrium_anneal",
+   "temperature_grid_K": [
+    800,
+    1000,
+    1100,
+    1200,
+    1300,
+    1375,
+    1450,
+    1600
+   ],
+   "temperature_polymorph_notes": "Pnma (Co2P-type) at room temperature; on heating O->H at 1463 K, complete above 1473 K; on cooling H->O at about 1413 K with two-phase coexistence 1413-1363 K; the orthorhombic cell is refined between 300 and 1363 K. 1375 K: two-phase range on cooling, orthorhombic on heating; 1450 K lies between the cooling onset (1413 K) and the heating onset (1463 K): hysteresis. 1600 K: hexagonal.",
+   "elements_priority_order": [
+    "FE",
+    "MN",
+    "P"
+   ],
+   "stoichiometry": {
+    "MN": 1,
+    "FE": 1,
+    "P": 1
+   },
+   "comp_mode": "from_stoichiometry"
+  },
+  {
+   "id": "C8",
+   "system": "Al-Fe-Si",
+   "formula": "Al2Fe3Si3",
+   "mp_id": "mp-29110",
+   "sg": "P-1",
+   "atoms": 16,
+   "e_hull": 0.0,
+   "role": "new",
+   "comp": {
+    "AL": 0.25,
+    "FE": 0.375,
+    "SI": 0.375
+   },
+   "status": "established_equilibrium",
+   "status_source": "Marker et al., Intermetallics 19 (2011) 1919-1929 (open access): tau1 (aP16, P-1) in equilibrium at 800 and 900 C; homogeneity range Al21-41.5 Fe37.5-38.5 Si21-41.5",
+   "notes": [
+    "Identity of mp-29110 with tau1 accepted on space group, atom count, formula and angles; MP cell volume 190.8 A^3 is about 4 % smaller than the reported 197.7-205.7 A^3.",
+    "Replaces Fe2AlSi (no clean experimental status)."
+   ],
+   "route": "equilibrium_anneal",
+   "temperature_grid_K": [
+    800,
+    1000,
+    1100,
+    1200,
+    1300,
+    1375,
+    1450,
+    1600
+   ],
+   "temperature_polymorph_notes": "none recorded",
+   "elements_priority_order": [
+    "FE",
+    "SI",
+    "AL"
+   ],
+   "stoichiometry": {
+    "AL": 2,
+    "FE": 3,
+    "SI": 3
+   },
+   "comp_mode": "from_stoichiometry",
+   "phase_name": "tau1"
+  }
+ ],
+ "spec_rule": {
+  "function": "stage_five.general_ensemble.compute_spec_sha256(elements_priority_order, stoichiometry)",
+  "engine_rules_version": "stage5-engine/edge-rule-v2/fix1-2026-11-23",
+  "temperatures_K": [
+   800,
+   1000,
+   1100,
+   1200,
+   1300,
+   1375,
+   1450,
+   1600
+  ],
+  "note": "Temperatures equal DEFAULT_TEMPS of the engine; other arguments at engine defaults. Merge-priority order (first file wins on conflicts) is part of the spec hash and of the result; fixed here by one rule: descending atomic fraction, ties alphabetical. The rule reproduces the three stored orders (FE ND B; FE SI LA; AL FE MN)."
+ }
+}
