@@ -1,10 +1,11 @@
 frozen-files check: PASS
-record: stage_five/contract_v2/phase2/runs/PRE_95d4914_c7b_frozen_files.sha256 (896 files, recorded at HEAD 95d49146a15d); now HEAD 16b234166e5b; base origin/master
+record: stage_five/contract_v2/phase2/runs/PRE_95d4914_c7b_frozen_files.sha256 (896 files, recorded at HEAD 95d49146a15d); now HEAD 2e38714fc447; base origin/master
 folder allowed to change (added files only): stage_five/contract_v2/
 git diff --name-status committed origin/master...HEAD:
   A	stage_five/contract_v2/phase2/README_c7b.md
   A	stage_five/contract_v2/phase2/hull_audit.py
   A	stage_five/contract_v2/phase2/run_classify.py
+  A	stage_five/contract_v2/phase2/runs/POST_check_c7b.txt
   A	stage_five/contract_v2/phase2/runs/PRE_95d4914_c7b_frozen_files.sha256
   A	stage_five/contract_v2/phase2/tests/test_hull_audit.py
   A	stage_five/contract_v2/phase2/tests/test_run_classify.py
