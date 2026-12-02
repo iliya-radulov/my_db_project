@@ -409,6 +409,10 @@ def run(cfg: Cfg, deps: Deps, only=None, dry_run=False, no_mp=False, out_stream=
             if release != cand["mp_release"]:
                 raise Stop(f"Materials Project release mismatch: the client returns {release!r}, the candidate file says {cand['mp_release']!r}; nothing was written")
             records = fetch_records(cfg, deps, pairs, key)
+            failed = {pair: r["error"] for pair, r in records.items() if isinstance(r, dict)}
+            if failed:                                    # never classify with a partial audit
+                raise Stop("Materials Project query failed for pair " + "; ".join(f"{pair}: {reason}" for pair, reason in sorted(failed.items()))
+                           + "; no classification was made and nothing was written")
     except Stop as exc:
         print(f"STOP: {scrub(exc, key)}", file=sys.stderr)
         return EXIT_STOP

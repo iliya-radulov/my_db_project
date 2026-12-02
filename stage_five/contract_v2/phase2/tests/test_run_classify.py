@@ -277,13 +277,31 @@ def test_each_distinct_pair_is_queried_once_and_reused(world):
     assert all(crit == {"thermo_types": ["GGA_GGA+U"]} for _, crit in world.calls)
 
 
-def test_a_failing_pair_is_reported_not_audited_and_does_not_stop_the_others(world):
-    world.fail_pairs = {"FE-LA"}
-    assert world.run() == R.EXIT_OK
-    a = world.out("hull_audit_C1.json")["primary_manifest"]
-    assert len(a["not_audited"]) == 1 and "query failed" in a["not_audited"][0]["reason"] and KEY not in json.dumps(a)
-    assert a["absent"] == [] and len(a["matched"]) == 1                                    # FE-SI was still audited
-    assert world.out("classify_C4.json")["audit_primary"]["matched"]
+def test_a_failing_pair_stops_the_run_nothing_is_classified_and_nothing_is_written(world, capsys):
+    world.fail_pairs = {"FE-LA"}                                                           # needed by C1, which goes to the audit
+    assert world.run() == R.EXIT_STOP
+    err = capsys.readouterr().err
+    assert "STOP:" in err and "Materials Project query failed for pair FE-LA" in err and "query failed for FE-LA with key <key removed>" in err and KEY not in err
+    assert "no classification was made" in err and world.written() == []                   # no classify file, no audit file, no report, not even for the other candidates
+
+
+def test_every_failing_pair_is_named_and_a_pair_nobody_needs_is_not_queried(world, capsys):
+    world.fail_pairs = {"FE-LA", "B-FE", "MN-NI"}                                           # MN-NI belongs to C3, which stops at G_CAL: never queried
+    assert world.run() == R.EXIT_STOP
+    err = capsys.readouterr().err
+    assert "pair B-FE" in err and "FE-LA:" in err and "MN-NI" not in err and world.written() == []
+    assert "MN-NI" not in {p for p, _ in world.calls}
+
+
+def test_a_failing_pair_of_a_candidate_that_is_not_audited_does_not_stop_the_run(world):
+    world.fail_pairs = {"MN-NI", "FE-P"}                                                    # only C3 and C6 need them: both stopped at G_CAL
+    assert world.run() == R.EXIT_OK and "classify_C1.json" in world.written()
+
+
+def test_the_runner_never_reaches_the_not_audited_branch(world):
+    world.run()
+    for cid in ("C1", "C2", "C4"):
+        assert world.out(f"hull_audit_{cid}.json")["primary_manifest"]["not_audited"] == []
 
 
 def test_the_alternative_manifest_is_a_sensitivity_and_never_the_verdict(world):
@@ -396,16 +414,17 @@ def test_an_unreadable_release_and_a_missing_key_stop(world, capsys):
 
 def test_no_key_like_string_reaches_any_output(world, capsys, monkeypatch):
     monkeypatch.setenv("MP_API_KEY", KEY)
+    assert world.run() == R.EXIT_OK                                                        # a normal run writes everything
     world.fail_pairs = {"FE-LA", "B-FE"}                                                   # their error texts echo the key
-    world.run()
+    assert world.run() == R.EXIT_STOP
+    world.fail_pairs = set()
     world.release = None
-    world.run()
+    assert world.run() == R.EXIT_STOP
     cap = capsys.readouterr()
-    assert KEY not in cap.out and KEY not in cap.err
+    assert KEY not in cap.out and KEY not in cap.err and "<key removed>" in cap.err
     for p in (world.tmp / "out").rglob("*"):
         if p.is_file():
             assert KEY not in p.read_text(encoding="utf-8"), p
-    assert "<key removed>" in (world.tmp / "out/hull_audit_C1.json").read_text()
 
 
 def test_the_writer_refuses_the_key_and_paths_outside_the_out_dir(world, tmp_path):
