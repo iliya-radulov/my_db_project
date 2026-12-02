@@ -1,0 +1,102 @@
+{
+ "candidate": "C3",
+ "counts": {
+  "combinations": 154,
+  "dropped_phases": {},
+  "fallback_combinations": 0,
+  "liquid_drift_ok": true,
+  "liquid_partial": false,
+  "survivors": 9
+ },
+ "elements_priority_order": [
+  "NI",
+  "MN",
+  "SN"
+ ],
+ "engine_gates": {
+  "G1_survival": {
+   "min_required": 39,
+   "pass": false,
+   "survived": 9,
+   "total": 154
+  },
+  "G2_lineage_coverage": {
+   "min_required": 2,
+   "pass": true,
+   "surviving_lineages_per_edge": {
+    "MN-NI": [
+     "Liu08",
+     "Mie01",
+     "Wal19"
+    ],
+    "MN-SN": [
+     "Liu04",
+     "Mie01"
+    ],
+    "NI-SN": [
+     "Gho99",
+     "Liu05",
+     "Mie03"
+    ]
+   }
+  },
+  "gate_passed": false,
+  "parameters": {
+   "min_lineages_per_edge": 2,
+   "min_survival_frac": 0.25,
+   "preregistered": false
+  }
+ },
+ "error": null,
+ "formula": "MnNi2Sn",
+ "hashes": {
+  "candidate_file": "a37cf448ee39b8726bccc1d2811f4219720e70f193f6a4c9fb8a6305e17f29a2",
+  "ensemble_report": "06869adaafc425531c674973df21ec8a5e63afec1cdab5d5a0e63110e0422861",
+  "liquid_record_file": "5af0594c6b32ed0aa1446f4dce44bd9a92af0e70fa552dd05d212e909ac9e63e",
+  "liquid_record_payload": "aa9198001200c46838ea33985bfd7f797737bc2e27dfb891fd50300226c2ab7e",
+  "screen_file": "49c1ff6293ba8b7c28ac713bfc4ee8a63a3eeb6ef2cb98272e5cd52b488b177c"
+ },
+ "mp_id": "mp-20440",
+ "outcome": "complete",
+ "route": "equilibrium_anneal",
+ "runtime_s": 142.2,
+ "scope": "target",
+ "spec_sha256": "9d99bdae01f4f44e29f8ecb7b78aba143240df376e5f9dd6c61f67608120c854",
+ "steps": {
+  "ensemble": {
+   "runtime_s": 130.5,
+   "status": "ok"
+  },
+  "liquid_fraction": {
+   "exit_code": 0,
+   "runtime_s": 9.7,
+   "status": "ok"
+  },
+  "screen": {
+   "runtime_s": 1.9,
+   "status": "ok"
+  }
+ },
+ "stoichiometry": {
+  "MN": 1,
+  "NI": 2,
+  "SN": 1
+ },
+ "system": "Mn-Ni-Sn",
+ "temperature_grid_K": [
+  800,
+  1000,
+  1100,
+  1200,
+  1300,
+  1375,
+  1450,
+  1600
+ ],
+ "versions": {
+  "engine_rules_version": "stage5-engine/edge-rule-v2/fix1-2026-11-23",
+  "mp_client_version": "0.46.4",
+  "mp_release": "2026.09.28",
+  "pycalphad": "0.11.2"
+ }
+}

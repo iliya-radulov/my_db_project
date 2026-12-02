@@ -1,0 +1,58 @@
+{
+ "candidate": "C2",
+ "counts": {},
+ "elements_priority_order": [
+  "FE",
+  "ND",
+  "B"
+ ],
+ "error": null,
+ "formula": "Nd2Fe14B",
+ "hashes": {
+  "candidate_file": "a37cf448ee39b8726bccc1d2811f4219720e70f193f6a4c9fb8a6305e17f29a2",
+  "ndfeb_sisso": "b063d6515f60b49225c14db3b7729449e99b3937a90f2c510fbb068259f2652b",
+  "stored_ensemble_report": "b338d08881a9a829e4ae594a77f1f4ec4bc60ec8704b7bc92914cb3dded2dabf",
+  "stored_liquid_record_file": "6aa4023c60a25ad0ed28e08cc006e3c45f5000fcaa6d62c3a74cbd421f68ce6d",
+  "stored_liquid_record_payload": "6b7d036759fc7b9601617cf7b2a1b51c697599ca43ca5048f28272677f5239a7"
+ },
+ "mp_id": "mp-5182",
+ "outcome": "reused_stored",
+ "route": "equilibrium_anneal",
+ "runtime_s": 0.0,
+ "scope": null,
+ "spec_sha256": "ebba5beaf5a6ce4dd28abcfc6871667142967ac82354c08bdc311f6b3b458799",
+ "steps": {
+  "reuse": {
+   "status": "ok"
+  }
+ },
+ "stoichiometry": {
+  "B": 1,
+  "FE": 14,
+  "ND": 2
+ },
+ "stored": {
+  "note": "hash-checked and referenced; nothing is recomputed",
+  "record": "stage_five/records/liquid_fraction_B-Fe-Nd_Nd2Fe14B.json",
+  "report": "stage_five/results/ensemble_B-Fe-Nd_Nd2Fe14B.json",
+  "sisso": "stage_five/ndfeb_sisso.json",
+  "stored_spec_sha256": "316cc2dbc8609c3d5fc0b3cde5d66d7523a77486f8d070540f6f7bfcc73f8733"
+ },
+ "system": "B-Fe-Nd",
+ "temperature_grid_K": [
+  800,
+  1000,
+  1100,
+  1200,
+  1300,
+  1375,
+  1450,
+  1600
+ ],
+ "versions": {
+  "engine_rules_version": "stage5-engine/edge-rule-v2/fix1-2026-11-23",
+  "mp_client_version": "0.46.4",
+  "mp_release": "2026.09.28",
+  "pycalphad": "0.11.2"
+ }
+}

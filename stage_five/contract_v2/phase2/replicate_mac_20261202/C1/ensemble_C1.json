@@ -1,0 +1,1112 @@
+{
+ "audit_log": [
+  {
+   "file": "FeLa-23Su.tdb",
+   "lineage": "Su23",
+   "pair": "FE-LA",
+   "status": "accepted"
+  },
+  {
+   "file": "FeLa-09Pov.tdb",
+   "lineage": "Pov09",
+   "pair": "FE-LA",
+   "status": "accepted"
+  },
+  {
+   "file": "FeSi-23Wit.tdb",
+   "lineage": "Wit23",
+   "pair": "FE-SI",
+   "status": "accepted"
+  },
+  {
+   "file": "FeSi-17Cui.tdb",
+   "lineage": "Cui17",
+   "pair": "FE-SI",
+   "status": "accepted"
+  },
+  {
+   "file": "FeSi-14Yua.tdb",
+   "lineage": "Yua14",
+   "pair": "FE-SI",
+   "status": "accepted"
+  },
+  {
+   "file": "FeSi-12Ohn.tdb",
+   "lineage": "Ohn12",
+   "pair": "FE-SI",
+   "status": "accepted"
+  },
+  {
+   "file": "FeSi-91Lac-LB.tdb",
+   "lineage": "Lac91",
+   "pair": "FE-SI",
+   "status": "accepted"
+  },
+  {
+   "file": "LaSi-20Xu.tdb",
+   "lineage": "Xu20",
+   "pair": "LA-SI",
+   "status": "accepted"
+  },
+  {
+   "file": "LaSi-10Zho.tdb",
+   "lineage": "Zho10",
+   "pair": "LA-SI",
+   "status": "accepted"
+  }
+ ],
+ "combinations": [
+  {
+   "assemblages": {
+    "1000.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1100.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1200.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1300.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1375.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1450.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1600.0": [
+     "LASI_B27",
+     "LIQUID"
+    ],
+    "800.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeSi-12Ohn___FeLa-09Pov___LaSi-10Zho",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeSi-12Ohn.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "lineages": [
+    "Ohn12",
+    "Pov09",
+    "Zho10"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-10Zho.tdb differ from (1.0, 0.5) in FeLa-09Pov.tdb \u2014 phase from LaSi-10Zho.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-12Ohn.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 15.66,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -35.1361,
+    "1100.0": -35.2738,
+    "1200.0": -35.4423,
+    "1300.0": -35.634,
+    "1375.0": -35.791,
+    "1450.0": -35.9588,
+    "1600.0": -37.2678,
+    "800.0": -35.0577
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1100.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1200.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1300.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1375.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1450.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeSi-12Ohn___FeLa-09Pov___LaSi-20Xu",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeSi-12Ohn.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "lineages": [
+    "Ohn12",
+    "Pov09",
+    "Xu20"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-20Xu.tdb differ from (1.0, 0.5) in FeLa-09Pov.tdb \u2014 phase from LaSi-20Xu.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-12Ohn.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 15.47,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -32.4363,
+    "1100.0": -32.3083,
+    "1200.0": -32.21,
+    "1300.0": -32.1338,
+    "1375.0": -32.0891,
+    "1450.0": -32.0546,
+    "1600.0": -33.8369,
+    "800.0": -32.8861
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1100.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1200.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1300.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1375.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1450.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1600.0": [
+     "LASI_B27",
+     "LIQUID"
+    ],
+    "800.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeSi-12Ohn___FeLa-23Su___LaSi-10Zho",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeSi-12Ohn.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "lineages": [
+    "Ohn12",
+    "Su23",
+    "Zho10"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-10Zho.tdb differ from (1.0, 0.5) in FeLa-23Su.tdb \u2014 phase from LaSi-10Zho.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-12Ohn.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 15.65,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -35.1361,
+    "1100.0": -35.2738,
+    "1200.0": -35.4423,
+    "1300.0": -35.634,
+    "1375.0": -35.791,
+    "1450.0": -35.9588,
+    "1600.0": -37.2322,
+    "800.0": -35.0577
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1100.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1200.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1300.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1375.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1450.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "B2_BCC",
+     "LASI_B27"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeSi-12Ohn___FeLa-23Su___LaSi-20Xu",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeSi-12Ohn.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "lineages": [
+    "Ohn12",
+    "Su23",
+    "Xu20"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-20Xu.tdb differ from (1.0, 0.5) in FeLa-23Su.tdb \u2014 phase from LaSi-20Xu.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-12Ohn.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 15.2,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -32.4363,
+    "1100.0": -32.3083,
+    "1200.0": -32.21,
+    "1300.0": -32.1338,
+    "1375.0": -32.0891,
+    "1450.0": -32.0546,
+    "1600.0": -33.6005,
+    "800.0": -32.8861
+   }
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-14Yua___FeLa-09Pov___LaSi-10Zho",
+   "failure_reason": "FE-SI (FeSi-14Yua.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-14Yua.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "lineages": [
+    "Yua14",
+    "Pov09",
+    "Zho10"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-10Zho.tdb differ from (1.0, 0.5) in FeLa-09Pov.tdb \u2014 phase from LaSi-10Zho.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-14Yua.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 0.98,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-14Yua___FeLa-09Pov___LaSi-20Xu",
+   "failure_reason": "FE-SI (FeSi-14Yua.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-14Yua.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "lineages": [
+    "Yua14",
+    "Pov09",
+    "Xu20"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-20Xu.tdb differ from (1.0, 0.5) in FeLa-09Pov.tdb \u2014 phase from LaSi-20Xu.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-14Yua.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 0.96,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-14Yua___FeLa-23Su___LaSi-10Zho",
+   "failure_reason": "FE-SI (FeSi-14Yua.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-14Yua.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "lineages": [
+    "Yua14",
+    "Su23",
+    "Zho10"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-10Zho.tdb differ from (1.0, 0.5) in FeLa-23Su.tdb \u2014 phase from LaSi-10Zho.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-14Yua.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 0.98,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-14Yua___FeLa-23Su___LaSi-20Xu",
+   "failure_reason": "FE-SI (FeSi-14Yua.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-14Yua.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "lineages": [
+    "Yua14",
+    "Su23",
+    "Xu20"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-20Xu.tdb differ from (1.0, 0.5) in FeLa-23Su.tdb \u2014 phase from LaSi-20Xu.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-14Yua.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.01,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-17Cui___FeLa-09Pov___LaSi-10Zho",
+   "failure_reason": "FE-SI (FeSi-17Cui.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-17Cui.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "lineages": [
+    "Cui17",
+    "Pov09",
+    "Zho10"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-10Zho.tdb differ from (1.0, 0.5) in FeLa-09Pov.tdb \u2014 phase from LaSi-10Zho.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-17Cui.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 4.96,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-17Cui___FeLa-09Pov___LaSi-20Xu",
+   "failure_reason": "FE-SI (FeSi-17Cui.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-17Cui.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "lineages": [
+    "Cui17",
+    "Pov09",
+    "Xu20"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-20Xu.tdb differ from (1.0, 0.5) in FeLa-09Pov.tdb \u2014 phase from LaSi-20Xu.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-17Cui.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 4.99,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-17Cui___FeLa-23Su___LaSi-10Zho",
+   "failure_reason": "FE-SI (FeSi-17Cui.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-17Cui.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "lineages": [
+    "Cui17",
+    "Su23",
+    "Zho10"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-10Zho.tdb differ from (1.0, 0.5) in FeLa-23Su.tdb \u2014 phase from LaSi-10Zho.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-17Cui.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 4.97,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-17Cui___FeLa-23Su___LaSi-20Xu",
+   "failure_reason": "FE-SI (FeSi-17Cui.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-17Cui.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "lineages": [
+    "Cui17",
+    "Su23",
+    "Xu20"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-20Xu.tdb differ from (1.0, 0.5) in FeLa-23Su.tdb \u2014 phase from LaSi-20Xu.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-17Cui.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 5.01,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-23Wit___FeLa-09Pov___LaSi-10Zho",
+   "failure_reason": "FE-SI (FeSi-23Wit.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-23Wit.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "lineages": [
+    "Wit23",
+    "Pov09",
+    "Zho10"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-10Zho.tdb differ from (1.0, 0.5) in FeLa-09Pov.tdb \u2014 phase from LaSi-10Zho.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-23Wit.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.42,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-23Wit___FeLa-09Pov___LaSi-20Xu",
+   "failure_reason": "FE-SI (FeSi-23Wit.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-23Wit.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "lineages": [
+    "Wit23",
+    "Pov09",
+    "Xu20"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-20Xu.tdb differ from (1.0, 0.5) in FeLa-09Pov.tdb \u2014 phase from LaSi-20Xu.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-23Wit.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.42,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-23Wit___FeLa-23Su___LaSi-10Zho",
+   "failure_reason": "FE-SI (FeSi-23Wit.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-23Wit.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "lineages": [
+    "Wit23",
+    "Su23",
+    "Zho10"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-10Zho.tdb differ from (1.0, 0.5) in FeLa-23Su.tdb \u2014 phase from LaSi-10Zho.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-23Wit.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.41,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-23Wit___FeLa-23Su___LaSi-20Xu",
+   "failure_reason": "FE-SI (FeSi-23Wit.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-23Wit.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "lineages": [
+    "Wit23",
+    "Su23",
+    "Xu20"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-20Xu.tdb differ from (1.0, 0.5) in FeLa-23Su.tdb \u2014 phase from LaSi-20Xu.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-23Wit.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.42,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-91Lac-LB___FeLa-09Pov___LaSi-10Zho",
+   "failure_reason": "FE-SI (FeSi-91Lac-LB.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-91Lac-LB.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "lineages": [
+    "Lac91",
+    "Pov09",
+    "Zho10"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-10Zho.tdb differ from (1.0, 0.5) in FeLa-09Pov.tdb \u2014 phase from LaSi-10Zho.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-91Lac-LB.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.14,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-91Lac-LB___FeLa-09Pov___LaSi-20Xu",
+   "failure_reason": "FE-SI (FeSi-91Lac-LB.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-91Lac-LB.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "lineages": [
+    "Lac91",
+    "Pov09",
+    "Xu20"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-20Xu.tdb differ from (1.0, 0.5) in FeLa-09Pov.tdb \u2014 phase from LaSi-20Xu.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-91Lac-LB.tdb",
+    "FeLa-09Pov.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.15,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-91Lac-LB___FeLa-23Su___LaSi-10Zho",
+   "failure_reason": "FE-SI (FeSi-91Lac-LB.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-91Lac-LB.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "lineages": [
+    "Lac91",
+    "Su23",
+    "Zho10"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-10Zho.tdb differ from (1.0, 0.5) in FeLa-23Su.tdb \u2014 phase from LaSi-10Zho.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-91Lac-LB.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-10Zho.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.18,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeSi-91Lac-LB___FeLa-23Su___LaSi-20Xu",
+   "failure_reason": "FE-SI (FeSi-91Lac-LB.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeSi-91Lac-LB.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "lineages": [
+    "Lac91",
+    "Su23",
+    "Xu20"
+   ],
+   "merge_conflicts": [
+    "PHASE DHCP: site ratios (1.0,) in LaSi-20Xu.tdb differ from (1.0, 0.5) in FeLa-23Su.tdb \u2014 phase from LaSi-20Xu.tdb ignored"
+   ],
+   "merge_priority": [
+    "FeSi-91Lac-LB.tdb",
+    "FeLa-23Su.tdb",
+    "LaSi-20Xu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.16,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  }
+ ],
+ "edge_priority": [
+  "FE-SI",
+  "FE-LA",
+  "LA-SI"
+ ],
+ "elements_priority_order": [
+  "FE",
+  "SI",
+  "LA"
+ ],
+ "engine_rules_version": "stage5-engine/edge-rule-v2/fix1-2026-11-23",
+ "failure_summary": {
+  "by_file": {
+   "FeLa-09Pov.tdb": {
+    "failed": 8,
+    "total": 10
+   },
+   "FeLa-23Su.tdb": {
+    "failed": 8,
+    "total": 10
+   },
+   "FeSi-12Ohn.tdb": {
+    "failed": 0,
+    "total": 4
+   },
+   "FeSi-14Yua.tdb": {
+    "failed": 4,
+    "total": 4
+   },
+   "FeSi-17Cui.tdb": {
+    "failed": 4,
+    "total": 4
+   },
+   "FeSi-23Wit.tdb": {
+    "failed": 4,
+    "total": 4
+   },
+   "FeSi-91Lac-LB.tdb": {
+    "failed": 4,
+    "total": 4
+   },
+   "LaSi-10Zho.tdb": {
+    "failed": 8,
+    "total": 10
+   },
+   "LaSi-20Xu.tdb": {
+    "failed": 8,
+    "total": 10
+   }
+  },
+  "by_stage": {
+   "edge_check": 16
+  }
+ },
+ "gates": {
+  "G1_survival": {
+   "min_required": 5,
+   "pass": false,
+   "survived": 4,
+   "total": 20
+  },
+  "G2_lineage_coverage": {
+   "min_required": 2,
+   "pass": false,
+   "surviving_lineages_per_edge": {
+    "FE-LA": [
+     "Pov09",
+     "Su23"
+    ],
+    "FE-SI": [
+     "Ohn12"
+    ],
+    "LA-SI": [
+     "Xu20",
+     "Zho10"
+    ]
+   }
+  },
+  "gate_passed": false,
+  "parameters": {
+   "min_lineages_per_edge": 2,
+   "min_survival_frac": 0.25,
+   "preregistered": false
+  }
+ },
+ "n_bound_violations": 0,
+ "pycalphad_version": "0.11.2",
+ "ser_reference_kJ": {
+  "FE": {
+   "1000.0": -41.450418,
+   "1100.0": -48.695405,
+   "1200.0": -56.245121,
+   "1300.0": -64.082309,
+   "1375.0": -70.140001,
+   "1450.0": -76.345807,
+   "1600.0": -89.183105,
+   "800.0": -27.962157
+  },
+  "LA": {
+   "1000.0": -70.980236,
+   "1100.0": -80.225213,
+   "1200.0": -89.75445,
+   "1300.0": -99.549362,
+   "1375.0": -107.060092,
+   "1450.0": -114.705007,
+   "1600.0": -130.37525,
+   "800.0": -53.434899
+  },
+  "SI": {
+   "1000.0": -30.381703,
+   "1100.0": -35.242288,
+   "1200.0": -40.346538,
+   "1300.0": -45.677727,
+   "1375.0": -49.816415,
+   "1450.0": -54.069471,
+   "1600.0": -62.900275,
+   "800.0": -21.47549
+  }
+ },
+ "spec_sha256": "77e723a318bedc02768c7808c823af647c499c6b1ad59c31d9ed89b962cd8a73",
+ "system": "FE-LA-SI",
+ "target_composition": {
+  "FE": 0.642857,
+  "LA": 0.071429,
+  "SI": 0.285714
+ },
+ "tdb_collection_sha256": "262b28f17c5ad7185d8099d439fdcb540409c604670e2e79a11610d1bb4ac886",
+ "threshold_distribution": {
+  "1000.0": {
+   "dominant_competing_assemblage": "B2_BCC+LASI_B27",
+   "eta2_by_edge": {
+    "FE-LA": 0.0,
+    "FE-SI": 0.0,
+    "LA-SI": 1.0
+   },
+   "iqr_kJ": 2.6998,
+   "max_kJ": -32.4363,
+   "median_kJ": -33.7862,
+   "min_kJ": -35.1361,
+   "n": 4,
+   "p05_kJ": -35.1361,
+   "p95_kJ": -32.4363,
+   "q25_kJ": -35.1361,
+   "q75_kJ": -32.4363
+  },
+  "1100.0": {
+   "dominant_competing_assemblage": "B2_BCC+LASI_B27",
+   "eta2_by_edge": {
+    "FE-LA": 0.0,
+    "FE-SI": 0.0,
+    "LA-SI": 1.0
+   },
+   "iqr_kJ": 2.9655,
+   "max_kJ": -32.3083,
+   "median_kJ": -33.791,
+   "min_kJ": -35.2738,
+   "n": 4,
+   "p05_kJ": -35.2738,
+   "p95_kJ": -32.3083,
+   "q25_kJ": -35.2738,
+   "q75_kJ": -32.3083
+  },
+  "1200.0": {
+   "dominant_competing_assemblage": "B2_BCC+LASI_B27",
+   "eta2_by_edge": {
+    "FE-LA": 0.0,
+    "FE-SI": 0.0,
+    "LA-SI": 1.0
+   },
+   "iqr_kJ": 3.2323,
+   "max_kJ": -32.21,
+   "median_kJ": -33.8261,
+   "min_kJ": -35.4423,
+   "n": 4,
+   "p05_kJ": -35.4423,
+   "p95_kJ": -32.21,
+   "q25_kJ": -35.4423,
+   "q75_kJ": -32.21
+  },
+  "1300.0": {
+   "dominant_competing_assemblage": "B2_BCC+LASI_B27",
+   "eta2_by_edge": {
+    "FE-LA": 0.0,
+    "FE-SI": 0.0,
+    "LA-SI": 1.0
+   },
+   "iqr_kJ": 3.5002,
+   "max_kJ": -32.1338,
+   "median_kJ": -33.8839,
+   "min_kJ": -35.634,
+   "n": 4,
+   "p05_kJ": -35.634,
+   "p95_kJ": -32.1338,
+   "q25_kJ": -35.634,
+   "q75_kJ": -32.1338
+  },
+  "1375.0": {
+   "dominant_competing_assemblage": "B2_BCC+LASI_B27",
+   "eta2_by_edge": {
+    "FE-LA": 0.0,
+    "FE-SI": 0.0,
+    "LA-SI": 1.0
+   },
+   "iqr_kJ": 3.7019,
+   "max_kJ": -32.0891,
+   "median_kJ": -33.94,
+   "min_kJ": -35.791,
+   "n": 4,
+   "p05_kJ": -35.791,
+   "p95_kJ": -32.0891,
+   "q25_kJ": -35.791,
+   "q75_kJ": -32.0891
+  },
+  "1450.0": {
+   "dominant_competing_assemblage": "B2_BCC+LASI_B27",
+   "eta2_by_edge": {
+    "FE-LA": 0.0,
+    "FE-SI": 0.0,
+    "LA-SI": 1.0
+   },
+   "iqr_kJ": 3.9042,
+   "max_kJ": -32.0546,
+   "median_kJ": -34.0067,
+   "min_kJ": -35.9588,
+   "n": 4,
+   "p05_kJ": -35.9588,
+   "p95_kJ": -32.0546,
+   "q25_kJ": -35.9588,
+   "q75_kJ": -32.0546
+  },
+  "1600.0": {
+   "dominant_competing_assemblage": "LASI_B27+LIQUID",
+   "eta2_by_edge": {
+    "FE-LA": 0.0015,
+    "FE-SI": 0.0,
+    "LA-SI": 0.9977
+   },
+   "iqr_kJ": 3.4633,
+   "max_kJ": -33.6005,
+   "median_kJ": -35.5345,
+   "min_kJ": -37.2678,
+   "n": 4,
+   "p05_kJ": -37.2625,
+   "p95_kJ": -33.636,
+   "q25_kJ": -37.2411,
+   "q75_kJ": -33.7778
+  },
+  "800.0": {
+   "dominant_competing_assemblage": "B2_BCC+LASI_B27",
+   "eta2_by_edge": {
+    "FE-LA": 0.0,
+    "FE-SI": 0.0,
+    "LA-SI": 1.0
+   },
+   "iqr_kJ": 2.1716,
+   "max_kJ": -32.8861,
+   "median_kJ": -33.9719,
+   "min_kJ": -35.0577,
+   "n": 4,
+   "p05_kJ": -35.0577,
+   "p95_kJ": -32.8861,
+   "q25_kJ": -35.0577,
+   "q75_kJ": -32.8861
+  }
+ },
+ "timestamp_utc": "2026-12-02T14:37:09.674999+00:00"
+}

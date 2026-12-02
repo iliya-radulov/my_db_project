@@ -1,0 +1,5562 @@
+{
+ "audit_log": [
+  {
+   "file": "MnNi-19Wal-4sl.tdb",
+   "lineage": "Wal19",
+   "pair": "MN-NI",
+   "status": "accepted"
+  },
+  {
+   "file": "MnNi-19Wal.tdb",
+   "lineage": "Wal19",
+   "pair": "MN-NI",
+   "status": "accepted"
+  },
+  {
+   "file": "MnNi-08Liu.tdb",
+   "lineage": "Liu08",
+   "pair": "MN-NI",
+   "status": "accepted"
+  },
+  {
+   "file": "MnNi-07Fra-2SL.tdb",
+   "lineage": "Fra07",
+   "pair": "MN-NI",
+   "status": "accepted"
+  },
+  {
+   "file": "MnNi-07Fra-no-wildcards.tdb",
+   "lineage": "Fra07",
+   "pair": "MN-NI",
+   "status": "accepted"
+  },
+  {
+   "file": "MnNi-07Fra.tdb",
+   "lineage": "Fra07",
+   "pair": "MN-NI",
+   "status": "accepted"
+  },
+  {
+   "file": "MnNi-01Mie.tdb",
+   "lineage": "Mie01",
+   "pair": "MN-NI",
+   "status": "accepted"
+  },
+  {
+   "file": "MnSn-04Liu.tdb",
+   "lineage": "Liu04",
+   "pair": "MN-SN",
+   "status": "accepted"
+  },
+  {
+   "file": "MnSn-01Mie.tdb",
+   "lineage": "Mie01",
+   "pair": "MN-SN",
+   "status": "accepted"
+  },
+  {
+   "file": "NiSn-22Lia.tdb",
+   "lineage": "Lia22",
+   "pair": "NI-SN",
+   "status": "accepted"
+  },
+  {
+   "file": "NiSn-21Zha.tdb",
+   "lineage": "Zha21",
+   "pair": "NI-SN",
+   "status": "accepted"
+  },
+  {
+   "file": "NiSn-16Ber.tdb",
+   "lineage": "Ber16",
+   "pair": "NI-SN",
+   "status": "accepted"
+  },
+  {
+   "file": "NiSn-13Don.tdb",
+   "lineage": "Don13",
+   "pair": "NI-SN",
+   "status": "accepted"
+  },
+  {
+   "file": "NiSn-13Liu-fractional.tdb",
+   "lineage": "Liu13",
+   "pair": "NI-SN",
+   "status": "accepted"
+  },
+  {
+   "file": "NiSn-13Liu.tdb",
+   "lineage": "Liu13",
+   "pair": "NI-SN",
+   "status": "accepted"
+  },
+  {
+   "file": "NiSn-12Zem.tdb",
+   "lineage": "Zem12",
+   "pair": "NI-SN",
+   "status": "accepted"
+  },
+  {
+   "file": "NiSn-05Liu.tdb",
+   "lineage": "Liu05",
+   "pair": "NI-SN",
+   "status": "accepted"
+  },
+  {
+   "file": "NiSn-04Liu.tdb",
+   "lineage": "Liu04",
+   "pair": "NI-SN",
+   "status": "accepted"
+  },
+  {
+   "file": "NiSn-03Mie.tdb",
+   "lineage": "Mie03",
+   "pair": "NI-SN",
+   "status": "accepted"
+  },
+  {
+   "file": "NiSn-99Gho.tdb",
+   "lineage": "Gho99",
+   "pair": "NI-SN",
+   "status": "accepted"
+  }
+ ],
+ "combinations": [
+  {
+   "assemblages": {
+    "1000.0": [
+     "FCC_A1",
+     "NI3SN2"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "NI3SN2"
+    ],
+    "1200.0": [
+     "LIQUID",
+     "NI3SN2"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "FCC_A1",
+     "MNNI",
+     "NI3SN2"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-03Mie___MnSn-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Mie03",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-03Mie.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 5.7,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -24.483,
+    "1100.0": -25.0314,
+    "1200.0": -26.0926,
+    "1300.0": -27.4874,
+    "1375.0": -28.6003,
+    "1450.0": -29.7421,
+    "1600.0": -32.1111,
+    "800.0": -24.0114
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "FCC_A1",
+     "NI3SN2"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "NI3SN2"
+    ],
+    "1200.0": [
+     "LIQUID",
+     "NI3SN2"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "FCC_A1",
+     "MNNI",
+     "NI3SN2"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-03Mie___MnSn-04Liu",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Mie03",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-03Mie.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 5.65,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -24.4322,
+    "1100.0": -24.9487,
+    "1200.0": -25.981,
+    "1300.0": -27.3465,
+    "1375.0": -28.4495,
+    "1450.0": -29.5813,
+    "1600.0": -31.9304,
+    "800.0": -23.9806
+   }
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-04Liu___MnSn-01Mie",
+   "failure_reason": "MN-SN (MnSn-01Mie.tdb): 7 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Liu04",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-04Liu.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.57,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-04Liu___MnSn-04Liu",
+   "failure_reason": "MN-SN (MnSn-04Liu.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Liu04",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-04Liu.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.31,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "FCC_A1",
+     "NI3SN2"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "NI3SN2"
+    ],
+    "1200.0": [
+     "LIQUID",
+     "NI3SN2"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "FCC_A1",
+     "MNNI",
+     "NI3SN2"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-05Liu___MnSn-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Liu05",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-05Liu.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 6.15,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -24.2603,
+    "1100.0": -24.8958,
+    "1200.0": -26.056,
+    "1300.0": -27.4874,
+    "1375.0": -28.6003,
+    "1450.0": -29.7421,
+    "1600.0": -32.1111,
+    "800.0": -23.6569
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "FCC_A1",
+     "NI3SN2"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "NI3SN2"
+    ],
+    "1200.0": [
+     "LIQUID",
+     "NI3SN2"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "FCC_A1",
+     "MNNI",
+     "NI3SN2"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-05Liu___MnSn-04Liu",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Liu05",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-05Liu.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 6.37,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -24.2031,
+    "1100.0": -24.8073,
+    "1200.0": -25.9356,
+    "1300.0": -27.3465,
+    "1375.0": -28.4495,
+    "1450.0": -29.5813,
+    "1600.0": -31.9304,
+    "800.0": -23.6211
+   }
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-12Zem___MnSn-01Mie",
+   "failure_reason": "MN-SN (MnSn-01Mie.tdb): 7 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Zem12",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-12Zem.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.78,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-12Zem___MnSn-04Liu",
+   "failure_reason": "MN-SN (MnSn-04Liu.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Zem12",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-12Zem.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.63,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-13Don___MnSn-01Mie",
+   "failure_reason": "MN-SN (MnSn-01Mie.tdb): 7 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Don13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Don.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.79,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-13Don___MnSn-04Liu",
+   "failure_reason": "MN-SN (MnSn-04Liu.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Don13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Don.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.92,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-13Liu-fractional___MnSn-01Mie",
+   "failure_reason": "MN-SN (MnSn-01Mie.tdb): 7 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Liu13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Liu-fractional.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.82,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-13Liu-fractional___MnSn-04Liu",
+   "failure_reason": "MN-SN (MnSn-04Liu.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Liu13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Liu-fractional.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.64,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-13Liu___MnSn-01Mie",
+   "failure_reason": "MN-SN (MnSn-01Mie.tdb): 7 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Liu13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Liu.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.74,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-13Liu___MnSn-04Liu",
+   "failure_reason": "MN-SN (MnSn-04Liu.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Liu13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Liu.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.88,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-16Ber___MnSn-01Mie",
+   "failure_reason": "MN-SN (MnSn-01Mie.tdb): 7 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Ber16",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-16Ber.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.55,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-16Ber___MnSn-04Liu",
+   "failure_reason": "MN-SN (MnSn-04Liu.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Ber16",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-16Ber.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 4.02,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-21Zha___MnSn-01Mie",
+   "failure_reason": "MN-SN (MnSn-01Mie.tdb): 7 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Zha21",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-21Zha.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.64,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-21Zha___MnSn-04Liu",
+   "failure_reason": "MN-SN (MnSn-04Liu.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Zha21",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-21Zha.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.56,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-22Lia___MnSn-01Mie",
+   "failure_reason": "MN-SN (MnSn-01Mie.tdb): 7 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Lia22",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-22Lia.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.79,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-22Lia___MnSn-04Liu",
+   "failure_reason": "MN-SN (MnSn-04Liu.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Lia22",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-22Lia.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 3.98,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "FCC_A1",
+     "NI3SN2_B82"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "NI3SN2_B82"
+    ],
+    "1200.0": [
+     "LIQUID",
+     "NI3SN2_B82"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "FCC_A1",
+     "MNNI",
+     "NI3SN2_B82"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-99Gho___MnSn-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Gho99",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-99Gho.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 6.51,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -24.2712,
+    "1100.0": -24.907,
+    "1200.0": -26.0601,
+    "1300.0": -27.4874,
+    "1375.0": -28.6003,
+    "1450.0": -29.7421,
+    "1600.0": -32.1111,
+    "800.0": -23.6396
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "FCC_A1",
+     "NI3SN2_B82"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "NI3SN2_B82"
+    ],
+    "1200.0": [
+     "LIQUID",
+     "NI3SN2_B82"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "FCC_A1",
+     "MNNI",
+     "NI3SN2_B82"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "MnNi-01Mie___NiSn-99Gho___MnSn-04Liu",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "MnNi-01Mie.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Mie01",
+    "Gho99",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-99Gho.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-01Mie.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 6.64,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -24.2145,
+    "1100.0": -24.8193,
+    "1200.0": -25.9414,
+    "1300.0": -27.3465,
+    "1375.0": -28.4495,
+    "1450.0": -29.5813,
+    "1600.0": -31.9304,
+    "800.0": -23.6035
+   }
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-03Mie___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Mie03",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 1.48,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-03Mie___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Mie03",
+    "Liu04"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 1.63,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-04Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu04",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.59,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-04Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu04",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.62,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-05Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu05",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 1.67,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-05Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu05",
+    "Liu04"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 1.94,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-12Zem___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Zem12",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.82,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-12Zem___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Zem12",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.41,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-13Don___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Don13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.81,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-13Don___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Don13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.8,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-13Liu-fractional___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.88,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-13Liu-fractional___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.68,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-13Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.67,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-13Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.84,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-16Ber___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Ber16",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.76,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-16Ber___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Ber16",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.95,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-21Zha___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Zha21",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.79,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-21Zha___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Zha21",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.07,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-22Lia___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Lia22",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.11,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-22Lia___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Lia22",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.14,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-99Gho___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Gho99",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 1.89,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-2SL___NiSn-99Gho___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-2SL.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Gho99",
+    "Liu04"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-07Fra-2SL.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 1.88,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-03Mie___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Mie03",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-03Mie.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.26,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-03Mie___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Mie03",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-03Mie.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.12,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-04Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu04",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-04Liu.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.19,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-04Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu04",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-04Liu.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.05,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-05Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu05",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-05Liu.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.43,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-05Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu05",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-05Liu.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.45,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-12Zem___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Zem12",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-12Zem.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.33,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-12Zem___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Zem12",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-12Zem.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.21,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-13Don___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Don13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Don.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.43,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-13Don___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Don13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Don.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.43,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-13Liu-fractional___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Liu-fractional.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.41,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-13Liu-fractional___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Liu-fractional.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.21,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-13Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Liu.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.39,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-13Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Liu.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.35,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-16Ber___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Ber16",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-16Ber.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.48,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-16Ber___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Ber16",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-16Ber.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.37,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-21Zha___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Zha21",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-21Zha.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.8,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-21Zha___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Zha21",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-21Zha.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.85,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-22Lia___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Lia22",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-22Lia.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.75,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-22Lia___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Lia22",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-22Lia.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.64,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-99Gho___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Gho99",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-99Gho.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.45,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra-no-wildcards___NiSn-99Gho___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra-no-wildcards.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Gho99",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-99Gho.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra-no-wildcards.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.45,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-03Mie___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Mie03",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-03Mie.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.12,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-03Mie___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Mie03",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-03Mie.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.09,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-04Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu04",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-04Liu.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.11,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-04Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu04",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-04Liu.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 1.92,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-05Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu05",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-05Liu.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.32,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-05Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu05",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-05Liu.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.27,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-12Zem___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Zem12",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-12Zem.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.22,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-12Zem___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Zem12",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-12Zem.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.09,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-13Don___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Don13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Don.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.25,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-13Don___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Don13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Don.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.27,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-13Liu-fractional___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Liu-fractional.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.23,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-13Liu-fractional___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Liu-fractional.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.05,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-13Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Liu.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.2,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-13Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Liu13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-13Liu.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.21,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-16Ber___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Ber16",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-16Ber.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.32,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-16Ber___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Ber16",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-16Ber.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.19,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-21Zha___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Zha21",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-21Zha.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.49,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-21Zha___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Zha21",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-21Zha.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.49,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-22Lia___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Lia22",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-22Lia.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.48,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-22Lia___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Lia22",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-22Lia.tdb defines it differently \u2014 first definition kept",
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 2,
+   "runtime_s": 2.34,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-99Gho___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Gho99",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-99Gho.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.29,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-07Fra___NiSn-99Gho___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-07Fra.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-07Fra.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Fra07",
+    "Gho99",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "FUNCTION GBCCNI: NiSn-99Gho.tdb defines it differently \u2014 first definition kept"
+   ],
+   "merge_priority": [
+    "MnNi-07Fra.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.19,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "FCC_A1",
+     "NI3SN2"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "NI3SN2"
+    ],
+    "1200.0": [
+     "LIQUID",
+     "NI3SN2"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "FCC_A1",
+     "L10_SOLO",
+     "NI3SN2"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-03Mie___MnSn-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Mie03",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 8.86,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -22.8523,
+    "1100.0": -23.4455,
+    "1200.0": -24.703,
+    "1300.0": -26.3285,
+    "1375.0": -27.6489,
+    "1450.0": -28.9982,
+    "1600.0": -31.7821,
+    "800.0": -22.0248
+   }
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-03Mie___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Mie03",
+    "Liu04"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.0,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-04Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Liu04",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.99,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-04Liu___MnSn-04Liu",
+   "failure_reason": "MN-SN (MnSn-04Liu.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Liu04",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 5.52,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-05Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Liu05",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.22,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-05Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Liu05",
+    "Liu04"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.24,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-12Zem___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Zem12",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.96,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-12Zem___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Zem12",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.94,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-13Don___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Don13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.16,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-13Don___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Don13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.16,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-13Liu-fractional___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Liu13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.99,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-13Liu-fractional___MnSn-04Liu",
+   "failure_reason": "MN-SN (MnSn-04Liu.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Liu13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 6.15,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-13Liu___MnSn-01Mie",
+   "failure_reason": "MN-SN (MnSn-01Mie.tdb): 7 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Liu13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 6.58,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-13Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Liu13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.0,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-16Ber___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Ber16",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.38,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-16Ber___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Ber16",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.46,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-21Zha___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Zha21",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.89,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-21Zha___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Zha21",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.12,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-22Lia___MnSn-01Mie",
+   "failure_reason": "MN-SN (MnSn-01Mie.tdb): 7 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Lia22",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 6.12,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-22Lia___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Lia22",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.14,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-99Gho___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Gho99",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.11,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-08Liu___NiSn-99Gho___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-08Liu.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-08Liu.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Liu08",
+    "Gho99",
+    "Liu04"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-08Liu.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.14,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-03Mie___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Mie03",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 1.93,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-03Mie___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Mie03",
+    "Liu04"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 1.94,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-04Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu04",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.82,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-04Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu04",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.92,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-05Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu05",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.15,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-05Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu05",
+    "Liu04"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.05,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-12Zem___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Zem12",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.06,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-12Zem___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Zem12",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.09,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-13Don___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Don13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.91,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-13Don___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Don13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.05,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-13Liu-fractional___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.99,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-13Liu-fractional___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.04,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-13Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.93,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-13Liu___MnSn-04Liu",
+   "failure_reason": "MN-SN (MnSn-04Liu.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 6.16,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-16Ber___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Ber16",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.04,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-16Ber___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Ber16",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.87,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-21Zha___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Zha21",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.38,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-21Zha___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 4 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Zha21",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.43,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-22Lia___MnSn-01Mie",
+   "failure_reason": "MN-SN (MnSn-01Mie.tdb): 7 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Lia22",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 5.64,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-22Lia___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Lia22",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.27,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-99Gho___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal-4sl.tdb): 3 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Gho99",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 1.94,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "FCC_A1",
+     "NI3SN2_B82"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "NI3SN2_B82"
+    ],
+    "1200.0": [
+     "LIQUID",
+     "NI3SN2_B82"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "FCC_A1",
+     "NI3SN2_B82"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal-4sl___NiSn-99Gho___MnSn-04Liu",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Gho99",
+    "Liu04"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-19Wal-4sl.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 10.0,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -22.5522,
+    "1100.0": -23.2166,
+    "1200.0": -24.5391,
+    "1300.0": -26.1876,
+    "1375.0": -27.4981,
+    "1450.0": -28.8374,
+    "1600.0": -31.6014,
+    "800.0": -21.5841
+   }
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-03Mie___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Mie03",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 1.93,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-03Mie___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Mie03",
+    "Liu04"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-03Mie.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.13,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-04Liu___MnSn-01Mie",
+   "failure_reason": "MN-SN (MnSn-01Mie.tdb): 7 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu04",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 5.71,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-04Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu04",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-04Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.04,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-05Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu05",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.28,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-05Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu05",
+    "Liu04"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-05Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.15,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-12Zem___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Zem12",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.88,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-12Zem___MnSn-04Liu",
+   "failure_reason": "MN-SN (MnSn-04Liu.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Zem12",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-12Zem.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 6.56,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-13Don___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Don13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.06,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-13Don___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Don13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-13Don.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.1,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-13Liu-fractional___MnSn-01Mie",
+   "failure_reason": "MN-SN (MnSn-01Mie.tdb): 7 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 5.74,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-13Liu-fractional___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-13Liu-fractional.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.86,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-13Liu___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu13",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.84,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-13Liu___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Liu13",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-13Liu.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.83,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-16Ber___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Ber16",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.18,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-16Ber___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Ber16",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-16Ber.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.21,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-21Zha___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Zha21",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 1.84,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-21Zha___MnSn-04Liu",
+   "failure_reason": "MN-SN (MnSn-04Liu.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Zha21",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-21Zha.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 5.66,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-22Lia___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Lia22",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-01Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.15,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-22Lia___MnSn-04Liu",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Lia22",
+    "Liu04"
+   ],
+   "merge_conflicts": [
+    "PARAMETER G(FCC_A1,SN:VA;0): differs in MnSn-04Liu.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-22Lia.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 2.23,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-99Gho___MnSn-01Mie",
+   "failure_reason": "MN-NI (MnNi-19Wal.tdb): 2 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Gho99",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.07,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "FCC_A1",
+     "NI3SN2_B82"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "NI3SN2_B82"
+    ],
+    "1200.0": [
+     "LIQUID",
+     "NI3SN2_B82"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "FCC_A1",
+     "NI3SN2_B82"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "MnNi-19Wal___NiSn-99Gho___MnSn-04Liu",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "MnNi-19Wal.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "lineages": [
+    "Wal19",
+    "Gho99",
+    "Liu04"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "MnNi-19Wal.tdb",
+    "NiSn-99Gho.tdb",
+    "MnSn-04Liu.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 10.77,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -22.5522,
+    "1100.0": -23.2166,
+    "1200.0": -24.5391,
+    "1300.0": -26.1876,
+    "1375.0": -27.4981,
+    "1450.0": -28.8374,
+    "1600.0": -31.6014,
+    "800.0": -21.5841
+   }
+  }
+ ],
+ "edge_priority": [
+  "MN-NI",
+  "NI-SN",
+  "MN-SN"
+ ],
+ "elements_priority_order": [
+  "NI",
+  "MN",
+  "SN"
+ ],
+ "engine_rules_version": "stage5-engine/edge-rule-v2/fix1-2026-11-23",
+ "failure_summary": {
+  "by_file": {
+   "MnNi-01Mie.tdb": {
+    "failed": 16,
+    "total": 22
+   },
+   "MnNi-07Fra-2SL.tdb": {
+    "failed": 22,
+    "total": 22
+   },
+   "MnNi-07Fra-no-wildcards.tdb": {
+    "failed": 22,
+    "total": 22
+   },
+   "MnNi-07Fra.tdb": {
+    "failed": 22,
+    "total": 22
+   },
+   "MnNi-08Liu.tdb": {
+    "failed": 21,
+    "total": 22
+   },
+   "MnNi-19Wal-4sl.tdb": {
+    "failed": 21,
+    "total": 22
+   },
+   "MnNi-19Wal.tdb": {
+    "failed": 21,
+    "total": 22
+   },
+   "MnSn-01Mie.tdb": {
+    "failed": 73,
+    "total": 77
+   },
+   "MnSn-04Liu.tdb": {
+    "failed": 72,
+    "total": 77
+   },
+   "NiSn-03Mie.tdb": {
+    "failed": 11,
+    "total": 14
+   },
+   "NiSn-04Liu.tdb": {
+    "failed": 14,
+    "total": 14
+   },
+   "NiSn-05Liu.tdb": {
+    "failed": 12,
+    "total": 14
+   },
+   "NiSn-12Zem.tdb": {
+    "failed": 14,
+    "total": 14
+   },
+   "NiSn-13Don.tdb": {
+    "failed": 14,
+    "total": 14
+   },
+   "NiSn-13Liu-fractional.tdb": {
+    "failed": 14,
+    "total": 14
+   },
+   "NiSn-13Liu.tdb": {
+    "failed": 14,
+    "total": 14
+   },
+   "NiSn-16Ber.tdb": {
+    "failed": 14,
+    "total": 14
+   },
+   "NiSn-21Zha.tdb": {
+    "failed": 14,
+    "total": 14
+   },
+   "NiSn-22Lia.tdb": {
+    "failed": 14,
+    "total": 14
+   },
+   "NiSn-99Gho.tdb": {
+    "failed": 10,
+    "total": 14
+   }
+  },
+  "by_stage": {
+   "edge_check": 145
+  }
+ },
+ "gates": {
+  "G1_survival": {
+   "min_required": 39,
+   "pass": false,
+   "survived": 9,
+   "total": 154
+  },
+  "G2_lineage_coverage": {
+   "min_required": 2,
+   "pass": true,
+   "surviving_lineages_per_edge": {
+    "MN-NI": [
+     "Liu08",
+     "Mie01",
+     "Wal19"
+    ],
+    "MN-SN": [
+     "Liu04",
+     "Mie01"
+    ],
+    "NI-SN": [
+     "Gho99",
+     "Liu05",
+     "Mie03"
+    ]
+   }
+  },
+  "gate_passed": false,
+  "parameters": {
+   "min_lineages_per_edge": 2,
+   "min_survival_frac": 0.25,
+   "preregistered": false
+  }
+ },
+ "n_bound_violations": 0,
+ "pycalphad_version": "0.11.2",
+ "ser_reference_kJ": {
+  "MN": {
+   "1000.0": -47.377638,
+   "1100.0": -54.584835,
+   "1200.0": -62.151479,
+   "1300.0": -70.059974,
+   "1375.0": -76.206632,
+   "1450.0": -82.53166,
+   "1600.0": -95.697504,
+   "800.0": -34.130479
+  },
+  "NI": {
+   "1000.0": -44.79962,
+   "1100.0": -51.610714,
+   "1200.0": -58.719772,
+   "1300.0": -66.109992,
+   "1375.0": -71.82854,
+   "1450.0": -77.691983,
+   "1600.0": -89.835288,
+   "800.0": -32.156552
+  },
+  "SN": {
+   "1000.0": -65.794018,
+   "1100.0": -74.530574,
+   "1200.0": -83.526138,
+   "1300.0": -92.759073,
+   "1375.0": -99.828437,
+   "1450.0": -107.01425,
+   "1600.0": -121.711702,
+   "800.0": -49.207727
+  }
+ },
+ "spec_sha256": "9d99bdae01f4f44e29f8ecb7b78aba143240df376e5f9dd6c61f67608120c854",
+ "system": "MN-NI-SN",
+ "target_composition": {
+  "MN": 0.25,
+  "NI": 0.5,
+  "SN": 0.25
+ },
+ "tdb_collection_sha256": "556af29377b6b2f89bbaae6beead9978f07902d10ebe9f5678275ada5ff30fcf",
+ "threshold_distribution": {
+  "1000.0": {
+   "dominant_competing_assemblage": "FCC_A1+NI3SN2",
+   "eta2_by_edge": {
+    "MN-NI": 0.9877,
+    "MN-SN": 0.0558,
+    "NI-SN": 0.1864
+   },
+   "iqr_kJ": 1.4189,
+   "max_kJ": -22.5522,
+   "median_kJ": -24.2145,
+   "min_kJ": -24.483,
+   "n": 9,
+   "p05_kJ": -24.4627,
+   "p95_kJ": -22.5522,
+   "q25_kJ": -24.2712,
+   "q75_kJ": -22.8523
+  },
+  "1100.0": {
+   "dominant_competing_assemblage": "LIQUID+NI3SN2",
+   "eta2_by_edge": {
+    "MN-NI": 0.9934,
+    "MN-SN": 0.0574,
+    "NI-SN": 0.1778
+   },
+   "iqr_kJ": 1.4615,
+   "max_kJ": -23.2166,
+   "median_kJ": -24.8193,
+   "min_kJ": -25.0314,
+   "n": 9,
+   "p05_kJ": -24.9983,
+   "p95_kJ": -23.2166,
+   "q25_kJ": -24.907,
+   "q75_kJ": -23.4455
+  },
+  "1200.0": {
+   "dominant_competing_assemblage": "LIQUID+NI3SN2",
+   "eta2_by_edge": {
+    "MN-NI": 0.9945,
+    "MN-SN": 0.0636,
+    "NI-SN": 0.1763
+   },
+   "iqr_kJ": 1.353,
+   "max_kJ": -24.5391,
+   "median_kJ": -25.9414,
+   "min_kJ": -26.0926,
+   "n": 9,
+   "p05_kJ": -26.0796,
+   "p95_kJ": -24.5391,
+   "q25_kJ": -26.056,
+   "q75_kJ": -24.703
+  },
+  "1300.0": {
+   "dominant_competing_assemblage": "LIQUID",
+   "eta2_by_edge": {
+    "MN-NI": 0.9895,
+    "MN-SN": 0.0775,
+    "NI-SN": 0.179
+   },
+   "iqr_kJ": 1.1589,
+   "max_kJ": -26.1876,
+   "median_kJ": -27.3465,
+   "min_kJ": -27.4874,
+   "n": 9,
+   "p05_kJ": -27.4874,
+   "p95_kJ": -26.1876,
+   "q25_kJ": -27.4874,
+   "q75_kJ": -26.3285
+  },
+  "1375.0": {
+   "dominant_competing_assemblage": "LIQUID",
+   "eta2_by_edge": {
+    "MN-NI": 0.9826,
+    "MN-SN": 0.0978,
+    "NI-SN": 0.1822
+   },
+   "iqr_kJ": 0.9514,
+   "max_kJ": -27.4981,
+   "median_kJ": -28.4495,
+   "min_kJ": -28.6003,
+   "n": 9,
+   "p05_kJ": -28.6003,
+   "p95_kJ": -27.4981,
+   "q25_kJ": -28.6003,
+   "q75_kJ": -27.6489
+  },
+  "1450.0": {
+   "dominant_competing_assemblage": "LIQUID",
+   "eta2_by_edge": {
+    "MN-NI": 0.9688,
+    "MN-SN": 0.1325,
+    "NI-SN": 0.1867
+   },
+   "iqr_kJ": 0.7439,
+   "max_kJ": -28.8374,
+   "median_kJ": -29.5813,
+   "min_kJ": -29.7421,
+   "n": 9,
+   "p05_kJ": -29.7421,
+   "p95_kJ": -28.8374,
+   "q25_kJ": -29.7421,
+   "q75_kJ": -28.9982
+  },
+  "1600.0": {
+   "dominant_competing_assemblage": "LIQUID",
+   "eta2_by_edge": {
+    "MN-NI": 0.851,
+    "MN-SN": 0.3578,
+    "NI-SN": 0.2004
+   },
+   "iqr_kJ": 0.329,
+   "max_kJ": -31.6014,
+   "median_kJ": -31.9304,
+   "min_kJ": -32.1111,
+   "n": 9,
+   "p05_kJ": -32.1111,
+   "p95_kJ": -31.6014,
+   "q25_kJ": -32.1111,
+   "q75_kJ": -31.7821
+  },
+  "800.0": {
+   "dominant_competing_assemblage": "FCC_A1+MNNI+NI3SN2",
+   "eta2_by_edge": {
+    "MN-NI": 0.9787,
+    "MN-SN": 0.0551,
+    "NI-SN": 0.2048
+   },
+   "iqr_kJ": 1.6321,
+   "max_kJ": -21.5841,
+   "median_kJ": -23.6211,
+   "min_kJ": -24.0114,
+   "n": 9,
+   "p05_kJ": -23.9991,
+   "p95_kJ": -21.5841,
+   "q25_kJ": -23.6569,
+   "q75_kJ": -22.0248
+  }
+ },
+ "timestamp_utc": "2026-12-02T14:39:27.872222+00:00"
+}

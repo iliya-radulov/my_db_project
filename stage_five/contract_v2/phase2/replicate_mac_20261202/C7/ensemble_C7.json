@@ -1,0 +1,4771 @@
+{
+ "audit_log": [
+  {
+   "file": "FeMn-23Jac.tdb",
+   "lineage": "Jac23",
+   "pair": "FE-MN",
+   "status": "accepted"
+  },
+  {
+   "file": "FeMn-23Wal-3g.tdb",
+   "pair": "FE-MN",
+   "reason": "3rd-generation assessment (-3g)",
+   "status": "excluded"
+  },
+  {
+   "file": "FeMn-19Big-3g.tdb",
+   "pair": "FE-MN",
+   "reason": "3rd-generation assessment (-3g)",
+   "status": "excluded"
+  },
+  {
+   "file": "FeMn-04Wit.tdb",
+   "lineage": "Wit04",
+   "pair": "FE-MN",
+   "status": "accepted"
+  },
+  {
+   "file": "FeMn-89Hua-LB.tdb",
+   "lineage": "Hua89",
+   "pair": "FE-MN",
+   "status": "accepted"
+  },
+  {
+   "file": "FeMn-89Hua-modified.tdb",
+   "lineage": "Hua89",
+   "pair": "FE-MN",
+   "status": "accepted"
+  },
+  {
+   "file": "FeMn-89Lee.tdb",
+   "lineage": "Lee89",
+   "pair": "FE-MN",
+   "status": "accepted"
+  },
+  {
+   "file": "FeMn-87Hua.tdb",
+   "lineage": "Hua87",
+   "pair": "FE-MN",
+   "status": "accepted"
+  },
+  {
+   "file": "FeP-14Mie.tdb",
+   "lineage": "Mie14",
+   "pair": "FE-P",
+   "status": "accepted"
+  },
+  {
+   "file": "FeP-06Oht.tdb",
+   "lineage": "Oht06",
+   "pair": "FE-P",
+   "status": "accepted"
+  },
+  {
+   "file": "FeP-96Shi.tdb",
+   "lineage": "Shi96",
+   "pair": "FE-P",
+   "status": "accepted"
+  },
+  {
+   "file": "FeP-90Gus-LB.tdb",
+   "lineage": "Gus90",
+   "pair": "FE-P",
+   "status": "accepted"
+  },
+  {
+   "file": "MnP-14Mie.tdb",
+   "lineage": "Mie14",
+   "pair": "MN-P",
+   "status": "accepted"
+  },
+  {
+   "file": "MnP-07Tok.tdb",
+   "lineage": "Tok07",
+   "pair": "MN-P",
+   "status": "accepted"
+  },
+  {
+   "file": "MnP-01Mie.tdb",
+   "lineage": "Mie01",
+   "pair": "MN-P",
+   "status": "accepted"
+  }
+ ],
+ "combinations": [
+  {
+   "assemblages": {
+    "1000.0": [
+     "FEP_B31",
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-04Wit___FeP-06Oht___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-04Wit.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wit04",
+    "Oht06",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-04Wit.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.89,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.0294,
+    "1100.0": -55.5288,
+    "1200.0": -56.0323,
+    "1300.0": -56.5386,
+    "1375.0": -56.921,
+    "1450.0": -57.3066,
+    "1600.0": -58.0907,
+    "800.0": -56.4098
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "FEP_B31",
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-04Wit___FeP-06Oht___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-04Wit.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Wit04",
+    "Oht06",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-04Wit.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.73,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.0566,
+    "1100.0": -54.7941,
+    "1200.0": -55.2723,
+    "1300.0": -55.7769,
+    "1375.0": -56.1581,
+    "1450.0": -56.5424,
+    "1600.0": -57.3241,
+    "800.0": -56.7815
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-04Wit___FeP-06Oht___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-04Wit.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Wit04",
+    "Oht06",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-04Wit.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.45,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.6661,
+    "1100.0": -56.1278,
+    "1200.0": -56.5914,
+    "1300.0": -57.0578,
+    "1375.0": -57.4103,
+    "1450.0": -57.766,
+    "1600.0": -58.4904,
+    "800.0": -56.4091
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-04Wit___FeP-14Mie___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-04Wit.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wit04",
+    "Mie14",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-04Wit.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.27,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.3113,
+    "1100.0": -49.3402,
+    "1200.0": -49.78,
+    "1300.0": -50.2226,
+    "1375.0": -50.5573,
+    "1450.0": -50.8952,
+    "1600.0": -51.5839,
+    "800.0": -50.8856
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "M2P_C22"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-04Wit___FeP-14Mie___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-04Wit.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Wit04",
+    "Mie14",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-04Wit.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 5.58,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.4359,
+    "1100.0": -48.5896,
+    "1200.0": -49.02,
+    "1300.0": -49.461,
+    "1375.0": -49.7944,
+    "1450.0": -50.131,
+    "1600.0": -50.8173,
+    "800.0": -51.2574
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID",
+     "M2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-04Wit___FeP-14Mie___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-04Wit.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Wit04",
+    "Mie14",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-04Wit.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.71,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.5421,
+    "1100.0": -49.9392,
+    "1200.0": -50.3391,
+    "1300.0": -50.7419,
+    "1375.0": -51.0467,
+    "1450.0": -51.3546,
+    "1600.0": -51.9835,
+    "800.0": -50.885
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-04Wit___FeP-90Gus-LB___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-04Wit.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wit04",
+    "Gus90",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-04Wit.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.17,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.3854,
+    "1100.0": -47.3882,
+    "1200.0": -47.6132,
+    "1300.0": -47.841,
+    "1375.0": -48.0146,
+    "1450.0": -48.1913,
+    "1600.0": -48.5579,
+    "800.0": -49.2217
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "M2P_C22",
+     "MNP_B31"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-04Wit___FeP-90Gus-LB___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-04Wit.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Wit04",
+    "Gus90",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-04Wit.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 5.65,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.51,
+    "1100.0": -46.6466,
+    "1200.0": -46.8532,
+    "1300.0": -47.0794,
+    "1375.0": -47.2517,
+    "1450.0": -47.4272,
+    "1600.0": -47.7913,
+    "800.0": -49.5934
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-04Wit___FeP-90Gus-LB___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-04Wit.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Wit04",
+    "Gus90",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-04Wit.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.57,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.8039,
+    "1100.0": -47.9872,
+    "1200.0": -48.1723,
+    "1300.0": -48.3603,
+    "1375.0": -48.5039,
+    "1450.0": -48.6508,
+    "1600.0": -48.9575,
+    "800.0": -49.221
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-04Wit___FeP-96Shi___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-04Wit.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Wit04",
+    "Shi96",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-04Wit.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.14,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.3101,
+    "1100.0": -49.3402,
+    "1200.0": -49.78,
+    "1300.0": -50.2226,
+    "1375.0": -50.5573,
+    "1450.0": -50.8952,
+    "1600.0": -51.5839,
+    "800.0": -50.8854
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "M2P_C22"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-04Wit___FeP-96Shi___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-04Wit.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Wit04",
+    "Shi96",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-04Wit.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 5.44,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.4347,
+    "1100.0": -48.5895,
+    "1200.0": -49.02,
+    "1300.0": -49.461,
+    "1375.0": -49.7944,
+    "1450.0": -50.131,
+    "1600.0": -50.8173,
+    "800.0": -51.2572
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID",
+     "M2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-04Wit___FeP-96Shi___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-04Wit.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Wit04",
+    "Shi96",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-04Wit.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.44,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.542,
+    "1100.0": -49.9392,
+    "1200.0": -50.3391,
+    "1300.0": -50.7419,
+    "1375.0": -51.0467,
+    "1450.0": -51.3546,
+    "1600.0": -51.9835,
+    "800.0": -50.8848
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "FEP_B31",
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-23Jac___FeP-06Oht___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-23Jac.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Jac23",
+    "Oht06",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-23Jac.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.99,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.185,
+    "1100.0": -55.6899,
+    "1200.0": -56.1976,
+    "1300.0": -56.7082,
+    "1375.0": -57.0939,
+    "1450.0": -57.4827,
+    "1600.0": -58.2734,
+    "800.0": -56.4098
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "FEP_B31",
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-23Jac___FeP-06Oht___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-23Jac.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Jac23",
+    "Oht06",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-23Jac.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.88,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.0566,
+    "1100.0": -54.9508,
+    "1200.0": -55.4376,
+    "1300.0": -55.9466,
+    "1375.0": -56.331,
+    "1450.0": -56.7186,
+    "1600.0": -57.5068,
+    "800.0": -56.7815
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-23Jac___FeP-06Oht___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-23Jac.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Jac23",
+    "Oht06",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-23Jac.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 7.35,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.8228,
+    "1100.0": -56.2889,
+    "1200.0": -56.7568,
+    "1300.0": -57.2275,
+    "1375.0": -57.5833,
+    "1450.0": -57.9422,
+    "1600.0": -58.673,
+    "800.0": -56.4091
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-23Jac___FeP-14Mie___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-23Jac.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Jac23",
+    "Mie14",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-23Jac.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 5.07,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.3113,
+    "1100.0": -49.5012,
+    "1200.0": -49.9453,
+    "1300.0": -50.3923,
+    "1375.0": -50.7302,
+    "1450.0": -51.0713,
+    "1600.0": -51.7665,
+    "800.0": -50.8856
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "M2P_C22"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-23Jac___FeP-14Mie___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-23Jac.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Jac23",
+    "Mie14",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-23Jac.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.41,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.4359,
+    "1100.0": -48.745,
+    "1200.0": -49.1854,
+    "1300.0": -49.6307,
+    "1375.0": -49.9674,
+    "1450.0": -50.3072,
+    "1600.0": -50.9999,
+    "800.0": -51.2574
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-23Jac___FeP-14Mie___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-23Jac.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Jac23",
+    "Mie14",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-23Jac.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 5.54,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.6978,
+    "1100.0": -50.1002,
+    "1200.0": -50.5045,
+    "1300.0": -50.9116,
+    "1375.0": -51.2196,
+    "1450.0": -51.5308,
+    "1600.0": -52.1661,
+    "800.0": -50.885
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-23Jac___FeP-90Gus-LB___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-23Jac.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Jac23",
+    "Gus90",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-23Jac.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.4,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.3854,
+    "1100.0": -47.5492,
+    "1200.0": -47.7785,
+    "1300.0": -48.0107,
+    "1375.0": -48.1875,
+    "1450.0": -48.3675,
+    "1600.0": -48.7405,
+    "800.0": -49.2217
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "MNP_B31"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-23Jac___FeP-90Gus-LB___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-23Jac.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Jac23",
+    "Gus90",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-23Jac.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 5.8,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.51,
+    "1100.0": -46.8037,
+    "1200.0": -47.0185,
+    "1300.0": -47.2491,
+    "1375.0": -47.4246,
+    "1450.0": -47.6034,
+    "1600.0": -47.9739,
+    "800.0": -49.5934
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-23Jac___FeP-90Gus-LB___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-23Jac.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Jac23",
+    "Gus90",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-23Jac.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.68,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.9606,
+    "1100.0": -48.1482,
+    "1200.0": -48.3376,
+    "1300.0": -48.5299,
+    "1375.0": -48.6769,
+    "1450.0": -48.8269,
+    "1600.0": -49.1401,
+    "800.0": -49.221
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-23Jac___FeP-96Shi___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-23Jac.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Jac23",
+    "Shi96",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-23Jac.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.26,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.3101,
+    "1100.0": -49.5012,
+    "1200.0": -49.9453,
+    "1300.0": -50.3923,
+    "1375.0": -50.7302,
+    "1450.0": -51.0713,
+    "1600.0": -51.7665,
+    "800.0": -50.8854
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "M2P_C22"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-23Jac___FeP-96Shi___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-23Jac.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Jac23",
+    "Shi96",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-23Jac.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 5.53,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.4347,
+    "1100.0": -48.7449,
+    "1200.0": -49.1854,
+    "1300.0": -49.6307,
+    "1375.0": -49.9674,
+    "1450.0": -50.3072,
+    "1600.0": -50.9999,
+    "800.0": -51.2572
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-23Jac___FeP-96Shi___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-23Jac.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Jac23",
+    "Shi96",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-23Jac.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.56,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.6978,
+    "1100.0": -50.1002,
+    "1200.0": -50.5045,
+    "1300.0": -50.9116,
+    "1375.0": -51.2196,
+    "1450.0": -51.5308,
+    "1600.0": -52.1661,
+    "800.0": -50.8848
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "FEP_B31",
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-87Hua___FeP-06Oht___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-87Hua.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Hua87",
+    "Oht06",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-87Hua.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.31,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.1281,
+    "1100.0": -55.6383,
+    "1200.0": -56.1515,
+    "1300.0": -56.6675,
+    "1375.0": -57.0573,
+    "1450.0": -57.4502,
+    "1600.0": -58.249,
+    "800.0": -56.4098
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "FEP_B31",
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-87Hua___FeP-06Oht___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-87Hua.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Hua87",
+    "Oht06",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-87Hua.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 8.82,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.0566,
+    "1100.0": -54.8995,
+    "1200.0": -55.3915,
+    "1300.0": -55.9059,
+    "1375.0": -56.2944,
+    "1450.0": -56.686,
+    "1600.0": -57.4824,
+    "800.0": -56.7815
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-87Hua___FeP-06Oht___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-87Hua.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Hua87",
+    "Oht06",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-87Hua.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 8.07,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.7658,
+    "1100.0": -56.2373,
+    "1200.0": -56.7106,
+    "1300.0": -57.1868,
+    "1375.0": -57.5466,
+    "1450.0": -57.9096,
+    "1600.0": -58.6486,
+    "800.0": -56.4091
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-87Hua___FeP-14Mie___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-87Hua.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Hua87",
+    "Mie14",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-87Hua.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 5.06,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.3113,
+    "1100.0": -49.4496,
+    "1200.0": -49.8992,
+    "1300.0": -50.3516,
+    "1375.0": -50.6936,
+    "1450.0": -51.0388,
+    "1600.0": -51.7421,
+    "800.0": -50.8856
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "M2P_C22"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-87Hua___FeP-14Mie___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-87Hua.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Hua87",
+    "Mie14",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-87Hua.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.45,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.4359,
+    "1100.0": -48.6941,
+    "1200.0": -49.1392,
+    "1300.0": -49.59,
+    "1375.0": -49.9307,
+    "1450.0": -50.2746,
+    "1600.0": -50.9755,
+    "800.0": -51.2574
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID",
+     "M2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-87Hua___FeP-14Mie___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-87Hua.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Hua87",
+    "Mie14",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-87Hua.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.89,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.6408,
+    "1100.0": -50.0487,
+    "1200.0": -50.4583,
+    "1300.0": -50.8709,
+    "1375.0": -51.183,
+    "1450.0": -51.4982,
+    "1600.0": -52.1417,
+    "800.0": -50.885
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-87Hua___FeP-90Gus-LB___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-87Hua.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Hua87",
+    "Gus90",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-87Hua.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 3.09,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.3854,
+    "1100.0": -47.4976,
+    "1200.0": -47.7324,
+    "1300.0": -47.97,
+    "1375.0": -48.1509,
+    "1450.0": -48.3349,
+    "1600.0": -48.7161,
+    "800.0": -49.2217
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "MNP_B31"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-87Hua___FeP-90Gus-LB___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-87Hua.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Hua87",
+    "Gus90",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-87Hua.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.02,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.51,
+    "1100.0": -46.7543,
+    "1200.0": -46.9724,
+    "1300.0": -47.2084,
+    "1375.0": -47.388,
+    "1450.0": -47.5708,
+    "1600.0": -47.9495,
+    "800.0": -49.5934
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-87Hua___FeP-90Gus-LB___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-87Hua.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Hua87",
+    "Gus90",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-87Hua.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 5.19,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.9036,
+    "1100.0": -48.0966,
+    "1200.0": -48.2915,
+    "1300.0": -48.4892,
+    "1375.0": -48.6402,
+    "1450.0": -48.7944,
+    "1600.0": -49.1157,
+    "800.0": -49.221
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-87Hua___FeP-96Shi___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-87Hua.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Hua87",
+    "Shi96",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-87Hua.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.82,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.3101,
+    "1100.0": -49.4496,
+    "1200.0": -49.8992,
+    "1300.0": -50.3516,
+    "1375.0": -50.6936,
+    "1450.0": -51.0388,
+    "1600.0": -51.7421,
+    "800.0": -50.8854
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "M2P_C22"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-87Hua___FeP-96Shi___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-87Hua.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Hua87",
+    "Shi96",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-87Hua.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.56,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.4347,
+    "1100.0": -48.694,
+    "1200.0": -49.1392,
+    "1300.0": -49.59,
+    "1375.0": -49.9307,
+    "1450.0": -50.2746,
+    "1600.0": -50.9755,
+    "800.0": -51.2572
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID",
+     "M2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-87Hua___FeP-96Shi___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-87Hua.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Hua87",
+    "Shi96",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-87Hua.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 5.73,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.6408,
+    "1100.0": -50.0487,
+    "1200.0": -50.4583,
+    "1300.0": -50.8709,
+    "1375.0": -51.183,
+    "1450.0": -51.4982,
+    "1600.0": -52.1417,
+    "800.0": -50.8848
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "FEP_B31",
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-LB___FeP-06Oht___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Oht06",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.99,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.185,
+    "1100.0": -55.6899,
+    "1200.0": -56.1976,
+    "1300.0": -56.7082,
+    "1375.0": -57.0939,
+    "1450.0": -57.4827,
+    "1600.0": -58.2734,
+    "800.0": -56.4098
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "FEP_B31",
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-LB___FeP-06Oht___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Oht06",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.75,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.0566,
+    "1100.0": -54.9508,
+    "1200.0": -55.4376,
+    "1300.0": -55.9466,
+    "1375.0": -56.331,
+    "1450.0": -56.7186,
+    "1600.0": -57.5068,
+    "800.0": -56.7815
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-LB___FeP-06Oht___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Oht06",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.51,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.8228,
+    "1100.0": -56.2889,
+    "1200.0": -56.7568,
+    "1300.0": -57.2275,
+    "1375.0": -57.5833,
+    "1450.0": -57.9422,
+    "1600.0": -58.673,
+    "800.0": -56.4091
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-LB___FeP-14Mie___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Mie14",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.18,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.3113,
+    "1100.0": -49.5012,
+    "1200.0": -49.9453,
+    "1300.0": -50.3923,
+    "1375.0": -50.7302,
+    "1450.0": -51.0713,
+    "1600.0": -51.7665,
+    "800.0": -50.8856
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "M2P_C22"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-LB___FeP-14Mie___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Mie14",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 5.35,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.4359,
+    "1100.0": -48.745,
+    "1200.0": -49.1854,
+    "1300.0": -49.6307,
+    "1375.0": -49.9674,
+    "1450.0": -50.3072,
+    "1600.0": -50.9999,
+    "800.0": -51.2574
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-LB___FeP-14Mie___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Mie14",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.52,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.6978,
+    "1100.0": -50.1002,
+    "1200.0": -50.5045,
+    "1300.0": -50.9116,
+    "1375.0": -51.2196,
+    "1450.0": -51.5308,
+    "1600.0": -52.1661,
+    "800.0": -50.885
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-LB___FeP-90Gus-LB___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Gus90",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.35,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.3854,
+    "1100.0": -47.5492,
+    "1200.0": -47.7785,
+    "1300.0": -48.0107,
+    "1375.0": -48.1875,
+    "1450.0": -48.3675,
+    "1600.0": -48.7405,
+    "800.0": -49.2217
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "MNP_B31"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-LB___FeP-90Gus-LB___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Gus90",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 5.97,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.51,
+    "1100.0": -46.8037,
+    "1200.0": -47.0185,
+    "1300.0": -47.2491,
+    "1375.0": -47.4246,
+    "1450.0": -47.6034,
+    "1600.0": -47.9739,
+    "800.0": -49.5934
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-LB___FeP-90Gus-LB___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Gus90",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.9,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.9606,
+    "1100.0": -48.1482,
+    "1200.0": -48.3376,
+    "1300.0": -48.5299,
+    "1375.0": -48.6769,
+    "1450.0": -48.8269,
+    "1600.0": -49.1401,
+    "800.0": -49.221
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-LB___FeP-96Shi___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Shi96",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.48,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.3101,
+    "1100.0": -49.5012,
+    "1200.0": -49.9453,
+    "1300.0": -50.3923,
+    "1375.0": -50.7302,
+    "1450.0": -51.0713,
+    "1600.0": -51.7665,
+    "800.0": -50.8854
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "M2P_C22"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-LB___FeP-96Shi___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Shi96",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 5.78,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.4347,
+    "1100.0": -48.7449,
+    "1200.0": -49.1854,
+    "1300.0": -49.6307,
+    "1375.0": -49.9674,
+    "1450.0": -50.3072,
+    "1600.0": -50.9999,
+    "800.0": -51.2572
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-LB___FeP-96Shi___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Shi96",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-LB.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 4.63,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.6978,
+    "1100.0": -50.1002,
+    "1200.0": -50.5045,
+    "1300.0": -50.9116,
+    "1375.0": -51.2196,
+    "1450.0": -51.5308,
+    "1600.0": -52.1661,
+    "800.0": -50.8848
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "FEP_B31",
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-modified___FeP-06Oht___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Oht06",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 9.52,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.185,
+    "1100.0": -55.6899,
+    "1200.0": -56.1976,
+    "1300.0": -56.7082,
+    "1375.0": -57.0939,
+    "1450.0": -57.4827,
+    "1600.0": -58.2734,
+    "800.0": -56.4098
+   }
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-modified___FeP-06Oht___MnP-07Tok",
+   "failure_reason": "FE-MN (FeMn-89Hua-modified.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Oht06",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.16,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-modified___FeP-06Oht___MnP-14Mie",
+   "failure_reason": "FE-MN (FeMn-89Hua-modified.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Oht06",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.14,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-modified___FeP-14Mie___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Mie14",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 7.41,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.3113,
+    "1100.0": -49.5012,
+    "1200.0": -49.9453,
+    "1300.0": -50.3923,
+    "1375.0": -50.7302,
+    "1450.0": -51.0713,
+    "1600.0": -51.7665,
+    "800.0": -50.8856
+   }
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-modified___FeP-14Mie___MnP-07Tok",
+   "failure_reason": "FE-MN (FeMn-89Hua-modified.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Mie14",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.87,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-modified___FeP-14Mie___MnP-14Mie",
+   "failure_reason": "FE-MN (FeMn-89Hua-modified.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Mie14",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.67,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-modified___FeP-90Gus-LB___MnP-01Mie",
+   "failure_reason": "FE-MN (FeMn-89Hua-modified.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Gus90",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.59,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "MNP_B31"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-modified___FeP-90Gus-LB___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Gus90",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 11.26,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.51,
+    "1100.0": -46.8037,
+    "1200.0": -47.0185,
+    "1300.0": -47.2491,
+    "1375.0": -47.4246,
+    "1450.0": -47.6034,
+    "1600.0": -47.9739,
+    "800.0": -49.5934
+   }
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-modified___FeP-90Gus-LB___MnP-14Mie",
+   "failure_reason": "FE-MN (FeMn-89Hua-modified.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Gus90",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.6,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-modified___FeP-96Shi___MnP-01Mie",
+   "failure_reason": "FE-MN (FeMn-89Hua-modified.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Shi96",
+    "Mie01"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.6,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-modified___FeP-96Shi___MnP-07Tok",
+   "failure_reason": "FE-MN (FeMn-89Hua-modified.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Shi96",
+    "Tok07"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.19,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "FeMn-89Hua-modified___FeP-96Shi___MnP-14Mie",
+   "failure_reason": "FE-MN (FeMn-89Hua-modified.tdb): 1 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Hua89",
+    "Shi96",
+    "Mie14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "FeMn-89Hua-modified.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.13,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "FEP_B31",
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Lee___FeP-06Oht___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Lee.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Lee89",
+    "Oht06",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER TC(FCC_A1,FE:VA;0): differs in FeP-06Oht.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "FeMn-89Lee.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 6.78,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.2228,
+    "1100.0": -55.733,
+    "1200.0": -56.2462,
+    "1300.0": -56.7622,
+    "1375.0": -57.1519,
+    "1450.0": -57.5448,
+    "1600.0": -58.3436,
+    "800.0": -56.4098
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "FEP_B31",
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Lee___FeP-06Oht___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Lee.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Lee89",
+    "Oht06",
+    "Tok07"
+   ],
+   "merge_conflicts": [
+    "PARAMETER TC(FCC_A1,FE:VA;0): differs in FeP-06Oht.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "FeMn-89Lee.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 8.97,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.0566,
+    "1100.0": -54.9945,
+    "1200.0": -55.4862,
+    "1300.0": -56.0006,
+    "1375.0": -56.3891,
+    "1450.0": -56.7807,
+    "1600.0": -57.577,
+    "800.0": -56.7815
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Lee___FeP-06Oht___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Lee.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Lee89",
+    "Oht06",
+    "Mie14"
+   ],
+   "merge_conflicts": [
+    "PARAMETER TC(FCC_A1,FE:VA;0): differs in FeP-06Oht.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "FeMn-89Lee.tdb",
+    "FeP-06Oht.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 8.5,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -55.8605,
+    "1100.0": -56.332,
+    "1200.0": -56.8053,
+    "1300.0": -57.2815,
+    "1375.0": -57.6413,
+    "1450.0": -58.0043,
+    "1600.0": -58.7433,
+    "800.0": -56.4091
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Lee___FeP-14Mie___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Lee.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Lee89",
+    "Mie14",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER TC(FCC_A1,FE:VA;0): differs in FeP-14Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "FeMn-89Lee.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 4.66,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.3113,
+    "1100.0": -49.5443,
+    "1200.0": -49.9939,
+    "1300.0": -50.4463,
+    "1375.0": -50.7883,
+    "1450.0": -51.1334,
+    "1600.0": -51.8368,
+    "800.0": -50.8856
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "M2P_C22"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Lee___FeP-14Mie___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Lee.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Lee89",
+    "Mie14",
+    "Tok07"
+   ],
+   "merge_conflicts": [
+    "PARAMETER TC(FCC_A1,FE:VA;0): differs in FeP-14Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "FeMn-89Lee.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 6.2,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.4359,
+    "1100.0": -48.7882,
+    "1200.0": -49.2339,
+    "1300.0": -49.6846,
+    "1375.0": -50.0254,
+    "1450.0": -50.3693,
+    "1600.0": -51.0702,
+    "800.0": -51.2574
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Lee___FeP-14Mie___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Lee.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Lee89",
+    "Mie14",
+    "Mie14"
+   ],
+   "merge_conflicts": [
+    "PARAMETER TC(FCC_A1,FE:VA;0): differs in FeP-14Mie.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "FeMn-89Lee.tdb",
+    "FeP-14Mie.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 5.63,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.7355,
+    "1100.0": -50.1433,
+    "1200.0": -50.553,
+    "1300.0": -50.9655,
+    "1375.0": -51.2776,
+    "1450.0": -51.5929,
+    "1600.0": -52.2364,
+    "800.0": -50.885
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Lee___FeP-90Gus-LB___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Lee.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Lee89",
+    "Gus90",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER TC(FCC_A1,FE:VA;0): differs in FeP-90Gus-LB.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "FeMn-89Lee.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 4.5,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.3854,
+    "1100.0": -47.5923,
+    "1200.0": -47.827,
+    "1300.0": -48.0647,
+    "1375.0": -48.2456,
+    "1450.0": -48.4296,
+    "1600.0": -48.8108,
+    "800.0": -49.2217
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "MNP_B31"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Lee___FeP-90Gus-LB___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Lee.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Lee89",
+    "Gus90",
+    "Tok07"
+   ],
+   "merge_conflicts": [
+    "PARAMETER TC(FCC_A1,FE:VA;0): differs in FeP-90Gus-LB.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "FeMn-89Lee.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 6.38,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.51,
+    "1100.0": -46.8442,
+    "1200.0": -47.0671,
+    "1300.0": -47.303,
+    "1375.0": -47.4827,
+    "1450.0": -47.6655,
+    "1600.0": -48.0442,
+    "800.0": -49.5934
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Lee___FeP-90Gus-LB___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Lee.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Lee89",
+    "Gus90",
+    "Mie14"
+   ],
+   "merge_conflicts": [
+    "PARAMETER TC(FCC_A1,FE:VA;0): differs in FeP-90Gus-LB.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "FeMn-89Lee.tdb",
+    "FeP-90Gus-LB.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 5.32,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -47.9983,
+    "1100.0": -48.1913,
+    "1200.0": -48.3862,
+    "1300.0": -48.5839,
+    "1375.0": -48.7349,
+    "1450.0": -48.889,
+    "1600.0": -49.2104,
+    "800.0": -49.221
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Lee___FeP-96Shi___MnP-01Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Lee.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "lineages": [
+    "Lee89",
+    "Shi96",
+    "Mie01"
+   ],
+   "merge_conflicts": [
+    "PARAMETER TC(FCC_A1,FE:VA;0): differs in FeP-96Shi.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "FeMn-89Lee.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-01Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 4.8,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.3101,
+    "1100.0": -49.5443,
+    "1200.0": -49.9939,
+    "1300.0": -50.4463,
+    "1375.0": -50.7883,
+    "1450.0": -51.1334,
+    "1600.0": -51.8368,
+    "800.0": -50.8854
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ],
+    "1100.0": [
+     "LIQUID",
+     "M2P_C22"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Lee___FeP-96Shi___MnP-07Tok",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Lee.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "lineages": [
+    "Lee89",
+    "Shi96",
+    "Tok07"
+   ],
+   "merge_conflicts": [
+    "PARAMETER TC(FCC_A1,FE:VA;0): differs in FeP-96Shi.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "FeMn-89Lee.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-07Tok.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 6.47,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.4347,
+    "1100.0": -48.7881,
+    "1200.0": -49.2339,
+    "1300.0": -49.6846,
+    "1375.0": -50.0254,
+    "1450.0": -50.3693,
+    "1600.0": -51.0702,
+    "800.0": -51.2572
+   }
+  },
+  {
+   "assemblages": {
+    "1000.0": [
+     "LIQUID"
+    ],
+    "1100.0": [
+     "LIQUID"
+    ],
+    "1200.0": [
+     "LIQUID"
+    ],
+    "1300.0": [
+     "LIQUID"
+    ],
+    "1375.0": [
+     "LIQUID"
+    ],
+    "1450.0": [
+     "LIQUID"
+    ],
+    "1600.0": [
+     "LIQUID"
+    ],
+    "800.0": [
+     "M2P_C22",
+     "MN2P_C22"
+    ]
+   },
+   "bound_violations": [],
+   "combo_id": "FeMn-89Lee___FeP-96Shi___MnP-14Mie",
+   "failure_reason": null,
+   "failure_stage": null,
+   "files": [
+    "FeMn-89Lee.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "lineages": [
+    "Lee89",
+    "Shi96",
+    "Mie14"
+   ],
+   "merge_conflicts": [
+    "PARAMETER TC(FCC_A1,FE:VA;0): differs in FeP-96Shi.tdb \u2014 first kept"
+   ],
+   "merge_priority": [
+    "FeMn-89Lee.tdb",
+    "FeP-96Shi.tdb",
+    "MnP-14Mie.tdb"
+   ],
+   "n_merge_conflicts": 1,
+   "runtime_s": 6.05,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": true,
+   "thresholds_kJ": {
+    "1000.0": -49.7355,
+    "1100.0": -50.1433,
+    "1200.0": -50.553,
+    "1300.0": -50.9655,
+    "1375.0": -51.2776,
+    "1450.0": -51.5929,
+    "1600.0": -52.2364,
+    "800.0": -50.8848
+   }
+  }
+ ],
+ "edge_priority": [
+  "FE-MN",
+  "FE-P",
+  "MN-P"
+ ],
+ "elements_priority_order": [
+  "FE",
+  "MN",
+  "P"
+ ],
+ "engine_rules_version": "stage5-engine/edge-rule-v2/fix1-2026-11-23",
+ "failure_summary": {
+  "by_file": {
+   "FeMn-04Wit.tdb": {
+    "failed": 0,
+    "total": 12
+   },
+   "FeMn-23Jac.tdb": {
+    "failed": 0,
+    "total": 12
+   },
+   "FeMn-87Hua.tdb": {
+    "failed": 0,
+    "total": 12
+   },
+   "FeMn-89Hua-LB.tdb": {
+    "failed": 0,
+    "total": 12
+   },
+   "FeMn-89Hua-modified.tdb": {
+    "failed": 9,
+    "total": 12
+   },
+   "FeMn-89Lee.tdb": {
+    "failed": 0,
+    "total": 12
+   },
+   "FeP-06Oht.tdb": {
+    "failed": 2,
+    "total": 18
+   },
+   "FeP-14Mie.tdb": {
+    "failed": 2,
+    "total": 18
+   },
+   "FeP-90Gus-LB.tdb": {
+    "failed": 2,
+    "total": 18
+   },
+   "FeP-96Shi.tdb": {
+    "failed": 3,
+    "total": 18
+   },
+   "MnP-01Mie.tdb": {
+    "failed": 2,
+    "total": 24
+   },
+   "MnP-07Tok.tdb": {
+    "failed": 3,
+    "total": 24
+   },
+   "MnP-14Mie.tdb": {
+    "failed": 4,
+    "total": 24
+   }
+  },
+  "by_stage": {
+   "edge_check": 9
+  }
+ },
+ "gates": {
+  "G1_survival": {
+   "min_required": 18,
+   "pass": true,
+   "survived": 63,
+   "total": 72
+  },
+  "G2_lineage_coverage": {
+   "min_required": 2,
+   "pass": true,
+   "surviving_lineages_per_edge": {
+    "FE-MN": [
+     "Hua87",
+     "Hua89",
+     "Jac23",
+     "Lee89",
+     "Wit04"
+    ],
+    "FE-P": [
+     "Gus90",
+     "Mie14",
+     "Oht06",
+     "Shi96"
+    ],
+    "MN-P": [
+     "Mie01",
+     "Mie14",
+     "Tok07"
+    ]
+   }
+  },
+  "gate_passed": true,
+  "parameters": {
+   "min_lineages_per_edge": 2,
+   "min_survival_frac": 0.25,
+   "preregistered": false
+  }
+ },
+ "n_bound_violations": 0,
+ "pycalphad_version": "0.11.2",
+ "ser_reference_kJ": {
+  "FE": {
+   "1000.0": -41.450418,
+   "1100.0": -48.695405,
+   "1200.0": -56.245121,
+   "1300.0": -64.082309,
+   "1375.0": -70.140001,
+   "1450.0": -76.345807,
+   "1600.0": -89.183105,
+   "800.0": -27.962157
+  },
+  "MN": {
+   "1000.0": -47.377638,
+   "1100.0": -54.584835,
+   "1200.0": -62.151479,
+   "1300.0": -70.059974,
+   "1375.0": -76.206632,
+   "1450.0": -82.53166,
+   "1600.0": -95.697504,
+   "800.0": -34.130479
+  },
+  "P": {
+   "1000.0": -54.069809,
+   "1100.0": -61.427532,
+   "1200.0": -69.024913,
+   "1300.0": -76.841932,
+   "1375.0": -82.838553,
+   "1450.0": -88.942924,
+   "1600.0": -101.453155,
+   "800.0": -40.174901
+  }
+ },
+ "spec_sha256": "6481f2fff4e2c0528e5fc2d506265e4b9490fb22e962197f9b87fcbe4cc0ecfa",
+ "system": "FE-MN-P",
+ "target_composition": {
+  "FE": 0.333333,
+  "MN": 0.333333,
+  "P": 0.333333
+ },
+ "tdb_collection_sha256": "719f4d48184481dda064e7f015b2a5f44d88b8b506189806a2b084ea6b4a03ea",
+ "threshold_distribution": {
+  "1000.0": {
+   "dominant_competing_assemblage": "M2P_C22+MN2P_C22",
+   "eta2_by_edge": {
+    "FE-MN": 0.0003,
+    "FE-P": 0.9941,
+    "MN-P": 0.0054
+   },
+   "iqr_kJ": 3.7283,
+   "max_kJ": -47.3854,
+   "median_kJ": -49.4347,
+   "min_kJ": -55.8605,
+   "n": 63,
+   "p05_kJ": -55.7558,
+   "p95_kJ": -47.3854,
+   "q25_kJ": -52.3825,
+   "q75_kJ": -48.6542
+  },
+  "1100.0": {
+   "dominant_competing_assemblage": "LIQUID",
+   "eta2_by_edge": {
+    "FE-MN": 0.0006,
+    "FE-P": 0.9697,
+    "MN-P": 0.0392
+   },
+   "iqr_kJ": 4.0783,
+   "max_kJ": -46.6466,
+   "median_kJ": -49.5012,
+   "min_kJ": -56.332,
+   "n": 63,
+   "p05_kJ": -56.2263,
+   "p95_kJ": -46.8037,
+   "q25_kJ": -52.4687,
+   "q75_kJ": -48.3904
+  },
+  "1200.0": {
+   "dominant_competing_assemblage": "LIQUID",
+   "eta2_by_edge": {
+    "FE-MN": 0.0006,
+    "FE-P": 0.9721,
+    "MN-P": 0.037
+   },
+   "iqr_kJ": 4.2095,
+   "max_kJ": -46.8532,
+   "median_kJ": -49.9453,
+   "min_kJ": -56.8053,
+   "n": 63,
+   "p05_kJ": -56.6987,
+   "p95_kJ": -47.0185,
+   "q25_kJ": -52.9126,
+   "q75_kJ": -48.7031
+  },
+  "1300.0": {
+   "dominant_competing_assemblage": "LIQUID",
+   "eta2_by_edge": {
+    "FE-MN": 0.0006,
+    "FE-P": 0.9748,
+    "MN-P": 0.0345
+   },
+   "iqr_kJ": 4.3488,
+   "max_kJ": -47.0794,
+   "median_kJ": -50.3923,
+   "min_kJ": -57.2815,
+   "n": 63,
+   "p05_kJ": -57.1739,
+   "p95_kJ": -47.2491,
+   "q25_kJ": -53.3712,
+   "q75_kJ": -49.0224
+  },
+  "1375.0": {
+   "dominant_competing_assemblage": "LIQUID",
+   "eta2_by_edge": {
+    "FE-MN": 0.0006,
+    "FE-P": 0.9766,
+    "MN-P": 0.0327
+   },
+   "iqr_kJ": 4.4532,
+   "max_kJ": -47.2517,
+   "median_kJ": -50.7302,
+   "min_kJ": -57.6413,
+   "n": 63,
+   "p05_kJ": -57.533,
+   "p95_kJ": -47.4246,
+   "q25_kJ": -53.7178,
+   "q75_kJ": -49.2647
+  },
+  "1450.0": {
+   "dominant_competing_assemblage": "LIQUID",
+   "eta2_by_edge": {
+    "FE-MN": 0.0006,
+    "FE-P": 0.9783,
+    "MN-P": 0.0311
+   },
+   "iqr_kJ": 4.5576,
+   "max_kJ": -47.4272,
+   "median_kJ": -51.0713,
+   "min_kJ": -58.0043,
+   "n": 63,
+   "p05_kJ": -57.8952,
+   "p95_kJ": -47.6034,
+   "q25_kJ": -54.0677,
+   "q75_kJ": -49.51
+  },
+  "1600.0": {
+   "dominant_competing_assemblage": "LIQUID",
+   "eta2_by_edge": {
+    "FE-MN": 0.0007,
+    "FE-P": 0.9813,
+    "MN-P": 0.0282
+   },
+   "iqr_kJ": 4.7664,
+   "max_kJ": -47.7913,
+   "median_kJ": -51.7665,
+   "min_kJ": -58.7433,
+   "n": 63,
+   "p05_kJ": -58.6328,
+   "p95_kJ": -47.9739,
+   "q25_kJ": -54.7803,
+   "q75_kJ": -50.0139
+  },
+  "800.0": {
+   "dominant_competing_assemblage": "M2P_C22+MN2P_C22",
+   "eta2_by_edge": {
+    "FE-MN": 0.0006,
+    "FE-P": 0.9959,
+    "MN-P": 0.0014
+   },
+   "iqr_kJ": 3.5941,
+   "max_kJ": -49.221,
+   "median_kJ": -50.8856,
+   "min_kJ": -56.7815,
+   "n": 63,
+   "p05_kJ": -56.7815,
+   "p95_kJ": -49.221,
+   "q25_kJ": -53.8332,
+   "q75_kJ": -50.2391
+  }
+ },
+ "timestamp_utc": "2026-12-02T15:30:36.682702+00:00"
+}

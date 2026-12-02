@@ -1,0 +1,1155 @@
+{
+ "meta": {
+  "generated_utc": "2026-12-02T14:39:37.967132+00:00",
+  "host": "Mac.fritz.box"
+ },
+ "payload": {
+  "allow_fallback": true,
+  "combinations": [
+   {
+    "combo_id": "MnNi-01Mie___NiSn-03Mie___MnSn-01Mie",
+    "files": [
+     "MnNi-01Mie.tdb",
+     "NiSn-03Mie.tdb",
+     "MnSn-01Mie.tdb"
+    ],
+    "flags": [],
+    "liquid_name_unexpected": [],
+    "status": "evaluated",
+    "temperatures": {
+     "1000.0": {
+      "drift_kJ": 2.5e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.587283,
+       "NI3SN2": 0.412717
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.482975,
+      "threshold_stored_kJ": -24.483
+     },
+     "1100.0": {
+      "drift_kJ": 3.4e-05,
+      "f_liquid": 0.736598,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.736598,
+       "NI3SN2": 0.263402
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -25.031366,
+      "threshold_stored_kJ": -25.0314
+     },
+     "1200.0": {
+      "drift_kJ": -2e-06,
+      "f_liquid": 0.89437,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.89437,
+       "NI3SN2": 0.10563
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -26.092602,
+      "threshold_stored_kJ": -26.0926
+     },
+     "1300.0": {
+      "drift_kJ": 4.3e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -27.487357,
+      "threshold_stored_kJ": -27.4874
+     },
+     "1375.0": {
+      "drift_kJ": -4.8e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -28.600348,
+      "threshold_stored_kJ": -28.6003
+     },
+     "1450.0": {
+      "drift_kJ": -1.7e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -29.742117,
+      "threshold_stored_kJ": -29.7421
+     },
+     "1600.0": {
+      "drift_kJ": 2.1e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -32.111079,
+      "threshold_stored_kJ": -32.1111
+     },
+     "800.0": {
+      "drift_kJ": -1.3e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.454381,
+       "MNNI": 0.049595,
+       "NI3SN2": 0.496024
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.011413,
+      "threshold_stored_kJ": -24.0114
+     }
+    }
+   },
+   {
+    "combo_id": "MnNi-01Mie___NiSn-03Mie___MnSn-04Liu",
+    "files": [
+     "MnNi-01Mie.tdb",
+     "NiSn-03Mie.tdb",
+     "MnSn-04Liu.tdb"
+    ],
+    "flags": [],
+    "liquid_name_unexpected": [],
+    "status": "evaluated",
+    "temperatures": {
+     "1000.0": {
+      "drift_kJ": 3.8e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.577719,
+       "NI3SN2": 0.422281
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.432162,
+      "threshold_stored_kJ": -24.4322
+     },
+     "1100.0": {
+      "drift_kJ": 4.3e-05,
+      "f_liquid": 0.726668,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.726668,
+       "NI3SN2": 0.273332
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.948657,
+      "threshold_stored_kJ": -24.9487
+     },
+     "1200.0": {
+      "drift_kJ": 1.9e-05,
+      "f_liquid": 0.876973,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.876973,
+       "NI3SN2": 0.123027
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -25.980981,
+      "threshold_stored_kJ": -25.981
+     },
+     "1300.0": {
+      "drift_kJ": 4.9e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -27.346451,
+      "threshold_stored_kJ": -27.3465
+     },
+     "1375.0": {
+      "drift_kJ": -9e-06,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -28.449509,
+      "threshold_stored_kJ": -28.4495
+     },
+     "1450.0": {
+      "drift_kJ": -4.6e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -29.581346,
+      "threshold_stored_kJ": -29.5813
+     },
+     "1600.0": {
+      "drift_kJ": -4.2e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -31.930442,
+      "threshold_stored_kJ": -31.9304
+     },
+     "800.0": {
+      "drift_kJ": -2.9e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.446804,
+       "MNNI": 0.050969,
+       "NI3SN2": 0.502227
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -23.980629,
+      "threshold_stored_kJ": -23.9806
+     }
+    }
+   },
+   {
+    "combo_id": "MnNi-01Mie___NiSn-05Liu___MnSn-01Mie",
+    "files": [
+     "MnNi-01Mie.tdb",
+     "NiSn-05Liu.tdb",
+     "MnSn-01Mie.tdb"
+    ],
+    "flags": [],
+    "liquid_name_unexpected": [],
+    "status": "evaluated",
+    "temperatures": {
+     "1000.0": {
+      "drift_kJ": 4.8e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.620408,
+       "NI3SN2": 0.379592
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.260252,
+      "threshold_stored_kJ": -24.2603
+     },
+     "1100.0": {
+      "drift_kJ": -1.7e-05,
+      "f_liquid": 0.779521,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.779521,
+       "NI3SN2": 0.220479
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.895817,
+      "threshold_stored_kJ": -24.8958
+     },
+     "1200.0": {
+      "drift_kJ": 7e-06,
+      "f_liquid": 0.955714,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.955714,
+       "NI3SN2": 0.044286
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -26.055993,
+      "threshold_stored_kJ": -26.056
+     },
+     "1300.0": {
+      "drift_kJ": 4.3e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -27.487357,
+      "threshold_stored_kJ": -27.4874
+     },
+     "1375.0": {
+      "drift_kJ": -4.8e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -28.600348,
+      "threshold_stored_kJ": -28.6003
+     },
+     "1450.0": {
+      "drift_kJ": -1.7e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -29.742117,
+      "threshold_stored_kJ": -29.7421
+     },
+     "1600.0": {
+      "drift_kJ": 2.1e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -32.111079,
+      "threshold_stored_kJ": -32.1111
+     },
+     "800.0": {
+      "drift_kJ": 3.2e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.490929,
+       "MNNI": 0.039465,
+       "NI3SN2": 0.469607
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -23.656868,
+      "threshold_stored_kJ": -23.6569
+     }
+    }
+   },
+   {
+    "combo_id": "MnNi-01Mie___NiSn-05Liu___MnSn-04Liu",
+    "files": [
+     "MnNi-01Mie.tdb",
+     "NiSn-05Liu.tdb",
+     "MnSn-04Liu.tdb"
+    ],
+    "flags": [],
+    "liquid_name_unexpected": [],
+    "status": "evaluated",
+    "temperatures": {
+     "1000.0": {
+      "drift_kJ": 4.1e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.609658,
+       "NI3SN2": 0.390342
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.203059,
+      "threshold_stored_kJ": -24.2031
+     },
+     "1100.0": {
+      "drift_kJ": 7e-06,
+      "f_liquid": 0.768573,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.768573,
+       "NI3SN2": 0.231427
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.807293,
+      "threshold_stored_kJ": -24.8073
+     },
+     "1200.0": {
+      "drift_kJ": 5e-06,
+      "f_liquid": 0.936547,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.936547,
+       "NI3SN2": 0.063453
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -25.935595,
+      "threshold_stored_kJ": -25.9356
+     },
+     "1300.0": {
+      "drift_kJ": 4.9e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -27.346451,
+      "threshold_stored_kJ": -27.3465
+     },
+     "1375.0": {
+      "drift_kJ": -9e-06,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -28.449509,
+      "threshold_stored_kJ": -28.4495
+     },
+     "1450.0": {
+      "drift_kJ": -4.6e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -29.581346,
+      "threshold_stored_kJ": -29.5813
+     },
+     "1600.0": {
+      "drift_kJ": -4.2e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -31.930442,
+      "threshold_stored_kJ": -31.9304
+     },
+     "800.0": {
+      "drift_kJ": 3.2e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.475451,
+       "MNNI": 0.046918,
+       "NI3SN2": 0.477631
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -23.621068,
+      "threshold_stored_kJ": -23.6211
+     }
+    }
+   },
+   {
+    "combo_id": "MnNi-01Mie___NiSn-99Gho___MnSn-01Mie",
+    "files": [
+     "MnNi-01Mie.tdb",
+     "NiSn-99Gho.tdb",
+     "MnSn-01Mie.tdb"
+    ],
+    "flags": [],
+    "liquid_name_unexpected": [],
+    "status": "evaluated",
+    "temperatures": {
+     "1000.0": {
+      "drift_kJ": 3.4e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.619388,
+       "NI3SN2_B82": 0.380612
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.271166,
+      "threshold_stored_kJ": -24.2712
+     },
+     "1100.0": {
+      "drift_kJ": -3e-05,
+      "f_liquid": 0.775595,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.775595,
+       "NI3SN2_B82": 0.224405
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.90703,
+      "threshold_stored_kJ": -24.907
+     },
+     "1200.0": {
+      "drift_kJ": -1e-05,
+      "f_liquid": 0.94452,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.94452,
+       "NI3SN2_B82": 0.05548
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -26.06011,
+      "threshold_stored_kJ": -26.0601
+     },
+     "1300.0": {
+      "drift_kJ": 4.3e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -27.487357,
+      "threshold_stored_kJ": -27.4874
+     },
+     "1375.0": {
+      "drift_kJ": -4.8e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -28.600348,
+      "threshold_stored_kJ": -28.6003
+     },
+     "1450.0": {
+      "drift_kJ": -1.7e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -29.742117,
+      "threshold_stored_kJ": -29.7421
+     },
+     "1600.0": {
+      "drift_kJ": 2.1e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -32.111079,
+      "threshold_stored_kJ": -32.1111
+     },
+     "800.0": {
+      "drift_kJ": -3e-06,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.493445,
+       "MNNI": 0.038184,
+       "NI3SN2_B82": 0.468371
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -23.639603,
+      "threshold_stored_kJ": -23.6396
+     }
+    }
+   },
+   {
+    "combo_id": "MnNi-01Mie___NiSn-99Gho___MnSn-04Liu",
+    "files": [
+     "MnNi-01Mie.tdb",
+     "NiSn-99Gho.tdb",
+     "MnSn-04Liu.tdb"
+    ],
+    "flags": [],
+    "liquid_name_unexpected": [],
+    "status": "evaluated",
+    "temperatures": {
+     "1000.0": {
+      "drift_kJ": 1.4e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.608689,
+       "NI3SN2_B82": 0.391311
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.214486,
+      "threshold_stored_kJ": -24.2145
+     },
+     "1100.0": {
+      "drift_kJ": 2.3e-05,
+      "f_liquid": 0.764683,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.764683,
+       "NI3SN2_B82": 0.235317
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.819277,
+      "threshold_stored_kJ": -24.8193
+     },
+     "1200.0": {
+      "drift_kJ": 1.9e-05,
+      "f_liquid": 0.92552,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.92552,
+       "NI3SN2_B82": 0.07448
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -25.941381,
+      "threshold_stored_kJ": -25.9414
+     },
+     "1300.0": {
+      "drift_kJ": 4.9e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -27.346451,
+      "threshold_stored_kJ": -27.3465
+     },
+     "1375.0": {
+      "drift_kJ": -9e-06,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -28.449509,
+      "threshold_stored_kJ": -28.4495
+     },
+     "1450.0": {
+      "drift_kJ": -4.6e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -29.581346,
+      "threshold_stored_kJ": -29.5813
+     },
+     "1600.0": {
+      "drift_kJ": -4.2e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -31.930442,
+      "threshold_stored_kJ": -31.9304
+     },
+     "800.0": {
+      "drift_kJ": -6e-06,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.477692,
+       "MNNI": 0.04581,
+       "NI3SN2_B82": 0.476498
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -23.603506,
+      "threshold_stored_kJ": -23.6035
+     }
+    }
+   },
+   {
+    "combo_id": "MnNi-08Liu___NiSn-03Mie___MnSn-01Mie",
+    "files": [
+     "MnNi-08Liu.tdb",
+     "NiSn-03Mie.tdb",
+     "MnSn-01Mie.tdb"
+    ],
+    "flags": [],
+    "liquid_name_unexpected": [],
+    "status": "evaluated",
+    "temperatures": {
+     "1000.0": {
+      "drift_kJ": -3e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.54426,
+       "NI3SN2": 0.45574
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -22.85233,
+      "threshold_stored_kJ": -22.8523
+     },
+     "1100.0": {
+      "drift_kJ": -9e-06,
+      "f_liquid": 0.693631,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.693631,
+       "NI3SN2": 0.306369
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -23.445509,
+      "threshold_stored_kJ": -23.4455
+     },
+     "1200.0": {
+      "drift_kJ": 4.3e-05,
+      "f_liquid": 0.847946,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.847946,
+       "NI3SN2": 0.152054
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.702957,
+      "threshold_stored_kJ": -24.703
+     },
+     "1300.0": {
+      "drift_kJ": 2.7e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -26.328473,
+      "threshold_stored_kJ": -26.3285
+     },
+     "1375.0": {
+      "drift_kJ": -2.9e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -27.648929,
+      "threshold_stored_kJ": -27.6489
+     },
+     "1450.0": {
+      "drift_kJ": 3.7e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -28.998163,
+      "threshold_stored_kJ": -28.9982
+     },
+     "1600.0": {
+      "drift_kJ": 4.5e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -31.782055,
+      "threshold_stored_kJ": -31.7821
+     },
+     "800.0": {
+      "drift_kJ": -4.7e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.422889,
+       "L10_SOLO": 0.03872,
+       "NI3SN2": 0.538392
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -22.024847,
+      "threshold_stored_kJ": -22.0248
+     }
+    }
+   },
+   {
+    "combo_id": "MnNi-19Wal-4sl___NiSn-99Gho___MnSn-04Liu",
+    "files": [
+     "MnNi-19Wal-4sl.tdb",
+     "NiSn-99Gho.tdb",
+     "MnSn-04Liu.tdb"
+    ],
+    "flags": [],
+    "liquid_name_unexpected": [],
+    "status": "evaluated",
+    "temperatures": {
+     "1000.0": {
+      "drift_kJ": 1.9e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.563431,
+       "NI3SN2_B82": 0.436569
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -22.552181,
+      "threshold_stored_kJ": -22.5522
+     },
+     "1100.0": {
+      "drift_kJ": 1.8e-05,
+      "f_liquid": 0.719122,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.719122,
+       "NI3SN2_B82": 0.280878
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -23.216582,
+      "threshold_stored_kJ": -23.2166
+     },
+     "1200.0": {
+      "drift_kJ": 2.6e-05,
+      "f_liquid": 0.877521,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.877521,
+       "NI3SN2_B82": 0.122479
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.539074,
+      "threshold_stored_kJ": -24.5391
+     },
+     "1300.0": {
+      "drift_kJ": 3.3e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -26.187567,
+      "threshold_stored_kJ": -26.1876
+     },
+     "1375.0": {
+      "drift_kJ": 1e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -27.49809,
+      "threshold_stored_kJ": -27.4981
+     },
+     "1450.0": {
+      "drift_kJ": 8e-06,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -28.837392,
+      "threshold_stored_kJ": -28.8374
+     },
+     "1600.0": {
+      "drift_kJ": -1.8e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -31.601418,
+      "threshold_stored_kJ": -31.6014
+     },
+     "800.0": {
+      "drift_kJ": 3.9e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.479606,
+       "NI3SN2_B82": 0.520394
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -21.584061,
+      "threshold_stored_kJ": -21.5841
+     }
+    }
+   },
+   {
+    "combo_id": "MnNi-19Wal___NiSn-99Gho___MnSn-04Liu",
+    "files": [
+     "MnNi-19Wal.tdb",
+     "NiSn-99Gho.tdb",
+     "MnSn-04Liu.tdb"
+    ],
+    "flags": [],
+    "liquid_name_unexpected": [],
+    "status": "evaluated",
+    "temperatures": {
+     "1000.0": {
+      "drift_kJ": 1.9e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.563431,
+       "NI3SN2_B82": 0.436569
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -22.552181,
+      "threshold_stored_kJ": -22.5522
+     },
+     "1100.0": {
+      "drift_kJ": 1.8e-05,
+      "f_liquid": 0.719122,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.719122,
+       "NI3SN2_B82": 0.280878
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -23.216582,
+      "threshold_stored_kJ": -23.2166
+     },
+     "1200.0": {
+      "drift_kJ": 2.6e-05,
+      "f_liquid": 0.877521,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 0.877521,
+       "NI3SN2_B82": 0.122479
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -24.539074,
+      "threshold_stored_kJ": -24.5391
+     },
+     "1300.0": {
+      "drift_kJ": 3.3e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -26.187567,
+      "threshold_stored_kJ": -26.1876
+     },
+     "1375.0": {
+      "drift_kJ": 1e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -27.49809,
+      "threshold_stored_kJ": -27.4981
+     },
+     "1450.0": {
+      "drift_kJ": 8e-06,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -28.837392,
+      "threshold_stored_kJ": -28.8374
+     },
+     "1600.0": {
+      "drift_kJ": -1.8e-05,
+      "f_liquid": 1.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -31.601418,
+      "threshold_stored_kJ": -31.6014
+     },
+     "800.0": {
+      "drift_kJ": 3.9e-05,
+      "f_liquid": 0.0,
+      "flags": [],
+      "np_sum": 1.0,
+      "phases": {
+       "FCC_A1": 0.479606,
+       "NI3SN2_B82": 0.520394
+      },
+      "status": "ok",
+      "threshold_recomputed_kJ": -21.584061,
+      "threshold_stored_kJ": -21.5841
+     }
+    }
+   }
+  ],
+  "combos_with_fallback": [],
+  "combos_with_liquid_name_unexpected": [],
+  "drift_ok": true,
+  "drift_tol_kJ": 0.001,
+  "dropped_phases": {},
+  "engine_rules_version": "stage5-engine/edge-rule-v2/fix1-2026-11-23",
+  "liquid_names": [
+   "LIQUID"
+  ],
+  "max_abs_drift_kJ": 4.9e-05,
+  "pycalphad_version": {
+   "differs": false,
+   "report": "0.11.2",
+   "running": "0.11.2"
+  },
+  "report_file": "ensemble_C3.json",
+  "report_sha256": "06869adaafc425531c674973df21ec8a5e63afec1cdab5d5a0e63110e0422861",
+  "spec_sha256": "9d99bdae01f4f44e29f8ecb7b78aba143240df376e5f9dd6c61f67608120c854",
+  "summary": {
+   "1000.0": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n_evaluated": 9,
+    "n_fallback": 0,
+    "n_liquid_gt_0": 0,
+    "n_liquid_gt_0_005": 0,
+    "n_null": 0
+   },
+   "1100.0": {
+    "max": 0.779521,
+    "median": 0.736598,
+    "min": 0.693631,
+    "n_evaluated": 9,
+    "n_fallback": 0,
+    "n_liquid_gt_0": 9,
+    "n_liquid_gt_0_005": 9,
+    "n_null": 0
+   },
+   "1200.0": {
+    "max": 0.955714,
+    "median": 0.89437,
+    "min": 0.847946,
+    "n_evaluated": 9,
+    "n_fallback": 0,
+    "n_liquid_gt_0": 9,
+    "n_liquid_gt_0_005": 9,
+    "n_null": 0
+   },
+   "1300.0": {
+    "max": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n_evaluated": 9,
+    "n_fallback": 0,
+    "n_liquid_gt_0": 9,
+    "n_liquid_gt_0_005": 9,
+    "n_null": 0
+   },
+   "1375.0": {
+    "max": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n_evaluated": 9,
+    "n_fallback": 0,
+    "n_liquid_gt_0": 9,
+    "n_liquid_gt_0_005": 9,
+    "n_null": 0
+   },
+   "1450.0": {
+    "max": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n_evaluated": 9,
+    "n_fallback": 0,
+    "n_liquid_gt_0": 9,
+    "n_liquid_gt_0_005": 9,
+    "n_null": 0
+   },
+   "1600.0": {
+    "max": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n_evaluated": 9,
+    "n_fallback": 0,
+    "n_liquid_gt_0": 9,
+    "n_liquid_gt_0_005": 9,
+    "n_null": 0
+   },
+   "800.0": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n_evaluated": 9,
+    "n_fallback": 0,
+    "n_liquid_gt_0": 0,
+    "n_liquid_gt_0_005": 0,
+    "n_null": 0
+   }
+  },
+  "target_composition": {
+   "MN": 0.25,
+   "NI": 0.5,
+   "SN": 0.25
+  },
+  "tdb_collection_check": "not_checked",
+  "tdb_collection_sha256": "556af29377b6b2f89bbaae6beead9978f07902d10ebe9f5678275ada5ff30fcf",
+  "temperatures": [
+   800.0,
+   1000.0,
+   1100.0,
+   1200.0,
+   1300.0,
+   1375.0,
+   1450.0,
+   1600.0
+  ],
+  "tool": "liquid_fraction",
+  "tool_version": "1.1"
+ },
+ "payload_sha256": "aa9198001200c46838ea33985bfd7f797737bc2e27dfb891fd50300226c2ab7e"
+}

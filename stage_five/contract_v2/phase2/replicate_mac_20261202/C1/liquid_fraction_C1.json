@@ -1,0 +1,732 @@
+{
+ "meta": {
+  "generated_utc": "2026-12-02T14:37:15.793038+00:00",
+  "host": "Mac.fritz.box"
+ },
+ "payload": {
+  "allow_fallback": true,
+  "combinations": [
+   {
+    "combo_id": "FeSi-12Ohn___FeLa-09Pov___LaSi-10Zho",
+    "files": [
+     "FeSi-12Ohn.tdb",
+     "FeLa-09Pov.tdb",
+     "LaSi-10Zho.tdb"
+    ],
+    "flags": [],
+    "liquid_name_unexpected": [],
+    "status": "evaluated",
+    "temperatures": {
+     "1000.0": {
+      "drift_kJ": -3e-06,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -35.136103,
+      "threshold_stored_kJ": -35.1361
+     },
+     "1100.0": {
+      "drift_kJ": 6e-06,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -35.273794,
+      "threshold_stored_kJ": -35.2738
+     },
+     "1200.0": {
+      "drift_kJ": 2.3e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -35.442277,
+      "threshold_stored_kJ": -35.4423
+     },
+     "1300.0": {
+      "drift_kJ": 3e-06,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -35.633997,
+      "threshold_stored_kJ": -35.634
+     },
+     "1375.0": {
+      "drift_kJ": -2.6e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -35.791026,
+      "threshold_stored_kJ": -35.791
+     },
+     "1450.0": {
+      "drift_kJ": -2e-06,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -35.958802,
+      "threshold_stored_kJ": -35.9588
+     },
+     "1600.0": {
+      "drift_kJ": 6e-06,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.872166,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "LASI_B27": 0.127834,
+       "LIQUID": 0.872166
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -37.267794,
+      "threshold_stored_kJ": -37.2678
+     },
+     "800.0": {
+      "drift_kJ": -2.7e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -35.057727,
+      "threshold_stored_kJ": -35.0577
+     }
+    }
+   },
+   {
+    "combo_id": "FeSi-12Ohn___FeLa-09Pov___LaSi-20Xu",
+    "files": [
+     "FeSi-12Ohn.tdb",
+     "FeLa-09Pov.tdb",
+     "LaSi-20Xu.tdb"
+    ],
+    "flags": [],
+    "liquid_name_unexpected": [],
+    "status": "evaluated",
+    "temperatures": {
+     "1000.0": {
+      "drift_kJ": -9e-06,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -32.436309,
+      "threshold_stored_kJ": -32.4363
+     },
+     "1100.0": {
+      "drift_kJ": -5e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -32.30835,
+      "threshold_stored_kJ": -32.3083
+     },
+     "1200.0": {
+      "drift_kJ": -3.8e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -32.210038,
+      "threshold_stored_kJ": -32.21
+     },
+     "1300.0": {
+      "drift_kJ": -9e-06,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -32.133809,
+      "threshold_stored_kJ": -32.1338
+     },
+     "1375.0": {
+      "drift_kJ": -3.1e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -32.089131,
+      "threshold_stored_kJ": -32.0891
+     },
+     "1450.0": {
+      "drift_kJ": 1.1e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -32.054589,
+      "threshold_stored_kJ": -32.0546
+     },
+     "1600.0": {
+      "drift_kJ": 1.6e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 1.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -33.836884,
+      "threshold_stored_kJ": -33.8369
+     },
+     "800.0": {
+      "drift_kJ": 3.9e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -32.886061,
+      "threshold_stored_kJ": -32.8861
+     }
+    }
+   },
+   {
+    "combo_id": "FeSi-12Ohn___FeLa-23Su___LaSi-10Zho",
+    "files": [
+     "FeSi-12Ohn.tdb",
+     "FeLa-23Su.tdb",
+     "LaSi-10Zho.tdb"
+    ],
+    "flags": [],
+    "liquid_name_unexpected": [],
+    "status": "evaluated",
+    "temperatures": {
+     "1000.0": {
+      "drift_kJ": -3e-06,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -35.136103,
+      "threshold_stored_kJ": -35.1361
+     },
+     "1100.0": {
+      "drift_kJ": 6e-06,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -35.273794,
+      "threshold_stored_kJ": -35.2738
+     },
+     "1200.0": {
+      "drift_kJ": 2.3e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -35.442277,
+      "threshold_stored_kJ": -35.4423
+     },
+     "1300.0": {
+      "drift_kJ": 3e-06,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -35.633997,
+      "threshold_stored_kJ": -35.634
+     },
+     "1375.0": {
+      "drift_kJ": -2.6e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -35.791026,
+      "threshold_stored_kJ": -35.791
+     },
+     "1450.0": {
+      "drift_kJ": -2e-06,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -35.958802,
+      "threshold_stored_kJ": -35.9588
+     },
+     "1600.0": {
+      "drift_kJ": -4.7e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.866467,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "LASI_B27": 0.133533,
+       "LIQUID": 0.866467
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -37.232247,
+      "threshold_stored_kJ": -37.2322
+     },
+     "800.0": {
+      "drift_kJ": -2.7e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -35.057727,
+      "threshold_stored_kJ": -35.0577
+     }
+    }
+   },
+   {
+    "combo_id": "FeSi-12Ohn___FeLa-23Su___LaSi-20Xu",
+    "files": [
+     "FeSi-12Ohn.tdb",
+     "FeLa-23Su.tdb",
+     "LaSi-20Xu.tdb"
+    ],
+    "flags": [],
+    "liquid_name_unexpected": [],
+    "status": "evaluated",
+    "temperatures": {
+     "1000.0": {
+      "drift_kJ": -9e-06,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -32.436309,
+      "threshold_stored_kJ": -32.4363
+     },
+     "1100.0": {
+      "drift_kJ": -5e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -32.30835,
+      "threshold_stored_kJ": -32.3083
+     },
+     "1200.0": {
+      "drift_kJ": -3.8e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -32.210038,
+      "threshold_stored_kJ": -32.21
+     },
+     "1300.0": {
+      "drift_kJ": -9e-06,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -32.133809,
+      "threshold_stored_kJ": -32.1338
+     },
+     "1375.0": {
+      "drift_kJ": -3.1e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -32.089131,
+      "threshold_stored_kJ": -32.0891
+     },
+     "1450.0": {
+      "drift_kJ": 1.1e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -32.054589,
+      "threshold_stored_kJ": -32.0546
+     },
+     "1600.0": {
+      "drift_kJ": -1.9e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 1.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "LIQUID": 1.0
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -33.600519,
+      "threshold_stored_kJ": -33.6005
+     },
+     "800.0": {
+      "drift_kJ": 3.9e-05,
+      "dropped_phase": "BCC_4SL",
+      "f_liquid": 0.0,
+      "flags": [
+       "fallback_used"
+      ],
+      "n_fallback_candidates_ok": 1,
+      "np_sum": 1.0,
+      "phases": {
+       "B2_BCC": 0.857142,
+       "LASI_B27": 0.142858
+      },
+      "status": "fallback",
+      "threshold_recomputed_kJ": -32.886061,
+      "threshold_stored_kJ": -32.8861
+     }
+    }
+   }
+  ],
+  "combos_with_fallback": [
+   "FeSi-12Ohn___FeLa-09Pov___LaSi-10Zho",
+   "FeSi-12Ohn___FeLa-09Pov___LaSi-20Xu",
+   "FeSi-12Ohn___FeLa-23Su___LaSi-10Zho",
+   "FeSi-12Ohn___FeLa-23Su___LaSi-20Xu"
+  ],
+  "combos_with_liquid_name_unexpected": [],
+  "drift_ok": true,
+  "drift_tol_kJ": 0.001,
+  "dropped_phases": {
+   "BCC_4SL": 32
+  },
+  "engine_rules_version": "stage5-engine/edge-rule-v2/fix1-2026-11-23",
+  "liquid_names": [
+   "LIQUID"
+  ],
+  "max_abs_drift_kJ": 5e-05,
+  "pycalphad_version": {
+   "differs": false,
+   "report": "0.11.2",
+   "running": "0.11.2"
+  },
+  "report_file": "ensemble_C1.json",
+  "report_sha256": "f34da157c30bb450da9c237ca6da67c93c6c75c8804e774207cd49b1809af071",
+  "spec_sha256": "77e723a318bedc02768c7808c823af647c499c6b1ad59c31d9ed89b962cd8a73",
+  "summary": {
+   "1000.0": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n_evaluated": 4,
+    "n_fallback": 4,
+    "n_liquid_gt_0": 0,
+    "n_liquid_gt_0_005": 0,
+    "n_null": 0
+   },
+   "1100.0": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n_evaluated": 4,
+    "n_fallback": 4,
+    "n_liquid_gt_0": 0,
+    "n_liquid_gt_0_005": 0,
+    "n_null": 0
+   },
+   "1200.0": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n_evaluated": 4,
+    "n_fallback": 4,
+    "n_liquid_gt_0": 0,
+    "n_liquid_gt_0_005": 0,
+    "n_null": 0
+   },
+   "1300.0": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n_evaluated": 4,
+    "n_fallback": 4,
+    "n_liquid_gt_0": 0,
+    "n_liquid_gt_0_005": 0,
+    "n_null": 0
+   },
+   "1375.0": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n_evaluated": 4,
+    "n_fallback": 4,
+    "n_liquid_gt_0": 0,
+    "n_liquid_gt_0_005": 0,
+    "n_null": 0
+   },
+   "1450.0": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n_evaluated": 4,
+    "n_fallback": 4,
+    "n_liquid_gt_0": 0,
+    "n_liquid_gt_0_005": 0,
+    "n_null": 0
+   },
+   "1600.0": {
+    "max": 1.0,
+    "median": 0.936083,
+    "min": 0.866467,
+    "n_evaluated": 4,
+    "n_fallback": 4,
+    "n_liquid_gt_0": 4,
+    "n_liquid_gt_0_005": 4,
+    "n_null": 0
+   },
+   "800.0": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n_evaluated": 4,
+    "n_fallback": 4,
+    "n_liquid_gt_0": 0,
+    "n_liquid_gt_0_005": 0,
+    "n_null": 0
+   }
+  },
+  "target_composition": {
+   "FE": 0.642857,
+   "LA": 0.071429,
+   "SI": 0.285714
+  },
+  "tdb_collection_check": "not_checked",
+  "tdb_collection_sha256": "262b28f17c5ad7185d8099d439fdcb540409c604670e2e79a11610d1bb4ac886",
+  "temperatures": [
+   800.0,
+   1000.0,
+   1100.0,
+   1200.0,
+   1300.0,
+   1375.0,
+   1450.0,
+   1600.0
+  ],
+  "tool": "liquid_fraction",
+  "tool_version": "1.1"
+ },
+ "payload_sha256": "174d0a28b3414d7e3433f024a0e4c2b4d3d704ee541f7d7d0eeec020da415940"
+}
