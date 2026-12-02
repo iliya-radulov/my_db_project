@@ -1,0 +1,2463 @@
+{
+ "eligibility": [
+  {
+   "failing_rule": null,
+   "report": "report exists (ensemble_Fe-La-Si_La7.1Fe82.1Si10.8.json: gate passed; screen_Fe-La-Si_La7.1Fe82.1Si10.8_sitegroup_FE-SI.json: gate passed)",
+   "rules": {
+    "a": {
+     "detail": "FE-LA: 2; FE-SI: 5; LA-SI: 2",
+     "pass": true
+    },
+    "b": {
+     "detail": "4 ternary entries <= 0.025 (min E_hull 0.0)",
+     "pass": true
+    },
+    "c": {
+     "detail": "every edge has an MP compound",
+     "pass": true
+    },
+    "d": {
+     "detail": "imports",
+     "pass": true
+    }
+   },
+   "status": "ELIGIBLE",
+   "system": "Fe-La-Si"
+  },
+  {
+   "failing_rule": null,
+   "report": "report exists (ensemble_B-Fe-Nd_Nd2Fe14B.json: gate passed)",
+   "rules": {
+    "a": {
+     "detail": "B-FE: 7; B-ND: 4; FE-ND: 3",
+     "pass": true
+    },
+    "b": {
+     "detail": "6 ternary entries <= 0.025 (min E_hull 0.0)",
+     "pass": true
+    },
+    "c": {
+     "detail": "every edge has an MP compound",
+     "pass": true
+    },
+    "d": {
+     "detail": "imports",
+     "pass": true
+    }
+   },
+   "status": "ELIGIBLE",
+   "system": "B-Fe-Nd"
+  },
+  {
+   "failing_rule": null,
+   "report": null,
+   "rules": {
+    "a": {
+     "detail": "MN-NI: 4; MN-SN: 2; NI-SN: 10",
+     "pass": true
+    },
+    "b": {
+     "detail": "1 ternary entries <= 0.025 (min E_hull 0.01119)",
+     "pass": true
+    },
+    "c": {
+     "detail": "every edge has an MP compound",
+     "pass": true
+    },
+    "d": {
+     "detail": "imports",
+     "pass": true
+    }
+   },
+   "status": "ELIGIBLE",
+   "system": "Mn-Ni-Sn"
+  },
+  {
+   "failing_rule": "b",
+   "report": null,
+   "rules": {
+    "a": {
+     "detail": "CR-FE: 6; CR-NI: 6; FE-NI: 10",
+     "pass": true
+    },
+    "b": {
+     "detail": "0 ternary entries <= 0.025 (min E_hull None)",
+     "pass": false
+    },
+    "c": {
+     "detail": "every edge has an MP compound",
+     "pass": true
+    },
+    "d": {
+     "detail": "imports",
+     "pass": true
+    }
+   },
+   "status": "NOT ELIGIBLE",
+   "system": "Cr-Fe-Ni"
+  },
+  {
+   "failing_rule": null,
+   "report": "report exists (ensemble_Al-Fe-Mn_Al16Fe5Mn5.json: gate passed)",
+   "rules": {
+    "a": {
+     "detail": "AL-FE: 10; AL-MN: 8; FE-MN: 5",
+     "pass": true
+    },
+    "b": {
+     "detail": "2 ternary entries <= 0.025 (min E_hull 0.0)",
+     "pass": true
+    },
+    "c": {
+     "detail": "every edge has an MP compound",
+     "pass": true
+    },
+    "d": {
+     "detail": "imports",
+     "pass": true
+    }
+   },
+   "status": "ELIGIBLE",
+   "system": "Al-Fe-Mn"
+  },
+  {
+   "failing_rule": null,
+   "report": null,
+   "rules": {
+    "a": {
+     "detail": "MN-NI: 4; MN-SI: 5; NI-SI: 9",
+     "pass": true
+    },
+    "b": {
+     "detail": "3 ternary entries <= 0.025 (min E_hull 0.0)",
+     "pass": true
+    },
+    "c": {
+     "detail": "every edge has an MP compound",
+     "pass": true
+    },
+    "d": {
+     "detail": "imports",
+     "pass": true
+    }
+   },
+   "status": "ELIGIBLE",
+   "system": "Mn-Ni-Si"
+  },
+  {
+   "failing_rule": "a",
+   "report": null,
+   "rules": {
+    "a": {
+     "detail": "CO-MN: 1 lineage",
+     "pass": false
+    },
+    "b": {
+     "detail": "5 ternary entries <= 0.025 (min E_hull 0.0)",
+     "pass": true
+    },
+    "c": {
+     "detail": "every edge has an MP compound",
+     "pass": true
+    },
+    "d": {
+     "detail": "imports",
+     "pass": true
+    }
+   },
+   "status": "NOT ELIGIBLE",
+   "system": "Co-Ge-Mn"
+  },
+  {
+   "failing_rule": "a",
+   "report": null,
+   "rules": {
+    "a": {
+     "detail": "engine error: RuntimeError: Need 3 binary pairs for ['GA', 'MN', 'NI'], found 2",
+     "pass": false
+    },
+    "b": {
+     "detail": "8 ternary entries <= 0.025 (min E_hull 0.0)",
+     "pass": true
+    },
+    "c": {
+     "detail": "every edge has an MP compound",
+     "pass": true
+    },
+    "d": {
+     "detail": "imports",
+     "pass": true
+    }
+   },
+   "status": "NOT ELIGIBLE",
+   "system": "Ga-Mn-Ni"
+  },
+  {
+   "failing_rule": "a",
+   "report": null,
+   "rules": {
+    "a": {
+     "detail": "IN-MN: 1 lineage",
+     "pass": false
+    },
+    "b": {
+     "detail": "0 ternary entries <= 0.025 (min E_hull 0.03854)",
+     "pass": false
+    },
+    "c": {
+     "detail": "every edge has an MP compound",
+     "pass": true
+    },
+    "d": {
+     "detail": "imports",
+     "pass": true
+    }
+   },
+   "status": "NOT ELIGIBLE",
+   "system": "In-Mn-Ni"
+  },
+  {
+   "failing_rule": null,
+   "report": null,
+   "rules": {
+    "a": {
+     "detail": "FE-P: 4; FE-SI: 5; P-SI: 4",
+     "pass": true
+    },
+    "b": {
+     "detail": "1 ternary entries <= 0.025 (min E_hull 0.0)",
+     "pass": true
+    },
+    "c": {
+     "detail": "every edge has an MP compound",
+     "pass": true
+    },
+    "d": {
+     "detail": "imports",
+     "pass": true
+    }
+   },
+   "status": "ELIGIBLE",
+   "system": "Fe-P-Si"
+  },
+  {
+   "failing_rule": "a",
+   "report": null,
+   "rules": {
+    "a": {
+     "detail": "GD-GE: 1 lineage, GD-SI: 1 lineage",
+     "pass": false
+    },
+    "b": {
+     "detail": "0 ternary entries <= 0.025 (min E_hull None)",
+     "pass": false
+    },
+    "c": {
+     "detail": "every edge has an MP compound",
+     "pass": true
+    },
+    "d": {
+     "detail": "imports",
+     "pass": true
+    }
+   },
+   "status": "NOT ELIGIBLE",
+   "system": "Gd-Ge-Si"
+  },
+  {
+   "failing_rule": "a",
+   "report": null,
+   "rules": {
+    "a": {
+     "detail": "CO-MN: 1 lineage",
+     "pass": false
+    },
+    "b": {
+     "detail": "3 ternary entries <= 0.025 (min E_hull 0.0)",
+     "pass": true
+    },
+    "c": {
+     "detail": "every edge has an MP compound",
+     "pass": true
+    },
+    "d": {
+     "detail": "imports",
+     "pass": true
+    }
+   },
+   "status": "NOT ELIGIBLE",
+   "system": "Co-Mn-Si"
+  },
+  {
+   "failing_rule": null,
+   "report": null,
+   "rules": {
+    "a": {
+     "detail": "FE-MN: 5; FE-P: 4; MN-P: 3",
+     "pass": true
+    },
+    "b": {
+     "detail": "4 ternary entries <= 0.025 (min E_hull 0.0)",
+     "pass": true
+    },
+    "c": {
+     "detail": "every edge has an MP compound",
+     "pass": true
+    },
+    "d": {
+     "detail": "imports",
+     "pass": true
+    }
+   },
+   "status": "ELIGIBLE",
+   "system": "Fe-Mn-P"
+  },
+  {
+   "failing_rule": null,
+   "report": null,
+   "rules": {
+    "a": {
+     "detail": "AL-FE: 10; AL-SI: 5; FE-SI: 5",
+     "pass": true
+    },
+    "b": {
+     "detail": "8 ternary entries <= 0.025 (min E_hull 0.0)",
+     "pass": true
+    },
+    "c": {
+     "detail": "every edge has an MP compound",
+     "pass": true
+    },
+    "d": {
+     "detail": "imports",
+     "pass": true
+    }
+   },
+   "status": "ELIGIBLE",
+   "system": "Al-Fe-Si"
+  }
+ ],
+ "meta": {
+  "date": "2026-12-02",
+  "e_hull_limit_eV_atom": 0.025,
+  "no_mp": false,
+  "rule_text": {
+   "a": "available lineages after audit, upper bound for G2 (>= 2 on every edge)",
+   "b": "MP ternary entry with E_hull <= 0.025 eV/atom",
+   "c": "MP entry (a compound) on each binary edge",
+   "d": "dft_sisso_predictor imports"
+  },
+  "systems": [
+   "Fe-La-Si",
+   "B-Fe-Nd",
+   "Mn-Ni-Sn",
+   "Cr-Fe-Ni",
+   "Al-Fe-Mn",
+   "Mn-Ni-Si",
+   "Co-Ge-Mn",
+   "Ga-Mn-Ni",
+   "In-Mn-Ni",
+   "Fe-P-Si",
+   "Gd-Ge-Si",
+   "Co-Mn-Si",
+   "Fe-Mn-P",
+   "Al-Fe-Si"
+  ],
+  "tdb_dir": "data/tdb/sgte_binary"
+ },
+ "mp": {
+  "calls": [
+   "Fe-La",
+   "Fe-Si",
+   "La-Si",
+   "B-Fe",
+   "B-Nd",
+   "Fe-Nd",
+   "Mn-Ni",
+   "Mn-Sn",
+   "Ni-Sn",
+   "Cr-Fe",
+   "Cr-Ni",
+   "Fe-Ni",
+   "Al-Fe",
+   "Al-Mn",
+   "Fe-Mn",
+   "Mn-Si",
+   "Ni-Si",
+   "Co-Ge",
+   "Co-Mn",
+   "Ge-Mn",
+   "Ga-Mn",
+   "Ga-Ni",
+   "In-Mn",
+   "In-Ni",
+   "Fe-P",
+   "P-Si",
+   "Gd-Ge",
+   "Gd-Si",
+   "Ge-Si",
+   "Co-Si",
+   "Mn-P",
+   "Al-Si",
+   "Fe-La-Si",
+   "B-Fe-Nd",
+   "Mn-Ni-Sn",
+   "Cr-Fe-Ni",
+   "Al-Fe-Mn",
+   "Mn-Ni-Si",
+   "Co-Ge-Mn",
+   "Ga-Mn-Ni",
+   "In-Mn-Ni",
+   "Fe-P-Si",
+   "Gd-Ge-Si",
+   "Co-Mn-Si",
+   "Fe-Mn-P",
+   "Al-Fe-Si"
+  ],
+  "client": {
+   "client": "mp_api.client.MPRester",
+   "release": "2026.09.28",
+   "version": "0.46.4"
+  },
+  "edges": {
+   "Al-Fe": {
+    "n_compounds": 14,
+    "n_entries": 34
+   },
+   "Al-Mn": {
+    "n_compounds": 11,
+    "n_entries": 28
+   },
+   "Al-Si": {
+    "n_compounds": 3,
+    "n_entries": 55
+   },
+   "B-Fe": {
+    "n_compounds": 14,
+    "n_entries": 39
+   },
+   "B-Nd": {
+    "n_compounds": 6,
+    "n_entries": 25
+   },
+   "Co-Ge": {
+    "n_compounds": 12,
+    "n_entries": 37
+   },
+   "Co-Mn": {
+    "n_compounds": 4,
+    "n_entries": 19
+   },
+   "Co-Si": {
+    "n_compounds": 6,
+    "n_entries": 56
+   },
+   "Cr-Fe": {
+    "n_compounds": 8,
+    "n_entries": 24
+   },
+   "Cr-Ni": {
+    "n_compounds": 13,
+    "n_entries": 25
+   },
+   "Fe-La": {
+    "n_compounds": 1,
+    "n_entries": 14
+   },
+   "Fe-Mn": {
+    "n_compounds": 6,
+    "n_entries": 23
+   },
+   "Fe-Nd": {
+    "n_compounds": 6,
+    "n_entries": 20
+   },
+   "Fe-Ni": {
+    "n_compounds": 17,
+    "n_entries": 33
+   },
+   "Fe-P": {
+    "n_compounds": 9,
+    "n_entries": 33
+   },
+   "Fe-Si": {
+    "n_compounds": 13,
+    "n_entries": 65
+   },
+   "Ga-Mn": {
+    "n_compounds": 14,
+    "n_entries": 29
+   },
+   "Ga-Ni": {
+    "n_compounds": 13,
+    "n_entries": 27
+   },
+   "Gd-Ge": {
+    "n_compounds": 3,
+    "n_entries": 25
+   },
+   "Gd-Si": {
+    "n_compounds": 6,
+    "n_entries": 53
+   },
+   "Ge-Mn": {
+    "n_compounds": 14,
+    "n_entries": 38
+   },
+   "Ge-Si": {
+    "n_compounds": 6,
+    "n_entries": 65
+   },
+   "In-Mn": {
+    "n_compounds": 2,
+    "n_entries": 16
+   },
+   "In-Ni": {
+    "n_compounds": 13,
+    "n_entries": 26
+   },
+   "La-Si": {
+    "n_compounds": 10,
+    "n_entries": 55
+   },
+   "Mn-Ni": {
+    "n_compounds": 5,
+    "n_entries": 18
+   },
+   "Mn-P": {
+    "n_compounds": 12,
+    "n_entries": 33
+   },
+   "Mn-Si": {
+    "n_compounds": 14,
+    "n_entries": 63
+   },
+   "Mn-Sn": {
+    "n_compounds": 12,
+    "n_entries": 28
+   },
+   "Ni-Si": {
+    "n_compounds": 11,
+    "n_entries": 59
+   },
+   "Ni-Sn": {
+    "n_compounds": 9,
+    "n_entries": 24
+   },
+   "P-Si": {
+    "n_compounds": 5,
+    "n_entries": 61
+   }
+  },
+  "error": null,
+  "key_present": true,
+  "keycheck": {
+   "entry_ids": [
+    "mp-662529-GGA"
+   ],
+   "found": true,
+   "system": "Fe-La-Si"
+  },
+  "queried": true,
+  "systems": {
+   "Al-Fe-Mn": {
+    "hull_ok": [
+     {
+      "e_hull": 0.0,
+      "formula": "MnAl12Fe",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1221672-GGA",
+      "n_atoms_cell": 14,
+      "spacegroup": "Amm2"
+     },
+     {
+      "e_hull": 0.0,
+      "formula": "MnAlFe2",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-31185-GGA",
+      "n_atoms_cell": 4,
+      "spacegroup": "Fm-3m"
+     }
+    ],
+    "min_e_hull": 0.0,
+    "n_entries": 62,
+    "n_hull_ok": 2,
+    "n_ternary": 4
+   },
+   "Al-Fe-Si": {
+    "hull_ok": [
+     {
+      "e_hull": 0.0,
+      "formula": "Al53Fe17Si12",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1229054-GGA",
+      "n_atoms_cell": 82,
+      "spacegroup": "P-1"
+     },
+     {
+      "e_hull": 0.0,
+      "formula": "Al2(FeSi)3",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-29110-GGA",
+      "n_atoms_cell": 16,
+      "spacegroup": "P-1"
+     },
+     {
+      "e_hull": 0.0,
+      "formula": "AlFe2Si",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-867878-GGA",
+      "n_atoms_cell": 4,
+      "spacegroup": "Fm-3m"
+     },
+     {
+      "e_hull": 0.00018,
+      "formula": "Al79(Fe13Si9)2",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1229249-GGA",
+      "n_atoms_cell": 123,
+      "spacegroup": "P-1"
+     },
+     {
+      "e_hull": 0.00035,
+      "formula": "Al3Fe2Si",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1190708-GGA",
+      "n_atoms_cell": 24,
+      "spacegroup": "Fd-3m"
+     },
+     {
+      "e_hull": 0.00685,
+      "formula": "Al3Fe2Si3",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-29066-GGA",
+      "n_atoms_cell": 64,
+      "spacegroup": "P2_1/c"
+     },
+     {
+      "e_hull": 0.00757,
+      "formula": "Al3FeSi2",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-505229-GGA",
+      "n_atoms_cell": 24,
+      "spacegroup": "Pbcn"
+     },
+     {
+      "e_hull": 0.01008,
+      "formula": "Al2Fe3Si4",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-29111-GGA",
+      "n_atoms_cell": 18,
+      "spacegroup": "Cmcm"
+     }
+    ],
+    "min_e_hull": 0.0,
+    "n_entries": 101,
+    "n_hull_ok": 8,
+    "n_ternary": 9
+   },
+   "B-Fe-Nd": {
+    "hull_ok": [
+     {
+      "e_hull": 0.0,
+      "formula": "Nd(FeB)4",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1106404-GGA",
+      "n_atoms_cell": 18,
+      "spacegroup": "P4_2/n"
+     },
+     {
+      "e_hull": 0.0,
+      "formula": "Nd5(FeB3)2",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-8793-GGA",
+      "n_atoms_cell": 13,
+      "spacegroup": "R-3m"
+     },
+     {
+      "e_hull": 0.00094,
+      "formula": "Nd5(FeB)18",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-650968-GGA",
+      "n_atoms_cell": 164,
+      "spacegroup": "Pccn"
+     },
+     {
+      "e_hull": 0.00112,
+      "formula": "Nd2Fe14B",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-5182-GGA",
+      "n_atoms_cell": 68,
+      "spacegroup": "P4_2/mnm"
+     },
+     {
+      "e_hull": 0.00853,
+      "formula": "Nd2Fe23B3",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-568158-GGA",
+      "n_atoms_cell": 112,
+      "spacegroup": "I-43d"
+     },
+     {
+      "e_hull": 0.02279,
+      "formula": "Nd(Fe2B)6",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-641957-GGA",
+      "n_atoms_cell": 19,
+      "spacegroup": "R-3m"
+     }
+    ],
+    "min_e_hull": 0.0,
+    "n_entries": 64,
+    "n_hull_ok": 6,
+    "n_ternary": 9
+   },
+   "Co-Ge-Mn": {
+    "hull_ok": [
+     {
+      "e_hull": 0.0,
+      "formula": "MnCo2Ge",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-19850-GGA",
+      "n_atoms_cell": 4,
+      "spacegroup": "Fm-3m"
+     },
+     {
+      "e_hull": 0.00847,
+      "formula": "Mn4Co11Ge5",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1222148-GGA",
+      "n_atoms_cell": 20,
+      "spacegroup": "R-3m"
+     },
+     {
+      "e_hull": 0.01223,
+      "formula": "Mn2CoGe",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-22289-GGA",
+      "n_atoms_cell": 4,
+      "spacegroup": "F-43m"
+     },
+     {
+      "e_hull": 0.01419,
+      "formula": "MnCoGe",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-21286-GGA",
+      "n_atoms_cell": 12,
+      "spacegroup": "Pnma"
+     },
+     {
+      "e_hull": 0.02486,
+      "formula": "MnCoGe",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-20565-GGA",
+      "n_atoms_cell": 6,
+      "spacegroup": "P6_3/mmc"
+     }
+    ],
+    "min_e_hull": 0.0,
+    "n_entries": 69,
+    "n_hull_ok": 5,
+    "n_ternary": 7
+   },
+   "Co-Mn-Si": {
+    "hull_ok": [
+     {
+      "e_hull": 0.0,
+      "formula": "MnCo2Si",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-4492-GGA",
+      "n_atoms_cell": 4,
+      "spacegroup": "Fm-3m"
+     },
+     {
+      "e_hull": 0.0123,
+      "formula": "MnCoSi",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-19809-GGA",
+      "n_atoms_cell": 12,
+      "spacegroup": "Pnma"
+     },
+     {
+      "e_hull": 0.02406,
+      "formula": "Mn2CoSi",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-13082-GGA",
+      "n_atoms_cell": 4,
+      "spacegroup": "F-43m"
+     }
+    ],
+    "min_e_hull": 0.0,
+    "n_entries": 88,
+    "n_hull_ok": 3,
+    "n_ternary": 7
+   },
+   "Cr-Fe-Ni": {
+    "hull_ok": [],
+    "min_e_hull": null,
+    "n_entries": 60,
+    "n_hull_ok": 0,
+    "n_ternary": 0
+   },
+   "Fe-La-Si": {
+    "hull_ok": [
+     {
+      "e_hull": 0.0,
+      "formula": "LaFeSi2",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1080643-GGA",
+      "n_atoms_cell": 8,
+      "spacegroup": "Cmcm"
+     },
+     {
+      "e_hull": 0.0,
+      "formula": "La(FeSi)2",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-4088-GGA",
+      "n_atoms_cell": 5,
+      "spacegroup": "I4/mmm"
+     },
+     {
+      "e_hull": 0.0,
+      "formula": "LaFeSi",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-505332-GGA",
+      "n_atoms_cell": 6,
+      "spacegroup": "P4/nmm"
+     },
+     {
+      "e_hull": 0.0189,
+      "formula": "LaFe9Si4",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-662529-GGA",
+      "n_atoms_cell": 28,
+      "spacegroup": "I4/mcm"
+     }
+    ],
+    "min_e_hull": 0.0,
+    "n_entries": 86,
+    "n_hull_ok": 4,
+    "n_ternary": 7
+   },
+   "Fe-Mn-P": {
+    "hull_ok": [
+     {
+      "e_hull": 0.0,
+      "formula": "MnFeP",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1101988-GGA",
+      "n_atoms_cell": 12,
+      "spacegroup": "Pnma"
+     },
+     {
+      "e_hull": 0.00962,
+      "formula": "MnFe3P2",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1221737-GGA",
+      "n_atoms_cell": 18,
+      "spacegroup": "Pm"
+     },
+     {
+      "e_hull": 0.01042,
+      "formula": "Mn3FeP4",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1221749-GGA",
+      "n_atoms_cell": 8,
+      "spacegroup": "Pm"
+     },
+     {
+      "e_hull": 0.01266,
+      "formula": "MnFeP2",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1221626-GGA",
+      "n_atoms_cell": 8,
+      "spacegroup": "Pmc2_1"
+     }
+    ],
+    "min_e_hull": 0.0,
+    "n_entries": 65,
+    "n_hull_ok": 4,
+    "n_ternary": 7
+   },
+   "Fe-P-Si": {
+    "hull_ok": [
+     {
+      "e_hull": 0.0,
+      "formula": "Fe(SiP)4",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-9198-GGA",
+      "n_atoms_cell": 9,
+      "spacegroup": "P1"
+     }
+    ],
+    "min_e_hull": 0.0,
+    "n_entries": 96,
+    "n_hull_ok": 1,
+    "n_ternary": 3
+   },
+   "Ga-Mn-Ni": {
+    "hull_ok": [
+     {
+      "e_hull": 0.0,
+      "formula": "MnGaNi2",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-601285-GGA",
+      "n_atoms_cell": 4,
+      "spacegroup": "I4/mmm"
+     },
+     {
+      "e_hull": 0.00237,
+      "formula": "MnGa2Ni9",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1222110-GGA",
+      "n_atoms_cell": 12,
+      "spacegroup": "P4/mmm"
+     },
+     {
+      "e_hull": 0.00307,
+      "formula": "MnGaNi2",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-606675-GGA",
+      "n_atoms_cell": 56,
+      "spacegroup": "Pnnm"
+     },
+     {
+      "e_hull": 0.00588,
+      "formula": "MnGaNi2",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-20228-GGA",
+      "n_atoms_cell": 4,
+      "spacegroup": "Fm-3m"
+     },
+     {
+      "e_hull": 0.00682,
+      "formula": "MnGaNi2",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-604537-GGA",
+      "n_atoms_cell": 20,
+      "spacegroup": "C2/m"
+     },
+     {
+      "e_hull": 0.01131,
+      "formula": "MnGaNi",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1210773-GGA",
+      "n_atoms_cell": 6,
+      "spacegroup": "P6_3/mmc"
+     },
+     {
+      "e_hull": 0.01285,
+      "formula": "Mn3Ga4Ni9",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1188501-GGA",
+      "n_atoms_cell": 16,
+      "spacegroup": "P4/mmm"
+     },
+     {
+      "e_hull": 0.01877,
+      "formula": "Mn3Ga4Ni9",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1189147-GGA",
+      "n_atoms_cell": 16,
+      "spacegroup": "Pm-3m"
+     }
+    ],
+    "min_e_hull": 0.0,
+    "n_entries": 65,
+    "n_hull_ok": 8,
+    "n_ternary": 12
+   },
+   "Gd-Ge-Si": {
+    "hull_ok": [],
+    "min_e_hull": null,
+    "n_entries": 79,
+    "n_hull_ok": 0,
+    "n_ternary": 0
+   },
+   "In-Mn-Ni": {
+    "hull_ok": [],
+    "min_e_hull": 0.03854,
+    "n_entries": 41,
+    "n_hull_ok": 0,
+    "n_ternary": 1
+   },
+   "Mn-Ni-Si": {
+    "hull_ok": [
+     {
+      "e_hull": 0.0,
+      "formula": "MnSi2Ni",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-1221554-GGA",
+      "n_atoms_cell": 8,
+      "spacegroup": "P2_1"
+     },
+     {
+      "e_hull": 0.0,
+      "formula": "MnSiNi",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-20949-GGA",
+      "n_atoms_cell": 12,
+      "spacegroup": "Pnma"
+     },
+     {
+      "e_hull": 0.0,
+      "formula": "Mn6Si7Ni16",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-22290-GGA",
+      "n_atoms_cell": 29,
+      "spacegroup": "Fm-3m"
+     }
+    ],
+    "min_e_hull": 0.0,
+    "n_entries": 97,
+    "n_hull_ok": 3,
+    "n_ternary": 12
+   },
+   "Mn-Ni-Sn": {
+    "hull_ok": [
+     {
+      "e_hull": 0.01119,
+      "formula": "MnNi2Sn",
+      "magnetic_ordering": "not returned",
+      "material_id": "mp-20440-GGA",
+      "n_atoms_cell": 4,
+      "spacegroup": "Fm-3m"
+     }
+    ],
+    "min_e_hull": 0.01119,
+    "n_entries": 54,
+    "n_hull_ok": 1,
+    "n_ternary": 6
+   }
+  }
+ },
+ "reports": [
+  {
+   "error": null,
+   "file": "ensemble_Al-Fe-Mn_Al16Fe5Mn5.json",
+   "g1_pass": true,
+   "g2_pass": true,
+   "gate_passed": true,
+   "kind": "ensemble",
+   "n_combinations": 594,
+   "n_survivors": 313,
+   "sha256": "b98f973ab404b88373486a51112c0919c3fe26c5b972c11c0bd3fac6f2ff5d1f",
+   "spec_sha256": "a414f295c1a6089c5f0816597697de048c481071e015d2c8c8fe1fac27644aac",
+   "system": "AL-FE-MN",
+   "system_key": "Al-Fe-Mn",
+   "target_composition": {
+    "AL": 0.6154,
+    "FE": 0.1923,
+    "MN": 0.1923
+   }
+  },
+  {
+   "error": null,
+   "file": "ensemble_B-Fe-Nd_Nd2Fe14B.json",
+   "g1_pass": true,
+   "g2_pass": true,
+   "gate_passed": true,
+   "kind": "ensemble",
+   "n_combinations": 84,
+   "n_survivors": 78,
+   "sha256": "b338d08881a9a829e4ae594a77f1f4ec4bc60ec8704b7bc92914cb3dded2dabf",
+   "spec_sha256": "316cc2dbc8609c3d5fc0b3cde5d66d7523a77486f8d070540f6f7bfcc73f8733",
+   "system": "B-FE-ND",
+   "system_key": "B-Fe-Nd",
+   "target_composition": {
+    "B": 0.058806,
+    "FE": 0.823582,
+    "ND": 0.117612
+   }
+  },
+  {
+   "error": null,
+   "file": "ensemble_Fe-La-Si_La7.1Fe82.1Si10.8.json",
+   "g1_pass": true,
+   "g2_pass": true,
+   "gate_passed": true,
+   "kind": "ensemble",
+   "n_combinations": 20,
+   "n_survivors": 16,
+   "sha256": "26889422d21b04e1f2228159dcc26481cd82620eb939fad8e16a0a07ba927550",
+   "spec_sha256": "f69a41acac841fd5ab798ea469f1d666266bc870f34aa2e045d207ee9e15e669",
+   "system": "FE-LA-SI",
+   "system_key": "Fe-La-Si",
+   "target_composition": {
+    "FE": 0.821,
+    "LA": 0.071,
+    "SI": 0.108
+   }
+  },
+  {
+   "error": null,
+   "file": "screen_Fe-La-Si_La7.1Fe82.1Si10.8_sitegroup_FE-SI.json",
+   "g1_pass": true,
+   "g2_pass": true,
+   "gate_passed": true,
+   "kind": "screen",
+   "n_combinations": 20,
+   "n_survivors": 16,
+   "sha256": "96399c210b637749e6b272b550fa4fc6d91f02022e7ec4eab8f18ad9a4a227c8",
+   "spec_sha256": "f69a41acac841fd5ab798ea469f1d666266bc870f34aa2e045d207ee9e15e669",
+   "system": "FE-LA-SI",
+   "system_key": "Fe-La-Si",
+   "target_composition": {
+    "FE": 0.821,
+    "LA": 0.071,
+    "SI": 0.108
+   }
+  }
+ ],
+ "sisso": {
+  "errors": {},
+  "gibbs_entry_imports": true,
+  "hook_imports": true,
+  "predictor_error": null,
+  "predictor_imports": true,
+  "prototype_filter_imports": true,
+  "pymatgen": "2026.5.4"
+ },
+ "tdb": {
+  "coverage": {
+   "Al-Fe-Mn": {
+    "error": null,
+    "missing_pairs": [],
+    "n_lineages_min": 5,
+    "pairs": {
+     "AL-FE": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "AlFe-23Ila.tdb",
+        "sha256": "2210cc1e5240d7500fc61c5b76b62824d379c3651579f2e15d78d23ab5774f10"
+       },
+       {
+        "file": "AlFe-21Mur.tdb",
+        "sha256": "01ab7de1d7d061d43ce85c7eec2b69ddb2da2697be786914c2781796d42be107"
+       },
+       {
+        "file": "AlFe-19Ran.tdb",
+        "sha256": "7b14112fd3ae4d9c28eeaf82bd014bac2dc7d01240864e033355e170ba74fb9e"
+       },
+       {
+        "file": "AlFe-18Zie.tdb",
+        "sha256": "7be8d8a9158e1e624f9de2185cbfb13684569190b4c9b32b63b4fbd17a8f519a"
+       },
+       {
+        "file": "AlFe-17Zhe.tdb",
+        "sha256": "ebe1dc119ebdbd61f4816770bd724ebb0f3589c9426dcf664ac2ae9791a38cfe"
+       },
+       {
+        "file": "AlFe-15Mie.tdb",
+        "sha256": "b767413d93e5b7101bfdc52a40b8576a86911ec804d4556ec5d8320521396148"
+       },
+       {
+        "file": "AlFe-09Jac.tdb",
+        "sha256": "3a7e20dfdebcf7111cd54058c274a0f8eef5922bc23e245d7216daa4545b7f73"
+       },
+       {
+        "file": "AlFe-09Sun-no-option-F.tdb",
+        "sha256": "884d6fe9e57d8ed3070359cca0e94a13def64865778691cae1700b6b3e5ee075"
+       },
+       {
+        "file": "AlFe-09Sun.tdb",
+        "sha256": "5d81bdcb3a4d8f17612980486163cba99fe8f8b195d242369eaaab87c8f008dd"
+       },
+       {
+        "file": "AlFe-07Zha.tdb",
+        "sha256": "64a98b3da69234a790b1faf937696b4ffd70dbf885a4c9dda2af0fd121d35938"
+       },
+       {
+        "file": "AlFe-93Sei-LB.tdb",
+        "sha256": "565fb0ca7ceedee4e0be6840cbe46ab4aa3171ca5952293bbc3d8b7e69b2027f"
+       }
+      ],
+      "lineages": [
+       "Ila23",
+       "Jac09",
+       "Mie15",
+       "Mur21",
+       "Ran19",
+       "Sei93",
+       "Sun09",
+       "Zha07",
+       "Zhe17",
+       "Zie18"
+      ]
+     },
+     "AL-MN": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "AlMn-19Mie.tdb",
+        "sha256": "a02590e2b9ef31d51065ddc9fec359d21934a44bb6cca8a39fbe68a4448005c8"
+       },
+       {
+        "file": "AlMn-18Zhe-mod.tdb",
+        "sha256": "383980a3e00505bb1bea7325a5b78cf50664df19adce679e7fa7139775d78dbf"
+       },
+       {
+        "file": "AlMn-18Zhe.tdb",
+        "sha256": "466b13922fa4597eea042a33263acb3d0f2deced3abbae5759225035a4d60023"
+       },
+       {
+        "file": "AlMn-17Cui.tdb",
+        "sha256": "9e3ba0c71ba4440c9a4fd79b4bb6c590ca993e2a141a81daf9d1e533dacc42c2"
+       },
+       {
+        "file": "AlMn-12Dju.tdb",
+        "sha256": "2ec7184c9b84351908598a880e4d0176e30f74e4a256b777356e1701f23ce40a"
+       },
+       {
+        "file": "AlMn-07Du.tdb",
+        "sha256": "4ae5aff6bfd8f63ddb0b703c1bc5230eb0854be1683821fcd68702ebf86cc1a1"
+       },
+       {
+        "file": "AlMn-99Liu-LB.tdb",
+        "sha256": "0984f6432fe9feec050bbf07d239613b47ecc06d9c3f6c184f7f7b2dde34c077"
+       },
+       {
+        "file": "AlMn-98Jan.tdb",
+        "sha256": "aefb06e2e257b9aa3d6a6a4cf8a114d1e030339a073775baec0a1e4142fe3234"
+       },
+       {
+        "file": "AlMn-92Jan.tdb",
+        "sha256": "2ba454e592e714093688a2689bbaf18a3fd93e81742cf1616194509f6fec95b0"
+       }
+      ],
+      "lineages": [
+       "Cui17",
+       "Dju12",
+       "Du07",
+       "Jan92",
+       "Jan98",
+       "Liu99",
+       "Mie19",
+       "Zhe18"
+      ]
+     },
+     "FE-MN": {
+      "excluded": [
+       "FeMn-19Big-3g.tdb: 3rd-generation assessment (-3g)",
+       "FeMn-23Wal-3g.tdb: 3rd-generation assessment (-3g)"
+      ],
+      "files": [
+       {
+        "file": "FeMn-23Jac.tdb",
+        "sha256": "b1d4b760eabbecaed228481258d9ed0e492ec87a500710a4da07f623450ad371"
+       },
+       {
+        "file": "FeMn-04Wit.tdb",
+        "sha256": "df83d83606098227a3c4ec8e0ae81239ccda189f63af5f7ee1886a8a2b90d8c7"
+       },
+       {
+        "file": "FeMn-89Hua-LB.tdb",
+        "sha256": "e2d34b9be367a6592d55ec938ccbdd03ee8ff5fe60c738aef370802237c719fb"
+       },
+       {
+        "file": "FeMn-89Hua-modified.tdb",
+        "sha256": "8767948ee291af1ef9b059b2c7afcc03d248c90512e1b6d2fb52f40903dd06e4"
+       },
+       {
+        "file": "FeMn-89Lee.tdb",
+        "sha256": "8d5883ffc9634f3577d0b3ded68da5f3f96c501faa7893d2fbba9bbe29c1d1bd"
+       },
+       {
+        "file": "FeMn-87Hua.tdb",
+        "sha256": "3c63e147d2ae5b365173e4eccd8453ec996a1703a13442fe2ac6eb4b563f7d23"
+       }
+      ],
+      "lineages": [
+       "Hua87",
+       "Hua89",
+       "Jac23",
+       "Lee89",
+       "Wit04"
+      ]
+     }
+    },
+    "system": "Al-Fe-Mn"
+   },
+   "Al-Fe-Si": {
+    "error": null,
+    "missing_pairs": [],
+    "n_lineages_min": 5,
+    "pairs": {
+     "AL-FE": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "AlFe-23Ila.tdb",
+        "sha256": "2210cc1e5240d7500fc61c5b76b62824d379c3651579f2e15d78d23ab5774f10"
+       },
+       {
+        "file": "AlFe-21Mur.tdb",
+        "sha256": "01ab7de1d7d061d43ce85c7eec2b69ddb2da2697be786914c2781796d42be107"
+       },
+       {
+        "file": "AlFe-19Ran.tdb",
+        "sha256": "7b14112fd3ae4d9c28eeaf82bd014bac2dc7d01240864e033355e170ba74fb9e"
+       },
+       {
+        "file": "AlFe-18Zie.tdb",
+        "sha256": "7be8d8a9158e1e624f9de2185cbfb13684569190b4c9b32b63b4fbd17a8f519a"
+       },
+       {
+        "file": "AlFe-17Zhe.tdb",
+        "sha256": "ebe1dc119ebdbd61f4816770bd724ebb0f3589c9426dcf664ac2ae9791a38cfe"
+       },
+       {
+        "file": "AlFe-15Mie.tdb",
+        "sha256": "b767413d93e5b7101bfdc52a40b8576a86911ec804d4556ec5d8320521396148"
+       },
+       {
+        "file": "AlFe-09Jac.tdb",
+        "sha256": "3a7e20dfdebcf7111cd54058c274a0f8eef5922bc23e245d7216daa4545b7f73"
+       },
+       {
+        "file": "AlFe-09Sun-no-option-F.tdb",
+        "sha256": "884d6fe9e57d8ed3070359cca0e94a13def64865778691cae1700b6b3e5ee075"
+       },
+       {
+        "file": "AlFe-09Sun.tdb",
+        "sha256": "5d81bdcb3a4d8f17612980486163cba99fe8f8b195d242369eaaab87c8f008dd"
+       },
+       {
+        "file": "AlFe-07Zha.tdb",
+        "sha256": "64a98b3da69234a790b1faf937696b4ffd70dbf885a4c9dda2af0fd121d35938"
+       },
+       {
+        "file": "AlFe-93Sei-LB.tdb",
+        "sha256": "565fb0ca7ceedee4e0be6840cbe46ab4aa3171ca5952293bbc3d8b7e69b2027f"
+       }
+      ],
+      "lineages": [
+       "Ila23",
+       "Jac09",
+       "Mie15",
+       "Mur21",
+       "Ran19",
+       "Sei93",
+       "Sun09",
+       "Zha07",
+       "Zhe17",
+       "Zie18"
+      ]
+     },
+     "AL-SI": {
+      "excluded": [
+       "AlSi-24Zob-3g.tdb: 3rd-generation assessment (-3g)"
+      ],
+      "files": [
+       {
+        "file": "AlSi-14Lia.tdb",
+        "sha256": "256542a28352f7562c47a15d334016301e88d508dc1cb7ba80d35b97dc3618a9"
+       },
+       {
+        "file": "AlSi-12Tan.tdb",
+        "sha256": "21db02512088b4f41983e308a9a1677ef9d19ef498bdf8e0dc7dc15319c1567e"
+       },
+       {
+        "file": "AlSi-97Feu-LB.tdb",
+        "sha256": "c8b80517b049587863b37bde0719234e14e5e960e24c9f00e67f27fece0ea415"
+       },
+       {
+        "file": "AlSi-96Jac.tdb",
+        "sha256": "2f8447bac48ae55e9f24cb302ec4234d4d22e07b3e98026ef2ac4cee816ea94e"
+       },
+       {
+        "file": "AlSi-86Mey.tdb",
+        "sha256": "ff4e72f4da77273dde6e9a2dc75f02d273b9bb011ec32e4929115eb1d56f21b3"
+       }
+      ],
+      "lineages": [
+       "Feu97",
+       "Jac96",
+       "Lia14",
+       "Mey86",
+       "Tan12"
+      ]
+     },
+     "FE-SI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "FeSi-23Wit.tdb",
+        "sha256": "186057838279687890388d53d0898afaadcb01a9b56baec2b846f197b4ac37b6"
+       },
+       {
+        "file": "FeSi-17Cui.tdb",
+        "sha256": "93d3ce80d5ece2c2aaba3e0410cf53d17fb26458c97d884abc9a681326a5eb78"
+       },
+       {
+        "file": "FeSi-14Yua.tdb",
+        "sha256": "b45ac7c1e94df43853b00f85aca124c47a7473ee1e3cfae89ca2cf76d1094d3b"
+       },
+       {
+        "file": "FeSi-12Ohn.tdb",
+        "sha256": "e67d734746ab4b1cf86877a37e46153c8bfb38f8d3b7e0e08dd59538463fead3"
+       },
+       {
+        "file": "FeSi-91Lac-LB.tdb",
+        "sha256": "b0825ae47e3165133b7f6c7d1bf5c189071c91729f4b9dc42e76ad9d081d4561"
+       }
+      ],
+      "lineages": [
+       "Cui17",
+       "Lac91",
+       "Ohn12",
+       "Wit23",
+       "Yua14"
+      ]
+     }
+    },
+    "system": "Al-Fe-Si"
+   },
+   "B-Fe-Nd": {
+    "error": null,
+    "missing_pairs": [],
+    "n_lineages_min": 3,
+    "pairs": {
+     "B-FE": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "FeB-20Tak.tdb",
+        "sha256": "17fba6129d08f63e0d3725813578443a16b5ed00be2a1edca5cad04e5fe9315c"
+       },
+       {
+        "file": "FeB-19Wit.tdb",
+        "sha256": "a20e39e4c8231b9ef69fed71aa7c23195d88d62d6db3aacc248fcd404445df70"
+       },
+       {
+        "file": "FeB-08Yos.tdb",
+        "sha256": "bca7bc67b25d3e8bfbee09d03e47ecdb901b39084cb66856cc2a725a070ee6f1"
+       },
+       {
+        "file": "FeB-02Rom.tdb",
+        "sha256": "76003da4f9d7a948978d07416cd8c6fc6849efd95bd33ef34a5216ede742c992"
+       },
+       {
+        "file": "FeB-01Pal.tdb",
+        "sha256": "d868b8575842d60b902a516560a74f20e76d051efc995445aa9be40f1d01aabf"
+       },
+       {
+        "file": "FeB-94Hal-LB.tdb",
+        "sha256": "724a628400ef810cb479abfadf4cb9931f7b146840942f0561e61a99cf63763b"
+       },
+       {
+        "file": "FeB-91Pan.tdb",
+        "sha256": "9f52784aa22c8ff3f0897df2ad6878b58c903241f0983e5430d5ca3db77f2e44"
+       }
+      ],
+      "lineages": [
+       "Hal94",
+       "Pal01",
+       "Pan91",
+       "Rom02",
+       "Tak20",
+       "Wit19",
+       "Yos08"
+      ]
+     },
+     "B-ND": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "NdB-19Che.tdb",
+        "sha256": "dff8ac7c4ad64e6cd77451678648ddc632f81955b472bdbe3a41284d537c98af"
+       },
+       {
+        "file": "NdB-16Zho-corrected.tdb",
+        "sha256": "cae81a496f38b11baf672c692c03e03d65f243a869a4f0715776789e813528e3"
+       },
+       {
+        "file": "NdB-98Che.tdb",
+        "sha256": "502e0edcb7d117b4a2497ba7d44c99b5143944f45175f4c54963b4d25486498a"
+       },
+       {
+        "file": "NdB-95Hal-LB.tdb",
+        "sha256": "a14f51e14303dba1076678e971c46f3a5a25cd24659c1aaedf8f6e472e183a1b"
+       }
+      ],
+      "lineages": [
+       "Che19",
+       "Che98",
+       "Hal95",
+       "Zho16"
+      ]
+     },
+     "FE-ND": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "FeNd-16Che.tdb",
+        "sha256": "e50d3fee1b48c398f2a24f8c5a181a40b45eb4a8acc42b184e1824fdda0fe6ff"
+       },
+       {
+        "file": "FeNd-16Wan.tdb",
+        "sha256": "fa02ac1db21fdc42395a2ebd7918221fea9bf7fd924ce6942972e977681649e4"
+       },
+       {
+        "file": "FeNd-95Hal-LB.tdb",
+        "sha256": "ab4a9e90b16a414a4eb6d9d39cae634150efd7762fdd236541a9e2b623a8f870"
+       }
+      ],
+      "lineages": [
+       "Che16",
+       "Hal95",
+       "Wan16"
+      ]
+     }
+    },
+    "system": "B-Fe-Nd"
+   },
+   "Co-Ge-Mn": {
+    "error": null,
+    "missing_pairs": [],
+    "n_lineages_min": 1,
+    "pairs": {
+     "CO-GE": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "CoGe-19Zen-ass.tdb",
+        "sha256": "de75e3c47d8e84dbf939a028f92101d404527917ff7a8a705aabf8a3efe320ec"
+       },
+       {
+        "file": "CoGe-19Zen-sub.tdb",
+        "sha256": "2837674f94c2f6612fe467d09fc153191e6036214b485c689de723f3b09c8135"
+       },
+       {
+        "file": "CoGe-13Don.tdb",
+        "sha256": "160f80fc562e4adc1997702994ff940a74f7bce2be10fe08eb3b1a08ca3333b1"
+       },
+       {
+        "file": "CoGe-04Kor-LB.tdb",
+        "sha256": "526f50de552aafad130e5f8e677d5d594e977c91b7f8fb6928e640177ad3577d"
+       }
+      ],
+      "lineages": [
+       "Don13",
+       "Kor04",
+       "Zen19"
+      ]
+     },
+     "CO-MN": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "CoMn-89Hua-LB.tdb",
+        "sha256": "a3d3f4e459bb121288c6cfc08653ea4de88244f933ffa8753e147de299943718"
+       }
+      ],
+      "lineages": [
+       "Hua89"
+      ]
+     },
+     "GE-MN": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "GeMn-15Ber.tdb",
+        "sha256": "da527b95e844a2c05cdbe3cf0e1fed0110d98f739ebe393bb8621c81686c9817"
+       },
+       {
+        "file": "GeMn-14Ber.tdb",
+        "sha256": "4243bd74c559c91eeb7c71acf2cbf638400c8237a00c1f75d3c66f8b80d563b3"
+       }
+      ],
+      "lineages": [
+       "Ber14",
+       "Ber15"
+      ]
+     }
+    },
+    "system": "Co-Ge-Mn"
+   },
+   "Co-Mn-Si": {
+    "error": null,
+    "missing_pairs": [],
+    "n_lineages_min": 1,
+    "pairs": {
+     "CO-MN": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "CoMn-89Hua-LB.tdb",
+        "sha256": "a3d3f4e459bb121288c6cfc08653ea4de88244f933ffa8753e147de299943718"
+       }
+      ],
+      "lineages": [
+       "Hua89"
+      ]
+     },
+     "CO-SI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "CoSi-06Zha.tdb",
+        "sha256": "849716b03f938610d110fb62984db7ff0726ff00bd2e68a5a0e5c47433af5179"
+       },
+       {
+        "file": "CoSi-92Cho-LB.tdb",
+        "sha256": "9fb5aa520ab17aa5cab74dd30e406ecbd7d0ba3318df847e7d1ccdee473950c2"
+       }
+      ],
+      "lineages": [
+       "Cho92",
+       "Zha06"
+      ]
+     },
+     "MN-SI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "MnSi-18Lon.tdb",
+        "sha256": "af43e353fc789e4831cbc517ee6f688b97e33928b3ec61f94f8b4aac391e0fae"
+       },
+       {
+        "file": "MnSi-15Zhe.tdb",
+        "sha256": "8a1bc52c308087599e4a2c22797c763b4f0192a92557c44494cfba4eb6655476"
+       },
+       {
+        "file": "MnSi-14Ber.tdb",
+        "sha256": "818a38de8ed219018c50f899f5593adf9c86c24e69492b05eeaf41981b8688a4"
+       },
+       {
+        "file": "MnSi-95Che.tdb",
+        "sha256": "77fa334a7463bc20e5f29e88f1f277e52fee48ee2af9b7ae1e1ebe4c439e43a6"
+       },
+       {
+        "file": "MnSi-91Tib-LB.tdb",
+        "sha256": "96ffc32b1928cce34f0e6217a4effa9c70cb4e3bae3b28eba4df73fb657a0d9b"
+       }
+      ],
+      "lineages": [
+       "Ber14",
+       "Che95",
+       "Lon18",
+       "Tib91",
+       "Zhe15"
+      ]
+     }
+    },
+    "system": "Co-Mn-Si"
+   },
+   "Cr-Fe-Ni": {
+    "error": null,
+    "missing_pairs": [],
+    "n_lineages_min": 6,
+    "pairs": {
+     "CR-FE": {
+      "excluded": [
+       "CrFe-11Xio.tdb: conflicting GHSERFE"
+      ],
+      "files": [
+       {
+        "file": "CrFe-23Zha.tdb",
+        "sha256": "093591c8faaf3d7d245f74994a48296529fb11f8e3413b4e43127195da675cd6"
+       },
+       {
+        "file": "CrFe-21Laf.tdb",
+        "sha256": "a466cbb58ce8fff8fdf17e733aca444159849b99ad58a98cf499bdf444bf95ac"
+       },
+       {
+        "file": "CrFe-20Ost.tdb",
+        "sha256": "c009125a792bbcf5101b4ed48c62f95d5c72499ab184c3a5bbe8e400bc45f9b0"
+       },
+       {
+        "file": "CrFe-18Jac.tdb",
+        "sha256": "97353b426c2d299a2d1b73107eb46563ba26c48fde727232f57b1930b5d512b8"
+       },
+       {
+        "file": "CrFe-87And-LB.tdb",
+        "sha256": "aee44c07511fe31fafc1820fb834ac00d83c33694bee14d12683186b365a4128"
+       },
+       {
+        "file": "CrFe-82Her.tdb",
+        "sha256": "a426ac8fa1a94471f75c7e0d4516289611e7f9daa425b1e4f3994192ab647c6f"
+       }
+      ],
+      "lineages": [
+       "And87",
+       "Her82",
+       "Jac18",
+       "Laf21",
+       "Ost20",
+       "Zha23"
+      ]
+     },
+     "CR-NI": {
+      "excluded": [
+       "CrNi-21Hao-3g.tdb: 3rd-generation assessment (-3g)"
+      ],
+      "files": [
+       {
+        "file": "CrNi-24Per.tdb",
+        "sha256": "100f33b41b3fe0b5b2f029d22feb3a4db1c238b0e864dffb97ff8ba1a1cb0adf"
+       },
+       {
+        "file": "CrNi-20Zha.tdb",
+        "sha256": "9d385c721c9df9cd4949cee2e22da801227fbbb920aea77f82546e638f4dbc72"
+       },
+       {
+        "file": "CrNi-16Tan.tdb",
+        "sha256": "d6a051a1fa81b2256ddc76ac32d7b614036cbad64dd32aad3738caebac4a662f"
+       },
+       {
+        "file": "CrNi-06Hal.tdb",
+        "sha256": "c4cfbab32c583ed34c0ef4efb4c756ded81da7d0daa10ba8b214f9af05bb65ca"
+       },
+       {
+        "file": "CrNi-92Lee-LB.tdb",
+        "sha256": "5efa2cd29b52a1041c18ba4d324ffd2bc113b086a5a67d9a4528241300b73cb2"
+       },
+       {
+        "file": "CrNi-86Din.tdb",
+        "sha256": "83ef9abf459d8a802f801dea51574fc32f1979d74d7c8cc734b412de5dff3c09"
+       }
+      ],
+      "lineages": [
+       "Din86",
+       "Hal06",
+       "Lee92",
+       "Per24",
+       "Tan16",
+       "Zha20"
+      ]
+     },
+     "FE-NI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "FeNi-23Jac.tdb",
+        "sha256": "1c6890e44cf1a0f48f1c1424b66cc59e4f8b5921863458aeca158f2b1a7c5b9b"
+       },
+       {
+        "file": "FeNi-23Wit.tdb",
+        "sha256": "65e467a6d693b565c8f73beb62efa4b5420704ab8533fae1b30e01308b261a76"
+       },
+       {
+        "file": "FeNi-23Zha.tdb",
+        "sha256": "c205b78c12aa1e7362c21bf3dde8a1dacf4a48c08a2e1a61d69d695dac2a3017"
+       },
+       {
+        "file": "FeNi-19Ohn.tdb",
+        "sha256": "ce2ce2a7c3f6c47575f5dda0c2f63c73d4ab0d99638f75adb953226a13537fc8"
+       },
+       {
+        "file": "FeNi-11Xio.tdb",
+        "sha256": "220b0102be8248795839cf026450b3247ae7d2979def2424c876572211d16966"
+       },
+       {
+        "file": "FeNi-10Cac.tdb",
+        "sha256": "37c0af627bda598904d46d4e9102e40d34491d6e26624eec256b91987628b4b3"
+       },
+       {
+        "file": "FeNi-03Dup-LB.tdb",
+        "sha256": "f10470dbf794292e45191eb5a757e818280cd6eb3961a182ab4876c087168b74"
+       },
+       {
+        "file": "FeNi-03Dup-mod.tdb",
+        "sha256": "7ec5d4a5548add6917ce41483775e43d672505f225e83cb4628d3719723cbba5"
+       },
+       {
+        "file": "FeNi-00Ans-2SL.tdb",
+        "sha256": "79b9e2435a00dd13114a6ab484f46b25cd1262873c905b8a75b9ef484682ea7f"
+       },
+       {
+        "file": "FeNi-00Ans-4SL.tdb",
+        "sha256": "a4d9738122fd5737ada943edafad1a4fd4b80104d6e84e0d482af41ef0d9459f"
+       },
+       {
+        "file": "FeNi-95Ans.tdb",
+        "sha256": "e629405a3fc1ba63c082eb583e87a290b6f68c780f5b3ece09f766636fb51022"
+       },
+       {
+        "file": "FeNi-85Xin.tdb",
+        "sha256": "89060926e9804263dac9b21393a3ed417ec0f6455d0327448a94f47d41844770"
+       }
+      ],
+      "lineages": [
+       "Ans00",
+       "Ans95",
+       "Cac10",
+       "Dup03",
+       "Jac23",
+       "Ohn19",
+       "Wit23",
+       "Xin85",
+       "Xio11",
+       "Zha23"
+      ]
+     }
+    },
+    "system": "Cr-Fe-Ni"
+   },
+   "Fe-La-Si": {
+    "error": null,
+    "missing_pairs": [],
+    "n_lineages_min": 2,
+    "pairs": {
+     "FE-LA": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "FeLa-23Su.tdb",
+        "sha256": "825f2df5101d7cd0ffc67189cdf39deafb558ee98683104161a1685df56125e3"
+       },
+       {
+        "file": "FeLa-09Pov.tdb",
+        "sha256": "93c713b8df680ffc2a6e483c568e88db56d841f5c4839e0b7f81a83cd305339f"
+       }
+      ],
+      "lineages": [
+       "Pov09",
+       "Su23"
+      ]
+     },
+     "FE-SI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "FeSi-23Wit.tdb",
+        "sha256": "186057838279687890388d53d0898afaadcb01a9b56baec2b846f197b4ac37b6"
+       },
+       {
+        "file": "FeSi-17Cui.tdb",
+        "sha256": "93d3ce80d5ece2c2aaba3e0410cf53d17fb26458c97d884abc9a681326a5eb78"
+       },
+       {
+        "file": "FeSi-14Yua.tdb",
+        "sha256": "b45ac7c1e94df43853b00f85aca124c47a7473ee1e3cfae89ca2cf76d1094d3b"
+       },
+       {
+        "file": "FeSi-12Ohn.tdb",
+        "sha256": "e67d734746ab4b1cf86877a37e46153c8bfb38f8d3b7e0e08dd59538463fead3"
+       },
+       {
+        "file": "FeSi-91Lac-LB.tdb",
+        "sha256": "b0825ae47e3165133b7f6c7d1bf5c189071c91729f4b9dc42e76ad9d081d4561"
+       }
+      ],
+      "lineages": [
+       "Cui17",
+       "Lac91",
+       "Ohn12",
+       "Wit23",
+       "Yua14"
+      ]
+     },
+     "LA-SI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "LaSi-20Xu.tdb",
+        "sha256": "63d465a532cafc3bb12c3c7b57b492f98cfc27ea98d6ddae283550418d1f7898"
+       },
+       {
+        "file": "LaSi-10Zho.tdb",
+        "sha256": "40aef7ee33d576b98abd9f21db5f7c63c3b992b1f0e9048e96fab072d8c769df"
+       }
+      ],
+      "lineages": [
+       "Xu20",
+       "Zho10"
+      ]
+     }
+    },
+    "system": "Fe-La-Si"
+   },
+   "Fe-Mn-P": {
+    "error": null,
+    "missing_pairs": [],
+    "n_lineages_min": 3,
+    "pairs": {
+     "FE-MN": {
+      "excluded": [
+       "FeMn-19Big-3g.tdb: 3rd-generation assessment (-3g)",
+       "FeMn-23Wal-3g.tdb: 3rd-generation assessment (-3g)"
+      ],
+      "files": [
+       {
+        "file": "FeMn-23Jac.tdb",
+        "sha256": "b1d4b760eabbecaed228481258d9ed0e492ec87a500710a4da07f623450ad371"
+       },
+       {
+        "file": "FeMn-04Wit.tdb",
+        "sha256": "df83d83606098227a3c4ec8e0ae81239ccda189f63af5f7ee1886a8a2b90d8c7"
+       },
+       {
+        "file": "FeMn-89Hua-LB.tdb",
+        "sha256": "e2d34b9be367a6592d55ec938ccbdd03ee8ff5fe60c738aef370802237c719fb"
+       },
+       {
+        "file": "FeMn-89Hua-modified.tdb",
+        "sha256": "8767948ee291af1ef9b059b2c7afcc03d248c90512e1b6d2fb52f40903dd06e4"
+       },
+       {
+        "file": "FeMn-89Lee.tdb",
+        "sha256": "8d5883ffc9634f3577d0b3ded68da5f3f96c501faa7893d2fbba9bbe29c1d1bd"
+       },
+       {
+        "file": "FeMn-87Hua.tdb",
+        "sha256": "3c63e147d2ae5b365173e4eccd8453ec996a1703a13442fe2ac6eb4b563f7d23"
+       }
+      ],
+      "lineages": [
+       "Hua87",
+       "Hua89",
+       "Jac23",
+       "Lee89",
+       "Wit04"
+      ]
+     },
+     "FE-P": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "FeP-14Mie.tdb",
+        "sha256": "dd88469e10d0e1594a2a01bea3edb5acebd0adbbed7b6d2462d015788d5ed152"
+       },
+       {
+        "file": "FeP-06Oht.tdb",
+        "sha256": "eb48bb3f75bf74af270e5f4b038cec7813c1ca7bc05b524e9a6987be436ff3f8"
+       },
+       {
+        "file": "FeP-96Shi.tdb",
+        "sha256": "24a34412d29b7eb07f910edcca192f9f124a0136ef5003003e639be449b7ac2d"
+       },
+       {
+        "file": "FeP-90Gus-LB.tdb",
+        "sha256": "fc41a6717da7517e23ad2b3550a4c5ad70745d1ac2862ef1d8bd26f98f5646ba"
+       }
+      ],
+      "lineages": [
+       "Gus90",
+       "Mie14",
+       "Oht06",
+       "Shi96"
+      ]
+     },
+     "MN-P": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "MnP-14Mie.tdb",
+        "sha256": "26ad7901d51552be99382abff54d08bece32f1c45daf8e2881ab082059b4ad34"
+       },
+       {
+        "file": "MnP-07Tok.tdb",
+        "sha256": "a557a0b4c71cfda4de4f03bd99cb8bb5cecc23038e6bf2207b1e48fa2eec2213"
+       },
+       {
+        "file": "MnP-01Mie.tdb",
+        "sha256": "10848464fabd372b159aec2be51469aac815cc9abdb7e443954efd4646612aea"
+       }
+      ],
+      "lineages": [
+       "Mie01",
+       "Mie14",
+       "Tok07"
+      ]
+     }
+    },
+    "system": "Fe-Mn-P"
+   },
+   "Fe-P-Si": {
+    "error": null,
+    "missing_pairs": [],
+    "n_lineages_min": 4,
+    "pairs": {
+     "FE-P": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "FeP-14Mie.tdb",
+        "sha256": "dd88469e10d0e1594a2a01bea3edb5acebd0adbbed7b6d2462d015788d5ed152"
+       },
+       {
+        "file": "FeP-06Oht.tdb",
+        "sha256": "eb48bb3f75bf74af270e5f4b038cec7813c1ca7bc05b524e9a6987be436ff3f8"
+       },
+       {
+        "file": "FeP-96Shi.tdb",
+        "sha256": "24a34412d29b7eb07f910edcca192f9f124a0136ef5003003e639be449b7ac2d"
+       },
+       {
+        "file": "FeP-90Gus-LB.tdb",
+        "sha256": "fc41a6717da7517e23ad2b3550a4c5ad70745d1ac2862ef1d8bd26f98f5646ba"
+       }
+      ],
+      "lineages": [
+       "Gus90",
+       "Mie14",
+       "Oht06",
+       "Shi96"
+      ]
+     },
+     "FE-SI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "FeSi-23Wit.tdb",
+        "sha256": "186057838279687890388d53d0898afaadcb01a9b56baec2b846f197b4ac37b6"
+       },
+       {
+        "file": "FeSi-17Cui.tdb",
+        "sha256": "93d3ce80d5ece2c2aaba3e0410cf53d17fb26458c97d884abc9a681326a5eb78"
+       },
+       {
+        "file": "FeSi-14Yua.tdb",
+        "sha256": "b45ac7c1e94df43853b00f85aca124c47a7473ee1e3cfae89ca2cf76d1094d3b"
+       },
+       {
+        "file": "FeSi-12Ohn.tdb",
+        "sha256": "e67d734746ab4b1cf86877a37e46153c8bfb38f8d3b7e0e08dd59538463fead3"
+       },
+       {
+        "file": "FeSi-91Lac-LB.tdb",
+        "sha256": "b0825ae47e3165133b7f6c7d1bf5c189071c91729f4b9dc42e76ad9d081d4561"
+       }
+      ],
+      "lineages": [
+       "Cui17",
+       "Lac91",
+       "Ohn12",
+       "Wit23",
+       "Yua14"
+      ]
+     },
+     "P-SI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "SiP-24Fav.tdb",
+        "sha256": "b2cf26569758670dfb4949dfa6b4c4c49a95bdcfc5b54e23596bcf3a5eb4c551"
+       },
+       {
+        "file": "SiP-21Don.tdb",
+        "sha256": "f90e7e27a7346c0a524c5d034e7b5886e1fe3c29aa716416ce313505e1003b43"
+       },
+       {
+        "file": "SiP-14Lia.tdb",
+        "sha256": "dbac9d0fa327345990711a4b08ca6a901994e396d5354fb83a4d27e127fb2eae"
+       },
+       {
+        "file": "SiP-04Din-LB.tdb",
+        "sha256": "09f32a6a90905c36ac5ef60f1b17da959ddac742289f6af3c300808c1a7ff228"
+       }
+      ],
+      "lineages": [
+       "Din04",
+       "Don21",
+       "Fav24",
+       "Lia14"
+      ]
+     }
+    },
+    "system": "Fe-P-Si"
+   },
+   "Ga-Mn-Ni": {
+    "error": "RuntimeError: Need 3 binary pairs for ['GA', 'MN', 'NI'], found 2",
+    "missing_pairs": [
+     "Ga-Mn"
+    ],
+    "n_lineages_min": null,
+    "pairs": {},
+    "system": "Ga-Mn-Ni"
+   },
+   "Gd-Ge-Si": {
+    "error": null,
+    "missing_pairs": [],
+    "n_lineages_min": 1,
+    "pairs": {
+     "GD-GE": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "GdGe-08Che.tdb",
+        "sha256": "fc48e8e82696745edb2accb0d4c00d8c2ee9fa258e0b2a99316cf03fb94233ff"
+       }
+      ],
+      "lineages": [
+       "Che08"
+      ]
+     },
+     "GD-SI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "GdSi-07Hua.tdb",
+        "sha256": "e9d1c9c91a440a0c4a1d36bebc6f7cc2b36ade4b4a7d445a31c22c966bc935b4"
+       }
+      ],
+      "lineages": [
+       "Hua07"
+      ]
+     },
+     "GE-SI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "GeSi-92Ber-LB.tdb",
+        "sha256": "f1f9fad361e69cdfebe6ad959e1395ceb31809284c4c971915ab874aa6045d2c"
+       },
+       {
+        "file": "GeSi-84Ole.tdb",
+        "sha256": "22f65f7d038399c1f96a0b49479374d3186f4245390bc76ef781417680e7fad6"
+       }
+      ],
+      "lineages": [
+       "Ber92",
+       "Ole84"
+      ]
+     }
+    },
+    "system": "Gd-Ge-Si"
+   },
+   "In-Mn-Ni": {
+    "error": null,
+    "missing_pairs": [],
+    "n_lineages_min": 1,
+    "pairs": {
+     "IN-MN": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "InMn-15Wan.tdb",
+        "sha256": "213bd22e68c918e1d82b67797f37b7f51e43957bb8eeb8ab117064c191d6fdcf"
+       }
+      ],
+      "lineages": [
+       "Wan15"
+      ]
+     },
+     "IN-NI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "InNi-18Dor.tdb",
+        "sha256": "36968af0e9cc88ce80e3a5152deecfee885c9c8d16f4b20314736f0048135f98"
+       },
+       {
+        "file": "InNi-13Cao.tdb",
+        "sha256": "34c0438a40de80b3abb6e1468b276a996d24db9d293b89f983d5e2301d3c1d8c"
+       }
+      ],
+      "lineages": [
+       "Cao13",
+       "Dor18"
+      ]
+     },
+     "MN-NI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "MnNi-19Wal-4sl.tdb",
+        "sha256": "6d03ce76bc9ea5d67068655020ae6781bb4f8710bdc3e3f926b191f5c2c949cb"
+       },
+       {
+        "file": "MnNi-19Wal.tdb",
+        "sha256": "a1c3320a40c90e99efdae9106728605993609231d7fc238e09cd8529db4f7638"
+       },
+       {
+        "file": "MnNi-08Liu.tdb",
+        "sha256": "7bcf108656ae69db1b08b82fe6b168a952674dfa0161c8efc123554cbb8b5214"
+       },
+       {
+        "file": "MnNi-07Fra-2SL.tdb",
+        "sha256": "0484cb934a365f175b5b6890216670d3f56a9992d327952d4e55353bb610a19f"
+       },
+       {
+        "file": "MnNi-07Fra-no-wildcards.tdb",
+        "sha256": "d0981ad5d93e98725144bc0de1431add4fd0845cb738ca378b07f311aebc0eca"
+       },
+       {
+        "file": "MnNi-07Fra.tdb",
+        "sha256": "558d698d326d88c8a3b2be23be487c96b069602a7dd75dad5b7855017e150642"
+       },
+       {
+        "file": "MnNi-01Mie.tdb",
+        "sha256": "e2b0b529a311eb052d2b0f0161166ae04c703319f45e59f28713a6e857bc37be"
+       }
+      ],
+      "lineages": [
+       "Fra07",
+       "Liu08",
+       "Mie01",
+       "Wal19"
+      ]
+     }
+    },
+    "system": "In-Mn-Ni"
+   },
+   "Mn-Ni-Si": {
+    "error": null,
+    "missing_pairs": [],
+    "n_lineages_min": 4,
+    "pairs": {
+     "MN-NI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "MnNi-19Wal-4sl.tdb",
+        "sha256": "6d03ce76bc9ea5d67068655020ae6781bb4f8710bdc3e3f926b191f5c2c949cb"
+       },
+       {
+        "file": "MnNi-19Wal.tdb",
+        "sha256": "a1c3320a40c90e99efdae9106728605993609231d7fc238e09cd8529db4f7638"
+       },
+       {
+        "file": "MnNi-08Liu.tdb",
+        "sha256": "7bcf108656ae69db1b08b82fe6b168a952674dfa0161c8efc123554cbb8b5214"
+       },
+       {
+        "file": "MnNi-07Fra-2SL.tdb",
+        "sha256": "0484cb934a365f175b5b6890216670d3f56a9992d327952d4e55353bb610a19f"
+       },
+       {
+        "file": "MnNi-07Fra-no-wildcards.tdb",
+        "sha256": "d0981ad5d93e98725144bc0de1431add4fd0845cb738ca378b07f311aebc0eca"
+       },
+       {
+        "file": "MnNi-07Fra.tdb",
+        "sha256": "558d698d326d88c8a3b2be23be487c96b069602a7dd75dad5b7855017e150642"
+       },
+       {
+        "file": "MnNi-01Mie.tdb",
+        "sha256": "e2b0b529a311eb052d2b0f0161166ae04c703319f45e59f28713a6e857bc37be"
+       }
+      ],
+      "lineages": [
+       "Fra07",
+       "Liu08",
+       "Mie01",
+       "Wal19"
+      ]
+     },
+     "MN-SI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "MnSi-18Lon.tdb",
+        "sha256": "af43e353fc789e4831cbc517ee6f688b97e33928b3ec61f94f8b4aac391e0fae"
+       },
+       {
+        "file": "MnSi-15Zhe.tdb",
+        "sha256": "8a1bc52c308087599e4a2c22797c763b4f0192a92557c44494cfba4eb6655476"
+       },
+       {
+        "file": "MnSi-14Ber.tdb",
+        "sha256": "818a38de8ed219018c50f899f5593adf9c86c24e69492b05eeaf41981b8688a4"
+       },
+       {
+        "file": "MnSi-95Che.tdb",
+        "sha256": "77fa334a7463bc20e5f29e88f1f277e52fee48ee2af9b7ae1e1ebe4c439e43a6"
+       },
+       {
+        "file": "MnSi-91Tib-LB.tdb",
+        "sha256": "96ffc32b1928cce34f0e6217a4effa9c70cb4e3bae3b28eba4df73fb657a0d9b"
+       }
+      ],
+      "lineages": [
+       "Ber14",
+       "Che95",
+       "Lon18",
+       "Tib91",
+       "Zhe15"
+      ]
+     },
+     "NI-SI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "NiSi-23Wit.tdb",
+        "sha256": "1e259769eaadd7a64184c2b263061a6553bcd90500019636848428280043a33c"
+       },
+       {
+        "file": "NiSi-19Tan.tdb",
+        "sha256": "475fc5ee08a75ffd033537e4d748816b8a4e06bf5b9340f90c895732ee17246e"
+       },
+       {
+        "file": "NiSi-12Yua-condensed.tdb",
+        "sha256": "e633542474820818833e1ad78ce65a59febe182fee88059fcc3ead56ab121166"
+       },
+       {
+        "file": "NiSi-12Yua.tdb",
+        "sha256": "8ae79a3ebc52338b4e53f1c3eb67e682d1d3004354d9e112de2c87ec59152b48"
+       },
+       {
+        "file": "NiSi-05Mie.tdb",
+        "sha256": "9648c90351118a833dbb4bb01eb6734f0447bec80300fc4130b1a3e732ca6d24"
+       },
+       {
+        "file": "NiSi-04Tok.tdb",
+        "sha256": "fddb61bcca4568f77034e11255567e0cd5f1733aaa59c25c4f122800fec82bc3"
+       },
+       {
+        "file": "NiSi-03Tok.tdb",
+        "sha256": "ee5e3bdd5a592a96a3bea647db8007d37877bc343d1cba350167281726a1d333"
+       },
+       {
+        "file": "NiSi-01Tok.tdb",
+        "sha256": "9ab1c4ee638279e6f5bb7849086025714b58118c973067abf979207e70939150"
+       },
+       {
+        "file": "NiSi-99Du.tdb",
+        "sha256": "d88fb63b655b962304227c0137681432fa1c06fa022cc1ede410bb51b47c1d07"
+       },
+       {
+        "file": "NiSi-96Lin-LB.tdb",
+        "sha256": "5c51324a82a8ab237df0ef84f0fdbd20c9228aac598822c250e3e5d259e84d02"
+       }
+      ],
+      "lineages": [
+       "Du99",
+       "Lin96",
+       "Mie05",
+       "Tan19",
+       "Tok01",
+       "Tok03",
+       "Tok04",
+       "Wit23",
+       "Yua12"
+      ]
+     }
+    },
+    "system": "Mn-Ni-Si"
+   },
+   "Mn-Ni-Sn": {
+    "error": null,
+    "missing_pairs": [],
+    "n_lineages_min": 2,
+    "pairs": {
+     "MN-NI": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "MnNi-19Wal-4sl.tdb",
+        "sha256": "6d03ce76bc9ea5d67068655020ae6781bb4f8710bdc3e3f926b191f5c2c949cb"
+       },
+       {
+        "file": "MnNi-19Wal.tdb",
+        "sha256": "a1c3320a40c90e99efdae9106728605993609231d7fc238e09cd8529db4f7638"
+       },
+       {
+        "file": "MnNi-08Liu.tdb",
+        "sha256": "7bcf108656ae69db1b08b82fe6b168a952674dfa0161c8efc123554cbb8b5214"
+       },
+       {
+        "file": "MnNi-07Fra-2SL.tdb",
+        "sha256": "0484cb934a365f175b5b6890216670d3f56a9992d327952d4e55353bb610a19f"
+       },
+       {
+        "file": "MnNi-07Fra-no-wildcards.tdb",
+        "sha256": "d0981ad5d93e98725144bc0de1431add4fd0845cb738ca378b07f311aebc0eca"
+       },
+       {
+        "file": "MnNi-07Fra.tdb",
+        "sha256": "558d698d326d88c8a3b2be23be487c96b069602a7dd75dad5b7855017e150642"
+       },
+       {
+        "file": "MnNi-01Mie.tdb",
+        "sha256": "e2b0b529a311eb052d2b0f0161166ae04c703319f45e59f28713a6e857bc37be"
+       }
+      ],
+      "lineages": [
+       "Fra07",
+       "Liu08",
+       "Mie01",
+       "Wal19"
+      ]
+     },
+     "MN-SN": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "MnSn-04Liu.tdb",
+        "sha256": "6e280c7deef7994250989ec67fca0711dda5c061ef2b1fad2c95adff1fe35b21"
+       },
+       {
+        "file": "MnSn-01Mie.tdb",
+        "sha256": "d25c910b69f2cf886904751ce699861c902ba4c4be6f6b571f213aa352f40d2d"
+       }
+      ],
+      "lineages": [
+       "Liu04",
+       "Mie01"
+      ]
+     },
+     "NI-SN": {
+      "excluded": [],
+      "files": [
+       {
+        "file": "NiSn-22Lia.tdb",
+        "sha256": "71bc441b3e8ce8cf804f762c1f845579b54e1b27222e00cbeb584eb6bb3e730b"
+       },
+       {
+        "file": "NiSn-21Zha.tdb",
+        "sha256": "6200df0f25695f406304ab867660d8db704c43f5b775c0106b4d0af5004b07ca"
+       },
+       {
+        "file": "NiSn-16Ber.tdb",
+        "sha256": "60b3cb64e41801701509dd3c9970b62c9b4aa4d36aedb251a3fa2bd1a29170f1"
+       },
+       {
+        "file": "NiSn-13Don.tdb",
+        "sha256": "1ec92032331a26efcb6f105ebbd84567ec0ff3ddcf552ef573039cc5f42c2cd7"
+       },
+       {
+        "file": "NiSn-13Liu-fractional.tdb",
+        "sha256": "9456f6462e88edd86056fd480bdabf6ca1fed85b2a2207de33d920b2f4ebcada"
+       },
+       {
+        "file": "NiSn-13Liu.tdb",
+        "sha256": "e4e7faf54d0e9f3580a0ebd78fb38138d1943ded6c8b241e8bd5379190ad1ce9"
+       },
+       {
+        "file": "NiSn-12Zem.tdb",
+        "sha256": "e035e90c6e12d1ba7660af704042db15cfae0169c87dddf144bc4f016371767a"
+       },
+       {
+        "file": "NiSn-05Liu.tdb",
+        "sha256": "98f3d4a745f05d8d423af00cd9f6880a5443ab97eb7166791edd1d3ebb5f661c"
+       },
+       {
+        "file": "NiSn-04Liu.tdb",
+        "sha256": "061359e985b11ca5a7efb8a174aba2bbd91da01eb7998e717e8d3e5dd85e6823"
+       },
+       {
+        "file": "NiSn-03Mie.tdb",
+        "sha256": "bf702f4f673747c5534ef9e8733edeea11fa6a8391cdcdf0f4605b7d9737da6f"
+       },
+       {
+        "file": "NiSn-99Gho.tdb",
+        "sha256": "1a39810f3db73ba04d884e159234ba41900bfeaee955a82121df27a6a70d5eb7"
+       }
+      ],
+      "lineages": [
+       "Ber16",
+       "Don13",
+       "Gho99",
+       "Lia22",
+       "Liu04",
+       "Liu05",
+       "Liu13",
+       "Mie03",
+       "Zem12",
+       "Zha21"
+      ]
+     }
+    },
+    "system": "Mn-Ni-Sn"
+   }
+  },
+  "git": {
+   "error": null,
+   "tracked": []
+  }
+ }
+}
