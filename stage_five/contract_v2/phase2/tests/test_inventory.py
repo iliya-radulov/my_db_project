@@ -354,13 +354,20 @@ def test_the_table_does_not_rank_it_keeps_the_pool_order(tmp_path, tdb, quiet_re
 
 # ------------------------------------------------------------------------------------------------ 3. Materials Project
 def test_no_mp_makes_no_network_call_and_says_not_queried(tmp_path, tdb, quiet_results, capsys):
+    created = []
+
     def boom(key):
+        created.append(key)                                                  # an AssertionError would be swallowed as a "client failure"
         raise AssertionError("the client must not be created with --no-mp")
     out = tmp_path / "r.md"
     assert INV.main(["--tdb-dir", str(tdb), "--results-dir", str(quiet_results), "--system", "Fe-La-Si", "--no-mp", "--out", str(out)],
                     deps=deps_for(tmp_path, mp_factory=boom)) == 0
     text = out.read_text()
+    assert created == [] and "cannot create" not in text
     assert "not queried" in text and "Key present: yes" in text and KEY not in text
+    mpr = FakeMPR()
+    INV.main(["--tdb-dir", str(tdb), "--results-dir", str(quiet_results), "--system", "Fe-La-Si", "--no-mp"], deps=deps_for(tmp_path, mpr))
+    assert mpr.calls == []
 
 
 def test_a_failing_mp_system_is_reported_and_does_not_stop_the_others(tmp_path, tdb, quiet_results, monkeypatch):
@@ -607,12 +614,23 @@ def test_no_engine_logic_is_copied():
     assert "ge.audit_binary_candidates" in src and "ge.extract_lineage" in src
 
 
+def tree_snapshot(root):
+    snap = {}
+    for p in Path(root).rglob("*"):
+        parts = p.relative_to(root).parts
+        if ".git" in parts or "__pycache__" in parts or ".pytest_cache" in parts or not p.is_file():
+            continue
+        st = p.stat()
+        snap[p.relative_to(root).as_posix()] = (st.st_size, st.st_mtime_ns)
+    return snap
+
+
 def test_the_script_changes_nothing_outside_its_folder(tmp_path, tdb, quiet_results, monkeypatch):
     monkeypatch.setattr(INV, "ternary_summary", stub_ternary)
-    before = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain"], capture_output=True, text=True).stdout
+    before = tree_snapshot(REPO)
     run_main(tmp_path, tdb, quiet_results, mpr=FakeMPR())
-    after = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain"], capture_output=True, text=True).stdout
-    assert before == after
+    INV.main(["--tdb-dir", str(tdb), "--results-dir", str(quiet_results), "--system", "Fe-La-Si"], deps=deps_for(tmp_path, FakeMPR()))
+    assert tree_snapshot(REPO) == before                                   # no file added, removed or touched anywhere in the repository
 
 
 def test_the_real_engine_names_are_there_to_import():
