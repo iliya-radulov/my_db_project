@@ -605,6 +605,7 @@ def test_nothing_in_the_repository_changes_during_a_run(world):
 
 def test_the_real_candidate_inputs_pass_the_gate_with_the_real_engine():
     pytest.importorskip("pycalphad")
+    pytest.importorskip("pymatgen")                                  # Deps.real() also imports the screen builder
     deps = R.Deps.real()
     assert deps.engine_error is None
     assert R.check_inputs(R.Cfg.default(), deps) == []
