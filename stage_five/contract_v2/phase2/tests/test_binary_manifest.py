@@ -166,6 +166,11 @@ def test_a_failing_file_counts_in_n_and_supports_nothing():
     assert BM.consensus([fres("b", "L2", error="x")])["manifest"] == []
 
 
+def test_a_file_with_an_error_supports_no_cluster_even_if_it_carries_phases():
+    c = BM.consensus([fres("a", "L1", [0.5]), fres("b", "L2", [0.5], error="RuntimeError: partial result")])
+    assert c["n_lineages"] == 2 and c["manifest"][0]["k"] == 1 and c["manifest"][0]["files"] == ["a"]
+
+
 def test_consensus_cluster_summary_fields():
     files = [fres("a", "L1", [0.50]), fres("b", "L2", [0.52]), fres("c", "L3", [0.9])]
     c = BM.consensus(files)
