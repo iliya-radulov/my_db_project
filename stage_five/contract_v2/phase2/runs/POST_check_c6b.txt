@@ -1,0 +1,9 @@
+frozen-files check: PASS
+record: stage_five/contract_v2/phase2/runs/PRE_8718369_c6b_frozen_files.sha256 (896 files, recorded at HEAD 8718369f3e9c); now HEAD 952b613e98c6; base origin/master
+folder allowed to change (added files only): stage_five/contract_v2/
+git diff --name-status committed origin/master...HEAD:
+  A	stage_five/contract_v2/phase2/README_manifest.md
+  A	stage_five/contract_v2/phase2/binary_manifest.py
+  A	stage_five/contract_v2/phase2/runs/PRE_8718369_c6b_frozen_files.sha256
+  A	stage_five/contract_v2/phase2/tests/test_binary_manifest.py
+git diff --name-status uncommitted vs HEAD: (empty)
