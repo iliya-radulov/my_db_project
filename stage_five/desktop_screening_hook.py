@@ -30,6 +30,7 @@ from dft_sisso_predictor import format_comparison_table
 from display_flags import MAGNETIC_UNAVAILABLE_LINE
 from ternary_lookup import ternary_note_lines
 from prototype_match import SISSO_UNAVAILABLE, PrototypeFilter
+from liquid_display import NOTE_UNAVAILABLE, liquid_note_lines
 from stability_window import format_windows, windows_from_rows
 from screen_ternary import (
     _connect_db,
@@ -290,6 +291,7 @@ def fetch_cached_screening(
             return {
                 "cached": True,
                 "run_id": run_id,
+                "spec_sha256": sha,
                 "formula": db_formula,
                 "system": sys_name,
                 "n_total": n_tot,
@@ -303,6 +305,20 @@ def fetch_cached_screening(
             }
     finally:
         conn.close()
+
+
+def _liquid_note(result: dict, rows: list[dict]) -> list[str]:
+    """Liquid-fraction note read from a stored, verified record (display only). The bundle for the lookup is rebuilt from the
+    result: spec hash as stored with the run, target composition from the formula (the engine's own parser), prototype
+    compositions from the rows. Any failure (missing key, unparsable formula, bad record) gives one line and nothing else."""
+    try:
+        elements, fractions, _ = parse_ternary_formula(result["formula"])
+        bundle = {"ensemble": {"spec_sha256": result["spec_sha256"], "target_composition": dict(zip(elements, fractions))},
+                  "comparison": rows}
+        lines = liquid_note_lines(bundle)
+    except Exception:
+        return [NOTE_UNAVAILABLE]
+    return lines
 
 
 def format_screening_summary(result: dict) -> str:
@@ -358,6 +374,8 @@ def format_screening_summary(result: dict) -> str:
         if wins:
             lines.append("")
             lines.extend(format_windows(wins))
+        lines.append("")
+        lines.extend(_liquid_note(result, rows))
     lines.extend(["", *ternary_note])
     return "\n".join(lines)
 
@@ -425,6 +443,7 @@ def run_screening_async(
             fresh = {
                 "cached": False,
                 "run_id": run_id,
+                "spec_sha256": ens["spec_sha256"],
                 "formula": bundle["reduced_formula"],
                 "system": ens["system"],
                 "n_total": g["G1_survival"]["total"],

@@ -33,6 +33,7 @@ from dft_sisso_predictor import (
     prototype_filter_from_args,
 )
 from prototype_match import SISSO_UNAVAILABLE, PrototypeFilter, provenance_label
+from liquid_display import NOTE_UNAVAILABLE, liquid_note_lines
 from stability_window import format_windows, windows_from_rows
 
 log = logging.getLogger(__name__)
@@ -315,6 +316,11 @@ def main():
         if bundle.get("windows"):
             print()
             print("\n".join(format_windows(bundle["windows"])))
+        print()                                     # liquid-fraction note from a stored, verified record (display only)
+        try:
+            print("\n".join(liquid_note_lines(bundle)))
+        except Exception:
+            print(NOTE_UNAVAILABLE)
     else:
         if bundle["sisso"].get("match_type") == SISSO_UNAVAILABLE:
             print(f"\n[{SISSO_UNAVAILABLE}] Materials Project / SISSO step failed: {bundle['sisso'].get('error')}")
