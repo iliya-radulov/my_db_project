@@ -1,0 +1,110 @@
+{
+ "candidate": "C5",
+ "counts": {
+  "combinations": 350,
+  "dropped_phases": {},
+  "fallback_combinations": 0,
+  "liquid_drift_ok": true,
+  "liquid_partial": false,
+  "survivors": 145
+ },
+ "elements_priority_order": [
+  "MN",
+  "NI",
+  "SI"
+ ],
+ "engine_gates": {
+  "G1_survival": {
+   "min_required": 88,
+   "pass": true,
+   "survived": 145,
+   "total": 350
+  },
+  "G2_lineage_coverage": {
+   "min_required": 2,
+   "pass": true,
+   "surviving_lineages_per_edge": {
+    "MN-NI": [
+     "Liu08",
+     "Mie01",
+     "Wal19"
+    ],
+    "MN-SI": [
+     "Ber14",
+     "Che95",
+     "Lon18",
+     "Tib91",
+     "Zhe15"
+    ],
+    "NI-SI": [
+     "Du99",
+     "Lin96",
+     "Mie05",
+     "Tan19",
+     "Tok01",
+     "Tok04",
+     "Wit23",
+     "Yua12"
+    ]
+   }
+  },
+  "gate_passed": true,
+  "parameters": {
+   "min_lineages_per_edge": 2,
+   "min_survival_frac": 0.25,
+   "preregistered": false
+  }
+ },
+ "error": null,
+ "formula": "MnNiSi",
+ "hashes": {
+  "candidate_file": "a37cf448ee39b8726bccc1d2811f4219720e70f193f6a4c9fb8a6305e17f29a2",
+  "ensemble_report": "66d50ce52caa77950b2913003a6caae6e1865324cc4a52d026519d20530ec1dc",
+  "liquid_record_file": "a0ffacc8e73037af7db95b046e758dcb8ef23018c90541c167d028acc59853cf",
+  "liquid_record_payload": "f8404310ce20dadde2dc0b1608db216fb35f3f826fe6b3069a2960c4ab8fbaf9",
+  "screen_file": "200e7c388dee5bfa52dbab6f2061eff0934a8322da916f885ab3772c02d8dfb9"
+ },
+ "mp_id": "mp-20949",
+ "outcome": "complete",
+ "route": "equilibrium_anneal",
+ "runtime_s": 852.5,
+ "scope": "target",
+ "spec_sha256": "4bf12ceb23571ff636d9bb9a0a6a4984f62e01ffaa59867b0fa0a2f4bcb11819",
+ "steps": {
+  "ensemble": {
+   "runtime_s": 680.6,
+   "status": "ok"
+  },
+  "liquid_fraction": {
+   "exit_code": 0,
+   "runtime_s": 169.7,
+   "status": "ok"
+  },
+  "screen": {
+   "runtime_s": 2.3,
+   "status": "ok"
+  }
+ },
+ "stoichiometry": {
+  "MN": 1,
+  "NI": 1,
+  "SI": 1
+ },
+ "system": "Mn-Ni-Si",
+ "temperature_grid_K": [
+  800,
+  1000,
+  1100,
+  1200,
+  1300,
+  1375,
+  1450,
+  1600
+ ],
+ "versions": {
+  "engine_rules_version": "stage5-engine/edge-rule-v2/fix1-2026-11-23",
+  "mp_client_version": "0.46.5",
+  "mp_release": "2026.09.28",
+  "pycalphad": "0.11.2"
+ }
+}

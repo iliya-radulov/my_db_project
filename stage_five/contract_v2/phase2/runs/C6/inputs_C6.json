@@ -1,0 +1,83 @@
+{
+ "candidate": "C6",
+ "counts": {
+  "combinations": 80,
+  "survivors": 0
+ },
+ "elements_priority_order": [
+  "P",
+  "SI",
+  "FE"
+ ],
+ "engine_gates": {
+  "G1_survival": {
+   "min_required": 20,
+   "pass": false,
+   "survived": 0,
+   "total": 80
+  },
+  "G2_lineage_coverage": {
+   "min_required": 2,
+   "pass": false,
+   "surviving_lineages_per_edge": {
+    "FE-P": [],
+    "FE-SI": [],
+    "P-SI": []
+   }
+  },
+  "gate_passed": false,
+  "parameters": {
+   "min_lineages_per_edge": 2,
+   "min_survival_frac": 0.25,
+   "preregistered": false
+  }
+ },
+ "error": null,
+ "formula": "FeSi4P4",
+ "hashes": {
+  "candidate_file": "a37cf448ee39b8726bccc1d2811f4219720e70f193f6a4c9fb8a6305e17f29a2",
+  "ensemble_report": "369aa62cbfede140ba8d12e6f330ed8e2556b74ae5b9320cdf20f7cb1aa15594"
+ },
+ "mp_id": "mp-9198",
+ "outcome": "no_survivors",
+ "route": "equilibrium_anneal",
+ "runtime_s": 105.6,
+ "scope": null,
+ "spec_sha256": "5dbc23ef768ae22a4f729c2288f215f8aa3e375cf73ad7b6fce0189d29e4b239",
+ "steps": {
+  "ensemble": {
+   "runtime_s": 105.6,
+   "status": "ok"
+  },
+  "liquid_fraction": {
+   "reason": "no survivors",
+   "status": "skipped"
+  },
+  "screen": {
+   "reason": "no survivors",
+   "status": "skipped"
+  }
+ },
+ "stoichiometry": {
+  "FE": 1,
+  "P": 4,
+  "SI": 4
+ },
+ "system": "Fe-P-Si",
+ "temperature_grid_K": [
+  800,
+  1000,
+  1100,
+  1200,
+  1300,
+  1375,
+  1450,
+  1600
+ ],
+ "versions": {
+  "engine_rules_version": "stage5-engine/edge-rule-v2/fix1-2026-11-23",
+  "mp_client_version": "0.46.5",
+  "mp_release": "2026.09.28",
+  "pycalphad": "0.11.2"
+ }
+}

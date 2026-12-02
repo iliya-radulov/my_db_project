@@ -1,0 +1,118 @@
+{
+ "candidate": "C4",
+ "counts": {
+  "combinations": 594,
+  "dropped_phases": {
+   "BCC_4SL": 96
+  },
+  "fallback_combinations": 12,
+  "liquid_drift_ok": true,
+  "liquid_partial": false,
+  "survivors": 252
+ },
+ "elements_priority_order": [
+  "FE",
+  "AL",
+  "MN"
+ ],
+ "engine_gates": {
+  "G1_survival": {
+   "min_required": 149,
+   "pass": true,
+   "survived": 252,
+   "total": 594
+  },
+  "G2_lineage_coverage": {
+   "min_required": 2,
+   "pass": true,
+   "surviving_lineages_per_edge": {
+    "AL-FE": [
+     "Ila23",
+     "Jac09",
+     "Mie15",
+     "Mur21",
+     "Ran19",
+     "Sei93",
+     "Sun09",
+     "Zha07",
+     "Zhe17",
+     "Zie18"
+    ],
+    "AL-MN": [
+     "Cui17",
+     "Dju12",
+     "Du07",
+     "Jan92",
+     "Jan98",
+     "Liu99",
+     "Mie19",
+     "Zhe18"
+    ],
+    "FE-MN": [
+     "Hua87",
+     "Hua89",
+     "Jac23",
+     "Wit04"
+    ]
+   }
+  },
+  "gate_passed": true,
+  "parameters": {
+   "min_lineages_per_edge": 2,
+   "min_survival_frac": 0.25,
+   "preregistered": false
+  }
+ },
+ "error": null,
+ "formula": "Fe2MnAl",
+ "hashes": {
+  "candidate_file": "a37cf448ee39b8726bccc1d2811f4219720e70f193f6a4c9fb8a6305e17f29a2",
+  "ensemble_report": "e90e006ec2bafcbe70babf0e73ff50149c67c96e6eb6d459f7a9af73625434aa",
+  "liquid_record_file": "62d3be32623bcc916597cc24d8301af37f38d130ba46acb5aa82d3b8c475612c",
+  "liquid_record_payload": "df5656c8379b736a1a232c7800f9281fc86050f300c5f3db4d6ff8b1e724ea9d",
+  "screen_file": "7a59869a8db7d8abbdfb6aeb1d1d4e081649c5dac670e8a480013b94b2e5cc7d"
+ },
+ "mp_id": "mp-31185",
+ "outcome": "complete",
+ "route": "equilibrium_anneal",
+ "runtime_s": 1808.8,
+ "scope": "target",
+ "spec_sha256": "3864c89c8220f99d57ce21870ef6175269547ae6277bc444f9bf5308200f9f9e",
+ "steps": {
+  "ensemble": {
+   "runtime_s": 1495.2,
+   "status": "ok"
+  },
+  "liquid_fraction": {
+   "exit_code": 0,
+   "runtime_s": 311.4,
+   "status": "ok"
+  },
+  "screen": {
+   "runtime_s": 2.2,
+   "status": "ok"
+  }
+ },
+ "stoichiometry": {
+  "AL": 1,
+  "FE": 2,
+  "MN": 1
+ },
+ "system": "Al-Fe-Mn",
+ "temperature_grid_K": [
+  800,
+  1000,
+  1100,
+  1200,
+  1300,
+  1375,
+  1450,
+  1600
+ ],
+ "versions": {
+  "engine_rules_version": "stage5-engine/edge-rule-v2/fix1-2026-11-23",
+  "mp_client_version": "0.46.5",
+  "mp_release": "2026.09.28",
+  "pycalphad": "0.11.2"
+ }
+}

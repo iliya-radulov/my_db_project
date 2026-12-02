@@ -1,0 +1,2550 @@
+{
+ "audit_log": [
+  {
+   "file": "FeP-14Mie.tdb",
+   "lineage": "Mie14",
+   "pair": "FE-P",
+   "status": "accepted"
+  },
+  {
+   "file": "FeP-06Oht.tdb",
+   "lineage": "Oht06",
+   "pair": "FE-P",
+   "status": "accepted"
+  },
+  {
+   "file": "FeP-96Shi.tdb",
+   "lineage": "Shi96",
+   "pair": "FE-P",
+   "status": "accepted"
+  },
+  {
+   "file": "FeP-90Gus-LB.tdb",
+   "lineage": "Gus90",
+   "pair": "FE-P",
+   "status": "accepted"
+  },
+  {
+   "file": "FeSi-23Wit.tdb",
+   "lineage": "Wit23",
+   "pair": "FE-SI",
+   "status": "accepted"
+  },
+  {
+   "file": "FeSi-17Cui.tdb",
+   "lineage": "Cui17",
+   "pair": "FE-SI",
+   "status": "accepted"
+  },
+  {
+   "file": "FeSi-14Yua.tdb",
+   "lineage": "Yua14",
+   "pair": "FE-SI",
+   "status": "accepted"
+  },
+  {
+   "file": "FeSi-12Ohn.tdb",
+   "lineage": "Ohn12",
+   "pair": "FE-SI",
+   "status": "accepted"
+  },
+  {
+   "file": "FeSi-91Lac-LB.tdb",
+   "lineage": "Lac91",
+   "pair": "FE-SI",
+   "status": "accepted"
+  },
+  {
+   "file": "SiP-24Fav.tdb",
+   "lineage": "Fav24",
+   "pair": "P-SI",
+   "status": "accepted"
+  },
+  {
+   "file": "SiP-21Don.tdb",
+   "lineage": "Don21",
+   "pair": "P-SI",
+   "status": "accepted"
+  },
+  {
+   "file": "SiP-14Lia.tdb",
+   "lineage": "Lia14",
+   "pair": "P-SI",
+   "status": "accepted"
+  },
+  {
+   "file": "SiP-04Din-LB.tdb",
+   "lineage": "Din04",
+   "pair": "P-SI",
+   "status": "accepted"
+  }
+ ],
+ "combinations": [
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-06Oht___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Oht06",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 7.17,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-06Oht___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Oht06",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.59,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-06Oht___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Oht06",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 7.25,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-06Oht___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Oht06",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 3.33,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-06Oht___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Oht06",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.58,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-14Mie___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Mie14",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.48,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-14Mie___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Mie14",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.54,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-14Mie___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Mie14",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.79,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-14Mie___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Mie14",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.75,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-14Mie___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Mie14",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.44,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-90Gus-LB___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Gus90",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.32,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-90Gus-LB___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Gus90",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.39,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-90Gus-LB___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Gus90",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.56,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-90Gus-LB___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Gus90",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.73,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-90Gus-LB___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Gus90",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.47,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-96Shi___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Shi96",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.48,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-96Shi___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Shi96",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.36,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-96Shi___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Shi96",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.74,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-96Shi___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Shi96",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.69,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-04Din-LB___FeP-96Shi___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-04Din-LB.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Din04",
+    "Shi96",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-04Din-LB.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.38,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-06Oht___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Oht06",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 7.45,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-06Oht___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Oht06",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.63,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-06Oht___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Oht06",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 7.47,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-06Oht___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Oht06",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 3.38,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-06Oht___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Oht06",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.61,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-14Mie___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Mie14",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.95,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-14Mie___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Mie14",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.44,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-14Mie___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Mie14",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.99,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-14Mie___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Mie14",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.9,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-14Mie___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Mie14",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.6,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-90Gus-LB___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Gus90",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.9,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-90Gus-LB___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Gus90",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.44,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-90Gus-LB___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Gus90",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.99,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-90Gus-LB___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Gus90",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.78,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-90Gus-LB___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Gus90",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.48,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-96Shi___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Shi96",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.72,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-96Shi___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Shi96",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.42,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-96Shi___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Shi96",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.81,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-96Shi___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Shi96",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.77,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-14Lia___FeP-96Shi___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-14Lia.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Lia14",
+    "Shi96",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-14Lia.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.45,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-06Oht___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Oht06",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 7.45,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-06Oht___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Oht06",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.74,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-06Oht___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Oht06",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 7.74,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-06Oht___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Oht06",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 3.34,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-06Oht___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Oht06",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.63,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-14Mie___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Mie14",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.93,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-14Mie___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Mie14",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.43,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-14Mie___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Mie14",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 7.05,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-14Mie___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Mie14",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.78,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-14Mie___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Mie14",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.48,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-90Gus-LB___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Gus90",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.72,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-90Gus-LB___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Gus90",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.44,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-90Gus-LB___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Gus90",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.92,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-90Gus-LB___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Gus90",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.77,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-90Gus-LB___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Gus90",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.48,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-96Shi___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Shi96",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.73,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-96Shi___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Shi96",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.43,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-96Shi___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Shi96",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.78,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-96Shi___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Shi96",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.74,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-21Don___FeP-96Shi___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-21Don.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Don21",
+    "Shi96",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-21Don.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.44,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-06Oht___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Oht06",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 7.72,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-06Oht___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Oht06",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.81,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-06Oht___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Oht06",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 7.74,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-06Oht___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Oht06",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 3.37,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-06Oht___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-06Oht.tdb): 6 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Oht06",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-06Oht.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.82,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-14Mie___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Mie14",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.58,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-14Mie___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Mie14",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.27,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-14Mie___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Mie14",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.61,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-14Mie___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Mie14",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.63,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-14Mie___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-14Mie.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Mie14",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-14Mie.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.51,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-90Gus-LB___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Gus90",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.79,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-90Gus-LB___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Gus90",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.46,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-90Gus-LB___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Gus90",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.87,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-90Gus-LB___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Gus90",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.82,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-90Gus-LB___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-90Gus-LB.tdb): 13 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Gus90",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-90Gus-LB.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.49,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-96Shi___FeSi-12Ohn",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Shi96",
+    "Ohn12"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-12Ohn.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.85,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-96Shi___FeSi-14Yua",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Shi96",
+    "Yua14"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-14Yua.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.4,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-96Shi___FeSi-17Cui",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Shi96",
+    "Cui17"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-17Cui.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 6.86,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-96Shi___FeSi-23Wit",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Shi96",
+    "Wit23"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-23Wit.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.77,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  },
+  {
+   "assemblages": {},
+   "bound_violations": [],
+   "combo_id": "SiP-24Fav___FeP-96Shi___FeSi-91Lac-LB",
+   "failure_reason": "FE-P (FeP-96Shi.tdb): 11 mismatches, 0 unverified",
+   "failure_stage": "edge_check",
+   "files": [
+    "SiP-24Fav.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "lineages": [
+    "Fav24",
+    "Shi96",
+    "Lac91"
+   ],
+   "merge_conflicts": [],
+   "merge_priority": [
+    "SiP-24Fav.tdb",
+    "FeP-96Shi.tdb",
+    "FeSi-91Lac-LB.tdb"
+   ],
+   "n_merge_conflicts": 0,
+   "runtime_s": 2.44,
+   "suppress_absent": [],
+   "suppressed_phases": [],
+   "survived": false,
+   "thresholds_kJ": {}
+  }
+ ],
+ "edge_priority": [
+  "P-SI",
+  "FE-P",
+  "FE-SI"
+ ],
+ "elements_priority_order": [
+  "P",
+  "SI",
+  "FE"
+ ],
+ "engine_rules_version": "stage5-engine/edge-rule-v2/fix1-2026-11-23",
+ "failure_summary": {
+  "by_file": {
+   "FeP-06Oht.tdb": {
+    "failed": 20,
+    "total": 20
+   },
+   "FeP-14Mie.tdb": {
+    "failed": 20,
+    "total": 20
+   },
+   "FeP-90Gus-LB.tdb": {
+    "failed": 20,
+    "total": 20
+   },
+   "FeP-96Shi.tdb": {
+    "failed": 20,
+    "total": 20
+   },
+   "FeSi-12Ohn.tdb": {
+    "failed": 16,
+    "total": 16
+   },
+   "FeSi-14Yua.tdb": {
+    "failed": 16,
+    "total": 16
+   },
+   "FeSi-17Cui.tdb": {
+    "failed": 16,
+    "total": 16
+   },
+   "FeSi-23Wit.tdb": {
+    "failed": 16,
+    "total": 16
+   },
+   "FeSi-91Lac-LB.tdb": {
+    "failed": 16,
+    "total": 16
+   },
+   "SiP-04Din-LB.tdb": {
+    "failed": 20,
+    "total": 20
+   },
+   "SiP-14Lia.tdb": {
+    "failed": 20,
+    "total": 20
+   },
+   "SiP-21Don.tdb": {
+    "failed": 20,
+    "total": 20
+   },
+   "SiP-24Fav.tdb": {
+    "failed": 20,
+    "total": 20
+   }
+  },
+  "by_stage": {
+   "edge_check": 80
+  }
+ },
+ "gates": {
+  "G1_survival": {
+   "min_required": 20,
+   "pass": false,
+   "survived": 0,
+   "total": 80
+  },
+  "G2_lineage_coverage": {
+   "min_required": 2,
+   "pass": false,
+   "surviving_lineages_per_edge": {
+    "FE-P": [],
+    "FE-SI": [],
+    "P-SI": []
+   }
+  },
+  "gate_passed": false,
+  "parameters": {
+   "min_lineages_per_edge": 2,
+   "min_survival_frac": 0.25,
+   "preregistered": false
+  }
+ },
+ "n_bound_violations": 0,
+ "pycalphad_version": "0.11.2",
+ "ser_reference_kJ": {
+  "FE": {
+   "1000.0": -41.450418,
+   "1100.0": -48.695405,
+   "1200.0": -56.245121,
+   "1300.0": -64.082309,
+   "1375.0": -70.140001,
+   "1450.0": -76.345807,
+   "1600.0": -89.183105,
+   "800.0": -27.962157
+  },
+  "P": {
+   "1000.0": -54.069809,
+   "1100.0": -61.427532,
+   "1200.0": -69.024913,
+   "1300.0": -76.841932,
+   "1375.0": -82.838553,
+   "1450.0": -88.942924,
+   "1600.0": -101.453155,
+   "800.0": -40.174901
+  },
+  "SI": {
+   "1000.0": -30.381703,
+   "1100.0": -35.242288,
+   "1200.0": -40.346538,
+   "1300.0": -45.677727,
+   "1375.0": -49.816415,
+   "1450.0": -54.069471,
+   "1600.0": -62.900275,
+   "800.0": -21.47549
+  }
+ },
+ "spec_sha256": "5dbc23ef768ae22a4f729c2288f215f8aa3e375cf73ad7b6fce0189d29e4b239",
+ "system": "FE-P-SI",
+ "target_composition": {
+  "FE": 0.111111,
+  "P": 0.444444,
+  "SI": 0.444444
+ },
+ "tdb_collection_sha256": "55519227ad26a1785bf707b55ce1215ea85c3ab5f4ea8ddc24e38c380de98976",
+ "threshold_distribution": {
+  "1000.0": null,
+  "1100.0": null,
+  "1200.0": null,
+  "1300.0": null,
+  "1375.0": null,
+  "1450.0": null,
+  "1600.0": null,
+  "800.0": null
+ },
+ "timestamp_utc": "2026-12-02T17:29:38.202246+00:00"
+}

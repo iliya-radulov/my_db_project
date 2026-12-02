@@ -1,0 +1,104 @@
+{
+ "candidate": "C1",
+ "counts": {
+  "combinations": 20,
+  "dropped_phases": {
+   "BCC_4SL": 64
+  },
+  "fallback_combinations": 8,
+  "liquid_drift_ok": true,
+  "liquid_partial": false,
+  "survivors": 16
+ },
+ "elements_priority_order": [
+  "FE",
+  "SI",
+  "LA"
+ ],
+ "engine_gates": {
+  "G1_survival": {
+   "min_required": 5,
+   "pass": true,
+   "survived": 16,
+   "total": 20
+  },
+  "G2_lineage_coverage": {
+   "min_required": 2,
+   "pass": true,
+   "surviving_lineages_per_edge": {
+    "FE-LA": [
+     "Pov09",
+     "Su23"
+    ],
+    "FE-SI": [
+     "Cui17",
+     "Ohn12",
+     "Wit23",
+     "Yua14"
+    ],
+    "LA-SI": [
+     "Xu20",
+     "Zho10"
+    ]
+   }
+  },
+  "gate_passed": true,
+  "parameters": {
+   "min_lineages_per_edge": 2,
+   "min_survival_frac": 0.25,
+   "preregistered": false
+  }
+ },
+ "error": null,
+ "formula": "LaFe9Si4",
+ "hashes": {
+  "candidate_file": "a37cf448ee39b8726bccc1d2811f4219720e70f193f6a4c9fb8a6305e17f29a2",
+  "ensemble_report": "ac04d1af90f5f2b74438985f31220ae81774bee7d2b361a3b202ad01f83b981e",
+  "liquid_record_file": "dbfec6b059d0da293e24195a5e234aeef8c44eee67d85da7282fce28dfad9e08",
+  "liquid_record_payload": "5fae910e3277df91c7d02241d45d042a97ed50997d3d8d993f5531b6cfec5652",
+  "screen_file": "c7498ef48cb0454966b5ec510c98503bed46b16162da4c9e9e38031c549ddefb"
+ },
+ "mp_id": "mp-662529",
+ "outcome": "complete",
+ "route": "equilibrium_anneal",
+ "runtime_s": 79.0,
+ "scope": "target",
+ "spec_sha256": "77e723a318bedc02768c7808c823af647c499c6b1ad59c31d9ed89b962cd8a73",
+ "steps": {
+  "ensemble": {
+   "runtime_s": 57.0,
+   "status": "ok"
+  },
+  "liquid_fraction": {
+   "exit_code": 0,
+   "runtime_s": 19.8,
+   "status": "ok"
+  },
+  "screen": {
+   "runtime_s": 2.1,
+   "status": "ok"
+  }
+ },
+ "stoichiometry": {
+  "FE": 9,
+  "LA": 1,
+  "SI": 4
+ },
+ "system": "Fe-La-Si",
+ "temperature_grid_K": [
+  800,
+  1000,
+  1100,
+  1200,
+  1300,
+  1375,
+  1450,
+  1600
+ ],
+ "versions": {
+  "engine_rules_version": "stage5-engine/edge-rule-v2/fix1-2026-11-23",
+  "mp_client_version": "0.46.5",
+  "mp_release": "2026.09.28",
+  "pycalphad": "0.11.2"
+ }
+}
