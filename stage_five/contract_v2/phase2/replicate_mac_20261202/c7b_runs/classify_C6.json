@@ -1,0 +1,88 @@
+{
+ "audit_alt": null,
+ "audit_note": "no MP audit: stopped at G_CAL or no points; the frozen module decides",
+ "audit_primary": null,
+ "candidate": "C6",
+ "environment": {
+  "label": "REPLICATE (not the environment of record)",
+  "mp_api": "0.46.4",
+  "numpy": "2.5.1",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "pycalphad": "0.11.2",
+  "python": "3.13.9",
+  "scipy": "1.18.0"
+ },
+ "experimental_status_context_only": "established_equilibrium",
+ "formula": "FeSi4P4",
+ "input_hashes": {
+  "candidate_json": "a37cf448ee39b8726bccc1d2811f4219720e70f193f6a4c9fb8a6305e17f29a2",
+  "candidate_md": "4fe0e291fa0670eaf5cba03b872fc5175ac5aee5c37b717fc8149085f820c9bc",
+  "frozen_module": "8c8dc9e028fab645f1d588e072e9ec08f6e8afd47e8de60aaa67f59b884c2bae",
+  "manifests": {
+   "alt": "BINARY_MANIFEST_20261202.json",
+   "alt_sha256": "c48ba453b6945638242f367252d886e2404c53b96fd625f2329e60da73ea6c4c",
+   "primary": "BINARY_MANIFEST_DESKTOP_20261202.json",
+   "primary_sha256": "2cf07a9dc66978936c1175563eaae3a359f7fc1267284419c19fd0ba5c417a62"
+  }
+ },
+ "inputs": {
+  "delta_x": null,
+  "engine_gates": {
+   "G1_survival": {
+    "min_required": 20,
+    "pass": false,
+    "survived": 0,
+    "total": 80
+   },
+   "G2_lineage_coverage": {
+    "min_required": 2,
+    "pass": false,
+    "surviving_lineages_per_edge": {
+     "FE-P": [],
+     "FE-SI": [],
+     "P-SI": []
+    }
+   },
+   "gate_passed": false,
+   "parameters": {
+    "min_lineages_per_edge": 2,
+    "min_survival_frac": 0.25,
+    "preregistered": false
+   }
+  },
+  "g1": false,
+  "g2": false,
+  "note": "no survivors: no liquid-fraction record and no screen exist; the frozen module stops at G_CAL",
+  "outcome": "no_survivors",
+  "scope": null,
+  "ser_note": null,
+  "source": "replicate_mac_20261202/C6"
+ },
+ "mp_id": "mp-9198",
+ "mp_release": "2026.09.28",
+ "primary": {
+  "gate_inputs": {
+   "g1_survival_pass": false,
+   "g2_lineage_pass": false,
+   "g_comp": "not built",
+   "max_binary_hull_err_kj": null,
+   "missing_equilibrium_binaries": [],
+   "polymorph_spread_kj": null,
+   "scope": "none"
+  },
+  "mask_K": [],
+  "ols_slope_J_per_K": null,
+  "per_temperature": [],
+  "result": {
+   "confidence": "blocked",
+   "contract_version": "2.1-draft",
+   "param_table_sha256": "30b590ba100109678ad3012836607b83d937aedf52b7a6fb6c9fe150c6ec0a7c",
+   "target_verdict": "ensemble_unreliable"
+  }
+ },
+ "provenance_sha256": "dfbe47b8057aa2a3bdbb9262f012b4c7107baecf264505bb5aeefdc5812972ed",
+ "role": "new",
+ "sensitivity_alt_manifest": null,
+ "sensitivity_ser": null,
+ "system": "Fe-P-Si"
+}

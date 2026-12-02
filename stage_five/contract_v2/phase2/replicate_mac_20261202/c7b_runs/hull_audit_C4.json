@@ -1,0 +1,309 @@
+{
+ "alt_manifest_sensitivity": {
+  "absent": [
+   {
+    "k": 9,
+    "n": 10,
+    "n_candidates": 0,
+    "pair": "AL-FE",
+    "present": false,
+    "window": [
+     0.252424,
+     0.315453
+    ],
+    "x_center": 0.2857142857142857,
+    "x_hi": 0.29545323927066974,
+    "x_lo": 0.27242402309208136
+   },
+   {
+    "k": 6,
+    "n": 10,
+    "n_candidates": 0,
+    "pair": "AL-FE",
+    "present": false,
+    "window": [
+     0.313333,
+     0.353335
+    ],
+    "x_center": 0.3333333333333333,
+    "x_hi": 0.3333353357691469,
+    "x_lo": 0.3333333333333333
+   }
+  ],
+  "ev_to_kj": 96.48533212331002,
+  "matched": [
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1202900-GGA",
+      "x": 0.235294
+     },
+     {
+      "e_hull_eV_atom": 0.1727,
+      "material_id": "mp-984873-GGA",
+      "x": 0.25
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1202900-GGA",
+    "formula": "Al13Fe4",
+    "k": 10,
+    "n": 10,
+    "n_candidates": 2,
+    "pair": "AL-FE",
+    "present": true,
+    "window": [
+     0.215005,
+     0.268693
+    ],
+    "x": 0.235294,
+    "x_center": 0.23501746655313804,
+    "x_hi": 0.24869324078561003,
+    "x_lo": 0.23500547358607
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1104165-GGA",
+      "x": 0.076923
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1104165-GGA",
+    "formula": "MnAl12",
+    "k": 6,
+    "n": 8,
+    "n_candidates": 1,
+    "pair": "AL-MN",
+    "present": true,
+    "window": [
+     0.056923,
+     0.096923
+    ],
+    "x": 0.076923,
+    "x_center": 0.07692307692307693,
+    "x_hi": 0.07692307692307693,
+    "x_lo": 0.07692307692307693
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.01386,
+      "material_id": "mp-30526-GGA",
+      "x": 0.173913
+     }
+    ],
+    "e_hull_eV_atom": 0.01386,
+    "entry_id": "mp-30526-GGA",
+    "formula": "Mn4Al19",
+    "k": 5,
+    "n": 8,
+    "n_candidates": 1,
+    "pair": "AL-MN",
+    "present": true,
+    "window": [
+     0.16838,
+     0.22
+    ],
+    "x": 0.173913,
+    "x_center": 0.2,
+    "x_hi": 0.20000000000064092,
+    "x_lo": 0.18837999999999996
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-2856-GGA",
+      "x": 0.266667
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-2856-GGA",
+    "formula": "Mn4Al11",
+    "k": 5,
+    "n": 8,
+    "n_candidates": 1,
+    "pair": "AL-MN",
+    "present": true,
+    "window": [
+     0.246667,
+     0.286667
+    ],
+    "x": 0.266667,
+    "x_center": 0.26666666666666666,
+    "x_hi": 0.26666666666666666,
+    "x_lo": 0.26666666666666666
+   }
+  ],
+  "max_binary_hull_err_kj": 1.337286703229077,
+  "missing_equilibrium_binaries": [
+   "AL-FE@x=0.286",
+   "AL-FE@x=0.333"
+  ],
+  "n_compounds": 6,
+  "not_audited": [],
+  "system": "Al-Fe-Mn"
+ },
+ "candidate": "C4",
+ "environment": {
+  "label": "REPLICATE (not the environment of record)",
+  "mp_api": "0.46.4",
+  "numpy": "2.5.1",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "pycalphad": "0.11.2",
+  "python": "3.13.9",
+  "scipy": "1.18.0"
+ },
+ "note": null,
+ "primary_manifest": {
+  "absent": [
+   {
+    "k": 9,
+    "n": 10,
+    "n_candidates": 0,
+    "pair": "AL-FE",
+    "present": false,
+    "window": [
+     0.252424,
+     0.315453
+    ],
+    "x_center": 0.2857142857142857,
+    "x_hi": 0.2954532392706697,
+    "x_lo": 0.2724240230920752
+   },
+   {
+    "k": 6,
+    "n": 10,
+    "n_candidates": 0,
+    "pair": "AL-FE",
+    "present": false,
+    "window": [
+     0.313333,
+     0.353335
+    ],
+    "x_center": 0.3333333333333333,
+    "x_hi": 0.3333353357691469,
+    "x_lo": 0.3333333333333333
+   }
+  ],
+  "ev_to_kj": 96.48533212331002,
+  "matched": [
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1202900-GGA",
+      "x": 0.235294
+     },
+     {
+      "e_hull_eV_atom": 0.1727,
+      "material_id": "mp-984873-GGA",
+      "x": 0.25
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1202900-GGA",
+    "formula": "Al13Fe4",
+    "k": 10,
+    "n": 10,
+    "n_candidates": 2,
+    "pair": "AL-FE",
+    "present": true,
+    "window": [
+     0.215005,
+     0.268693
+    ],
+    "x": 0.235294,
+    "x_center": 0.23501746655313802,
+    "x_hi": 0.2486932407856091,
+    "x_lo": 0.23500547358607
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-1104165-GGA",
+      "x": 0.076923
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-1104165-GGA",
+    "formula": "MnAl12",
+    "k": 6,
+    "n": 8,
+    "n_candidates": 1,
+    "pair": "AL-MN",
+    "present": true,
+    "window": [
+     0.056923,
+     0.096923
+    ],
+    "x": 0.076923,
+    "x_center": 0.07692307692307693,
+    "x_hi": 0.07692307692307693,
+    "x_lo": 0.07692307692307693
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.01386,
+      "material_id": "mp-30526-GGA",
+      "x": 0.173913
+     }
+    ],
+    "e_hull_eV_atom": 0.01386,
+    "entry_id": "mp-30526-GGA",
+    "formula": "Mn4Al19",
+    "k": 5,
+    "n": 8,
+    "n_candidates": 1,
+    "pair": "AL-MN",
+    "present": true,
+    "window": [
+     0.16838,
+     0.22
+    ],
+    "x": 0.173913,
+    "x_center": 0.2,
+    "x_hi": 0.20000000000064094,
+    "x_lo": 0.18837999999999996
+   },
+   {
+    "candidates": [
+     {
+      "e_hull_eV_atom": 0.0,
+      "material_id": "mp-2856-GGA",
+      "x": 0.266667
+     }
+    ],
+    "e_hull_eV_atom": 0.0,
+    "entry_id": "mp-2856-GGA",
+    "formula": "Mn4Al11",
+    "k": 5,
+    "n": 8,
+    "n_candidates": 1,
+    "pair": "AL-MN",
+    "present": true,
+    "window": [
+     0.246667,
+     0.286667
+    ],
+    "x": 0.266667,
+    "x_center": 0.26666666666666666,
+    "x_hi": 0.26666666666666666,
+    "x_lo": 0.26666666666666666
+   }
+  ],
+  "max_binary_hull_err_kj": 1.337286703229077,
+  "missing_equilibrium_binaries": [
+   "AL-FE@x=0.286",
+   "AL-FE@x=0.333"
+  ],
+  "n_compounds": 6,
+  "not_audited": [],
+  "system": "Al-Fe-Mn"
+ }
+}

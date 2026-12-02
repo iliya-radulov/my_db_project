@@ -1,0 +1,15 @@
+{
+ "alt_manifest_sensitivity": null,
+ "candidate": "C3",
+ "environment": {
+  "label": "REPLICATE (not the environment of record)",
+  "mp_api": "0.46.4",
+  "numpy": "2.5.1",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "pycalphad": "0.11.2",
+  "python": "3.13.9",
+  "scipy": "1.18.0"
+ },
+ "note": "no MP audit: stopped at G_CAL or no points; the frozen module decides",
+ "primary_manifest": null
+}

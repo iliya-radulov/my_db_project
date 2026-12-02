@@ -1,0 +1,321 @@
+{
+ "audit_alt": null,
+ "audit_note": "no MP audit: stopped at G_CAL or no points; the frozen module decides",
+ "audit_primary": null,
+ "candidate": "C8",
+ "environment": {
+  "label": "REPLICATE (not the environment of record)",
+  "mp_api": "0.46.4",
+  "numpy": "2.5.1",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "pycalphad": "0.11.2",
+  "python": "3.13.9",
+  "scipy": "1.18.0"
+ },
+ "experimental_status_context_only": "established_equilibrium",
+ "formula": "Al2Fe3Si3",
+ "input_hashes": {
+  "candidate_json": "a37cf448ee39b8726bccc1d2811f4219720e70f193f6a4c9fb8a6305e17f29a2",
+  "candidate_md": "4fe0e291fa0670eaf5cba03b872fc5175ac5aee5c37b717fc8149085f820c9bc",
+  "frozen_module": "8c8dc9e028fab645f1d588e072e9ec08f6e8afd47e8de60aaa67f59b884c2bae",
+  "manifests": {
+   "alt": "BINARY_MANIFEST_20261202.json",
+   "alt_sha256": "c48ba453b6945638242f367252d886e2404c53b96fd625f2329e60da73ea6c4c",
+   "primary": "BINARY_MANIFEST_DESKTOP_20261202.json",
+   "primary_sha256": "2cf07a9dc66978936c1175563eaae3a359f7fc1267284419c19fd0ba5c417a62"
+  }
+ },
+ "inputs": {
+  "delta_x": 0.0,
+  "engine_gates": {
+   "G1_survival": {
+    "min_required": 69,
+    "pass": false,
+    "survived": 5,
+    "total": 275
+   },
+   "G2_lineage_coverage": {
+    "min_required": 2,
+    "pass": false,
+    "surviving_lineages_per_edge": {
+     "AL-FE": [
+      "Mie15"
+     ],
+     "AL-SI": [
+      "Feu97",
+      "Jac96",
+      "Lia14",
+      "Mey86",
+      "Tan12"
+     ],
+     "FE-SI": [
+      "Ohn12"
+     ]
+    }
+   },
+   "gate_passed": false,
+   "parameters": {
+    "min_lineages_per_edge": 2,
+    "min_survival_frac": 0.25,
+    "preregistered": false
+   }
+  },
+  "g1": false,
+  "g2": false,
+  "note": null,
+  "outcome": "complete",
+  "scope": "target",
+  "ser_note": null,
+  "source": "replicate_mac_20261202/C8"
+ },
+ "mp_id": "mp-29110",
+ "mp_release": "2026.09.28",
+ "primary": {
+  "gate_inputs": {
+   "g1_survival_pass": false,
+   "g2_lineage_pass": false,
+   "g_comp": "not built",
+   "max_binary_hull_err_kj": null,
+   "missing_equilibrium_binaries": [],
+   "polymorph_spread_kj": null,
+   "scope": "target"
+  },
+  "mask_K": [
+   800.0,
+   1000.0,
+   1100.0,
+   1200.0
+  ],
+  "ols_slope_J_per_K": 1.3506571428571374,
+  "per_temperature": [
+   {
+    "T_K": 800.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.0,
+    "g": -42.9234,
+    "in_solid_mask": true,
+    "p05": -32.3065,
+    "p50": -32.3065,
+    "p95": -32.3065,
+    "verdict": null
+   },
+   {
+    "T_K": 1000.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.0,
+    "g": -42.3247,
+    "in_solid_mask": true,
+    "p05": -31.1055,
+    "p50": -31.1055,
+    "p95": -31.1055,
+    "verdict": null
+   },
+   {
+    "T_K": 1100.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.0,
+    "g": -41.5872,
+    "in_solid_mask": true,
+    "p05": -30.505,
+    "p50": -30.505,
+    "p95": -30.505,
+    "verdict": null
+   },
+   {
+    "T_K": 1200.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.435816,
+    "g": -40.591,
+    "in_solid_mask": true,
+    "p05": -30.7674,
+    "p50": -30.7628,
+    "p95": -30.7561,
+    "verdict": null
+   },
+   {
+    "T_K": 1300.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.575154,
+    "g": -39.4586,
+    "in_solid_mask": false,
+    "p05": -31.7121,
+    "p50": -31.7103,
+    "p95": -31.7022,
+    "verdict": null
+   },
+   {
+    "T_K": 1375.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.69379,
+    "g": -38.4968,
+    "in_solid_mask": false,
+    "p05": -32.6341,
+    "p50": -32.6275,
+    "p95": -32.6198,
+    "verdict": null
+   },
+   {
+    "T_K": 1450.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.893095,
+    "g": -37.4731,
+    "in_solid_mask": false,
+    "p05": -33.8361,
+    "p50": -33.8193,
+    "p95": -33.8039,
+    "verdict": null
+   },
+   {
+    "T_K": 1600.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 1.0,
+    "g": -35.2317,
+    "in_solid_mask": false,
+    "p05": -36.9208,
+    "p50": -36.917,
+    "p95": -36.8927,
+    "verdict": null
+   }
+  ],
+  "result": {
+   "confidence": "blocked",
+   "contract_version": "2.1-draft",
+   "param_table_sha256": "30b590ba100109678ad3012836607b83d937aedf52b7a6fb6c9fe150c6ec0a7c",
+   "target_verdict": "ensemble_unreliable"
+  }
+ },
+ "provenance_sha256": "af767c3aa5b57e4d65d580ef61c611ee1c729bbbc849168a29de27f368d62997",
+ "role": "new",
+ "sensitivity_alt_manifest": null,
+ "sensitivity_ser": {
+  "gate_inputs": {
+   "g1_survival_pass": false,
+   "g2_lineage_pass": false,
+   "g_comp": "not built",
+   "max_binary_hull_err_kj": null,
+   "missing_equilibrium_binaries": [],
+   "polymorph_spread_kj": null,
+   "scope": "target"
+  },
+  "mask_K": [
+   800.0,
+   1000.0,
+   1100.0,
+   1200.0
+  ],
+  "ols_slope_J_per_K": 1.0714285714285665,
+  "per_temperature": [
+   {
+    "T_K": 800.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.0,
+    "g": -43.6445,
+    "in_solid_mask": true,
+    "p05": -32.3065,
+    "p50": -32.3065,
+    "p95": -32.3065,
+    "verdict": null
+   },
+   {
+    "T_K": 1000.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.0,
+    "g": -42.8058,
+    "in_solid_mask": true,
+    "p05": -31.1055,
+    "p50": -31.1055,
+    "p95": -31.1055,
+    "verdict": null
+   },
+   {
+    "T_K": 1100.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.0,
+    "g": -42.2015,
+    "in_solid_mask": true,
+    "p05": -30.505,
+    "p50": -30.505,
+    "p95": -30.505,
+    "verdict": null
+   },
+   {
+    "T_K": 1200.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.435816,
+    "g": -41.4632,
+    "in_solid_mask": true,
+    "p05": -30.7674,
+    "p50": -30.7628,
+    "p95": -30.7561,
+    "verdict": null
+   },
+   {
+    "T_K": 1300.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.575154,
+    "g": -40.5872,
+    "in_solid_mask": false,
+    "p05": -31.7121,
+    "p50": -31.7103,
+    "p95": -31.7022,
+    "verdict": null
+   },
+   {
+    "T_K": 1375.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.69379,
+    "g": -39.8385,
+    "in_solid_mask": false,
+    "p05": -32.6341,
+    "p50": -32.6275,
+    "p95": -32.6198,
+    "verdict": null
+   },
+   {
+    "T_K": 1450.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 0.893095,
+    "g": -39.0108,
+    "in_solid_mask": false,
+    "p05": -33.8361,
+    "p50": -33.8193,
+    "p95": -33.8039,
+    "verdict": null
+   },
+   {
+    "T_K": 1600.0,
+    "confidence": null,
+    "d_band": null,
+    "f_L": 1.0,
+    "g": -37.119,
+    "in_solid_mask": false,
+    "p05": -36.9208,
+    "p50": -36.917,
+    "p95": -36.8927,
+    "verdict": null
+   }
+  ],
+  "result": {
+   "confidence": "blocked",
+   "contract_version": "2.1-draft",
+   "param_table_sha256": "30b590ba100109678ad3012836607b83d937aedf52b7a6fb6c9fe150c6ec0a7c",
+   "target_verdict": "ensemble_unreliable"
+  }
+ },
+ "system": "Al-Fe-Si"
+}
