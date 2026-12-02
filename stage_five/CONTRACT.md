@@ -233,3 +233,5 @@ any SISSO temperature correction (the calibration of 27 Nov 2026 did not support
 * 1.1 addendum (2026-12-02, display): liquid-fraction note in the screening output (`liquid_display.py`), read from the hashed
   records of Step C2; display only; no label, class rule, engine gate, merge-order rule, prototype filter, unit, engine rules
   version, stored Stage 5 value or frozen file changed.
+* 1.1 addendum (2026-12-02, database): migration 014 stores the hashed liquid-fraction records; display and records unchanged;
+  no label, class rule, engine gate, unit, stored Stage 5 value or frozen file changed.
