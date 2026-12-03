@@ -51,8 +51,8 @@ Gate rows say `pass` or `stop` only for G_CAL (as in the campaign report). For t
 
 ## Limits of the card
 
-The manifest compounds are a CALPHAD proxy and their experimental status was not checked; the hull audit uses the lowest E_hull within the manifest range +- 0.02 and is boundary
-sensitive; the experimental status column is context. A screening design, not a validated predictor; no ranking, no experimental validation; block rates are lower bounds (offset gate not built).
+The manifest compounds are a CALPHAD proxy and their experimental status was not checked; the hull audit uses the lowest E_hull within the manifest range +- 0.02, is boundary
+sensitive, and can hide a worse entry at the exact composition behind a better neighbour; the experimental status column is context. A screening design, not a validated predictor; no ranking, no experimental validation; block rates are lower bounds (offset gate not built).
 
 ## Tests
 
