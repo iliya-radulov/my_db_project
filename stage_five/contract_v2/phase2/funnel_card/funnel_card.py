@@ -31,7 +31,7 @@ RAG_LINE = "RAG advisor: optional, not wired into this funnel"
 TRACKB_LINE = "not run for the Phase 2 candidates"
 LIMITATIONS = (
     "The manifest compounds are a CALPHAD proxy and their experimental status was not checked.",
-    "The hull audit uses the lowest E_hull within the manifest range +- 0.02 and is boundary sensitive.",
+    "The hull audit uses the lowest E_hull within the manifest range +- 0.02, is boundary sensitive, and can hide a worse entry at the exact composition behind a better neighbour.",
     "The experimental status column is context, not an input.",
 )
 ENV_DEPENDENT = ("Environment dependent: this candidate's G_CAL result differs between the machines; "

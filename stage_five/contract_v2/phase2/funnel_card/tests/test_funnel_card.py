@@ -589,3 +589,11 @@ def test_the_location_of_the_generator_never_appears_in_an_output(world, tmp_pat
     go(world, tmp_path / "o", replicate_dir=world["rep"])
     for text in (md_of(tmp_path / "o"), html_of(tmp_path / "o")):
         assert "tester" not in text and "/home/" not in text and "/Users/" not in text
+
+
+def test_second_limitation_line_text_is_pinned(world, tmp_path):
+    line = ("The hull audit uses the lowest E_hull within the manifest range +- 0.02, is boundary sensitive, and can hide a worse entry at the exact composition "
+            "behind a better neighbour.")
+    assert F.LIMITATIONS[1] == line
+    go(world, tmp_path / "o")
+    assert md_of(tmp_path / "o").count(line) == len(SPECS) and html_of(tmp_path / "o").count(line) == len(SPECS)
