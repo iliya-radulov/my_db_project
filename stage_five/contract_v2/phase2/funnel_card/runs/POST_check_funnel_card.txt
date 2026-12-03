@@ -1,0 +1,5 @@
+frozen-files check: PASS
+record: stage_five/contract_v2/phase2/funnel_card/runs/PRE_20261203.sha256 (896 files, recorded at HEAD d50d177d589f); now HEAD d50d177d589f; base origin/master
+folder allowed to change (added files only): stage_five/contract_v2/
+git diff --name-status committed origin/master...HEAD: (empty)
+git diff --name-status uncommitted vs HEAD: (empty)
