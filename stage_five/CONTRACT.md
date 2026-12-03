@@ -251,6 +251,9 @@ any SISSO temperature correction (the calibration of 27 Nov 2026 did not support
   field in the manifest, a membership difference, a regression failure or a failed Materials Project pair. Results
   (desktop, commit 2da0401): C1 `stable_outside_band` (`low_indicative`; flags `hull_fidelity_missing_phase`,
   `offset_unchecked`), C2, C4, C5, C7 `dft_unreliable`, C3, C6, C8 `ensemble_unreliable`. Mac replicate (commit
-  0a965a2): C1 and C5 stop at G_CAL, C2, C4, C7 identical to the desktop; no class. Documented limits: the lowest-E_hull
+  0a965a2): C1 and C5 stop at G_CAL; C2, C4 and C7 have the same verdict, confidence and flags as the desktop (C2
+  numerically identical; C4 and C7 differ numerically: the CALPHAD band by up to 0.16 kJ/mol-atom in C4 and 0.02
+  kJ/mol-atom in C7, d_band in C4 by up to 0.02 kJ/mol-atom and in C7 not at all, the OLS slope by up to 0.08
+  J/mol-atom/K); no class. Documented limits: the lowest-E_hull
   rule can mask a failing compound, the matching window is boundary sensitive. No label, class rule, engine gate,
   threshold, unit, engine rules version, stored Stage 5 value or frozen file changed.
