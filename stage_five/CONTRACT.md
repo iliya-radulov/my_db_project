@@ -235,3 +235,22 @@ any SISSO temperature correction (the calibration of 27 Nov 2026 did not support
   version, stored Stage 5 value or frozen file changed.
 * 1.1 addendum (2026-12-02, database): migration 014 stores the hashed liquid-fraction records; display and records unchanged;
   no label, class rule, engine gate, unit, stored Stage 5 value or frozen file changed.
+* 1.1 addendum (2026-12-02, Phase 2 candidates): Steps C6 to C7b, PRs #92, #95 to #98 (merge commits f574574, 8718369,
+  f785f45, e565112, 3e79b5a); no new contract version, frozen Phase 1 and Phase 1b files unchanged. (a) PR #92: record of
+  the Nd2Fe14B SISSO rerun of 27 Nov (reproduces the stored 23 Nov report); record only. (b) C6 and C6b
+  (`stage_five/contract_v2/phase2/`): read-only inventory of the candidate systems and the binary-compound manifest (300 K
+  lineage consensus, built without Materials Project data). (c) Candidate freeze: tag `contract-v2.1-phase2-candidates`
+  (ecf4269), eight candidates C1 to C8, fixed before any classification. (d) Manifest amendment (95d4914): the manifest
+  built on the desktop (Linux x86_64) is primary, the manifest pinned by the frozen candidate file (Mac) is the replicate;
+  the membership of the two is identical, the differences are ordered-phase clusters (ordered/disordered label ties
+  |dG| <= 1 J/mol make ensembles machine-dependent). (e) C7a: per-candidate inputs runner `run_inputs.py`. (f) C7b: hull
+  audit (`hull_audit.py`) and classification runner (`run_classify.py`): per system and pair a manifest compound is
+  matched to the Materials Project binary entries with x in [x_lo - 0.02, x_hi + 0.02], present if at least one entry,
+  E_hull the lowest among them, audit value the maximum over present compounds in kJ per mol of atoms; the frozen
+  reference module classifies; the runner stops (exit 3) on a hash, release or manifest difference, a Materials Project
+  field in the manifest, a membership difference, a regression failure or a failed Materials Project pair. Results
+  (desktop, commit 2da0401): C1 `stable_outside_band` (`low_indicative`; flags `hull_fidelity_missing_phase`,
+  `offset_unchecked`), C2, C4, C5, C7 `dft_unreliable`, C3, C6, C8 `ensemble_unreliable`. Mac replicate (commit
+  0a965a2): C1 and C5 stop at G_CAL, C2, C4, C7 identical to the desktop; no class. Documented limits: the lowest-E_hull
+  rule can mask a failing compound, the matching window is boundary sensitive. No label, class rule, engine gate,
+  threshold, unit, engine rules version, stored Stage 5 value or frozen file changed.
