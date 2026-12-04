@@ -1,6 +1,6 @@
 # Attribution and licence of the La–Fe–Si reconstruction TDBs
 
-The five TDB files listed below are **reconstructions** of the La–Fe–Si database of Feng et al. (2023), built by the author of this repository on binary datasets of the open-access SGTE collection of binary datasets, with ternary parameters typed from the paper. They are **not** Feng's database: the authors of that paper did not supply a database file. Where the repository does not document a statement, this file says "per the author, not documented in this checkout" and does not guess.
+The five TDB files listed below are **reconstructions** of the La–Fe–Si database of Feng et al. (2023), built by the author of this repository on binary datasets of the open-access SGTE collection of binary datasets, with ternary parameters typed from the paper. They are **not** Feng's database: no database file from the authors was available when this was written (they were contacted on 23 November 2026 and replied only with an automatic acknowledgement). Where the repository does not document a statement, this file says "per the author, not documented in this checkout" and does not guess.
 
 ## Covered files
 All paths are under `stage_four/calphad_lafesi/refit_tau12/`. The SHA-256 values were computed from the files in the repository and each equals the value recorded in `stage_four/HASHES.txt` (the line number is given) and in the frozen-file guard records `stage_five/contract_v2/runs/PRE_4c7ef77_frozen_files.sha256` (lines 291–293, 306 and 318; later `PRE_*` records repeat them).
@@ -36,7 +36,7 @@ The first three rows are copied from `demo/calphad-3d-explorer/demo_data/ATTRIBU
 - **Which script merged the binaries.** The checkout names `stage_four/calphad_lafesi/build_merged_tdb_fixed.py` (function `merge_binaries`, "Object-level merge: union elements/symbols/phases/parameters."). A build that stopped at an earlier stage is superseded (`README.md`, "Superseded results and missing files"). That the tracked `.tdb` files were written by this builder, and by which command, is: per the author, not documented in this checkout.
 
 ## Ternary part (not from the collection)
-The τ1 and τ2 parameters of the La–Fe–Si ternary were typed by the author from Table 5 of Feng et al., Calphad 83 (2023) 102643 (sign errors corrected; τ3 to τ6 not reconstructed). The authors of that paper did not supply a database file. Wording of the checkout:
+The τ1 and τ2 parameters of the La–Fe–Si ternary were typed by the author from Table 5 of Feng et al., Calphad 83 (2023) 102643 (sign errors corrected; τ3 to τ6 not reconstructed). No database file from the authors was available when this was written (they were contacted on 23 November 2026 and replied only with an automatic acknowledgement). Wording of the checkout:
 - `tdb_build/build_tdb.py:4–8`: "Reconstruction (no author TDB). Unaries: SGTE / Dinsdale 1991, extracted verbatim from pycalphad-bundled databases and numerically verified to agree across sources (see FROZEN_SPEC.md §1). Ternary + binary-excess + compound parameters: typed from Feng Table 5 (data_feng2023/table5_parameters.md), each block carrying a provenance comment."
 - `tdb_build/build_tdb.py` HEADER: "La-Fe-Si -- reconstruction of Feng et al., Calphad 83 (2023) 102643 / Ternary + binary-excess parameters typed from the paper's Table 5." and "Deferred: tau3-tau6, Fe-Si B2/D03 ordering."
 - `data_feng2023/table5_parameters.md:5`: "Transcribed from Feng et al., Calphad 83 (2023) 102643, Table 5 (© Elsevier)."
@@ -53,6 +53,7 @@ The τ1 and τ2 parameters of the La–Fe–Si ternary were typed by the author 
    - `refit_tau12/PreReg_Refit_FROZEN_20261119.md:24`: "**M2 control:** M1 with the 6 new-phase parameters (w, v per phase) fitted, τ1/τ2 frozen. Regulariser 100, lr 0.1, 1000 epochs, seed 42, latent_mu_lr 100."
    - `refit_tau12/PreReg_Refit_FROZEN_20261119.md:25`: "**M3 full:** M2 plus the 6 τ1/τ2 constants free (12 parameters), same settings."
 5. **Tool that wrote the M1, M2 and M3 `.tdb` files:** per the author, not documented in this checkout.
+6. **Paper-build file:** Whether the ordered bcc phases of `FeSi-12Ohn` are carried into the paper-build file, and whether its vacancy site ratio was changed: per the author, not documented in this checkout.
 
 The `WP4b_PreRegistration_FROZEN_20261116.md` note exists only in `release_lafesi_v1_1/`; its line 23 says "Not used: τ3–τ6 (not reconstructable), B2/D03 (intentionally dropped; …".
 
