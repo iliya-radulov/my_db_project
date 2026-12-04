@@ -257,3 +257,16 @@ any SISSO temperature correction (the calibration of 27 Nov 2026 did not support
   J/mol-atom/K); no class. Documented limits: the lowest-E_hull
   rule can mask a failing compound, the matching window is boundary sensitive. No label, class rule, engine gate,
   threshold, unit, engine rules version, stored Stage 5 value or frozen file changed.
+* 1.1 addendum (2026-12-03, funnel card): Step C', PRs #100 and #101 (merge commits e802dff, ffdbed8); no new contract
+  version, frozen Phase 1, Phase 1b and Phase 2 candidate files unchanged. (a) PR #100
+  (`stage_five/contract_v2/phase2/funnel_card/`): `funnel_card.py`, a read-only formatter (Python standard library only)
+  that builds one card per Phase 2 candidate C1 to C8 from the committed C7b outputs (`classify_<id>.json`,
+  `hull_audit_<id>.json`), the candidate file and the provenance files. It copies verdicts, confidence, flags, numbers
+  and hashes and computes none; a value that is not stored prints `not in the stored results`; a hash mismatch or a
+  missing key stops that candidate's card (exit code 3). It imports no frozen module, no pycalphad and no numpy, and uses
+  no database, network or Materials Project key. With README, tests and the Phase 1 guard records under `runs/`.
+  (b) PR #101: the generated cards `funnel_card/out/funnel_cards.md` and `funnel_cards.html`, built from the desktop
+  outputs (environment of record) with the Mac replicate as one labelled line per card; the sentence "Environment
+  dependent" appears for C1 and C5 only (pass versus stop). The offset gate is shown as unchecked, the Track B and ledger
+  gates as not run, and the RAG advisor as optional and not wired. No label, class rule, engine gate, threshold, unit,
+  engine rules version, stored Stage 5 value or frozen file changed.
