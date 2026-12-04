@@ -94,7 +94,7 @@ Two kinds of check, reported separately:
 
 Demo data (grid 24, 800–2600 K, 10 K, 325 compositions × 181 temperatures, 2.4 MB): **A passes** — hash yes, corners 3/3, edge liquidus 69/69, solidus 69/69, primary phase 63/69 (the six differences are the ordered and disordered forms of the same bcc phase carrying different names, `B2_BCC` / `BCC_4SL` / `BCC_A2`, and two near-degenerate solids: no difference in the liquidus or solidus beyond 8 K). 102 of 58 825 points did not converge, 104 were rejected as not the minimum. B: Fe 1811 / La 1194 / Si 1688 K against SGTE 1811 / 1193 / 1687 K. No sourced reference points are shipped for the demo data, so there is no validation report for it in `examples/validation/` (the existing reports belong to other TDB files by SHA-256).
 
-Study database, not shipped, paper-build La–Fe–Si (grid 30, 800–2600 K, 10 K): **A passes** — hash yes, corners 3/3, edge liquidus 87/87, solidus 86/87, primary phase 86/87 (the two differences are within one or two grid steps: two solids appearing within one 10 K step at Fe–Si x(Si) = 0.30, and a rejected neighbour point at La-rich Fe–La). 160 of 89 776 points did not converge, 17 were rejected as not the minimum. B: Fe 1811 / La 1194 / Si 1688 K against SGTE 1811 / 1193 / 1687 K. Sourced La–Fe–Si reference points (Niitsu 2012, Feng 2023) are kept outside the repository (filled CSVs stay private); the template contains format examples only.
+Study database, paper-build La–Fe–Si (the TDB is tracked in `stage_four/calphad_lafesi/refit_tau12/results_addD/` under the attribution in `stage_four/calphad_lafesi/ATTRIBUTION.md`; the computed dataset, grid 30, 800–2600 K, 10 K, is not shipped): **A passes** — hash yes, corners 3/3, edge liquidus 87/87, solidus 86/87, primary phase 86/87 (the two differences are within one or two grid steps: two solids appearing within one 10 K step at Fe–Si x(Si) = 0.30, and a rejected neighbour point at La-rich Fe–La). 160 of 89 776 points did not converge, 17 were rejected as not the minimum. B: Fe 1811 / La 1194 / Si 1688 K against SGTE 1811 / 1193 / 1687 K. Sourced La–Fe–Si reference points (Niitsu 2012, Feng 2023) are kept outside the repository (filled CSVs stay private); the template contains format examples only.
 
 ## Validation layer: reference report and model card
 
@@ -137,7 +137,7 @@ Examples: `examples/validation/` has three packages (Nd–Fe–B for two TDBs, L
 
 Check the comparison logic without WebGL (liquidus difference on synthetic datasets, element order, skipped nodes, report alignment on the example packages): `npx tsx tools/check_compare.mts` (from `demo/calphad-3d-explorer`).
 
-What is shipped: reports and model cards only. Reference CSVs (published measurements with their sources) and third-party TDB files are not part of this repository, except the licence-clean demo data in `demo_data/` (CC BY 4.0, see `demo_data/ATTRIBUTION.md`); the user loads their own copy of any other TDB and the hash check confirms its identity.
+What is shipped: reports and model cards only. Reference CSVs (published measurements with their sources) and third-party TDB files are not part of this repository, except the licence-clean demo data in `demo_data/` (CC BY 4.0, see `demo_data/ATTRIBUTION.md`) and the La–Fe–Si reconstruction TDBs in `stage_four/calphad_lafesi/` (built on SGTE binary datasets, CC BY 4.0, see `stage_four/calphad_lafesi/ATTRIBUTION.md`); the user loads their own copy of any other TDB and the hash check confirms its identity.
 
 ## Status of the connection to the real pipeline
 
