@@ -63,3 +63,6 @@ stage_five/backup/
 
 # session wrap-ups are working notes: private documentation repo only
 stage_five/*Wrap-Up*.md
+
+# ledger is a record, track it
+!docs/ledger/*.csv
