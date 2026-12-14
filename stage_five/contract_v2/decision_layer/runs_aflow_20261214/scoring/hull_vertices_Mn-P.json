@@ -1,0 +1,95 @@
+{
+  "binary": "Mn-P",
+  "n_points_used": 253,
+  "n_vertices": 6,
+  "vertices": [
+    {
+      "x2": "0",
+      "x2_float": 0.0,
+      "hf_eV_per_atom": 0.0,
+      "hf_eV_per_atom_exact": "0",
+      "kind": "endpoint",
+      "entry": null
+    },
+    {
+      "x2": "1/4",
+      "x2_float": 0.25,
+      "hf_eV_per_atom": -0.404714,
+      "hf_eV_per_atom_exact": "-202357/500000",
+      "kind": "entry",
+      "entry": {
+        "auid": "aflow:04ec82de28435308",
+        "compound": "Mn12P4",
+        "reduced_formula": "Mn3P",
+        "pearson": "tI32",
+        "spacegroup": 82,
+        "source": {
+          "file": "raw/Mn-P_page01.json",
+          "index": 1
+        }
+      }
+    },
+    {
+      "x2": "1/3",
+      "x2_float": 0.3333333333333333,
+      "hf_eV_per_atom": -0.539107,
+      "hf_eV_per_atom_exact": "-539107/1000000",
+      "kind": "entry",
+      "entry": {
+        "auid": "aflow:ecd6e8b708079b3a",
+        "compound": "Mn6P3",
+        "reduced_formula": "Mn2P",
+        "pearson": "hP9",
+        "spacegroup": 189,
+        "source": {
+          "file": "raw/Mn-P_page05.json",
+          "index": 47
+        }
+      }
+    },
+    {
+      "x2": "1/2",
+      "x2_float": 0.5,
+      "hf_eV_per_atom": -0.554208,
+      "hf_eV_per_atom_exact": "-17319/31250",
+      "kind": "entry",
+      "entry": {
+        "auid": "aflow:42b768e79d3e8cad",
+        "compound": "Mn4P4",
+        "reduced_formula": "MnP",
+        "pearson": "cP8",
+        "spacegroup": 198,
+        "source": {
+          "file": "raw/Mn-P_page02.json",
+          "index": 20
+        }
+      }
+    },
+    {
+      "x2": "4/5",
+      "x2_float": 0.8,
+      "hf_eV_per_atom": -0.429785,
+      "hf_eV_per_atom_exact": "-85957/200000",
+      "kind": "entry",
+      "entry": {
+        "auid": "aflow:e3408ae6545d04c7",
+        "compound": "Mn6P24",
+        "reduced_formula": "MnP4",
+        "pearson": "aP30",
+        "spacegroup": 2,
+        "source": {
+          "file": "raw/Mn-P_page05.json",
+          "index": 39
+        }
+      }
+    },
+    {
+      "x2": "1",
+      "x2_float": 1.0,
+      "hf_eV_per_atom": 0.0,
+      "hf_eV_per_atom_exact": "0",
+      "kind": "endpoint",
+      "entry": null
+    }
+  ]
+}

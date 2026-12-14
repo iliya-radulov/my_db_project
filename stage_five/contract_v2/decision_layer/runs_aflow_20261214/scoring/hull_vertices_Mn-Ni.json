@@ -1,0 +1,41 @@
+{
+  "binary": "Mn-Ni",
+  "n_points_used": 252,
+  "n_vertices": 3,
+  "vertices": [
+    {
+      "x2": "0",
+      "x2_float": 0.0,
+      "hf_eV_per_atom": 0.0,
+      "hf_eV_per_atom_exact": "0",
+      "kind": "endpoint",
+      "entry": null
+    },
+    {
+      "x2": "3/4",
+      "x2_float": 0.75,
+      "hf_eV_per_atom": -0.117783,
+      "hf_eV_per_atom_exact": "-117783/1000000",
+      "kind": "entry",
+      "entry": {
+        "auid": "aflow:fbb32e275dfd8f44",
+        "compound": "Mn1Ni3",
+        "reduced_formula": "MnNi3",
+        "pearson": "cP4",
+        "spacegroup": 221,
+        "source": {
+          "file": "raw/Mn-Ni_page06.json",
+          "index": 0
+        }
+      }
+    },
+    {
+      "x2": "1",
+      "x2_float": 1.0,
+      "hf_eV_per_atom": 0.0,
+      "hf_eV_per_atom_exact": "0",
+      "kind": "endpoint",
+      "entry": null
+    }
+  ]
+}

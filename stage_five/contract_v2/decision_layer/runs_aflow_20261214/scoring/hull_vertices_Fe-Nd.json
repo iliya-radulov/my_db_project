@@ -1,0 +1,23 @@
+{
+  "binary": "Fe-Nd",
+  "n_points_used": 2,
+  "n_vertices": 2,
+  "vertices": [
+    {
+      "x2": "0",
+      "x2_float": 0.0,
+      "hf_eV_per_atom": 0.0,
+      "hf_eV_per_atom_exact": "0",
+      "kind": "endpoint",
+      "entry": null
+    },
+    {
+      "x2": "1",
+      "x2_float": 1.0,
+      "hf_eV_per_atom": 0.0,
+      "hf_eV_per_atom_exact": "0",
+      "kind": "endpoint",
+      "entry": null
+    }
+  ]
+}

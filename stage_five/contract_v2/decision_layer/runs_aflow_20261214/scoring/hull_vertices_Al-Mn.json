@@ -1,0 +1,113 @@
+{
+  "binary": "Al-Mn",
+  "n_points_used": 255,
+  "n_vertices": 7,
+  "vertices": [
+    {
+      "x2": "0",
+      "x2_float": 0.0,
+      "hf_eV_per_atom": 0.0,
+      "hf_eV_per_atom_exact": "0",
+      "kind": "endpoint",
+      "entry": null
+    },
+    {
+      "x2": "1/7",
+      "x2_float": 0.14285714285714285,
+      "hf_eV_per_atom": -0.174634,
+      "hf_eV_per_atom_exact": "-87317/500000",
+      "kind": "entry",
+      "entry": {
+        "auid": "aflow:88dfc52cd1690064",
+        "compound": "Al12Mn2",
+        "reduced_formula": "Al6Mn",
+        "pearson": "oS28",
+        "spacegroup": 63,
+        "source": {
+          "file": "raw/Al-Mn_page03.json",
+          "index": 38
+        }
+      }
+    },
+    {
+      "x2": "4/15",
+      "x2_float": 0.26666666666666666,
+      "hf_eV_per_atom": -0.278396,
+      "hf_eV_per_atom_exact": "-69599/250000",
+      "kind": "entry",
+      "entry": {
+        "auid": "aflow:737340d92055b243",
+        "compound": "Al11Mn4",
+        "reduced_formula": "Al11Mn4",
+        "pearson": "aP15",
+        "spacegroup": 2,
+        "source": {
+          "file": "raw/Al-Mn_page03.json",
+          "index": 19
+        }
+      }
+    },
+    {
+      "x2": "1/2",
+      "x2_float": 0.5,
+      "hf_eV_per_atom": -0.269343,
+      "hf_eV_per_atom_exact": "-269343/1000000",
+      "kind": "entry",
+      "entry": {
+        "auid": "aflow:3736d3259cd3e09f",
+        "compound": "Al2Mn2",
+        "reduced_formula": "AlMn",
+        "pearson": "tP2",
+        "spacegroup": 123,
+        "source": {
+          "file": "raw/Al-Mn_page02.json",
+          "index": 2
+        }
+      }
+    },
+    {
+      "x2": "2/3",
+      "x2_float": 0.6666666666666666,
+      "hf_eV_per_atom": -0.254852,
+      "hf_eV_per_atom_exact": "-63713/250000",
+      "kind": "entry",
+      "entry": {
+        "auid": "aflow:35868766d51ed667",
+        "compound": "Al1Mn2",
+        "reduced_formula": "AlMn2",
+        "pearson": "tI6",
+        "spacegroup": 139,
+        "source": {
+          "file": "raw/Al-Mn_page02.json",
+          "index": 1
+        }
+      }
+    },
+    {
+      "x2": "24/29",
+      "x2_float": 0.8275862068965517,
+      "hf_eV_per_atom": -0.164047,
+      "hf_eV_per_atom_exact": "-164047/1000000",
+      "kind": "entry",
+      "entry": {
+        "auid": "aflow:1e067ebb504db2df",
+        "compound": "Al5Mn24",
+        "reduced_formula": "Al5Mn24",
+        "pearson": "cI58",
+        "spacegroup": 217,
+        "source": {
+          "file": "raw/Al-Mn_page01.json",
+          "index": 28
+        }
+      }
+    },
+    {
+      "x2": "1",
+      "x2_float": 1.0,
+      "hf_eV_per_atom": 0.0,
+      "hf_eV_per_atom_exact": "0",
+      "kind": "endpoint",
+      "entry": null
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "binary": "Mn-Si",
+  "n_points_used": 207,
+  "n_vertices": 5,
+  "vertices": [
+    {
+      "x2": "0",
+      "x2_float": 0.0,
+      "hf_eV_per_atom": 0.0,
+      "hf_eV_per_atom_exact": "0",
+      "kind": "endpoint",
+      "entry": null
+    },
+    {
+      "x2": "1/4",
+      "x2_float": 0.25,
+      "hf_eV_per_atom": -0.324464,
+      "hf_eV_per_atom_exact": "-20279/62500",
+      "kind": "entry",
+      "entry": {
+        "auid": "aflow:b4287114d2d225b9",
+        "compound": "Mn3Si1",
+        "reduced_formula": "Mn3Si",
+        "pearson": "cF16",
+        "spacegroup": 225,
+        "source": {
+          "file": "raw/Mn-Si_page04.json",
+          "index": 11
+        }
+      }
+    },
+    {
+      "x2": "1/2",
+      "x2_float": 0.5,
+      "hf_eV_per_atom": -0.440499,
+      "hf_eV_per_atom_exact": "-440499/1000000",
+      "kind": "entry",
+      "entry": {
+        "auid": "aflow:934d4918fee90925",
+        "compound": "Mn4Si4",
+        "reduced_formula": "MnSi",
+        "pearson": "cP8",
+        "spacegroup": 198,
+        "source": {
+          "file": "raw/Mn-Si_page03.json",
+          "index": 33
+        }
+      }
+    },
+    {
+      "x2": "7/11",
+      "x2_float": 0.6363636363636364,
+      "hf_eV_per_atom": -0.435135,
+      "hf_eV_per_atom_exact": "-87027/200000",
+      "kind": "entry",
+      "entry": {
+        "auid": "aflow:66fb2af74a8cb44f",
+        "compound": "Mn16Si28",
+        "reduced_formula": "Mn4Si7",
+        "pearson": "tP44",
+        "spacegroup": 116,
+        "source": {
+          "file": "raw/Mn-Si_page02.json",
+          "index": 39
+        }
+      }
+    },
+    {
+      "x2": "1",
+      "x2_float": 1.0,
+      "hf_eV_per_atom": 0.0,
+      "hf_eV_per_atom_exact": "0",
+      "kind": "endpoint",
+      "entry": null
+    }
+  ]
+}
