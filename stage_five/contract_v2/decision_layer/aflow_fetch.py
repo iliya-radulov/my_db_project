@@ -112,6 +112,8 @@ def fetch_with_retries(url, getter, sleep):
         except ssl.SSLCertVerificationError as err:  # retrying cannot help
             raise FetchError(f"TLS certificate failure for {url}: {err}") from err
         except (OSError, http.client.HTTPException) as err:  # URLError, timeouts, resets, short reads
+            if isinstance(getattr(err, "reason", None), ssl.SSLCertVerificationError):  # URLError wrapping it
+                raise FetchError(f"TLS certificate failure for {url}: {err.reason}") from err
             if attempts > MAX_RETRIES:
                 raise FetchError(
                     f"connection error after {attempts} attempts ({MAX_RETRIES} retries) for {url}: {err!r}"
@@ -149,6 +151,7 @@ def fetch_binary(a, b, raw_dir, getter, sleep, now, state, blocks):
     auid_at: dict[str, list[dict]] = {}
     without_auid = 0
     total = 0
+    previous = None
     try:
         for page in range(1, MAX_PAGES + 1):
             if state["requests"] > 0:
@@ -180,6 +183,12 @@ def fetch_binary(a, b, raw_dir, getter, sleep, now, state, blocks):
             entries = _entries(parsed, url)
             rec["json_type"] = "list" if isinstance(parsed, list) else "object"
             rec["entry_count"] = len(entries)
+            if previous is not None and body == previous:  # the page record and the saved bytes are kept
+                raise FetchError(
+                    f"{name}: page {page} repeats page {page - 1}; "
+                    "the end of the list was not signalled by an empty page"
+                )
+            previous = body
             if not entries:
                 block["complete"] = True
                 return block

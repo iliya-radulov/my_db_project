@@ -188,6 +188,34 @@ def test_page_200_empty_is_not_an_error(tmp_path):
     assert len(manifest(tmp_path)["binaries"][0]["pages"]) == 200
 
 
+def test_repeated_page_stops_the_run_and_keeps_the_page(tmp_path, capsys):
+    same = odd(entry("aflow:1"), entry("aflow:2"))
+    fake = Fake({"Fe-Nd": [odd(entry("aflow:0")), same, same, same]})
+    assert run(tmp_path, fake) == 1
+    assert len(fake.calls) == 3  # page 3 repeated page 2: nothing further was requested
+    msg = "Fe-Nd: page 3 repeats page 2; the end of the list was not signalled by an empty page"
+    assert msg in capsys.readouterr().err
+    m = manifest(tmp_path)
+    assert m["complete"] is False and msg in m["error"]
+    blk = m["binaries"][0]
+    assert blk["error"] == msg and blk["complete"] is False and [b["binary"] for b in m["binaries"]] == ["Fe-Nd"]
+    assert [p["page"] for p in blk["pages"]] == [1, 2, 3]  # the repeating page keeps its record
+    p3 = blk["pages"][2]
+    assert p3["entry_count"] == 2 and p3["sha256"] == sha(same)
+    assert (tmp_path / RUN / "raw" / "Fe-Nd_page03.json").read_bytes() == same  # and its saved bytes
+    assert blk["total_entries"] == 3  # the repeated page's entries are not added to the totals
+
+
+def test_same_body_in_different_binaries_is_not_a_repeat(tmp_path):
+    same = odd(entry("aflow:1"))
+    fake = Fake({"Fe-Nd": [same], "Al-Mn": [same]})
+    assert run(tmp_path, fake) == 0
+
+
+def test_differing_pages_are_not_a_repeat(tmp_path):
+    assert run(tmp_path, Fake({"Fe-Nd": [odd(entry("aflow:1")), odd(entry("aflow:2"))]})) == 0
+
+
 # ---- 5. byte for byte -------------------------------------------------------------------------
 
 def test_saved_bytes_equal_received_bytes(tmp_path):
@@ -305,6 +333,7 @@ def test_retry_case_2_connection_errors_exhaust_after_three_retries(tmp_path, ex
 @pytest.mark.parametrize("make", [
     lambda url: urllib.error.HTTPError(url, 503, "busy", {}, None),
     lambda url: ssl.SSLCertVerificationError("bad cert"),
+    lambda url: urllib.error.URLError(ssl.SSLCertVerificationError("bad cert")),  # how urllib really raises it
 ])
 def test_retry_case_3_content_or_status_is_never_retried(tmp_path, make):
     class F(Fake):
@@ -314,7 +343,13 @@ def test_retry_case_3_content_or_status_is_never_retried(tmp_path, make):
 
     fake = F()
     assert run(tmp_path, fake) == 1
-    assert len(fake.calls) == 1 and fake.sleeps == []
+    assert len(fake.calls) == 1 and fake.sleeps == []  # exactly one attempt
+
+
+def test_urlerror_with_other_reason_is_still_retried(tmp_path):
+    fake = flaky(1, urllib.error.URLError(ConnectionResetError("rst")))()
+    assert run(tmp_path, fake) == 0
+    assert manifest(tmp_path)["binaries"][0]["pages"][0]["attempts"] == 2
 
 
 def test_non_200_status_is_an_error_and_not_retried(tmp_path):
