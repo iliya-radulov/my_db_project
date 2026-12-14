@@ -1,0 +1,283 @@
+{
+  "tool": "aflow_score.py",
+  "rules": {
+    "tau_kJ_per_mol_atom": "1.0",
+    "kJ_per_eV": "96.485",
+    "centre_tolerance": 0.0001,
+    "candidate_rule": "stands if any scored phase stands; clears only if all scored phases clear; otherwise inconclusive"
+  },
+  "provenance": {
+    "script_sha256": "b5d8379f2acbd92a52946f32fc050c3d6cfddfd22b8b12babff8b42618a8ba9f",
+    "manifest_sha256": "381152cf175533d43189552db27fe629bf24f9b0b91b3f504953ba282798c4a6",
+    "frozen_note_path": "docs/decision_layer/Decision_Layer_Unblock_PreReg_v0_1_20261214.md",
+    "frozen_note_sha256": "d4d1ace6cf931baf95f0f1bdddada3b0a47b8360f27e1823268b61d122a507d2",
+    "run_folder": "runs_aflow_20261214",
+    "manifest_run_date_utc": "20261214"
+  },
+  "binaries": {
+    "Fe-Nd": {
+      "entries_total": 9,
+      "skipped_bad_compound": 0,
+      "skipped_wrong_elements": 0,
+      "skipped_no_numeric_enthalpy": 9,
+      "used_in_hull": 0,
+      "n_hull_vertices": 2,
+      "hull_file": "hull_vertices_Fe-Nd.json",
+      "hull_file_sha256": "3373eba8530c12de990ec3a9c8ed07d39d218264819c05e4f81753bcfa5308b3"
+    },
+    "Al-Mn": {
+      "entries_total": 266,
+      "skipped_bad_compound": 0,
+      "skipped_wrong_elements": 0,
+      "skipped_no_numeric_enthalpy": 13,
+      "used_in_hull": 253,
+      "n_hull_vertices": 7,
+      "hull_file": "hull_vertices_Al-Mn.json",
+      "hull_file_sha256": "0f4711563f527bf7cf3a4edabc5aef2efc8d395dd70ba2a2f0091390c32839d6"
+    },
+    "Mn-Si": {
+      "entries_total": 229,
+      "skipped_bad_compound": 0,
+      "skipped_wrong_elements": 0,
+      "skipped_no_numeric_enthalpy": 24,
+      "used_in_hull": 205,
+      "n_hull_vertices": 5,
+      "hull_file": "hull_vertices_Mn-Si.json",
+      "hull_file_sha256": "9f8b829cb7e2f7fb84b92306e0c8382cc314efbce7db65f581b5774c0e0a9f28"
+    },
+    "Mn-Ni": {
+      "entries_total": 253,
+      "skipped_bad_compound": 0,
+      "skipped_wrong_elements": 0,
+      "skipped_no_numeric_enthalpy": 3,
+      "used_in_hull": 250,
+      "n_hull_vertices": 3,
+      "hull_file": "hull_vertices_Mn-Ni.json",
+      "hull_file_sha256": "f85b0c2b2e5417d69396393063584658c728546120fcbbbafafa70f4bba695e5"
+    },
+    "Mn-P": {
+      "entries_total": 272,
+      "skipped_bad_compound": 0,
+      "skipped_wrong_elements": 0,
+      "skipped_no_numeric_enthalpy": 21,
+      "used_in_hull": 251,
+      "n_hull_vertices": 6,
+      "hull_file": "hull_vertices_Mn-P.json",
+      "hull_file_sha256": "6df02cb5deb5caa828e8e0cd033fe3f0918193d950a9b0d8bc408b7c41910301"
+    }
+  },
+  "phases": [
+    {
+      "candidate": "C2",
+      "phase": "Nd2Fe17",
+      "binary": "Fe-Nd",
+      "centre": "2/19",
+      "centre_float": 0.10526315789473684,
+      "predicted": "stands",
+      "n_entries_at_centre": 5,
+      "n_entries_at_centre_with_energy": 0,
+      "n_distinct_auid_at_centre": 5,
+      "chosen": null,
+      "outcome": "inconclusive",
+      "reason": "entries at the centre composition, none with a numeric enthalpy",
+      "result": "inconclusive"
+    },
+    {
+      "candidate": "C4",
+      "phase": "Al4Mn",
+      "binary": "Al-Mn",
+      "centre": "1/5",
+      "centre_float": 0.2,
+      "predicted": "clears",
+      "n_entries_at_centre": 4,
+      "n_entries_at_centre_with_energy": 4,
+      "n_distinct_auid_at_centre": 4,
+      "chosen": {
+        "auid": "aflow:89db1fe290b541ab",
+        "compound": "Al4Mn1",
+        "reduced_formula": "Al4Mn",
+        "pearson_symbol": "tI10",
+        "spacegroup": 87,
+        "x2": "1/5",
+        "hf_eV_per_atom": -0.12674,
+        "e_hull_eV_per_atom": 0.09578415384615385,
+        "e_hull_kJ_per_mol_atom": 9.241734083846154,
+        "e_hull_kJ_per_mol_atom_exact": "12014254309/1300000000",
+        "source": {
+          "file": "raw/Al-Mn_page03.json",
+          "index": 39
+        }
+      },
+      "outcome": "stands",
+      "reason": "lowest-Hf entry at the centre has E_hull 9.2417 kJ/mol-atom (above 1.0)",
+      "result": "wrong"
+    },
+    {
+      "candidate": "C5",
+      "phase": "Mn5Si3",
+      "binary": "Mn-Si",
+      "centre": "3/8",
+      "centre_float": 0.375,
+      "predicted": "stands",
+      "n_entries_at_centre": 10,
+      "n_entries_at_centre_with_energy": 2,
+      "n_distinct_auid_at_centre": 10,
+      "chosen": {
+        "auid": "aflow:71e85852cfcd15fd",
+        "compound": "Mn10Si6",
+        "reduced_formula": "Mn5Si3",
+        "pearson_symbol": "hP16",
+        "spacegroup": 193,
+        "x2": "3/8",
+        "hf_eV_per_atom": -0.327377,
+        "e_hull_eV_per_atom": 0.0551045,
+        "e_hull_kJ_per_mol_atom": 5.3167576825,
+        "e_hull_kJ_per_mol_atom_exact": "2126703073/400000000",
+        "source": {
+          "file": "raw/Mn-Si_page03.json",
+          "index": 6
+        }
+      },
+      "outcome": "stands",
+      "reason": "lowest-Hf entry at the centre has E_hull 5.3168 kJ/mol-atom (above 1.0)",
+      "result": "correct"
+    },
+    {
+      "candidate": "C5",
+      "phase": "MnNi",
+      "binary": "Mn-Ni",
+      "centre": "1/2",
+      "centre_float": 0.5,
+      "predicted": "stands",
+      "n_entries_at_centre": 50,
+      "n_entries_at_centre_with_energy": 48,
+      "n_distinct_auid_at_centre": 50,
+      "chosen": {
+        "auid": "aflow:215762b447d14069",
+        "compound": "Mn1Ni1",
+        "reduced_formula": "MnNi",
+        "pearson_symbol": "cP2",
+        "spacegroup": 221,
+        "x2": "1/2",
+        "hf_eV_per_atom": -0.0426865,
+        "e_hull_eV_per_atom": 0.0358355,
+        "e_hull_kJ_per_mol_atom": 3.4575882175,
+        "e_hull_kJ_per_mol_atom_exact": "1383035287/400000000",
+        "source": {
+          "file": "raw/Mn-Ni_page01.json",
+          "index": 27
+        }
+      },
+      "outcome": "stands",
+      "reason": "lowest-Hf entry at the centre has E_hull 3.4576 kJ/mol-atom (above 1.0)",
+      "result": "correct"
+    },
+    {
+      "candidate": "C7",
+      "phase": "Mn3P",
+      "binary": "Mn-P",
+      "centre": "1/4",
+      "centre_float": 0.25,
+      "predicted": "stands",
+      "n_entries_at_centre": 32,
+      "n_entries_at_centre_with_energy": 31,
+      "n_distinct_auid_at_centre": 32,
+      "chosen": {
+        "auid": "aflow:04ec82de28435308",
+        "compound": "Mn12P4",
+        "reduced_formula": "Mn3P",
+        "pearson_symbol": "tI32",
+        "spacegroup": 82,
+        "x2": "1/4",
+        "hf_eV_per_atom": -0.404714,
+        "e_hull_eV_per_atom": 0.0,
+        "e_hull_kJ_per_mol_atom": 0.0,
+        "e_hull_kJ_per_mol_atom_exact": "0",
+        "source": {
+          "file": "raw/Mn-P_page01.json",
+          "index": 1
+        }
+      },
+      "outcome": "clears",
+      "reason": "lowest-Hf entry at the centre has E_hull 0.0000 kJ/mol-atom (at or below 1.0)",
+      "result": "wrong"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate": "C2",
+      "phases": [
+        "Nd2Fe17"
+      ],
+      "predicted": "stands",
+      "outcome": "inconclusive",
+      "result": "inconclusive"
+    },
+    {
+      "candidate": "C4",
+      "phases": [
+        "Al4Mn"
+      ],
+      "predicted": "clears",
+      "outcome": "stands",
+      "result": "wrong"
+    },
+    {
+      "candidate": "C5",
+      "phases": [
+        "Mn5Si3",
+        "MnNi"
+      ],
+      "predicted": "stands",
+      "outcome": "stands",
+      "result": "correct"
+    },
+    {
+      "candidate": "C7",
+      "phases": [
+        "Mn3P"
+      ],
+      "predicted": "stands",
+      "outcome": "clears",
+      "result": "wrong"
+    }
+  ],
+  "tallies": {
+    "phases": {
+      "correct": 2,
+      "wrong": 2,
+      "inconclusive": 1
+    },
+    "candidates": {
+      "correct": 1,
+      "wrong": 2,
+      "inconclusive": 1
+    }
+  },
+  "exploratory": {
+    "phase": "Al19Mn4",
+    "binary": "Al-Mn",
+    "centre": "4/23",
+    "centre_float": 0.17391304347826086,
+    "note": "no prediction; reported for information only and outside every tally",
+    "n_entries_at_centre": 2,
+    "n_entries_at_centre_with_energy": 1,
+    "lowest_entry": {
+      "auid": "aflow:b38b7940cd969333",
+      "compound": "Al114Mn24",
+      "reduced_formula": "Al19Mn4",
+      "pearson_symbol": "cP138",
+      "spacegroup": 200,
+      "x2": "4/23",
+      "hf_eV_per_atom": -0.187149,
+      "e_hull_eV_per_atom": 0.013512257525083612,
+      "e_hull_kJ_per_mol_atom": 1.3037301673076922,
+      "e_hull_kJ_per_mol_atom_exact": "677939687/520000000",
+      "source": {
+        "file": "raw/Al-Mn_page04.json",
+        "index": 28
+      }
+    },
+    "status": "entry found"
+  }
+}
