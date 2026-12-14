@@ -1,0 +1,462 @@
+{
+  "tool": "aflow_fetch.py",
+  "script_sha256": "56ad361437bfad95b75e0324521f87246c0e32cc8402f3b9d4a82b8987990883",
+  "frozen_note_path": "docs/decision_layer/Decision_Layer_Unblock_PreReg_v0_1_20261214.md",
+  "frozen_note_sha256": "d4d1ace6cf931baf95f0f1bdddada3b0a47b8360f27e1823268b61d122a507d2",
+  "run_date_utc": "20261214",
+  "started_utc": "2026-12-14T14:01:02Z",
+  "page_size": 50,
+  "max_pages": 200,
+  "complete": true,
+  "error": null,
+  "binaries": [
+    {
+      "binary": "Fe-Nd",
+      "species": [
+        "Fe",
+        "Nd"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "file": "raw/Fe-Nd_page01.json",
+          "url": "https://aflow.org/API/aflux/?species(Fe,Nd),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(1,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Fe,Nd),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(1,50)",
+          "http_status": 200,
+          "bytes": 2187,
+          "sha256": "f2a274ba3bc119321a53ab892d7eba783c732d69e9b806a35f540d0d81bf8a7e",
+          "fetched_utc": "2026-12-14T14:01:05Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 9
+        },
+        {
+          "page": 2,
+          "file": "raw/Fe-Nd_page02.json",
+          "url": "https://aflow.org/API/aflux/?species(Fe,Nd),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(2,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Fe,Nd),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(2,50)",
+          "http_status": 200,
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "fetched_utc": "2026-12-14T14:01:08Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 0
+        }
+      ],
+      "complete": true,
+      "total_entries": 9,
+      "distinct_auid": 9,
+      "entries_without_auid": 0,
+      "duplicate_auids": []
+    },
+    {
+      "binary": "Al-Mn",
+      "species": [
+        "Al",
+        "Mn"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "file": "raw/Al-Mn_page01.json",
+          "url": "https://aflow.org/API/aflux/?species(Al,Mn),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(1,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Al,Mn),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(1,50)",
+          "http_status": 200,
+          "bytes": 11771,
+          "sha256": "66d99d37b22ada0aed65c9a531ecb5f1d2fd64495b5689094e2cc65f3e6c291d",
+          "fetched_utc": "2026-12-14T14:01:11Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 2,
+          "file": "raw/Al-Mn_page02.json",
+          "url": "https://aflow.org/API/aflux/?species(Al,Mn),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(2,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Al,Mn),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(2,50)",
+          "http_status": 200,
+          "bytes": 11766,
+          "sha256": "b218038c6258ad320acf469c705de9305d585c94379ee4ae492dac9b92cb6c19",
+          "fetched_utc": "2026-12-14T14:01:14Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 3,
+          "file": "raw/Al-Mn_page03.json",
+          "url": "https://aflow.org/API/aflux/?species(Al,Mn),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(3,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Al,Mn),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(3,50)",
+          "http_status": 200,
+          "bytes": 11810,
+          "sha256": "c5a230736aab49de67803261bfbd1c10c83e1bbe8dd1b5db142fe3bf384443b9",
+          "fetched_utc": "2026-12-14T14:01:17Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 4,
+          "file": "raw/Al-Mn_page04.json",
+          "url": "https://aflow.org/API/aflux/?species(Al,Mn),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(4,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Al,Mn),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(4,50)",
+          "http_status": 200,
+          "bytes": 11783,
+          "sha256": "a7dbb787091d2a8491e71fc2cfb17a687f1b095a392024c8939b8db80e35eb5b",
+          "fetched_utc": "2026-12-14T14:01:20Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 5,
+          "file": "raw/Al-Mn_page05.json",
+          "url": "https://aflow.org/API/aflux/?species(Al,Mn),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(5,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Al,Mn),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(5,50)",
+          "http_status": 200,
+          "bytes": 11783,
+          "sha256": "aefbb8a3b4cd17357f58586d29e8f619d7acd7da6e5a969d423010ddd26cad2e",
+          "fetched_utc": "2026-12-14T14:01:23Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 6,
+          "file": "raw/Al-Mn_page06.json",
+          "url": "https://aflow.org/API/aflux/?species(Al,Mn),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(6,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Al,Mn),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(6,50)",
+          "http_status": 200,
+          "bytes": 3779,
+          "sha256": "3c230555b0b21a4d33fd84f6022255b361ee98c8068eb87cf0f177f7005b3fad",
+          "fetched_utc": "2026-12-14T14:01:26Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 16
+        },
+        {
+          "page": 7,
+          "file": "raw/Al-Mn_page07.json",
+          "url": "https://aflow.org/API/aflux/?species(Al,Mn),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(7,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Al,Mn),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(7,50)",
+          "http_status": 200,
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "fetched_utc": "2026-12-14T14:01:29Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 0
+        }
+      ],
+      "complete": true,
+      "total_entries": 266,
+      "distinct_auid": 266,
+      "entries_without_auid": 0,
+      "duplicate_auids": []
+    },
+    {
+      "binary": "Mn-Si",
+      "species": [
+        "Mn",
+        "Si"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "file": "raw/Mn-Si_page01.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,Si),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(1,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,Si),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(1,50)",
+          "http_status": 200,
+          "bytes": 11795,
+          "sha256": "25da0e582cfdabe38649bfa4aa0bb90cd97092f593f88e1d5fdeb35900342cbc",
+          "fetched_utc": "2026-12-14T14:01:32Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 2,
+          "file": "raw/Mn-Si_page02.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,Si),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(2,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,Si),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(2,50)",
+          "http_status": 200,
+          "bytes": 11799,
+          "sha256": "5cae5a2f466c8bc5cfde16d6d1292a6e19370f524316591bada3bfef47948ed1",
+          "fetched_utc": "2026-12-14T14:01:35Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 3,
+          "file": "raw/Mn-Si_page03.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,Si),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(3,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,Si),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(3,50)",
+          "http_status": 200,
+          "bytes": 11786,
+          "sha256": "6390a9e732344f0910c61706d63b254ba1434e277cfc4d800412b3f830a03a16",
+          "fetched_utc": "2026-12-14T14:01:38Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 4,
+          "file": "raw/Mn-Si_page04.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,Si),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(4,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,Si),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(4,50)",
+          "http_status": 200,
+          "bytes": 11772,
+          "sha256": "f66ccb70af5df52b9a0e86c50294044cdedf85d515d95c989e18e2c3435f735b",
+          "fetched_utc": "2026-12-14T14:01:41Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 5,
+          "file": "raw/Mn-Si_page05.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,Si),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(5,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,Si),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(5,50)",
+          "http_status": 200,
+          "bytes": 6831,
+          "sha256": "489b62f824dd5b37bc109debdd31828d4c3bc1fc5bc370f0237b27caa653c5b1",
+          "fetched_utc": "2026-12-14T14:01:44Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 29
+        },
+        {
+          "page": 6,
+          "file": "raw/Mn-Si_page06.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,Si),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(6,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,Si),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(6,50)",
+          "http_status": 200,
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "fetched_utc": "2026-12-14T14:01:47Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 0
+        }
+      ],
+      "complete": true,
+      "total_entries": 229,
+      "distinct_auid": 229,
+      "entries_without_auid": 0,
+      "duplicate_auids": []
+    },
+    {
+      "binary": "Mn-Ni",
+      "species": [
+        "Mn",
+        "Ni"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "file": "raw/Mn-Ni_page01.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,Ni),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(1,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,Ni),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(1,50)",
+          "http_status": 200,
+          "bytes": 11898,
+          "sha256": "0cc69af9fbb739286a24ee7599ab0a437f1e6ed6c2f2cc09539452face7815db",
+          "fetched_utc": "2026-12-14T14:01:50Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 2,
+          "file": "raw/Mn-Ni_page02.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,Ni),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(2,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,Ni),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(2,50)",
+          "http_status": 200,
+          "bytes": 11906,
+          "sha256": "6ca28da96a51638dbcb8b9f203bffe4b46bcae10d48376b3e618b8bfc59e9b38",
+          "fetched_utc": "2026-12-14T14:01:53Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 3,
+          "file": "raw/Mn-Ni_page03.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,Ni),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(3,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,Ni),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(3,50)",
+          "http_status": 200,
+          "bytes": 11903,
+          "sha256": "6ea1d286ad7c8dfd66cc212094602050ce624ea94d0f404f89cd05d5065b1cd7",
+          "fetched_utc": "2026-12-14T14:01:56Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 4,
+          "file": "raw/Mn-Ni_page04.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,Ni),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(4,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,Ni),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(4,50)",
+          "http_status": 200,
+          "bytes": 11865,
+          "sha256": "c6bb7ed193dce9c7c3cb5a5ca732dd103da48381dfff83e1b64fec603a2ecd58",
+          "fetched_utc": "2026-12-14T14:01:59Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 5,
+          "file": "raw/Mn-Ni_page05.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,Ni),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(5,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,Ni),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(5,50)",
+          "http_status": 200,
+          "bytes": 11905,
+          "sha256": "44378d8764304d3ed5671dc092fb44ac91f131908e3776f0cf666b588da1aa20",
+          "fetched_utc": "2026-12-14T14:02:02Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 6,
+          "file": "raw/Mn-Ni_page06.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,Ni),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(6,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,Ni),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(6,50)",
+          "http_status": 200,
+          "bytes": 716,
+          "sha256": "236fc5441f34ef627c435d4e8487b6ae5bf1a93d7831e12d6396dea18b50e852",
+          "fetched_utc": "2026-12-14T14:02:05Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 3
+        },
+        {
+          "page": 7,
+          "file": "raw/Mn-Ni_page07.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,Ni),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(7,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,Ni),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(7,50)",
+          "http_status": 200,
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "fetched_utc": "2026-12-14T14:02:08Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 0
+        }
+      ],
+      "complete": true,
+      "total_entries": 253,
+      "distinct_auid": 253,
+      "entries_without_auid": 0,
+      "duplicate_auids": []
+    },
+    {
+      "binary": "Mn-P",
+      "species": [
+        "Mn",
+        "P"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "file": "raw/Mn-P_page01.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,P),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(1,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,P),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(1,50)",
+          "http_status": 200,
+          "bytes": 11623,
+          "sha256": "540e7cb2484137a81474cc44af30b827f2a136fa18144431bfa82a27951cb1a7",
+          "fetched_utc": "2026-12-14T14:02:11Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 2,
+          "file": "raw/Mn-P_page02.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,P),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(2,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,P),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(2,50)",
+          "http_status": 200,
+          "bytes": 11609,
+          "sha256": "953ed1cb39b27d31b5fbb52d13b45f67440a8adef589d38ebb6f8cc4a348aa93",
+          "fetched_utc": "2026-12-14T14:02:14Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 3,
+          "file": "raw/Mn-P_page03.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,P),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(3,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,P),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(3,50)",
+          "http_status": 200,
+          "bytes": 11614,
+          "sha256": "753d9d6ab623027c27474b9dc3688a3d6089e078871d3686d18b6994c7fd0cf1",
+          "fetched_utc": "2026-12-14T14:02:17Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 4,
+          "file": "raw/Mn-P_page04.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,P),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(4,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,P),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(4,50)",
+          "http_status": 200,
+          "bytes": 11608,
+          "sha256": "bfbe40088d4add1a0819b7e6a48a157c7cc7b75d0de7ac7e4732acc05b8476a1",
+          "fetched_utc": "2026-12-14T14:02:20Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 5,
+          "file": "raw/Mn-P_page05.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,P),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(5,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,P),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(5,50)",
+          "http_status": 200,
+          "bytes": 11639,
+          "sha256": "8225ebdeabc608bfb2f97567827bb41ac952641e51f067fb79e054274e24737f",
+          "fetched_utc": "2026-12-14T14:02:23Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 50
+        },
+        {
+          "page": 6,
+          "file": "raw/Mn-P_page06.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,P),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(6,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,P),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(6,50)",
+          "http_status": 200,
+          "bytes": 5112,
+          "sha256": "4bb02e1bc856aba9ab3c68d7be28253874e5c59302a7fcd2c53212383ef164bf",
+          "fetched_utc": "2026-12-14T14:02:26Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 22
+        },
+        {
+          "page": 7,
+          "file": "raw/Mn-P_page07.json",
+          "url": "https://aflow.org/API/aflux/?species(Mn,P),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(7,50)",
+          "final_url": "https://aflow.org/API/aflux/?species(Mn,P),nspecies(2),compound,auid,aurl,spacegroup_relax,Pearson_symbol_relax,enthalpy_formation_atom,$paging(7,50)",
+          "http_status": 200,
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "fetched_utc": "2026-12-14T14:02:29Z",
+          "attempts": 1,
+          "json_type": "list",
+          "entry_count": 0
+        }
+      ],
+      "complete": true,
+      "total_entries": 272,
+      "distinct_auid": 272,
+      "entries_without_auid": 0,
+      "duplicate_auids": []
+    }
+  ],
+  "finished_utc": "2026-12-14T14:02:29Z"
+}
