@@ -1,0 +1,1421 @@
+{
+  "tool": "edge_diag_compare.py",
+  "desktop_label": "desktop",
+  "mac_label": "mac_replicate",
+  "interpretation_rule": [
+    "All Mac non-match points are label_only and none is energy: the tie explanation is supported for the C1 Fe-Si edge.",
+    "Any Mac energy point that is match on the desktop: not a tie; report the size of dG.",
+    "Mixed: report both counts; no single cause is claimed.",
+    "Reference points differ between machines: the difference starts before the merge; say so."
+  ],
+  "scope": "C1 Fe-Si edge only; says nothing about C5 or the other candidates; the Mac output is a replicate",
+  "tdb_hashes": {
+    "agree": true,
+    "files": [
+      {
+        "file": "FeLa-09Pov.tdb",
+        "desktop_sha256": "93c713b8df680ffc2a6e483c568e88db56d841f5c4839e0b7f81a83cd305339f",
+        "mac_sha256": "93c713b8df680ffc2a6e483c568e88db56d841f5c4839e0b7f81a83cd305339f",
+        "status": "same"
+      },
+      {
+        "file": "FeLa-23Su.tdb",
+        "desktop_sha256": "825f2df5101d7cd0ffc67189cdf39deafb558ee98683104161a1685df56125e3",
+        "mac_sha256": "825f2df5101d7cd0ffc67189cdf39deafb558ee98683104161a1685df56125e3",
+        "status": "same"
+      },
+      {
+        "file": "FeSi-12Ohn.tdb",
+        "desktop_sha256": "e67d734746ab4b1cf86877a37e46153c8bfb38f8d3b7e0e08dd59538463fead3",
+        "mac_sha256": "e67d734746ab4b1cf86877a37e46153c8bfb38f8d3b7e0e08dd59538463fead3",
+        "status": "same"
+      },
+      {
+        "file": "FeSi-14Yua.tdb",
+        "desktop_sha256": "b45ac7c1e94df43853b00f85aca124c47a7473ee1e3cfae89ca2cf76d1094d3b",
+        "mac_sha256": "b45ac7c1e94df43853b00f85aca124c47a7473ee1e3cfae89ca2cf76d1094d3b",
+        "status": "same"
+      },
+      {
+        "file": "FeSi-17Cui.tdb",
+        "desktop_sha256": "93d3ce80d5ece2c2aaba3e0410cf53d17fb26458c97d884abc9a681326a5eb78",
+        "mac_sha256": "93d3ce80d5ece2c2aaba3e0410cf53d17fb26458c97d884abc9a681326a5eb78",
+        "status": "same"
+      },
+      {
+        "file": "FeSi-23Wit.tdb",
+        "desktop_sha256": "186057838279687890388d53d0898afaadcb01a9b56baec2b846f197b4ac37b6",
+        "mac_sha256": "186057838279687890388d53d0898afaadcb01a9b56baec2b846f197b4ac37b6",
+        "status": "same"
+      },
+      {
+        "file": "LaSi-10Zho.tdb",
+        "desktop_sha256": "40aef7ee33d576b98abd9f21db5f7c63c3b992b1f0e9048e96fab072d8c769df",
+        "mac_sha256": "40aef7ee33d576b98abd9f21db5f7c63c3b992b1f0e9048e96fab072d8c769df",
+        "status": "same"
+      },
+      {
+        "file": "LaSi-20Xu.tdb",
+        "desktop_sha256": "63d465a532cafc3bb12c3c7b57b492f98cfc27ea98d6ddae283550418d1f7898",
+        "mac_sha256": "63d465a532cafc3bb12c3c7b57b492f98cfc27ea98d6ddae283550418d1f7898",
+        "status": "same"
+      }
+    ]
+  },
+  "edge_tol_J": 1.0,
+  "warnings": [],
+  "references": {
+    "FeSi-12Ohn.tdb": {
+      "n_points": 30,
+      "differences": [],
+      "max_abs_dG_all_points": 2.8839276637881994e-06
+    },
+    "FeSi-14Yua.tdb": {
+      "n_points": 30,
+      "differences": [
+        {
+          "T": 800.0,
+          "x": 0.05,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "BCC_A2"
+          ],
+          "desktop_G": -36244.649574717616,
+          "mac_G": -36244.649574717674,
+          "dG_mac_minus_desktop": -5.820766091346741e-11,
+          "desktop_status": "direct",
+          "mac_status": "direct"
+        },
+        {
+          "T": 1200.0,
+          "x": 0.05,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "BCC_A2"
+          ],
+          "desktop_G": -62921.34917849464,
+          "mac_G": -62921.349178494704,
+          "dG_mac_minus_desktop": -6.548361852765083e-11,
+          "desktop_status": "direct",
+          "mac_status": "direct"
+        },
+        {
+          "T": 1600.0,
+          "x": 0.15,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "BCC_A2"
+          ],
+          "desktop_G": -103672.15936328119,
+          "mac_G": -103672.15936328119,
+          "dG_mac_minus_desktop": 0.0,
+          "desktop_status": "direct",
+          "mac_status": "direct"
+        }
+      ],
+      "max_abs_dG_all_points": 9.284776751883328e-06
+    },
+    "FeSi-17Cui.tdb": {
+      "n_points": 30,
+      "differences": [],
+      "max_abs_dG_all_points": 1.809850800782442e-06
+    },
+    "FeSi-23Wit.tdb": {
+      "n_points": 30,
+      "differences": [
+        {
+          "T": 800.0,
+          "x": 0.05,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "BCC_A2"
+          ],
+          "desktop_G": -36074.44891501725,
+          "mac_G": -36074.44891501729,
+          "dG_mac_minus_desktop": -3.637978807091713e-11,
+          "desktop_status": "direct",
+          "mac_status": "direct"
+        }
+      ],
+      "max_abs_dG_all_points": 2.779003989417106e-05
+    }
+  },
+  "combinations": [
+    {
+      "combo_id": "FeSi-12Ohn___FeLa-09Pov___LaSi-10Zho",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": []
+    },
+    {
+      "combo_id": "FeSi-12Ohn___FeLa-09Pov___LaSi-20Xu",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": []
+    },
+    {
+      "combo_id": "FeSi-12Ohn___FeLa-23Su___LaSi-10Zho",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": []
+    },
+    {
+      "combo_id": "FeSi-12Ohn___FeLa-23Su___LaSi-20Xu",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": []
+    },
+    {
+      "combo_id": "FeSi-14Yua___FeLa-09Pov___LaSi-10Zho",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 28,
+        "label_only": 2,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 2,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": [
+        {
+          "combo_id": "FeSi-14Yua___FeLa-09Pov___LaSi-10Zho",
+          "T": 800.0,
+          "x": 0.05,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": -1.4551915228366852e-11,
+          "mac_dG": 1.0186340659856796e-10,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "BCC_A2"
+          ]
+        },
+        {
+          "combo_id": "FeSi-14Yua___FeLa-09Pov___LaSi-10Zho",
+          "T": 1600.0,
+          "x": 0.15,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": 1.4551915228366852e-11,
+          "mac_dG": 2.9103830456733704e-11,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "BCC_A2"
+          ]
+        }
+      ]
+    },
+    {
+      "combo_id": "FeSi-14Yua___FeLa-09Pov___LaSi-20Xu",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 28,
+        "label_only": 2,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 2,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": [
+        {
+          "combo_id": "FeSi-14Yua___FeLa-09Pov___LaSi-20Xu",
+          "T": 800.0,
+          "x": 0.05,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": -1.4551915228366852e-11,
+          "mac_dG": 1.0186340659856796e-10,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "BCC_A2"
+          ]
+        },
+        {
+          "combo_id": "FeSi-14Yua___FeLa-09Pov___LaSi-20Xu",
+          "T": 1600.0,
+          "x": 0.15,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": 1.4551915228366852e-11,
+          "mac_dG": 2.9103830456733704e-11,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "BCC_A2"
+          ]
+        }
+      ]
+    },
+    {
+      "combo_id": "FeSi-14Yua___FeLa-23Su___LaSi-10Zho",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 28,
+        "label_only": 2,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 2,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": [
+        {
+          "combo_id": "FeSi-14Yua___FeLa-23Su___LaSi-10Zho",
+          "T": 800.0,
+          "x": 0.05,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": -1.4551915228366852e-11,
+          "mac_dG": 1.0186340659856796e-10,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "BCC_A2"
+          ]
+        },
+        {
+          "combo_id": "FeSi-14Yua___FeLa-23Su___LaSi-10Zho",
+          "T": 1600.0,
+          "x": 0.15,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": 1.4551915228366852e-11,
+          "mac_dG": 2.9103830456733704e-11,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "BCC_A2"
+          ]
+        }
+      ]
+    },
+    {
+      "combo_id": "FeSi-14Yua___FeLa-23Su___LaSi-20Xu",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 28,
+        "label_only": 2,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 2,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": [
+        {
+          "combo_id": "FeSi-14Yua___FeLa-23Su___LaSi-20Xu",
+          "T": 800.0,
+          "x": 0.05,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": -1.4551915228366852e-11,
+          "mac_dG": 1.0186340659856796e-10,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "BCC_A2"
+          ]
+        },
+        {
+          "combo_id": "FeSi-14Yua___FeLa-23Su___LaSi-20Xu",
+          "T": 1600.0,
+          "x": 0.15,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": 1.4551915228366852e-11,
+          "mac_dG": 2.9103830456733704e-11,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "BCC_A2"
+          ]
+        }
+      ]
+    },
+    {
+      "combo_id": "FeSi-17Cui___FeLa-09Pov___LaSi-10Zho",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 28,
+        "label_only": 2,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 2,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": [
+        {
+          "combo_id": "FeSi-17Cui___FeLa-09Pov___LaSi-10Zho",
+          "T": 800.0,
+          "x": 0.05,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": -2.9103830456733704e-11,
+          "mac_dG": -2.9103830456733704e-11,
+          "desktop_phases": [
+            "A2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "A2_BCC"
+          ],
+          "reference_phases_mac": [
+            "A2_BCC"
+          ]
+        },
+        {
+          "combo_id": "FeSi-17Cui___FeLa-09Pov___LaSi-10Zho",
+          "T": 1600.0,
+          "x": 0.15,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": 2.9103830456733704e-11,
+          "mac_dG": -1.0186340659856796e-10,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "A2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "B2_BCC"
+          ]
+        }
+      ]
+    },
+    {
+      "combo_id": "FeSi-17Cui___FeLa-09Pov___LaSi-20Xu",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 28,
+        "label_only": 2,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 2,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": [
+        {
+          "combo_id": "FeSi-17Cui___FeLa-09Pov___LaSi-20Xu",
+          "T": 800.0,
+          "x": 0.05,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": -2.9103830456733704e-11,
+          "mac_dG": -2.9103830456733704e-11,
+          "desktop_phases": [
+            "A2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "A2_BCC"
+          ],
+          "reference_phases_mac": [
+            "A2_BCC"
+          ]
+        },
+        {
+          "combo_id": "FeSi-17Cui___FeLa-09Pov___LaSi-20Xu",
+          "T": 1600.0,
+          "x": 0.15,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": 2.9103830456733704e-11,
+          "mac_dG": -1.0186340659856796e-10,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "A2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "B2_BCC"
+          ]
+        }
+      ]
+    },
+    {
+      "combo_id": "FeSi-17Cui___FeLa-23Su___LaSi-10Zho",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 28,
+        "label_only": 2,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 2,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": [
+        {
+          "combo_id": "FeSi-17Cui___FeLa-23Su___LaSi-10Zho",
+          "T": 800.0,
+          "x": 0.05,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": -2.9103830456733704e-11,
+          "mac_dG": -2.9103830456733704e-11,
+          "desktop_phases": [
+            "A2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "A2_BCC"
+          ],
+          "reference_phases_mac": [
+            "A2_BCC"
+          ]
+        },
+        {
+          "combo_id": "FeSi-17Cui___FeLa-23Su___LaSi-10Zho",
+          "T": 1600.0,
+          "x": 0.15,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": 2.9103830456733704e-11,
+          "mac_dG": -1.0186340659856796e-10,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "A2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "B2_BCC"
+          ]
+        }
+      ]
+    },
+    {
+      "combo_id": "FeSi-17Cui___FeLa-23Su___LaSi-20Xu",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 28,
+        "label_only": 2,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 2,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": [
+        {
+          "combo_id": "FeSi-17Cui___FeLa-23Su___LaSi-20Xu",
+          "T": 800.0,
+          "x": 0.05,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": -2.9103830456733704e-11,
+          "mac_dG": -2.9103830456733704e-11,
+          "desktop_phases": [
+            "A2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "A2_BCC"
+          ],
+          "reference_phases_mac": [
+            "A2_BCC"
+          ]
+        },
+        {
+          "combo_id": "FeSi-17Cui___FeLa-23Su___LaSi-20Xu",
+          "T": 1600.0,
+          "x": 0.15,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": 2.9103830456733704e-11,
+          "mac_dG": -1.0186340659856796e-10,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "A2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "B2_BCC"
+          ]
+        }
+      ]
+    },
+    {
+      "combo_id": "FeSi-23Wit___FeLa-09Pov___LaSi-10Zho",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 29,
+        "label_only": 1,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 1,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": [
+        {
+          "combo_id": "FeSi-23Wit___FeLa-09Pov___LaSi-10Zho",
+          "T": 800.0,
+          "x": 0.05,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": -3.8562575355172157e-10,
+          "mac_dG": -4.802132025361061e-10,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "BCC_A2"
+          ]
+        }
+      ]
+    },
+    {
+      "combo_id": "FeSi-23Wit___FeLa-09Pov___LaSi-20Xu",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 29,
+        "label_only": 1,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 1,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": [
+        {
+          "combo_id": "FeSi-23Wit___FeLa-09Pov___LaSi-20Xu",
+          "T": 800.0,
+          "x": 0.05,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": -3.8562575355172157e-10,
+          "mac_dG": -4.802132025361061e-10,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "BCC_A2"
+          ]
+        }
+      ]
+    },
+    {
+      "combo_id": "FeSi-23Wit___FeLa-23Su___LaSi-10Zho",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 29,
+        "label_only": 1,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 1,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": [
+        {
+          "combo_id": "FeSi-23Wit___FeLa-23Su___LaSi-10Zho",
+          "T": 800.0,
+          "x": 0.05,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": -3.8562575355172157e-10,
+          "mac_dG": -4.802132025361061e-10,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "BCC_A2"
+          ]
+        }
+      ]
+    },
+    {
+      "combo_id": "FeSi-23Wit___FeLa-23Su___LaSi-20Xu",
+      "desktop_counts": {
+        "match": 30,
+        "label_only": 0,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 0,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "mac_counts": {
+        "match": 29,
+        "label_only": 1,
+        "energy": 0,
+        "unverified": 0,
+        "n_mis": 1,
+        "n_unv": 0,
+        "n_points": 30
+      },
+      "desktop_merge_error": null,
+      "mac_merge_error": null,
+      "differing_points": [
+        {
+          "combo_id": "FeSi-23Wit___FeLa-23Su___LaSi-20Xu",
+          "T": 800.0,
+          "x": 0.05,
+          "desktop_class": "match",
+          "mac_class": "label_only",
+          "desktop_dG": -3.8562575355172157e-10,
+          "mac_dG": -4.802132025361061e-10,
+          "desktop_phases": [
+            "B2_BCC"
+          ],
+          "mac_phases": [
+            "B2_BCC"
+          ],
+          "reference_phases_desktop": [
+            "B2_BCC"
+          ],
+          "reference_phases_mac": [
+            "BCC_A2"
+          ]
+        }
+      ]
+    }
+  ],
+  "class_differences": [
+    {
+      "combo_id": "FeSi-14Yua___FeLa-09Pov___LaSi-10Zho",
+      "T": 800.0,
+      "x": 0.05,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": -1.4551915228366852e-11,
+      "mac_dG": 1.0186340659856796e-10,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "BCC_A2"
+      ]
+    },
+    {
+      "combo_id": "FeSi-14Yua___FeLa-09Pov___LaSi-10Zho",
+      "T": 1600.0,
+      "x": 0.15,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": 1.4551915228366852e-11,
+      "mac_dG": 2.9103830456733704e-11,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "BCC_A2"
+      ]
+    },
+    {
+      "combo_id": "FeSi-14Yua___FeLa-09Pov___LaSi-20Xu",
+      "T": 800.0,
+      "x": 0.05,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": -1.4551915228366852e-11,
+      "mac_dG": 1.0186340659856796e-10,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "BCC_A2"
+      ]
+    },
+    {
+      "combo_id": "FeSi-14Yua___FeLa-09Pov___LaSi-20Xu",
+      "T": 1600.0,
+      "x": 0.15,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": 1.4551915228366852e-11,
+      "mac_dG": 2.9103830456733704e-11,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "BCC_A2"
+      ]
+    },
+    {
+      "combo_id": "FeSi-14Yua___FeLa-23Su___LaSi-10Zho",
+      "T": 800.0,
+      "x": 0.05,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": -1.4551915228366852e-11,
+      "mac_dG": 1.0186340659856796e-10,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "BCC_A2"
+      ]
+    },
+    {
+      "combo_id": "FeSi-14Yua___FeLa-23Su___LaSi-10Zho",
+      "T": 1600.0,
+      "x": 0.15,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": 1.4551915228366852e-11,
+      "mac_dG": 2.9103830456733704e-11,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "BCC_A2"
+      ]
+    },
+    {
+      "combo_id": "FeSi-14Yua___FeLa-23Su___LaSi-20Xu",
+      "T": 800.0,
+      "x": 0.05,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": -1.4551915228366852e-11,
+      "mac_dG": 1.0186340659856796e-10,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "BCC_A2"
+      ]
+    },
+    {
+      "combo_id": "FeSi-14Yua___FeLa-23Su___LaSi-20Xu",
+      "T": 1600.0,
+      "x": 0.15,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": 1.4551915228366852e-11,
+      "mac_dG": 2.9103830456733704e-11,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "BCC_A2"
+      ]
+    },
+    {
+      "combo_id": "FeSi-17Cui___FeLa-09Pov___LaSi-10Zho",
+      "T": 800.0,
+      "x": 0.05,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": -2.9103830456733704e-11,
+      "mac_dG": -2.9103830456733704e-11,
+      "desktop_phases": [
+        "A2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "A2_BCC"
+      ],
+      "reference_phases_mac": [
+        "A2_BCC"
+      ]
+    },
+    {
+      "combo_id": "FeSi-17Cui___FeLa-09Pov___LaSi-10Zho",
+      "T": 1600.0,
+      "x": 0.15,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": 2.9103830456733704e-11,
+      "mac_dG": -1.0186340659856796e-10,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "A2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "B2_BCC"
+      ]
+    },
+    {
+      "combo_id": "FeSi-17Cui___FeLa-09Pov___LaSi-20Xu",
+      "T": 800.0,
+      "x": 0.05,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": -2.9103830456733704e-11,
+      "mac_dG": -2.9103830456733704e-11,
+      "desktop_phases": [
+        "A2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "A2_BCC"
+      ],
+      "reference_phases_mac": [
+        "A2_BCC"
+      ]
+    },
+    {
+      "combo_id": "FeSi-17Cui___FeLa-09Pov___LaSi-20Xu",
+      "T": 1600.0,
+      "x": 0.15,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": 2.9103830456733704e-11,
+      "mac_dG": -1.0186340659856796e-10,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "A2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "B2_BCC"
+      ]
+    },
+    {
+      "combo_id": "FeSi-17Cui___FeLa-23Su___LaSi-10Zho",
+      "T": 800.0,
+      "x": 0.05,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": -2.9103830456733704e-11,
+      "mac_dG": -2.9103830456733704e-11,
+      "desktop_phases": [
+        "A2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "A2_BCC"
+      ],
+      "reference_phases_mac": [
+        "A2_BCC"
+      ]
+    },
+    {
+      "combo_id": "FeSi-17Cui___FeLa-23Su___LaSi-10Zho",
+      "T": 1600.0,
+      "x": 0.15,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": 2.9103830456733704e-11,
+      "mac_dG": -1.0186340659856796e-10,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "A2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "B2_BCC"
+      ]
+    },
+    {
+      "combo_id": "FeSi-17Cui___FeLa-23Su___LaSi-20Xu",
+      "T": 800.0,
+      "x": 0.05,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": -2.9103830456733704e-11,
+      "mac_dG": -2.9103830456733704e-11,
+      "desktop_phases": [
+        "A2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "A2_BCC"
+      ],
+      "reference_phases_mac": [
+        "A2_BCC"
+      ]
+    },
+    {
+      "combo_id": "FeSi-17Cui___FeLa-23Su___LaSi-20Xu",
+      "T": 1600.0,
+      "x": 0.15,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": 2.9103830456733704e-11,
+      "mac_dG": -1.0186340659856796e-10,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "A2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "B2_BCC"
+      ]
+    },
+    {
+      "combo_id": "FeSi-23Wit___FeLa-09Pov___LaSi-10Zho",
+      "T": 800.0,
+      "x": 0.05,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": -3.8562575355172157e-10,
+      "mac_dG": -4.802132025361061e-10,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "BCC_A2"
+      ]
+    },
+    {
+      "combo_id": "FeSi-23Wit___FeLa-09Pov___LaSi-20Xu",
+      "T": 800.0,
+      "x": 0.05,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": -3.8562575355172157e-10,
+      "mac_dG": -4.802132025361061e-10,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "BCC_A2"
+      ]
+    },
+    {
+      "combo_id": "FeSi-23Wit___FeLa-23Su___LaSi-10Zho",
+      "T": 800.0,
+      "x": 0.05,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": -3.8562575355172157e-10,
+      "mac_dG": -4.802132025361061e-10,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "BCC_A2"
+      ]
+    },
+    {
+      "combo_id": "FeSi-23Wit___FeLa-23Su___LaSi-20Xu",
+      "T": 800.0,
+      "x": 0.05,
+      "desktop_class": "match",
+      "mac_class": "label_only",
+      "desktop_dG": -3.8562575355172157e-10,
+      "mac_dG": -4.802132025361061e-10,
+      "desktop_phases": [
+        "B2_BCC"
+      ],
+      "mac_phases": [
+        "B2_BCC"
+      ],
+      "reference_phases_desktop": [
+        "B2_BCC"
+      ],
+      "reference_phases_mac": [
+        "BCC_A2"
+      ]
+    }
+  ],
+  "totals": {
+    "desktop": {
+      "match": 480,
+      "label_only": 0,
+      "energy": 0,
+      "unverified": 0,
+      "n_points": 480,
+      "combinations_with_mismatch": 0
+    },
+    "mac_replicate": {
+      "match": 460,
+      "label_only": 20,
+      "energy": 0,
+      "unverified": 0,
+      "n_points": 480,
+      "combinations_with_mismatch": 12
+    },
+    "n_points_where_class_differs": 20
+  },
+  "conditions": {
+    "mac_non_match_points": 20,
+    "mac_label_only": 20,
+    "mac_energy": 0,
+    "mac_unverified": 0,
+    "all_mac_non_match_are_label_only_and_none_energy": true,
+    "mac_energy_points_that_are_match_on_desktop": [],
+    "mixed_label_only_and_energy": false,
+    "reference_points_differ_between_machines": true,
+    "n_reference_point_differences": 4
+  }
+}
