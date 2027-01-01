@@ -3,7 +3,8 @@
   "upload_type": "software",
   "version": "v6.0-contract-v2.1",
   "creators": [
-    {"name": "Radulov, Iliya Angelov", "orcid": "0000-0001-8943-5083"}
+    {"name": "Radulov, Iliya Angelov", "orcid": "0000-0001-8943-5083"},
+    {"name": "Claude (Anthropic)"}
   ],
   "license": "mit",
   "description": "<p>Code, frozen contract and run records for the screening funnel of the Alloy Lab Database (Stage 5, contract v2.1): CALPHAD binary-ensemble free energies combined with Materials Project DFT energies, with a calculation gate and a DFT gate fixed in advance. Includes the frozen contract, the Phase 2 campaign of eight candidates with desktop and Mac replicate records, the funnel cards, the edge diagnosis and the AFLOW re-check of the DFT hull flags. Pinned by the tags contract-v2.1-phase1, contract-v2.1-phase1b and contract-v2.1-phase2-candidates.</p><p>This is a screening design, not a validated predictor. Licences: see LICENSES.md.</p>",
